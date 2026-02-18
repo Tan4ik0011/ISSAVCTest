@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HPC Kernel Analyzer | Групповой анализ</title>
+
+    <!-- CSS: Bootstrap 5, Icons, Fonts -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --bg: #f8fafc; --header-bg: #ffffff; --card-bg: #ffffff; --text-main: #1e293b;
+            --text-muted: #64748b; --border: #e2e8f0; --accent: #2563eb; --editor-bg: #1e1e1e;
+        }
+
+        [data-theme="dark"] {
+            --bg: #0f172a; --header-bg: #1e293b; --card-bg: #1e293b;
+            --text-main: #f8fafc; --text-muted: #94a3b8; --border: #334155;
+            --accent: #60a5fa; --editor-bg: #050505;
+        }
+
+        body {
+            background: var(--bg);
+            color: var(--text-main);
+            font-family: 'Inter', sans-serif;
+            transition: 0.3s;
+        }
+
+        .header-section {
+            background: var(--header-bg);
+            border-bottom: 1px solid var(--border);
+            padding: 25px 0;
+        }
+
+        [data-theme="dark"] h1, [data-theme="dark"] h5, [data-theme="dark"] h6,
+        [data-theme="dark"] .card-title, [data-theme="dark"] .fw-bold {
+            color: var(--text-main) !important;
+        }
+        [data-theme="dark"] .text-muted { color: var(--text-muted) !important; }
+
+        .card {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+
+        textarea, pre {
+            font-family: 'Fira Code', monospace !important;
+            font-size: 13px !important;
+            background: var(--editor-bg) !important;
+            color: #e2e8f0 !important;
+            border-radius: 8px;
+            padding: 15px;
+            border: 1px solid var(--border);
+            line-height: 1.5;
+        }
+        #fixedCode { color: #4ade80 !important; }
+
+        .group-label {
+            font-size: 10px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            padding: 4px 8px;
+            border-radius: 4px;
+            background: rgba(37, 99, 235, 0.1);
+            color: var(--accent);
+            display: inline-block;
+            margin-top: 15px;
+            margin-bottom: 5px;
+        }
+
+        .metric-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 6px 0;
+            border-bottom: 1px solid var(--border);
+        }
+        .metric-row:last-child { border-bottom: none; }
+        .metric-name { color: var(--text-muted); font-size: 0.85rem; }
+        .metric-value { font-weight: 700; color: var(--accent); font-family: 'Fira Code', monospace; font-size: 0.9rem; }
+
+        .issue-card {
+            border-left: 4px solid #ef4444;
+            padding: 12px;
+            margin-bottom: 10px;
+            background: rgba(239, 68, 68, 0.05);
+            border-radius: 6px;
+        }
+        [data-theme="dark"] .issue-card { background: rgba(255, 255, 255, 0.03); }
+        .severity-LOW { border-left-color: #3b82f6; }
+        .severity-MEDIUM { border-left-color: #f59e0b; }
+
+        .theme-toggle {
+            position: absolute; top: 20px; right: 20px; cursor: pointer;
+            font-size: 1.5rem; color: var(--text-main);
+        }
+
+        .btn-primary { background: var(--accent); border: none; padding: 12px; border-radius: 8px; font-weight: 700; }
+        .benchmark-result {
+            font-size: 1.2rem;
+            font-weight: bold;
+            padding: 10px;
+            border-radius: 8px;
+            background: rgba(0,0,0,0.05);
+        }
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 10px; }
+    </style>
+</head>
+<body>
+
+<div class="header-section text-center position-relative">
+    <div class="theme-toggle" onclick="toggleTheme()"><i class="bi bi-sun-fill" id="themeIcon"></i></div>
+    <h1 class="fw-bold text-primary">HPC Kernel Analyzer</h1>
+    <p class="text-muted small">Система автоматизации векторизации и рефакторинга вычислительных ядер</p>
+</div>
+
+<div class="container mt-4 pb-5">
+    <div class="row">
+        <!-- Редактор кода -->
+        <div class="col-lg-7">
+            <div class="card p-4">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <h5 class="m-0 fw-bold"><i class="bi bi-code-slash me-2 text-primary"></i>Исходный код (C++)</h5>
+                    <button class="btn btn-sm btn-outline-secondary" onclick="document.getElementById('fileInput').click()">
+                        Импорт .cpp
+                    </button>
+                    <input type="file" id="fileInput" hidden onchange="importFile(event)">
+                </div>
+
+                <textarea id="codeEditor" class="form-control" rows="18" spellcheck="false">
+void process(double* source, double* dest, int width, int height) {
+    for (int y = 1; y < height - 1; y++) {
+        for (int x = 1; x < width - 1; x++) {
+            dest[y * width + x] = source[y * width + x] * 2.0;
+        }
+    }
+}</textarea>
+
+                <button onclick="runAnalysis()" class="btn btn-primary mt-4 w-100 shadow-sm">
+                    <i class="bi bi-cpu-fill me-2"></i>ЗАПУСТИТЬ АНАЛИЗ ПАТТЕРНОВ
+                </button>
+            </div>
+        </div>
+
+        <!-- Аналитика -->
+        <div class="col-lg-5">
+            <!-- Секция Группированных Метрик -->
+            <div class="card p-4 shadow-sm">
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                    <h6 class="m-0 fw-bold text-uppercase"><i class="bi bi-layers-half me-2 text-info"></i>HPC Метрики</h6>
+                    <button class="btn btn-sm btn-outline-info" onclick="exportData('metrics')">
+                        JSON <i class="bi bi-download ms-1"></i>
+                    </button>
+                </div>
+                <div id="metricsList" style="max-height: 350px; overflow-y: auto;">
+                    <div class="text-center text-muted py-4">Нет данных для анализа</div>
+                </div>
+            </div>
+
+            <!-- Секция Ошибок -->
+            <div class="card p-4 shadow-sm">
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                    <h6 class="m-0 fw-bold text-uppercase"><i class="bi bi-shield-exclamation me-2 text-warning"></i>Дефекты и SIMD</h6>
+                    <button class="btn btn-sm btn-outline-warning" onclick="exportData('issues')">
+                        JSON <i class="bi bi-download ms-1"></i>
+                    </button>
+                </div>
+                <div id="issuesList" style="max-height: 250px; overflow-y: auto;">
+                    <div class="text-center text-muted py-4">Ожидание...</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Рефакторинг -->
+    <div class="card mt-2 p-4 border-success border-opacity-25 shadow-lg">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+            <h5 class="m-0 text-success fw-bold"><i class="bi bi-magic me-2"></i>Рекомендуемый рефакторинг</h5>
+            <button id="copyBtn" class="btn btn-sm btn-outline-success" style="display:none" onclick="copyToClipboard()">
+                <i class="bi bi-clipboard me-1"></i> Копировать код
+            </button>
+        </div>
+        <pre id="fixedCode">// Исправленный код будет сгенерирован автоматически</pre>
+    </div>
+
+    <!-- Бенчмарк -->
+    <div class="card mt-2 p-4 shadow-sm">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+            <h5 class="m-0 fw-bold"><i class="bi bi-speedometer2 me-2 text-danger"></i>Производительность</h5>
+            <button id="benchmarkBtn" class="btn btn-sm btn-danger" onclick="runBenchmark()" style="display:none">
+                <i class="bi bi-play-fill me-1"></i> Запустить бенчмарк
+            </button>
+        </div>
+        <div id="benchmarkResult" class="benchmark-result text-center">
+            Нажмите "Запустить бенчмарк" после анализа.
+        </div>
+    </div>
+</div>
+
+<script>
+    let lastResults = { metrics: [], issues: [], fixed_code: '' };
+
+    function toggleTheme() {
+        const h = document.documentElement;
+        const isDark = h.getAttribute('data-theme') === 'dark';
+        h.setAttribute('data-theme', isDark ? 'light' : 'dark');
+        document.getElementById('themeIcon').className = isDark ? 'bi bi-moon-stars-fill' : 'bi bi-sun-fill';
+    }
+
+    function importFile(event) {
+        const file = event.target.files[0];
+        const reader = new FileReader();
+        reader.onload = (e) => document.getElementById('codeEditor').value = e.target.result;
+        reader.readAsText(file);
+    }
+
+    function getIconForMetric(name, value) {
+        if (name.includes('Паттерн доступа')) {
+            if (value === 'sequential') return '<i class="bi bi-arrow-right text-success"></i>';
+            if (value === 'strided') return '<i class="bi bi-arrow-left-right text-warning"></i>';
+            if (value === 'random') return '<i class="bi bi-question text-danger"></i>';
+        }
+        if (name.includes('Шаг')) return '<i class="bi bi-rulers text-info"></i>';
+        if (name.includes('Ведущая размерность')) return '<i class="bi bi-bounding-box text-primary"></i>';
+        if (name.includes('Смещение')) return '<i class="bi bi-pin text-secondary"></i>';
+        return '';
+    }
+
+    async function runAnalysis() {
+        const code = document.getElementById('codeEditor').value;
+        const mList = document.getElementById('metricsList');
+        const iList = document.getElementById('issuesList');
+        const benchmarkBtn = document.getElementById('benchmarkBtn');
+        const benchmarkResult = document.getElementById('benchmarkResult');
+
+        mList.innerHTML = iList.innerHTML = '<div class="text-center py-4"><div class="spinner-border spinner-border-sm text-primary"></div></div>';
+        benchmarkBtn.style.display = 'none';
+        benchmarkResult.innerText = 'Нажмите "Запустить бенчмарк" после анализа.';
+
+        try {
+            const res = await fetch('http://localhost:8000/analyze', {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify({code})
+            });
+            const data = await res.json();
+            lastResults = data;
+
+            // Группировка метрик по строкам
+            const grouped = data.metrics.reduce((acc, m) => {
+                const key = `Строка ${m.line} (${m.context})`;
+                if (!acc[key]) acc[key] = [];
+                acc[key].push(m);
+                return acc;
+            }, {});
+
+            // Рендер метрик
+            mList.innerHTML = Object.keys(grouped).map(groupName => `
+                <div class="group-label">${groupName}</div>
+                ${grouped[groupName].map(m => `
+                    <div class="metric-row">
+                        <span class="metric-name">${getIconForMetric(m.name, m.value)} ${m.name}</span>
+                        <span class="metric-value" title="${m.description || ''}">${m.value}</span>
+                    </div>
+                `).join('')}
+            `).join('') || '<div class="text-muted small text-center py-4">Метрики не найдены</div>';
+
+            // Рендер дефектов
+            iList.innerHTML = data.issues.map(i => `
+                <div class="issue-card severity-${i.severity}">
+                    <div class="fw-bold small mb-1">Стр ${i.line}: ${i.title}</div>
+                    <div class="text-muted" style="font-size: 0.75rem;">${i.detail}</div>
+                    ${i.recommendation ? `<div class="text-primary mt-1 fw-bold" style="font-size: 0.7rem;">💡 ${i.recommendation}</div>` : ''}
+                </div>
+            `).join('') || '<div class="text-success small text-center py-4">Дефектов не обнаружено</div>';
+
+            document.getElementById('fixedCode').innerText = data.fixed_code;
+            document.getElementById('copyBtn').style.display = 'block';
+            benchmarkBtn.style.display = 'block';
+
+        } catch (e) {
+            mList.innerHTML = iList.innerHTML = '<div class="alert alert-danger small">Ошибка соединения с бэкендом</div>';
+        }
+    }
+
+    async function runBenchmark() {
+        const originalCode = document.getElementById('codeEditor').value;
+        const optimizedCode = lastResults.fixed_code;
+        if (!optimizedCode) {
+            alert("Сначала выполните анализ");
+            return;
+        }
+
+        const btn = document.getElementById('benchmarkBtn');
+        const resultDiv = document.getElementById('benchmarkResult');
+        const originalHtml = btn.innerHTML;
+        btn.innerHTML = '<span class="spinner-border spinner-border-sm"></span> Запуск...';
+        btn.disabled = true;
+
+        try {
+            const res = await fetch('http://localhost:8000/benchmark', {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify({original_code: originalCode, optimized_code: optimizedCode})
+            });
+            const data = await res.json();
+
+            if (data.success) {
+                resultDiv.innerHTML = `
+                    <div class="row">
+                        <div class="col-md-6">
+                            <small>Исходный: ${data.original_time.toFixed(2)} мкс</small>
+                        </div>
+                        <div class="col-md-6">
+                            <small>Оптимизир.: ${data.optimized_time.toFixed(2)} мкс</small>
+                        </div>
+                    </div>
+                    <div class="mt-2 display-6 ${data.speedup > 1 ? 'text-success' : 'text-warning'}">
+                        Ускорение: ${data.speedup.toFixed(2)}x
+                    </div>
+                `;
+            } else {
+                resultDiv.innerHTML = `<div class="text-danger">Ошибка: ${data.error || 'Неизвестная ошибка'}</div>`;
+            }
+        } catch (e) {
+            resultDiv.innerHTML = `<div class="text-danger">Ошибка соединения: ${e.message}</div>`;
+        } finally {
+            btn.innerHTML = originalHtml;
+            btn.disabled = false;
+        }
+    }
+
+    function exportData(type) {
+        const data = type === 'metrics' ? lastResults.metrics : lastResults.issues;
+        if (!data || data.length === 0) return alert("Нет данных");
+
+        const blob = new Blob([JSON.stringify(data, null, 4)], {type: 'application/json'});
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `hpc_${type}_report.json`;
+        a.click();
+        URL.revokeObjectURL(url);
+    }
+
+    function copyToClipboard() {
+        const text = document.getElementById('fixedCode').innerText;
+        navigator.clipboard.writeText(text).then(() => {
+            const btn = document.getElementById('copyBtn');
+            const oldHtml = btn.innerHTML;
+            btn.innerHTML = '<i class="bi bi-check-lg"></i> Готово!';
+            setTimeout(() => btn.innerHTML = oldHtml, 2000);
+        });
+    }
+</script>
+</body>
+</html>
