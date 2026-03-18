@@ -222,17 +222,15 @@ void process(double* source, double* dest, int width, int height) {
     }
 
     function getIconForMetric(name, value) {
-        if (name.includes('Паттерн доступа')) {
+        if (name.includes('Паттерн')) {
             if (value === 'sequential') return '<i class="bi bi-arrow-right text-success"></i>';
             if (value === 'strided') return '<i class="bi bi-arrow-left-right text-warning"></i>';
-            if (value === 'random') return '<i class="bi bi-question text-danger"></i>';
+            return '<i class="bi bi-question text-danger"></i>';
         }
-        if (name.includes('Шаг')) return '<i class="bi bi-rulers text-info"></i>';
-        if (name.includes('Ведущая размерность')) return '<i class="bi bi-bounding-box text-primary"></i>';
-        if (name.includes('Смещение')) return '<i class="bi bi-pin text-secondary"></i>';
         return '';
     }
 
+    // ОСНОВНАЯ ФУНКЦИЯ АНАЛИЗА
     async function runAnalysis() {
         const code = document.getElementById('codeEditor').value;
         const mList = document.getElementById('metricsList');
@@ -253,7 +251,7 @@ void process(double* source, double* dest, int width, int height) {
             const data = await res.json();
             lastResults = data;
 
-            // Группировка метрик по строкам
+            // Группировка метрик
             const grouped = data.metrics.reduce((acc, m) => {
                 const key = `Строка ${m.line} (${m.context})`;
                 if (!acc[key]) acc[key] = [];
@@ -261,23 +259,20 @@ void process(double* source, double* dest, int width, int height) {
                 return acc;
             }, {});
 
-            // Рендер метрик
             mList.innerHTML = Object.keys(grouped).map(groupName => `
                 <div class="group-label">${groupName}</div>
                 ${grouped[groupName].map(m => `
                     <div class="metric-row">
                         <span class="metric-name">${getIconForMetric(m.name, m.value)} ${m.name}</span>
-                        <span class="metric-value" title="${m.description || ''}">${m.value}</span>
+                        <span class="metric-value">${m.value}</span>
                     </div>
                 `).join('')}
             `).join('') || '<div class="text-muted small text-center py-4">Метрики не найдены</div>';
 
-            // Рендер дефектов
             iList.innerHTML = data.issues.map(i => `
                 <div class="issue-card severity-${i.severity}">
                     <div class="fw-bold small mb-1">Стр ${i.line}: ${i.title}</div>
                     <div class="text-muted" style="font-size: 0.75rem;">${i.detail}</div>
-                    ${i.recommendation ? `<div class="text-primary mt-1 fw-bold" style="font-size: 0.7rem;">💡 ${i.recommendation}</div>` : ''}
                 </div>
             `).join('') || '<div class="text-success small text-center py-4">Дефектов не обнаружено</div>';
 
@@ -290,19 +285,17 @@ void process(double* source, double* dest, int width, int height) {
         }
     }
 
+    // НОВАЯ ФУНКЦИЯ БЕНЧМАРКА (С ТАБЛИЦЕЙ)
     async function runBenchmark() {
         const originalCode = document.getElementById('codeEditor').value;
         const optimizedCode = lastResults.fixed_code;
-        if (!optimizedCode) {
-            alert("Сначала выполните анализ");
-            return;
-        }
-
         const btn = document.getElementById('benchmarkBtn');
         const resultDiv = document.getElementById('benchmarkResult');
-        const originalHtml = btn.innerHTML;
-        btn.innerHTML = '<span class="spinner-border spinner-border-sm"></span> Запуск...';
+
+        if (!optimizedCode) return alert("Сначала выполните анализ");
+
         btn.disabled = true;
+        resultDiv.innerHTML = '<div class="spinner-border spinner-border-sm text-danger"></div> Тестирование всех бэкендов (GCC/Clang)...';
 
         try {
             const res = await fetch('http://localhost:8000/benchmark', {
@@ -313,41 +306,36 @@ void process(double* source, double* dest, int width, int height) {
             const data = await res.json();
 
             if (data.success) {
-                resultDiv.innerHTML = `
-                    <div class="row">
-                        <div class="col-md-6">
-                            <small>Исходный: ${data.original_time.toFixed(2)} мкс</small>
-                        </div>
-                        <div class="col-md-6">
-                            <small>Оптимизир.: ${data.optimized_time.toFixed(2)} мкс</small>
-                        </div>
-                    </div>
-                    <div class="mt-2 display-6 ${data.speedup > 1 ? 'text-success' : 'text-warning'}">
-                        Ускорение: ${data.speedup.toFixed(2)}x
-                    </div>
-                `;
+                let html = `
+                    <table class="table table-sm table-borderless mt-3 text-start" style="font-size: 0.85rem; color: inherit;">
+                        <thead>
+                            <tr class="text-muted border-bottom">
+                                <th>Конфигурация</th>
+                                <th>Оригинал</th>
+                                <th>Оптимизир.</th>
+                                <th>Ускорение</th>
+                            </tr>
+                        </thead>
+                        <tbody>`;
+                data.results.forEach(r => {
+                    html += `
+                        <tr>
+                            <td class="fw-bold">${r.config}</td>
+                            <td>${r.original.toFixed(1)} μs</td>
+                            <td>${r.optimized.toFixed(1)} μs</td>
+                            <td class="text-success fw-bold">${r.speedup.toFixed(2)}x</td>
+                        </tr>`;
+                });
+                html += `</tbody></table>`;
+                resultDiv.innerHTML = html;
             } else {
-                resultDiv.innerHTML = `<div class="text-danger">Ошибка: ${data.error || 'Неизвестная ошибка'}</div>`;
+                resultDiv.innerHTML = `<div class="alert alert-danger small mt-2">${data.error}</div>`;
             }
         } catch (e) {
-            resultDiv.innerHTML = `<div class="text-danger">Ошибка соединения: ${e.message}</div>`;
+            resultDiv.innerHTML = `<div class="text-danger small mt-2">Ошибка сети: ${e.message}</div>`;
         } finally {
-            btn.innerHTML = originalHtml;
             btn.disabled = false;
         }
-    }
-
-    function exportData(type) {
-        const data = type === 'metrics' ? lastResults.metrics : lastResults.issues;
-        if (!data || data.length === 0) return alert("Нет данных");
-
-        const blob = new Blob([JSON.stringify(data, null, 4)], {type: 'application/json'});
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement('a');
-        a.href = url;
-        a.download = `hpc_${type}_report.json`;
-        a.click();
-        URL.revokeObjectURL(url);
     }
 
     function copyToClipboard() {
@@ -358,6 +346,15 @@ void process(double* source, double* dest, int width, int height) {
             btn.innerHTML = '<i class="bi bi-check-lg"></i> Готово!';
             setTimeout(() => btn.innerHTML = oldHtml, 2000);
         });
+    }
+
+    function exportData(type) {
+        const data = type === 'metrics' ? lastResults.metrics : lastResults.issues;
+        const blob = new Blob([JSON.stringify(data, null, 4)], {type: 'application/json'});
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = `hpc_${type}_report.json`;
+        a.click();
     }
 </script>
 </body>

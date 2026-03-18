@@ -16,14 +16,13 @@ class AnalysisIssue:
     category_id: str
     title: str
     detail: str
-    severity: str  # "LOW", "MEDIUM", "HIGH", "CRITICAL"
+    severity: str
     recommendation: Optional[str] = None
     extra_info: Optional[str] = None
     fix_type: Optional[str] = None
 
 class JsonRepository:
     def save_session(self, issues: List[AnalysisIssue], metrics: List[HPCMetric], fixed_code: str):
-        """Сохранение результатов анализа в JSON файл"""
         data = {
             "metrics": [asdict(m) for m in metrics],
             "issues": [asdict(i) for i in issues],
