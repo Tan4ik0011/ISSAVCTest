@@ -295,7 +295,7 @@ void process(double* source, double* dest, int width, int height) {
         if (!optimizedCode) return alert("Сначала выполните анализ");
 
         btn.disabled = true;
-        resultDiv.innerHTML = '<div class="spinner-border spinner-border-sm text-danger"></div> Тестирование всех бэкендов (GCC/Clang)...';
+        resultDiv.innerHTML = '<div class="spinner-border spinner-border-sm text-danger"></div> Тестирование и верификация (GCC/Clang)...';
 
         try {
             const res = await fetch('http://localhost:8000/benchmark', {
@@ -306,24 +306,36 @@ void process(double* source, double* dest, int width, int height) {
             const data = await res.json();
 
             if (data.success) {
-                let html = `
-                    <table class="table table-sm table-borderless mt-3 text-start" style="font-size: 0.85rem; color: inherit;">
+                // Общий статус корректности
+                const statusHeader = data.validation_passed
+                    ? '<div class="badge bg-success-subtle text-success border border-success mb-3 p-2 w-100"><i class="bi bi-check-circle-fill me-2"></i>Результаты верифицированы: точность соблюдена</div>'
+                    : '<div class="badge bg-danger-subtle text-danger border border-danger mb-3 p-2 w-100"><i class="bi bi-exclamation-triangle-fill me-2"></i>Внимание: обнаружено расхождение результатов</div>';
+
+                let html = statusHeader + `
+                    <table class="table table-sm table-borderless mt-2 text-start" style="font-size: 0.85rem; color: inherit;">
                         <thead>
                             <tr class="text-muted border-bottom">
                                 <th>Конфигурация</th>
                                 <th>Оригинал</th>
                                 <th>Оптимизир.</th>
-                                <th>Ускорение</th>
+                                <th class="text-center">Статус</th>
+                                <th class="text-end">Ускорение</th>
                             </tr>
                         </thead>
                         <tbody>`;
+
                 data.results.forEach(r => {
+                    const statusCell = r.valid
+                        ? '<span class="text-success"><i class="bi bi-shield-check"></i> PASSED</span>'
+                        : '<span class="text-danger"><i class="bi bi-shield-exclamation"></i> FAILED</span>';
+
                     html += `
                         <tr>
                             <td class="fw-bold">${r.config}</td>
                             <td>${r.original.toFixed(1)} μs</td>
                             <td>${r.optimized.toFixed(1)} μs</td>
-                            <td class="text-success fw-bold">${r.speedup.toFixed(2)}x</td>
+                            <td class="text-center">${statusCell}</td>
+                            <td class="text-end text-success fw-bold">${r.speedup.toFixed(2)}x</td>
                         </tr>`;
                 });
                 html += `</tbody></table>`;
