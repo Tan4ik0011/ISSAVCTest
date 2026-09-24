@@ -1,0 +1,146 @@
+{
+  "schema_version": 1,
+  "lowering_backend": "avx2",
+  "manifest_sha256": "45b89aa2b239c950343952ee82cf9d63291cca2a3497914178f952cfc3a62840",
+  "generated": 4,
+  "skipped_not_ready": 5,
+  "failed_generation": 1,
+  "compiled_by_both": 4,
+  "cases": [
+    {
+      "id": "stride_2mm_dot",
+      "generated": false,
+      "reason": "plan_not_ready"
+    },
+    {
+      "id": "stride_mvt_transposed",
+      "generated": false,
+      "reason": "plan_not_ready"
+    },
+    {
+      "id": "stride_covariance_dot",
+      "generated": false,
+      "reason": "plan_not_ready"
+    },
+    {
+      "id": "stride_heat3d_plane",
+      "generated": false,
+      "reason": "plan_not_ready"
+    },
+    {
+      "id": "stride_correlation_dot",
+      "generated": false,
+      "reason": "plan_not_ready"
+    },
+    {
+      "id": "alias_jacobi_region",
+      "generated": true,
+      "file": "alias_jacobi_region.c",
+      "sha256": "49237b5027d35ca7c5f432b2bd86f04b0d00b49088a126d0b5918acb0c77b16f",
+      "transformed_loop_ids": [
+        "jacobi-1d.c:74:7",
+        "jacobi-1d.c:76:7"
+      ],
+      "ordered": true,
+      "alias_guarded": true,
+      "scalarized_reductions": [],
+      "lowering_backend": "avx2",
+      "compilers": [
+        {
+          "compiler": "GCC",
+          "compile_ok": true,
+          "diagnostic": ""
+        },
+        {
+          "compiler": "Clang",
+          "compile_ok": true,
+          "diagnostic": ""
+        }
+      ]
+    },
+    {
+      "id": "alias_mvt_region",
+      "generated": true,
+      "file": "alias_mvt_region.c",
+      "sha256": "50316152784f84769497078ff41eb9d24d06ecf405aaffcc2b4087bdfccb8b3f",
+      "transformed_loop_ids": [
+        "mvt.c:89:5"
+      ],
+      "ordered": false,
+      "alias_guarded": true,
+      "scalarized_reductions": [
+        "x1[i]"
+      ],
+      "lowering_backend": "avx2",
+      "compilers": [
+        {
+          "compiler": "GCC",
+          "compile_ok": true,
+          "diagnostic": ""
+        },
+        {
+          "compiler": "Clang",
+          "compile_ok": true,
+          "diagnostic": ""
+        }
+      ]
+    },
+    {
+      "id": "alias_deriche_combine",
+      "generated": true,
+      "file": "alias_deriche_combine.c",
+      "sha256": "391a8991047411c90fc40d522e8921baf52ce5d095b9e6b3001401c6bc4cfb78",
+      "transformed_loop_ids": [
+        "deriche.c:119:9"
+      ],
+      "ordered": false,
+      "alias_guarded": true,
+      "scalarized_reductions": [],
+      "lowering_backend": "avx2",
+      "compilers": [
+        {
+          "compiler": "GCC",
+          "compile_ok": true,
+          "diagnostic": ""
+        },
+        {
+          "compiler": "Clang",
+          "compile_ok": true,
+          "diagnostic": ""
+        }
+      ]
+    },
+    {
+      "id": "reduction_gramschmidt_norm",
+      "generated": false,
+      "reason": "unsupported_avx2_pattern:gramschmidt.c:92:7"
+    },
+    {
+      "id": "reduction_durbin",
+      "generated": true,
+      "file": "reduction_durbin.c",
+      "sha256": "2d0f9b369ab9d5bc9d90b2d94b6f57b1226dcb690eb7b27c577163d5a4f851f9",
+      "transformed_loop_ids": [
+        "durbin.c:80:4"
+      ],
+      "ordered": false,
+      "alias_guarded": false,
+      "scalarized_reductions": [
+        "sum"
+      ],
+      "lowering_backend": "avx2",
+      "compilers": [
+        {
+          "compiler": "GCC",
+          "compile_ok": true,
+          "diagnostic": ""
+        },
+        {
+          "compiler": "Clang",
+          "compile_ok": true,
+          "diagnostic": ""
+        }
+      ]
+    }
+  ]
+}

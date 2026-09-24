@@ -1,0 +1,467 @@
+# Pragma Rules — директивы компилятора для управления векторизацией
+# Каждое правило: условия → действие
+rules:
+  - id: PRAGMA_OMP01
+    name: "OpenMP parallel for для идеально вложенных циклов"
+    description: >
+      Если циклы идеально вложены (perfect nest) и нет loop-carried зависимостей,
+      добавить #pragma omp parallel for collapse(N)
+    category: pragma
+    priority: 10
+    confidence: 0.85
+    conditions:
+      - fact: loop_exists
+        params: { shape: "two_d_perfect" }
+      - fact: no_loop_carried_dependence
+        params: {}
+      - fact: no_pointer_swap
+        params: {}
+    not:
+      - fact: has_existing_pragma
+        params: {}
+    action: add_pragma
+    action_params:
+      pragma: "omp parallel for collapse(${nested_depth})"
+      line: "before_outer_loop"
+      check_dependencies: true
+    patterns: ["stencil_2d_5pt", "stencil_2d_9pt", "generic"]
+
+  - id: PRAGMA_OMP03
+    name: "OpenMP parallel for collapse(3) для 3D perfect nest"
+    description: >
+      Для 3D идеально вложенных циклов — #pragma omp parallel for collapse(3)
+    category: pragma
+    priority: 10
+    confidence: 0.85
+    conditions:
+      - fact: loop_exists
+        params: { shape: "three_d_perfect" }
+      - fact: no_loop_carried_dependence
+        params: {}
+      - fact: no_pointer_swap
+        params: {}
+    not:
+      - fact: has_existing_pragma
+        params: {}
+    action: add_pragma
+    action_params:
+      pragma: "omp parallel for collapse(${nested_depth})"
+      line: "before_outer_loop"
+      check_dependencies: true
+    patterns: ["stencil_3d_7pt", "stencil_3d_27pt", "generic"]
+
+  - id: PRAGMA_OMP02
+    name: "Outer parallel + inner for для Jacobi"
+    description: >
+      Если внешний цикл содержит pointer swap (Jacobi-style),
+      #pragma omp parallel снаружи, #pragma omp for внутри, #pragma omp single для swap
+    category: pragma
+    priority: 8
+    confidence: 0.95
+    conditions:
+      - fact: loop_exists
+        params: { shape: "two_d_perfect" }
+      - fact: has_pointer_swap
+        params: {}
+      - fact: loop_exists
+        params: { induction_var: "iter" }
+    not:
+      - fact: has_loop_carried_dependence
+        params: {}
+      - fact: has_existing_pragma
+        params: {}
+    action: add_pragma
+    action_params:
+      pragma_template: |-
+        omp parallel
+        for (iter ...) {
+            #pragma omp for collapse(2)
+            ...
+            #pragma omp single
+            { swap }
+        }
+      line: "outer_before_iter"
+    patterns: ["jacobi_2d"]
+
+  - id: PRAGMA_SIMD01
+    name: "OpenMP SIMD для векторизации"
+    description: >
+      Если цикл векторизуем и нет loop-carried зависимостей,
+      добавить #pragma omp simd
+    category: pragma
+    priority: 15
+    confidence: 0.75
+    conditions:
+      - fact: loop_exists
+        params: { shape: "one_d" }
+      - fact: no_loop_carried_dependence
+        params: {}
+      - fact: no_pointer_swap
+        params: {}
+    not:
+      - fact: has_reduction
+        params: {}
+      - fact: has_existing_pragma
+        params: {}
+    action: add_pragma
+    action_params:
+      pragma: "omp simd"
+      line: "before_loop"
+    patterns: ["daxpy", "copy", "fill", "stencil_1d"]
+
+  - id: PRAGMA_SIMD02
+    name: "OpenMP SIMD + reduction"
+    description: >
+      Если цикл содержит редукцию, добавить #pragma omp simd reduction(+:var)
+    category: pragma
+    priority: 14
+    confidence: 0.8
+    conditions:
+      - fact: loop_exists
+        params: { shape: "one_d" }
+      - fact: has_reduction
+        params: {}
+    not:
+      - fact: has_loop_carried_dependence
+        params: { }
+      - fact: has_existing_pragma
+        params: {}
+    action: add_pragma
+    action_params:
+      pragma_template: "omp simd reduction(${op}:${vars})"
+      line: "before_loop"
+    patterns: ["sum_reduction", "dot_product", "max_reduction", "min_reduction"]
+
+  - id: PRAGMA_IVD01
+    name: "GCC ivdep для игнорирования зависимостей"
+    description: >
+      Если итерации независимы, добавить #pragma GCC ivdep
+    category: pragma
+    priority: 20
+    confidence: 0.65
+    conditions:
+      - fact: loop_exists
+        params: {}
+      - fact: no_loop_carried_dependence
+        params: {}
+    not:
+      - fact: has_pointer_swap
+        params: {}
+      - fact: has_early_exit
+        params: {}
+      - fact: has_volatile_access
+        params: {}
+      - fact: has_existing_pragma
+        params: {}
+      - fact: has_func_call
+        params: {}
+      - fact: has_indirect_index
+        params: {}
+      - fact: has_non_affine_index
+        params: {}
+    action: add_pragma
+    action_params:
+      pragma: "GCC ivdep"
+      line: "before_loop"
+    patterns: ["generic", "copy", "fill", "daxpy", "stencil_1d"]
+
+  - id: PRAGMA_ALI01
+    name: "Alignment annotation для __restrict параметров"
+    description: >
+      Если параметр помечен __restrict, рекомендовать aligned(64)
+    category: pragma
+    priority: 25
+    confidence: 0.7
+    conditions:
+      - fact: has_restrict
+        params: {}
+      - fact: no_alignment
+        params: {}
+    not: []
+    action: add_annotation
+    action_params:
+      message: "Добавьте __attribute__((aligned(64))) или alignas(64)"
+      line: "parameter_declaration"
+    patterns: ["generic"]
+
+  - id: PRAGMA_ALI02
+    name: "Assume aligned для выравнивания первого элемента"
+    description: >
+      Если выравнивание первого элемента известно (offset=0), но нет
+      __builtin_assume_aligned, рекомендовать его добавление для SIMD
+    category: pragma
+    priority: 24
+    confidence: 0.65
+    conditions:
+      - fact: has_first_element_alignment
+        params: { offset: 0 }
+    not:
+      - fact: has_assume_aligned
+        params: {}
+      - fact: has_recurrence
+        params: {}
+    action: add_annotation
+    action_params:
+      message: "Добавьте __builtin_assume_aligned для векторных массивов перед циклом"
+      line: "before_loop"
+    patterns: ["generic"]
+
+  - id: PRAGMA_CLV01
+    name: "Clang assume_safety для векторизации"
+    description: >
+      Если компилятор Clang и итерации независимы,
+      добавить #pragma clang loop vectorize(assume_safety)
+    category: pragma
+    priority: 20
+    confidence: 0.65
+    conditions:
+      - fact: loop_exists
+        params: {}
+      - fact: no_loop_carried_dependence
+        params: {}
+      - fact: compiler_is_clang
+        params: {}
+    not: []
+    action: add_pragma
+    action_params:
+      pragma: "clang loop vectorize(assume_safety)"
+      line: "before_loop"
+    patterns: ["generic"]
+
+  - id: ALI_SCORE01
+    name: "Сводный Alignment Score"
+    description: >
+      Оценка выравнивания цикла по 5 признакам (first_element_offset,
+      tile_size, inner_step, first_block_offset, leading_dim)
+    category: pragma
+    priority: 60
+    confidence: 0.9
+    conditions:
+      - fact: alignment_score
+        params: {}
+    not: []
+    action: add_annotation
+    action_params:
+      message: "Alignment Score"
+      line: "before_loop"
+    patterns: ["generic"]
+
+  - id: PRAGMA_ALI03
+    name: "Выравнивание ведущей размерности"
+    description: >
+      Если leading_dim * sizeof(element) не кратно 64 байт (граница кэш-линии),
+      рекомендовать padding для выравнивания строк матрицы
+    category: pragma
+    priority: 54
+    confidence: 0.45
+    conditions:
+      - fact: has_leading_dim_misalignment
+        params: {}
+    not: []
+    action: add_annotation
+    action_params:
+      message: "Ведущая размерность не выровнена — рекомендуется padding"
+      line: "parameter_declaration"
+    patterns: ["generic"]
+
+  - id: PRAGMA_ALI04
+    name: "Выравнивание ведущей размерности (переменная)"
+    description: >
+      Если leading_dim — переменная (не число), невозможно проверить
+      выравнивание строк — рекомендовать явный padding или assert
+    category: pragma
+    priority: 53
+    confidence: 0.35
+    conditions:
+      - fact: has_unknown_leading_dim
+        params: {}
+    not: []
+    action: add_annotation
+    action_params:
+      message: "Ведущая размерность — переменная, проверьте выравнивание строк"
+      line: "parameter_declaration"
+    patterns: ["generic"]
+
+  - id: ALI_PEEL01
+    name: "Peeling для выравнивания первого элемента"
+    description: >
+      Если первый элемент массива смещён относительно границы выравнивания,
+      рассчитать число итераций для peeling
+    category: pragma
+    priority: 55
+    confidence: 0.5
+    conditions:
+      - fact: has_misaligned_access
+        params: {}
+    not:
+      - fact: has_aligned_access
+        params: {}
+    action: add_annotation
+    action_params:
+      message: "Массив смещён — рекомендуется peeling: ${peel_detail}"
+      line: "before_loop"
+    patterns: ["generic"]
+
+  - id: PRAGMA_OMP04
+    name: "parallel for с reduction для редукций"
+    description: >
+      Для циклов-редукций добавить #pragma omp parallel for reduction(+:var)
+    category: pragma
+    priority: 12
+    confidence: 0.8
+    conditions:
+      - fact: has_reduction
+        params: {}
+      - fact: no_loop_carried_dependence
+        params: {}
+      - fact: no_pointer_swap
+        params: {}
+    not:
+      - fact: has_existing_pragma
+        params: {}
+    action: add_pragma
+    action_params:
+      pragma_template: "omp parallel for reduction(${op}:${vars})"
+      line: "before_loop"
+    patterns: ["sum_reduction", "dot_product", "max_reduction", "min_reduction"]
+
+  - id: DEP_REC01
+    name: "Рекуррентность (distance=1)"
+    description: >
+      Loop-carried dependence с distance=1 — каждая итерация зависит от предыдущей.
+      SIMD-векторизация невозможна; требуется редукция или развёртка.
+    category: pragma
+    priority: 56
+    confidence: 0.85
+    conditions:
+      - fact: has_recurrence
+        params: {}
+    not: []
+    action: add_annotation
+    action_params:
+      message: "Обнаружена рекуррентность (distance=1) — SIMD невозможна"
+      line: "before_loop"
+    patterns: ["generic"]
+
+  - id: DEP_UNR01
+    name: "Unrollable dependence (distance≥2)"
+    description: >
+      Loop-carried dependence с distance ≥ 2. Развёртка цикла в N раз
+      сделает итерации независимыми и позволит векторизовать.
+    category: pragma
+    priority: 55
+    confidence: 0.7
+    conditions:
+      - fact: has_unrollable_dep
+        params: {}
+    not:
+      - fact: has_recurrence
+        params: {}
+    action: add_annotation
+    action_params:
+      message: "Dependence distance ≥ 2 — развёртка цикла позволит векторизовать"
+      line: "before_loop"
+    patterns: ["generic"]
+
+  - id: DEP_SAFE01
+    name: "Независимые обращения (distance=0)"
+    description: >
+      Все обращения в цикле независимы — безопасно для SIMD-векторизации
+      без редукции.
+    category: pragma
+    priority: 57
+    confidence: 0.9
+    conditions:
+      - fact: has_independent_access
+        params: {}
+    not:
+      - fact: has_loop_carried_dependence
+        params: {}
+      - fact: has_indirect_index
+        params: {}
+    action: add_annotation
+    action_params:
+      message: "Все обращения независимы — хороший кандидат для SIMD"
+      line: "before_loop"
+    patterns: ["generic"]
+
+  - id: STRIDE_PTR01
+    name: "Pointer-chasing stride доступ"
+    description: >
+      Обнаружен stride-доступ через арифметику указателей (ptr += expr).
+      Указатель движется на expr элементов на каждой итерации.
+    category: pragma
+    priority: 55
+    confidence: 0.7
+    conditions:
+      - fact: has_stride_access
+        params: {}
+    not: []
+    action: add_annotation
+    action_params:
+      message: "Pointer-chasing: stride-доступ, указатель смещается на expr элементов за итерацию"
+      line: "before_loop"
+    patterns: ["generic"]
+
+  - id: AOS_SOA01
+    name: "AoS → SoA конверсия"
+    description: >
+      Обнаружен доступ к полю структуры внутри массива (AoS).
+      Для SIMD рекомендуется конверсия в SoA (отдельный массив на поле).
+    category: pragma
+    priority: 53
+    confidence: 0.5
+    conditions:
+      - fact: has_aos_access
+        params: {}
+    not: []
+    action: add_annotation
+    action_params:
+      message: "AoS-доступ — рекомендуется конверсия в SoA для SIMD"
+      line: "before_loop"
+    patterns: ["generic"]
+
+  - id: PRAGMA_INTER01
+    name: "Loop interchange + SIMD pragma"
+    description: >
+      Если внутренний цикл имеет не-unit stride,
+      рекомендовать loop interchange + #pragma omp simd
+      на переставленном цикле для векторизации.
+    category: pragma
+    priority: 51
+    confidence: 0.5
+    conditions:
+      - fact: non_unit_stride_inner
+        params: {}
+      - fact: no_loop_carried_dependence
+        params: {}
+    not:
+      - fact: has_existing_pragma
+        params: {}
+    action: add_pragma
+    action_params:
+      pragma: "omp simd"
+      line: "before_loop"
+    patterns: ["generic"]
+
+  - id: PRAGMA_AOS01
+    name: "SoA SIMD pragma"
+    description: >
+      После конверсии AoS → SoA добавить #pragma omp simd
+      для векторизации циклов с раздельными массивами полей.
+    category: pragma
+    priority: 52
+    confidence: 0.45
+    conditions:
+      - fact: has_aos_access
+        params: {}
+      - fact: no_loop_carried_dependence
+        params: {}
+    not:
+      - fact: has_existing_pragma
+        params: {}
+    action: add_pragma
+    action_params:
+      pragma: "omp simd"
+      line: "before_loop"
+    patterns: ["generic"]

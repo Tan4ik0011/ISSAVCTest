@@ -1,0 +1,210 @@
+{
+  "schema_version": 1,
+  "samples": 15,
+  "benchmark_dataset": "MEDIUM",
+  "min_speedup": 1.02,
+  "max_cv": 0.1,
+  "compiler_count": 2,
+  "total": 1,
+  "verified": 1,
+  "selected": 0,
+  "outcomes": {
+    "benchmark_unstable": 1
+  },
+  "cases": [
+    {
+      "id": "reduction_durbin",
+      "family": "reverse_reduction",
+      "verified": true,
+      "correctness": [
+        {
+          "compiler": "/usr/bin/gcc",
+          "passed": true,
+          "modes": [
+            {
+              "mode": "fast",
+              "passed": true,
+              "stage": "compare",
+              "reason": "equivalent"
+            }
+          ],
+          "sanitizers": {
+            "compiled": true,
+            "passed": true,
+            "diagnostic": ""
+          }
+        },
+        {
+          "compiler": "/usr/bin/clang-14",
+          "passed": true,
+          "modes": [
+            {
+              "mode": "fast",
+              "passed": true,
+              "stage": "compare",
+              "reason": "equivalent"
+            }
+          ],
+          "sanitizers": {
+            "compiled": false,
+            "passed": false,
+            "diagnostic": "/app/examples/polybench/utilities/polybench.c:523:13: warning: implicit declaration of function 'posix_memalign' is invalid in C99 [-Wimplicit-function-declaration]\n  int err = posix_memalign (&ret, 4096, padded_sz);\n            ^\n1 warning generated.\n/usr/bin/ld: cannot find /usr/lib/llvm-14/lib/clang/14.0.6/lib/linux/libclang_rt.asan_static-x86_64.a: No such file or directory\n/usr/bin/ld: cannot find /usr/lib/llvm-14/lib/clang/14.0.6/lib/linux/libclang_rt.asan-x86_64.a: No such file or directory\nclang: error: linker command failed with exit code 1 (use -v to see invocation)\n"
+          }
+        }
+      ],
+      "benchmark": {
+        "success": true,
+        "validation_passed": true,
+        "results": [
+          {
+            "config": "GCC -O3",
+            "valid": true,
+            "sample_count": 15,
+            "original_median_us": 64.0,
+            "optimized_median_us": 25.0,
+            "speedup": 2.576923,
+            "speedup_cv": 0.066385,
+            "speedup_cv_classic": 0.142659,
+            "speedup_ci_low": 2.142857,
+            "speedup_ci_high": 2.692308,
+            "confidence_level": 0.95,
+            "actual_confidence": 0.964844,
+            "original_samples_us": [
+              60.0,
+              59.0,
+              65.0,
+              65.0,
+              59.0,
+              68.0,
+              68.0,
+              69.0,
+              67.0,
+              70.0,
+              60.0,
+              59.0,
+              59.0,
+              64.0,
+              59.0
+            ],
+            "optimized_samples_us": [
+              28.0,
+              23.0,
+              25.0,
+              22.0,
+              31.0,
+              36.0,
+              27.0,
+              23.0,
+              26.0,
+              26.0,
+              22.0,
+              22.0,
+              30.0,
+              25.0,
+              22.0
+            ],
+            "speedup_samples": [
+              2.142857,
+              2.565217,
+              2.6,
+              2.954545,
+              1.903226,
+              1.888889,
+              2.518519,
+              3.0,
+              2.576923,
+              2.692308,
+              2.727273,
+              2.681818,
+              1.966667,
+              2.56,
+              2.681818
+            ]
+          },
+          {
+            "config": "Clang -O3",
+            "valid": true,
+            "sample_count": 15,
+            "original_median_us": 78.0,
+            "optimized_median_us": 24.0,
+            "speedup": 3.166667,
+            "speedup_cv": 0.117047,
+            "speedup_cv_classic": 0.152503,
+            "speedup_ci_low": 3.038462,
+            "speedup_ci_high": 3.565217,
+            "confidence_level": 0.95,
+            "actual_confidence": 0.964844,
+            "original_samples_us": [
+              77.0,
+              73.0,
+              74.0,
+              74.0,
+              79.0,
+              82.0,
+              82.0,
+              75.0,
+              107.0,
+              82.0,
+              82.0,
+              74.0,
+              78.0,
+              85.0,
+              76.0
+            ],
+            "optimized_samples_us": [
+              27.0,
+              24.0,
+              31.0,
+              23.0,
+              26.0,
+              23.0,
+              23.0,
+              24.0,
+              24.0,
+              24.0,
+              32.0,
+              24.0,
+              24.0,
+              23.0,
+              24.0
+            ],
+            "speedup_samples": [
+              2.851852,
+              3.041667,
+              2.387097,
+              3.217391,
+              3.038462,
+              3.565217,
+              3.565217,
+              3.125,
+              4.458333,
+              3.416667,
+              2.5625,
+              3.083333,
+              3.25,
+              3.695652,
+              3.166667
+            ]
+          }
+        ],
+        "verification_coverage": {
+          "gcc_and_clang_semantics": true,
+          "asan_and_ubsan": true,
+          "sanitizer_compilers": [
+            "/usr/bin/gcc"
+          ]
+        },
+        "alias_guard": {
+          "required": false,
+          "range_proof": false,
+          "fast_path_verified": true,
+          "fallback_path_verified": false,
+          "method": "normal_input_plus_forced_fallback"
+        }
+      },
+      "selected": false,
+      "decision": "unstable_cv:Clang -O3",
+      "outcome": "benchmark_unstable"
+    }
+  ]
+}

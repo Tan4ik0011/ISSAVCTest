@@ -1,5 +1,6 @@
-fastapi
-uvicorn
-python-multipart
-clang
-pydantic
+fastapi==0.115.6
+uvicorn==0.34.0
+pydantic==2.10.4
+pyyaml==6.0.2
+clang==14.0; sys_platform != "win32"
+libclang==14.0.6; sys_platform == "win32"

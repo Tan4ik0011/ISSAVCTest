@@ -1,0 +1,93 @@
+# Reduction Rules — обработка редукционных операций
+rules:
+  - id: RED_SUM_01
+    name: "Reduction sum — parallel for + reduction"
+    description: "sum += a[i] → #pragma omp parallel for reduction(+:sum)"
+    category: reduction
+    priority: 12
+    confidence: 0.9
+    conditions:
+      - fact: has_pattern
+        params: { pattern: "sum_reduction" }
+      - fact: no_loop_carried_dependence
+        params: {}
+    not: []
+    action: add_pragma
+    action_params:
+      pragma_template: "omp parallel for reduction(+:${var})"
+      reduction_var: "${var}"
+      reduction_op: "+"
+      line: "before_loop"
+    patterns: ["sum_reduction"]
+
+  - id: RED_DOT_01
+    name: "Reduction dot product — FMA + reduction"
+    description: "sum += a[i] * b[i] → #pragma omp parallel for reduction(+:sum)"
+    category: reduction
+    priority: 12
+    confidence: 0.85
+    conditions:
+      - fact: has_pattern
+        params: { pattern: "dot_product" }
+      - fact: no_loop_carried_dependence
+        params: {}
+    not: []
+    action: add_pragma
+    action_params:
+      pragma_template: "omp parallel for reduction(+:sum)"
+      reduction_var: "sum"
+      reduction_op: "+"
+    patterns: ["dot_product"]
+
+  - id: RED_MAX_01
+    name: "Reduction max — parallel for + reduction"
+    description: "max = max(max, a[i]) → #pragma omp parallel for reduction(max:max)"
+    category: reduction
+    priority: 12
+    confidence: 0.85
+    conditions:
+      - fact: has_pattern
+        params: { pattern: "max_reduction" }
+      - fact: no_loop_carried_dependence
+        params: {}
+    not: []
+    action: add_pragma
+    action_params:
+      pragma_template: "omp parallel for reduction(${op}:${var})"
+      line: "before_loop"
+    patterns: ["max_reduction"]
+
+  - id: RED_MIN_01
+    name: "Reduction min — parallel for + reduction"
+    description: "min = min(min, a[i]) → #pragma omp parallel for reduction(min:m)"
+    category: reduction
+    priority: 12
+    confidence: 0.85
+    conditions:
+      - fact: has_pattern
+        params: { pattern: "min_reduction" }
+      - fact: no_loop_carried_dependence
+        params: {}
+    not: []
+    action: add_pragma
+    action_params:
+      pragma_template: "omp parallel for reduction(${op}:${var})"
+      line: "before_loop"
+    patterns: ["min_reduction"]
+
+  - id: RED_NO_01
+    name: "Запрет SIMD для min/max reduction"
+    description: "Min/max reduction требует горизонтальной редукции — не все архитектуры поддерживают"
+    category: reduction
+    priority: 30
+    confidence: 0.7
+    conditions:
+      - fact: has_pattern
+        params: { pattern: "max_reduction" }
+    not:
+      - fact: architecture_supports
+        params: { feature: "horizontal_reduction" }
+    action: skip_simd
+    action_params:
+      reason: "Требуется горизонтальная редукция — используйте скалярный remainder"
+    patterns: ["max_reduction", "min_reduction"]

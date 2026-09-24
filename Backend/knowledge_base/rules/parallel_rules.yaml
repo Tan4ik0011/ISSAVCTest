@@ -1,0 +1,134 @@
+# Parallel Rules — распараллеливание циклов
+rules:
+  - id: PAR_FOR_01
+    name: "parallel for для независимых 1D циклов"
+    description: "Если 1D цикл не имеет loop-carried зависимостей, добавить parallel for"
+    category: parallel
+    priority: 10
+    confidence: 0.85
+    conditions:
+      - fact: loop_exists
+        params: { shape: "one_d" }
+      - fact: no_loop_carried_dependence
+        params: {}
+      - fact: no_pointer_swap
+        params: {}
+    not:
+      - fact: has_reduction
+        params: {}
+      - fact: has_branching
+        params: {}
+      - fact: has_early_exit
+        params: {}
+      - fact: has_volatile_access
+        params: {}
+      - fact: has_existing_pragma
+        params: {}
+      - fact: has_func_call
+        params: {}
+      - fact: has_indirect_index
+        params: {}
+      - fact: has_pattern
+        params: { pattern: "histogram" }
+      - fact: has_non_affine_index
+        params: {}
+    action: add_pragma
+    action_params:
+      pragma: "omp parallel for"
+      line: "before_loop"
+    patterns: ["daxpy", "copy", "fill", "stencil_1d", "generic"]
+
+  - id: PAR_FOR_02
+    name: "parallel for reduction для редукций"
+    description: "parallel for с reduction clause для sum/min/max"
+    category: parallel
+    priority: 12
+    confidence: 0.85
+    conditions:
+      - fact: has_reduction
+        params: {}
+      - fact: no_loop_carried_dependence
+        params: {}
+    not: []
+    action: add_pragma
+    action_params:
+      pragma_template: "omp parallel for reduction(${op}:${vars})"
+      line: "before_loop"
+    patterns: ["sum_reduction", "dot_product", "max_reduction", "min_reduction"]
+
+  - id: PAR_OUTER_01
+    name: "outer parallel для Jacobi"
+    description: >
+      Если есть swap указателей между итерациями iter,
+      #pragma omp parallel снаружи, #pragma omp for на внутренних циклах,
+      swap внутри #pragma omp single
+    category: parallel
+    priority: 8
+    confidence: 0.95
+    conditions:
+      - fact: has_pointer_swap
+        params: {}
+      - fact: loop_exists
+        params: { shape: "two_d_perfect" }
+    not:
+      - fact: has_loop_carried_dependence
+        params: {}
+    action: add_pragma
+    action_params:
+      pragma_template: |-
+        #pragma omp parallel
+        for (iter ...) {
+            #pragma omp for collapse(2)
+            ...
+            #pragma omp single
+            { swap }
+        }
+      line: "outer_before_iter"
+    patterns: ["jacobi_2d"]
+
+  - id: PAR_NO_01
+    name: "Запрет parallel for для Gauss-Seidel"
+    description: "Gauss-Seidel имеет loop-carried RAW зависимость — parallel for даст неверный результат"
+    category: parallel
+    priority: 2
+    confidence: 1.0
+    conditions:
+      - fact: has_pattern
+        params: { pattern: "gauss_seidel" }
+      - fact: has_loop_carried_dependence
+        params: {}
+    not: []
+    action: reject_suggestion
+    action_params:
+      reason: "Gauss-Seidel: loop-carried RAW dependence — parallel for запрещён"
+    patterns: ["gauss_seidel"]
+
+  - id: PAR_NO_02
+    name: "Запрет parallel for для рекуррентности"
+    description: "Рекуррентность (a[i] = a[i-1] + ...) — parallel for даёт race condition"
+    category: parallel
+    priority: 2
+    confidence: 1.0
+    conditions:
+      - fact: has_pattern
+        params: { pattern: "recurrence" }
+    not: []
+    action: reject_suggestion
+    action_params:
+      reason: "Рекуррентность: a[i] зависит от a[i-1] — parallel for даст race condition"
+    patterns: ["recurrence"]
+
+  - id: PAR_NO_03
+    name: "Запрет parallel for для histogram"
+    description: "hist[b[i]]++ — нужны атомики, parallel for даёт race"
+    category: parallel
+    priority: 2
+    confidence: 1.0
+    conditions:
+      - fact: has_pattern
+        params: { pattern: "histogram" }
+    not: []
+    action: reject_suggestion
+    action_params:
+      reason: "Histogram с непрямым индексом: нужны атомики или privatisation"
+    patterns: ["histogram"]

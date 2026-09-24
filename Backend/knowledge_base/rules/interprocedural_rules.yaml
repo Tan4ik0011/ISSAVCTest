@@ -1,0 +1,144 @@
+# Interprocedural Rules — call graph, driver/kernel, leaf kernels
+rules:
+  - id: CG_DRV_01
+    name: "Driver вызывает kernel с циклами"
+    description: >
+      Функция-драйвер вызывает kernel с циклами. Рекомендуется: 
+      передавать aligned pointers и ставить #pragma omp parallel outside
+    category: interprocedural
+    priority: 5
+    confidence: 0.85
+    conditions:
+      - fact: driver_kernel_pattern
+        params: {}
+    not: []
+    action: add_annotation
+    action_params:
+      message_template: "driver_kernel: ${driver} → ${kernel}. Рекомендуется: aligned pointers + omp parallel outside"
+      fact: "call_graph_interprocedural"
+
+  - id: CG_KRN_01
+    name: "Leaf kernel — compute-intensive функция"
+    description: >
+      Функция содержит циклы и не вызывает другие функции.
+      Является кандидатом для авто-распараллеливания / векторизации.
+    category: interprocedural
+    priority: 8
+    confidence: 0.9
+    conditions:
+      - fact: leaf_kernel
+        params: {}
+    not: []
+    action: add_annotation
+    action_params:
+      message_template: "leaf_kernel: ${function} (loops=${has_loops}, pointers=${has_pointers}) — кандидат на распараллеливание"
+      fact: "call_graph_interprocedural"
+
+  - id: CG_ENT_01
+    name: "Entry point — точка входа"
+    description: >
+      Функция не вызывается другими функциями. 
+      Вероятно, это API / точка входа для внешнего кода.
+    category: interprocedural
+    priority: 3
+    confidence: 0.7
+    conditions:
+      - fact: entry_point
+        params: {}
+    not: []
+    action: add_annotation
+    action_params:
+      message_template: "entry_point: ${function} — внешнее API (callees: ${callees})"
+      fact: "call_graph_interprocedural"
+
+  - id: SP_PAT_01
+    name: "SpMV — sparse matrix-vector product"
+    description: >
+      Шаблон SpMV: y[i] += A[i][j] * x[j]. 
+      Требует reduction(+:y[i]) для parallel for.
+    category: parallel
+    priority: 11
+    confidence: 0.8
+    conditions:
+      - fact: has_pattern
+        params: { pattern: "spmv" }
+    not:
+      - fact: has_loop_carried_dependence
+        params: {}
+    action: add_pragma
+    action_params:
+      pragma_template: "omp parallel for reduction(+:${vars})"
+      line: "before_loop"
+    patterns: ["spmv"]
+
+  - id: SP_PAT_02
+    name: "CSR SpMV — indirect access"
+    description: >
+      CSR-формат SPMV с gather-доступом. 
+      Требует атомарных операций или privatisation для распараллеливания.
+    category: parallel
+    priority: 8
+    confidence: 0.85
+    conditions:
+      - fact: has_pattern
+        params: { pattern: "spmv_csr" }
+    not: []
+    action: add_annotation
+    action_params:
+      message_template: "CSR SpMV: gather-доступ — нужны атомики или privatisation для parallel for"
+      fact: "specialized_pattern"
+
+  - id: FFT_PAT_01
+    name: "FFT butterfly — stride-doubling"
+    description: >
+      Cooley-Tukey FFT с stride-doubling.
+      Внутренние циклы не параллельны из-за butterfly-зависимостей,
+      но внешний может быть распараллелен (много сигналов).
+    category: parallel
+    priority: 6
+    confidence: 0.7
+    conditions:
+      - fact: has_pattern
+        params: { pattern: "fft_butterfly" }
+    not: []
+    action: add_annotation
+    action_params:
+      message_template: "FFT butterfly: внутренние циклы не параллельны (butterfly dep), внешний — если много независимых сигналов"
+      fact: "specialized_pattern"
+
+  - id: NB_PAT_01
+    name: "N-body pairwise interaction"
+    description: >
+      N-body: force[i] += f(p[i], p[j]). 
+      Требует reduction(+:force) для parallel for на внешнем цикле.
+    category: parallel
+    priority: 11
+    confidence: 0.8
+    conditions:
+      - fact: has_pattern
+        params: { pattern: "nbody_pairwise" }
+    not:
+      - fact: has_loop_carried_dependence
+        params: {}
+    action: add_pragma
+    action_params:
+      pragma_template: "omp parallel for reduction(+:${vars})"
+      line: "before_loop"
+    patterns: ["nbody_pairwise"]
+
+  - id: SORT_PAT_01
+    name: "Sort — comparison + conditional swap"
+    description: >
+      Алгоритм сортировки со сравнением и swap.
+      Loop-carried dependence — parallel for невозможен.
+    category: parallel
+    priority: 2
+    confidence: 0.9
+    conditions:
+      - fact: has_pattern
+        params: { pattern: "sort" }
+    not: []
+    action: reject_suggestion
+    action_params:
+      reason: "Sort: loop-carried dependence / conditional swap — parallel for невозможен"
+    patterns: ["sort"]

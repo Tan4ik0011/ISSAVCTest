@@ -1,0 +1,175 @@
+from __future__ import annotations
+
+import json
+import os
+import signal
+import tempfile
+import time
+from pathlib import Path
+
+from .benchmarker import BenchmarkEngine, BenchmarkPolicyError, BenchmarkStageError
+from .vector_verification_matrix import verification_matrix_from_dict
+
+
+_STOP = False
+
+
+def _env_int(name: str, default: int, minimum: int, maximum: int) -> int:
+    try:
+        value = int(os.getenv(name, str(default)))
+    except ValueError:
+        return default
+    return max(minimum, min(maximum, value))
+
+
+def _env_float(name: str, default: float, minimum: float, maximum: float) -> float:
+    try:
+        value = float(os.getenv(name, str(default)))
+    except ValueError:
+        return default
+    return max(minimum, min(maximum, value))
+
+
+def _request_stop(signum: int, frame: object) -> None:
+    global _STOP
+    _STOP = True
+
+
+def _atomic_json_write(path: Path, payload: dict[str, object]) -> None:
+    fd, temporary_name = tempfile.mkstemp(
+        prefix=f".{path.stem}-", suffix=".tmp", dir=path.parent, text=True
+    )
+    try:
+        with os.fdopen(fd, "w", encoding="utf-8") as stream:
+            json.dump(payload, stream, ensure_ascii=False)
+            stream.flush()
+            os.fsync(stream.fileno())
+        os.chmod(temporary_name, 0o640)
+        result_uid = int(os.getenv("BENCHMARK_RESULT_UID", "10001"))
+        result_gid = int(os.getenv("BENCHMARK_RESULT_GID", "10001"))
+        os.chown(temporary_name, result_uid, result_gid)
+        os.replace(temporary_name, path)
+    except Exception:
+        try:
+            os.unlink(temporary_name)
+        except FileNotFoundError:
+            pass
+        raise
+
+
+def run_forever() -> None:
+    spool = Path(os.getenv("BENCHMARK_SPOOL_DIR", "/spool"))
+    inbox = spool / "inbox"
+    working = spool / "working"
+    results = spool / "results"
+    for directory in (inbox, working, results):
+        directory.mkdir(parents=True, exist_ok=True)
+    heartbeat = spool / "runner.ready"
+
+    for active_path in working.glob("*.json"):
+        destination = inbox / active_path.name
+        if destination.exists():
+            active_path.unlink(missing_ok=True)
+        else:
+            os.replace(active_path, destination)
+
+    cutoff = time.time() - 3600
+    for stale_result in results.glob("*.json"):
+        try:
+            if stale_result.stat().st_mtime < cutoff:
+                stale_result.unlink()
+        except FileNotFoundError:
+            pass
+
+    sandbox_uid = int(os.getenv("BENCHMARK_SANDBOX_UID", "10002"))
+    sandbox_gid = int(os.getenv("BENCHMARK_SANDBOX_GID", "10002"))
+    performance_samples = _env_int("BENCHMARK_SAMPLES", 15, 9, 51)
+    if performance_samples % 2 == 0:
+        performance_samples += 1 if performance_samples < 51 else -1
+    adaptive_max_samples = _env_int(
+        "BENCHMARK_ADAPTIVE_MAX_SAMPLES", 31, performance_samples, 51
+    )
+    if adaptive_max_samples % 2 == 0:
+        adaptive_max_samples += 1 if adaptive_max_samples < 51 else -1
+    engine = BenchmarkEngine(
+        sandbox_uid=sandbox_uid,
+        sandbox_gid=sandbox_gid,
+        performance_samples=performance_samples,
+        adaptive_max_samples=adaptive_max_samples,
+        adaptive_cv_trigger=_env_float(
+            "BENCHMARK_ADAPTIVE_CV_TRIGGER", 0.10, 0.01, 1.0
+        ),
+        adaptive_iteration_multiplier=_env_int(
+            "BENCHMARK_ADAPTIVE_ITERATION_MULTIPLIER", 3, 1, 8
+        ),
+        warmup_samples=_env_int("BENCHMARK_WARMUP_SAMPLES", 3, 1, 10),
+        benchmark_iterations=_env_int("BENCHMARK_ITERATIONS", 8, 1, 100),
+    )
+
+    signal.signal(signal.SIGTERM, _request_stop)
+    signal.signal(signal.SIGINT, _request_stop)
+
+    last_heartbeat = 0.0
+    while not _STOP:
+        now = time.monotonic()
+        if now - last_heartbeat >= 1:
+            heartbeat.touch()
+            last_heartbeat = now
+        request_files = sorted(inbox.glob("*.json"), key=lambda item: item.stat().st_mtime)
+        if not request_files:
+            time.sleep(0.1)
+            continue
+
+        request_path = request_files[0]
+        if request_path.stat().st_size > 500_000:
+            request_path.unlink(missing_ok=True)
+            continue
+        active_path = working / request_path.name
+        try:
+            os.replace(request_path, active_path)
+        except FileNotFoundError:
+            continue
+
+        job_id = active_path.stem
+        try:
+            payload = json.loads(active_path.read_text(encoding="utf-8"))
+            if payload.get("job_id") != job_id:
+                raise ValueError("job id mismatch")
+            original_code = payload["original_code"]
+            optimized_code = payload["optimized_code"]
+            if not isinstance(original_code, str) or not isinstance(optimized_code, str):
+                raise TypeError("source fields must be strings")
+            matrix_payload = payload.get("verification_matrix")
+            if matrix_payload is not None and not isinstance(matrix_payload, dict):
+                raise TypeError("verification_matrix must be an object")
+            matrix = (
+                verification_matrix_from_dict(matrix_payload)
+                if matrix_payload is not None else None
+            )
+            result = engine.run(
+                original_code,
+                optimized_code,
+                verification_matrix=matrix,
+            )
+        except BenchmarkPolicyError as exc:
+            result = {
+                "success": False,
+                "failure_stage": "policy",
+                "error": f"runner rejected the job: {exc}",
+            }
+        except BenchmarkStageError as exc:
+            result = {
+                "success": False,
+                "failure_stage": exc.stage,
+                "error": str(exc),
+            }
+        except Exception as exc:
+            result = {"success": False, "error": f"runner rejected the job: {exc}"}
+        finally:
+            active_path.unlink(missing_ok=True)
+
+        _atomic_json_write(results / f"{job_id}.json", result)
+
+
+if __name__ == "__main__":
+    run_forever()

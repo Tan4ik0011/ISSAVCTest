@@ -1,373 +1,1108 @@
-<!DOCTYPE html>
-<html lang="ru">
+<!doctype html>
+<html lang="ru" data-theme="light">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>HPC Kernel Analyzer | Групповой анализ</title>
-
-    <!-- CSS: Bootstrap 5, Icons, Fonts -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
-
-    <style>
-        :root {
-            --bg: #f8fafc; --header-bg: #ffffff; --card-bg: #ffffff; --text-main: #1e293b;
-            --text-muted: #64748b; --border: #e2e8f0; --accent: #2563eb; --editor-bg: #1e1e1e;
-        }
-
-        [data-theme="dark"] {
-            --bg: #0f172a; --header-bg: #1e293b; --card-bg: #1e293b;
-            --text-main: #f8fafc; --text-muted: #94a3b8; --border: #334155;
-            --accent: #60a5fa; --editor-bg: #050505;
-        }
-
-        body {
-            background: var(--bg);
-            color: var(--text-main);
-            font-family: 'Inter', sans-serif;
-            transition: 0.3s;
-        }
-
-        .header-section {
-            background: var(--header-bg);
-            border-bottom: 1px solid var(--border);
-            padding: 25px 0;
-        }
-
-        [data-theme="dark"] h1, [data-theme="dark"] h5, [data-theme="dark"] h6,
-        [data-theme="dark"] .card-title, [data-theme="dark"] .fw-bold {
-            color: var(--text-main) !important;
-        }
-        [data-theme="dark"] .text-muted { color: var(--text-muted) !important; }
-
-        .card {
-            background: var(--card-bg);
-            border: 1px solid var(--border);
-            border-radius: 12px;
-            margin-bottom: 20px;
-            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
-        }
-
-        textarea, pre {
-            font-family: 'Fira Code', monospace !important;
-            font-size: 13px !important;
-            background: var(--editor-bg) !important;
-            color: #e2e8f0 !important;
-            border-radius: 8px;
-            padding: 15px;
-            border: 1px solid var(--border);
-            line-height: 1.5;
-        }
-        #fixedCode { color: #4ade80 !important; }
-
-        .group-label {
-            font-size: 10px;
-            font-weight: 800;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-            padding: 4px 8px;
-            border-radius: 4px;
-            background: rgba(37, 99, 235, 0.1);
-            color: var(--accent);
-            display: inline-block;
-            margin-top: 15px;
-            margin-bottom: 5px;
-        }
-
-        .metric-row {
-            display: flex;
-            justify-content: space-between;
-            padding: 6px 0;
-            border-bottom: 1px solid var(--border);
-        }
-        .metric-row:last-child { border-bottom: none; }
-        .metric-name { color: var(--text-muted); font-size: 0.85rem; }
-        .metric-value { font-weight: 700; color: var(--accent); font-family: 'Fira Code', monospace; font-size: 0.9rem; }
-
-        .issue-card {
-            border-left: 4px solid #ef4444;
-            padding: 12px;
-            margin-bottom: 10px;
-            background: rgba(239, 68, 68, 0.05);
-            border-radius: 6px;
-        }
-        [data-theme="dark"] .issue-card { background: rgba(255, 255, 255, 0.03); }
-        .severity-LOW { border-left-color: #3b82f6; }
-        .severity-MEDIUM { border-left-color: #f59e0b; }
-
-        .theme-toggle {
-            position: absolute; top: 20px; right: 20px; cursor: pointer;
-            font-size: 1.5rem; color: var(--text-main);
-        }
-
-        .btn-primary { background: var(--accent); border: none; padding: 12px; border-radius: 8px; font-weight: 700; }
-        .benchmark-result {
-            font-size: 1.2rem;
-            font-weight: bold;
-            padding: 10px;
-            border-radius: 8px;
-            background: rgba(0,0,0,0.05);
-        }
-        ::-webkit-scrollbar { width: 6px; }
-        ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 10px; }
-    </style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>HPC Kernel Analyzer</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #f4f7fb;
+      --panel: #ffffff;
+      --panel-soft: #f8fafc;
+      --text: #142033;
+      --muted: #66758c;
+      --border: #dce4ef;
+      --primary: #2457d6;
+      --primary-hover: #1947ba;
+      --good: #087f5b;
+      --warn: #b35b00;
+      --danger: #c92a2a;
+      --code: #111827;
+      --code-text: #e5edf8;
+      --shadow: 0 12px 35px rgba(29, 50, 79, .08);
+    }
+    [data-theme="dark"] {
+      color-scheme: dark;
+      --bg: #0b1220;
+      --panel: #141e2e;
+      --panel-soft: #101827;
+      --text: #eaf0f8;
+      --muted: #9aabc1;
+      --border: #2b3b51;
+      --primary: #6d93ff;
+      --primary-hover: #84a5ff;
+      --good: #4bd4a8;
+      --warn: #ffb454;
+      --danger: #ff7b7b;
+      --code: #070b12;
+      --code-text: #dbe7f6;
+      --shadow: 0 12px 35px rgba(0, 0, 0, .25);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+    }
+    button, textarea, input { font: inherit; }
+    header {
+      background: var(--panel);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+    .header-inner, main { width: min(1440px, calc(100% - 32px)); margin: auto; }
+    .header-inner {
+      min-height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+    }
+    h1 { margin: 0; font-size: clamp(1.25rem, 2.5vw, 1.8rem); }
+    .subtitle { margin: 5px 0 0; color: var(--muted); font-size: .88rem; }
+    .header-actions { display: flex; align-items: center; gap: 10px; }
+    .status {
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 7px 11px;
+      color: var(--muted);
+      font-size: .78rem;
+      white-space: nowrap;
+    }
+    main { padding: 24px 0 48px; }
+    .tab-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      margin-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 4px;
+    }
+    .tab {
+      appearance: none;
+      border: none;
+      background: none;
+      color: var(--muted);
+      padding: 8px 14px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: .82rem;
+      border-radius: 8px 8px 0 0;
+      transition: .15s ease;
+      border-bottom: 2px solid transparent;
+    }
+    .tab:hover { color: var(--text); background: var(--panel-soft); }
+    .tab.active { color: var(--primary); border-bottom-color: var(--primary); }
+    .tab-content { display: none; }
+    .tab-content.active { display: block; }
+    .panel {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      box-shadow: var(--shadow);
+      padding: 20px;
+      margin-bottom: 20px;
+    }
+    .panel-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    h2 { margin: 0; font-size: 1rem; }
+    .hint { color: var(--muted); font-size: .8rem; line-height: 1.45; }
+    textarea, pre {
+      width: 100%;
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      background: var(--code);
+      color: var(--code-text);
+      font-family: "Cascadia Code", Consolas, monospace;
+      font-size: 13px;
+      line-height: 1.55;
+      tab-size: 4;
+    }
+    textarea { min-height: 430px; resize: vertical; padding: 16px; }
+    #annotatedCode { min-height: 360px; }
+    pre { margin: 0; padding: 16px; overflow: auto; max-height: 430px; white-space: pre-wrap; }
+    .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+    button, .file-button {
+      appearance: none;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      background: var(--panel-soft);
+      color: var(--text);
+      padding: 10px 14px;
+      cursor: pointer;
+      font-weight: 650;
+      transition: .15s ease;
+    }
+    button:hover:not(:disabled), .file-button:hover { border-color: var(--primary); }
+    button.primary { background: var(--primary); border-color: var(--primary); color: #fff; }
+    button.primary:hover:not(:disabled) { background: var(--primary-hover); }
+    button:disabled { cursor: not-allowed; opacity: .48; }
+    input[type=file] { display: none; }
+    .empty { color: var(--muted); text-align: center; padding: 30px 10px; }
+    .metric, .issue, .diagnostic {
+      background: var(--panel-soft);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      margin-top: 10px;
+    }
+    .metric-line, .issue-line { display: flex; justify-content: space-between; gap: 12px; align-items: start; }
+    .metric-name, .issue-title { font-weight: 750; font-size: .88rem; }
+    .metric-value, .severity {
+      border-radius: 999px;
+      padding: 3px 8px;
+      font-size: .7rem;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+    .metric-value { color: var(--primary); background: color-mix(in srgb, var(--primary) 12%, transparent); }
+    .severity-HIGH { color: var(--danger); background: color-mix(in srgb, var(--danger) 12%, transparent); }
+    .severity-MEDIUM { color: var(--warn); background: color-mix(in srgb, var(--warn) 13%, transparent); }
+    .severity-LOW { color: var(--primary); background: color-mix(in srgb, var(--primary) 12%, transparent); }
+    .detail { color: var(--muted); font-size: .78rem; line-height: 1.45; margin-top: 7px; }
+    .recommendation { border-left: 3px solid var(--primary); padding-left: 9px; }
+    .notice { border-radius: 10px; padding: 12px; font-size: .82rem; margin-bottom: 14px; }
+    .notice-info { color: var(--primary); background: color-mix(in srgb, var(--primary) 10%, transparent); }
+    .notice-error { color: var(--danger); background: color-mix(in srgb, var(--danger) 10%, transparent); }
+    table { width: 100%; border-collapse: collapse; font-size: .82rem; }
+    th, td { padding: 10px 8px; border-bottom: 1px solid var(--border); text-align: right; }
+    th:first-child, td:first-child { text-align: left; }
+    .good { color: var(--good); font-weight: 750; }
+    .bad { color: var(--danger); font-weight: 750; }
+    .warn { color: var(--warn); font-weight: 750; }
+    .hidden { display: none !important; }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand-mark {
+      width: 42px; height: 42px; border-radius: 13px; display: grid; place-items: center;
+      color: #fff; font-weight: 900; letter-spacing: -.06em;
+      background: linear-gradient(145deg, var(--primary), #6d5ce7);
+      box-shadow: 0 8px 20px color-mix(in srgb, var(--primary) 28%, transparent);
+    }
+    .status-cluster { display: flex; align-items: center; gap: 7px; }
+    .status::before { content: ""; display: inline-block; width: 7px; height: 7px; border-radius: 50%; margin-right: 7px; background: var(--muted); }
+    .status.ok::before { background: var(--good); box-shadow: 0 0 0 3px color-mix(in srgb, var(--good) 15%, transparent); }
+    .status.off::before { background: var(--warn); }
+    .workspace-panel { overflow: hidden; padding: 0; }
+    .workspace-panel > .panel-head { padding: 20px 20px 0; }
+    .workspace-grid { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 0; }
+    .editor-column { padding: 18px 20px 20px; min-width: 0; }
+    .control-rail { padding: 18px; border-left: 1px solid var(--border); background: var(--panel-soft); }
+    .control-block { margin-bottom: 18px; }
+    .control-title { font-size: .7rem; text-transform: uppercase; letter-spacing: .1em; color: var(--muted); font-weight: 850; margin-bottom: 9px; }
+    .preset-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
+    .preset { padding: 9px; text-align: left; font-size: .75rem; background: var(--panel); }
+    .control-rail .level-group { display: grid; grid-template-columns: 1fr; }
+    .control-rail .level-group label { white-space: normal; }
+    .control-rail .mode-group { display: grid; grid-template-columns: 1fr; }
+    .control-rail .mode-group label { border: 0; border-bottom: 1px solid var(--border); }
+    .control-rail .mode-group label:last-child { border-bottom: 0; }
+    .control-actions { display: grid; grid-template-columns: 1fr auto; gap: 8px; }
+    .control-actions .primary { min-height: 46px; }
+    .overview { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 14px; }
+    .summary-card { position: relative; overflow: hidden; background: var(--panel); border: 1px solid var(--border); border-radius: 14px; padding: 15px; box-shadow: var(--shadow); }
+    .summary-card::after { content: ""; position: absolute; inset: auto -20px -30px auto; width: 75px; height: 75px; border-radius: 50%; background: color-mix(in srgb, var(--primary) 8%, transparent); }
+    .summary-label { color: var(--muted); font-size: .72rem; font-weight: 750; }
+    .summary-value { font-size: 1.65rem; font-weight: 850; margin-top: 4px; letter-spacing: -.04em; }
+    .summary-note { color: var(--muted); font-size: .68rem; margin-top: 2px; }
+    .flow { display: grid; grid-template-columns: repeat(4, 1fr); background: var(--panel); border: 1px solid var(--border); border-radius: 14px; padding: 12px; margin-bottom: 18px; box-shadow: var(--shadow); }
+    .flow-step { display: flex; gap: 9px; align-items: center; padding: 7px 12px; position: relative; color: var(--muted); font-size: .75rem; }
+    .flow-step:not(:last-child)::after { content: "→"; position: absolute; right: -5px; color: var(--border); font-size: 1.1rem; }
+    .flow-index { display: grid; place-items: center; width: 25px; height: 25px; border-radius: 50%; background: var(--panel-soft); border: 1px solid var(--border); font-weight: 850; }
+    .flow-step.done { color: var(--text); }
+    .flow-step.done .flow-index { color: #fff; background: var(--good); border-color: var(--good); }
+    .flow-step.attention .flow-index { color: #fff; background: var(--warn); border-color: var(--warn); }
+    .tab-bar { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 5px; box-shadow: var(--shadow); }
+    .tab { border-radius: 8px; border-bottom: 0; }
+    .tab.active { color: #fff; background: var(--primary); }
+    .llm-card { border-left: 4px solid var(--primary); }
+    .llm-card.selected { border-left-color: var(--good); }
+    .llm-card.rejected { border-left-color: var(--warn); }
+    .badge-row { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; }
+    .micro-badge { border: 1px solid var(--border); border-radius: 999px; padding: 3px 8px; font-size: .68rem; font-weight: 750; color: var(--muted); background: var(--panel); }
+    .micro-badge.good { color: var(--good); border-color: color-mix(in srgb, var(--good) 35%, var(--border)); }
+    .micro-badge.warn { color: var(--warn); border-color: color-mix(in srgb, var(--warn) 35%, var(--border)); }
+    .code-snippet { margin-top: 12px; max-height: 320px; }
+    .benchmark-summary { display: grid; grid-template-columns: repeat(3, 1fr); gap: 9px; margin-bottom: 12px; }
+    .benchmark-kpi { background: var(--panel-soft); border: 1px solid var(--border); border-radius: 10px; padding: 10px; }
+    .benchmark-kpi strong { display: block; font-size: 1.15rem; margin-top: 3px; }
+    .mode-group {
+      display: flex;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      overflow: hidden;
+    }
+    .mode-group label {
+      padding: 8px 12px;
+      font-size: .82rem;
+      font-weight: 650;
+      cursor: pointer;
+      background: var(--panel-soft);
+      color: var(--muted);
+      transition: .15s ease;
+      border-right: 1px solid var(--border);
+      white-space: nowrap;
+    }
+    .mode-group label:last-child { border-right: none; }
+    .mode-group input[type="radio"] { display: none; }
+    .mode-group input[type="radio"]:checked + label {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+    .mode-group label:hover:not(:has(+ input:checked)) { border-color: var(--primary); }
+    .level-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .level-group label {
+      padding: 5px 10px;
+      font-size: .78rem;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      cursor: pointer;
+      background: var(--panel-soft);
+      color: var(--muted);
+      transition: .15s ease;
+      white-space: nowrap;
+    }
+    .level-group input[type="checkbox"] { display: none; }
+    .level-group input[type="checkbox"]:checked + label {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+    .level-group label:hover:not(:has(+ input:not(:checked))) { border-color: var(--primary); }
+    .busy::after { content: "…"; animation: dots 1.2s steps(4, end) infinite; }
+    @keyframes dots { 0% { content: ""; } 25% { content: "."; } 50% { content: ".."; } 75%,100% { content: "..."; } }
+    @media (max-width: 960px) {
+      .status-cluster .status:not(:first-child) { display: none; }
+      .workspace-grid { grid-template-columns: 1fr; }
+      .control-rail { border-left: 0; border-top: 1px solid var(--border); }
+      .overview { grid-template-columns: repeat(2, 1fr); }
+      textarea { min-height: 330px; }
+    }
+    @media (max-width: 620px) {
+      .header-inner, main { width: min(100% - 20px, 1440px); }
+      .overview, .flow, .benchmark-summary { grid-template-columns: 1fr; }
+      .flow-step:not(:last-child)::after { display: none; }
+      .subtitle { display: none; }
+    }
+  </style>
 </head>
 <body>
+<header>
+  <div class="header-inner">
+    <div class="brand">
+      <div class="brand-mark">IS</div>
+      <div>
+        <h1>ISSAVCT Control Room</h1>
+        <p class="subtitle">От доказательств по циклу до воспроизводимого ускорения</p>
+      </div>
+    </div>
+    <div class="header-actions">
+      <div class="status-cluster">
+        <span id="serviceStatus" class="status">Анализатор…</span>
+        <span id="llmStatus" class="status">LLM…</span>
+        <span id="runnerStatus" class="status">Runner…</span>
+      </div>
+      <button id="themeButton" type="button" aria-label="Переключить тему">Тема</button>
+    </div>
+  </div>
+</header>
 
-<div class="header-section text-center position-relative">
-    <div class="theme-toggle" onclick="toggleTheme()"><i class="bi bi-sun-fill" id="themeIcon"></i></div>
-    <h1 class="fw-bold text-primary">HPC Kernel Analyzer</h1>
-    <p class="text-muted small">Система автоматизации векторизации и рефакторинга вычислительных ядер</p>
-</div>
+<main>
+  <div id="pageError" class="notice notice-error hidden" role="alert"></div>
 
-<div class="container mt-4 pb-5">
-    <div class="row">
-        <!-- Редактор кода -->
-        <div class="col-lg-7">
-            <div class="card p-4">
-                <div class="d-flex justify-content-between align-items-center mb-3">
-                    <h5 class="m-0 fw-bold"><i class="bi bi-code-slash me-2 text-primary"></i>Исходный код (C++)</h5>
-                    <button class="btn btn-sm btn-outline-secondary" onclick="document.getElementById('fileInput').click()">
-                        Импорт .cpp
-                    </button>
-                    <input type="file" id="fileInput" hidden onchange="importFile(event)">
-                </div>
-
-                <textarea id="codeEditor" class="form-control" rows="18" spellcheck="false">
-void process(double* source, double* dest, int width, int height) {
-    for (int y = 1; y < height - 1; y++) {
-        for (int x = 1; x < width - 1; x++) {
-            dest[y * width + x] = source[y * width + x] * 2.0;
-        }
+  <div class="panel workspace-panel">
+    <div class="panel-head">
+      <div>
+        <h2>Исходный код</h2>
+        <div class="hint">C/C++17-ядро разбирается через libclang: циклы, доступы, редукции, вызовы и свойства выравнивания</div>
+      </div>
+      <label class="file-button" for="fileInput">Импорт .cpp</label>
+      <input id="fileInput" type="file" accept=".cpp,.cc,.cxx,text/plain">
+    </div>
+    <div class="workspace-grid">
+      <div class="editor-column">
+        <textarea id="codeEditor" spellcheck="false">void abs_values(float* out, const float* in, int n) {
+    for (int i = 0; i < n; ++i) {
+        if (in[i] > 0.0f) out[i] = in[i];
+        else out[i] = -in[i];
     }
 }</textarea>
-
-                <button onclick="runAnalysis()" class="btn btn-primary mt-4 w-100 shadow-sm">
-                    <i class="bi bi-cpu-fill me-2"></i>ЗАПУСТИТЬ АНАЛИЗ ПАТТЕРНОВ
-                </button>
-            </div>
+      </div>
+      <aside class="control-rail">
+        <div class="control-block">
+          <div class="control-title">Быстрые примеры</div>
+          <div class="preset-grid">
+            <button class="preset" type="button" data-example="masked">Masked if</button>
+            <button class="preset" type="button" data-example="array">Elementwise</button>
+            <button class="preset" type="button" data-example="reduction">Reduction</button>
+            <button class="preset" type="button" data-example="unsafe">Unsafe branch</button>
+          </div>
         </div>
-
-        <!-- Аналитика -->
-        <div class="col-lg-5">
-            <!-- Секция Группированных Метрик -->
-            <div class="card p-4 shadow-sm">
-                <div class="d-flex justify-content-between align-items-center mb-2">
-                    <h6 class="m-0 fw-bold text-uppercase"><i class="bi bi-layers-half me-2 text-info"></i>HPC Метрики</h6>
-                    <button class="btn btn-sm btn-outline-info" onclick="exportData('metrics')">
-                        JSON <i class="bi bi-download ms-1"></i>
-                    </button>
-                </div>
-                <div id="metricsList" style="max-height: 350px; overflow-y: auto;">
-                    <div class="text-center text-muted py-4">Нет данных для анализа</div>
-                </div>
-            </div>
-
-            <!-- Секция Ошибок -->
-            <div class="card p-4 shadow-sm">
-                <div class="d-flex justify-content-between align-items-center mb-2">
-                    <h6 class="m-0 fw-bold text-uppercase"><i class="bi bi-shield-exclamation me-2 text-warning"></i>Дефекты и SIMD</h6>
-                    <button class="btn btn-sm btn-outline-warning" onclick="exportData('issues')">
-                        JSON <i class="bi bi-download ms-1"></i>
-                    </button>
-                </div>
-                <div id="issuesList" style="max-height: 250px; overflow-y: auto;">
-                    <div class="text-center text-muted py-4">Ожидание...</div>
-                </div>
-            </div>
+        <div class="control-block">
+          <div class="control-title">Глубина анализа</div>
+          <div class="level-group">
+        <input type="checkbox" id="lvl1" value="1" checked>
+        <label for="lvl1">Level 1: Pragma</label>
+        <input type="checkbox" id="lvl2" value="2" checked>
+        <label for="lvl2">Level 2: Отчёты</label>
+        <input type="checkbox" id="lvl3" value="3" checked>
+        <label for="lvl3">Level 3-4: LLM</label>
+        <input type="checkbox" id="lvl5" value="5" checked>
+        <label for="lvl5">Level 5: Loop-трансф.</label>
+        <input type="checkbox" id="lvl6" value="6" checked>
+        <label for="lvl6">Level 6: Произв.</label>
+        <input type="checkbox" id="lvl7" value="7" checked>
+        <label for="lvl7">Level 7: Архитектура</label>
+          </div>
         </div>
+        <div class="control-block">
+          <div class="control-title">Режим результата</div>
+          <div class="mode-group">
+        <input type="radio" name="mode" id="modeAnnotate" value="annotate" checked>
+        <label for="modeAnnotate">Аннотации</label>
+        <input type="radio" name="mode" id="modeRewrite" value="rewrite">
+        <label for="modeRewrite">Исправления</label>
+        <input type="radio" name="mode" id="modeRewriteAll" value="rewrite_all">
+        <label for="modeRewriteAll">Все исправления</label>
+          </div>
+        </div>
+        <div class="control-actions">
+          <button id="analyzeButton" class="primary" type="button">Запустить анализ</button>
+          <button id="clearButton" type="button">Сброс</button>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <div id="resultSection" class="hidden">
+    <div class="overview" aria-label="Итоги анализа">
+      <div class="summary-card"><div class="summary-label">Циклы в EvidencePack</div><div id="summaryLoops" class="summary-value">0</div><div class="summary-note">уникальные loop_id</div></div>
+      <div class="summary-card"><div class="summary-label">Рекомендации</div><div id="summaryIssues" class="summary-value">0</div><div class="summary-note">правила и диагностика</div></div>
+      <div class="summary-card"><div class="summary-label">LLM-кандидаты</div><div id="summaryLlm" class="summary-value">0</div><div class="summary-note">на уровне выбранного цикла</div></div>
+      <div class="summary-card"><div class="summary-label">Проверено</div><div id="summaryVerified" class="summary-value">0</div><div class="summary-note">correctness + benchmark</div></div>
+    </div>
+    <div class="flow" aria-label="Конвейер анализа">
+      <div id="flowEvidence" class="flow-step"><span class="flow-index">1</span><span><strong>Evidence</strong><br>границы и зависимости</span></div>
+      <div id="flowCandidate" class="flow-step"><span class="flow-index">2</span><span><strong>Candidate</strong><br>детерминированная стратегия</span></div>
+      <div id="flowVerify" class="flow-step"><span class="flow-index">3</span><span><strong>Verify</strong><br>compile + correctness</span></div>
+      <div id="flowSpeedup" class="flow-step"><span class="flow-index">4</span><span><strong>Speedup</strong><br>строгий выбор</span></div>
+    </div>
+    <div class="tab-bar">
+      <button class="tab active" data-tab="annotations">Аннотации</button>
+      <button class="tab" data-tab="diff">Изменения</button>
+      <button class="tab" data-tab="issues">Замечания</button>
+      <button class="tab" data-tab="metrics">Метрики</button>
+      <button class="tab" data-tab="alignment">AST-факты</button>
+      <button class="tab" data-tab="llm">LLM</button>
+      <button class="tab" data-tab="diagnostics">Диагностика</button>
+      <button class="tab" data-tab="verification">Верификация</button>
     </div>
 
-    <!-- Рефакторинг -->
-    <div class="card mt-2 p-4 border-success border-opacity-25 shadow-lg">
-        <div class="d-flex justify-content-between align-items-center mb-3">
-            <h5 class="m-0 text-success fw-bold"><i class="bi bi-magic me-2"></i>Рекомендуемый рефакторинг</h5>
-            <button id="copyBtn" class="btn btn-sm btn-outline-success" style="display:none" onclick="copyToClipboard()">
-                <i class="bi bi-clipboard me-1"></i> Копировать код
-            </button>
+    <!-- Annotations -->
+    <div id="tab-annotations" class="tab-content active">
+      <div class="panel">
+        <div class="panel-head">
+          <div>
+            <h2 id="codePanelTitle">Аннотированный код</h2>
+            <div class="hint" id="codePanelHint">Комментарии безопасны для семантики. Отредактируйте код вручную перед бенчмарком.</div>
+          </div>
+          <button id="copyButton" type="button">Копировать</button>
         </div>
-        <pre id="fixedCode">// Исправленный код будет сгенерирован автоматически</pre>
+        <textarea id="annotatedCode" spellcheck="false"></textarea>
+      </div>
     </div>
 
-    <!-- Бенчмарк -->
-    <div class="card mt-2 p-4 shadow-sm">
-        <div class="d-flex justify-content-between align-items-center mb-3">
-            <h5 class="m-0 fw-bold"><i class="bi bi-speedometer2 me-2 text-danger"></i>Производительность</h5>
-            <button id="benchmarkBtn" class="btn btn-sm btn-danger" onclick="runBenchmark()" style="display:none">
-                <i class="bi bi-play-fill me-1"></i> Запустить бенчмарк
-            </button>
-        </div>
-        <div id="benchmarkResult" class="benchmark-result text-center">
-            Нажмите "Запустить бенчмарк" после анализа.
-        </div>
+    <!-- Diff -->
+    <div id="tab-diff" class="tab-content">
+      <div class="panel">
+        <div class="panel-head"><h2>Изменения</h2></div>
+        <pre id="diffOutput"></pre>
+      </div>
     </div>
-</div>
+
+    <!-- Issues -->
+    <div id="tab-issues" class="tab-content">
+      <div class="panel">
+        <div class="panel-head">
+          <h2>Замечания</h2>
+          <button id="exportIssues" type="button" disabled>JSON</button>
+        </div>
+        <div id="issuesList" class="empty">Нет данных</div>
+      </div>
+    </div>
+
+    <!-- Metrics -->
+    <div id="tab-metrics" class="tab-content">
+      <div class="panel">
+        <div class="panel-head">
+          <h2>Метрики доступа</h2>
+          <button id="exportMetrics" type="button" disabled>JSON</button>
+        </div>
+        <div id="metricsList" class="empty">Нет данных</div>
+      </div>
+    </div>
+
+    <!-- Alignment -->
+    <div id="tab-alignment" class="tab-content">
+      <div class="panel">
+        <div class="panel-head">
+          <h2>AST-факты доступа</h2>
+          <button id="exportAlignment" type="button" disabled>JSON</button>
+        </div>
+        <div id="alignmentList" class="empty">Нет данных</div>
+      </div>
+    </div>
+
+    <!-- LLM -->
+    <div id="tab-llm" class="tab-content">
+      <div class="panel">
+        <div class="panel-head">
+          <h2>LLM-подсказки</h2>
+          <button id="exportLlm" type="button" disabled>JSON</button>
+        </div>
+        <div id="llmList" class="empty">Нет данных</div>
+      </div>
+    </div>
+
+    <!-- Diagnostics -->
+    <div id="tab-diagnostics" class="tab-content">
+      <div class="panel">
+        <div class="panel-head"><h2>Диагностика компилятора</h2></div>
+        <div id="diagnosticsList"></div>
+      </div>
+    </div>
+
+    <!-- Verification -->
+    <div id="tab-verification" class="tab-content">
+      <div class="panel">
+        <div class="panel-head"><h2>Верификация перезаписи</h2></div>
+        <div id="verificationSummary"></div>
+        <div id="verificationDiffs"></div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-head">
+        <div>
+          <h2>Бенчмарк</h2>
+          <div class="hint">Сравнивает медианное время и весь выходной массив в изолированном runner-контейнере.</div>
+        </div>
+        <button id="benchmarkButton" type="button" disabled>Запустить</button>
+      </div>
+      <div id="benchmarkOutput" class="empty">Сначала выполните анализ и при необходимости отредактируйте кандидат.</div>
+    </div>
+  </div>
+</main>
 
 <script>
-    let lastResults = { metrics: [], issues: [], fixed_code: '' };
+  "use strict";
+  const MAX_FILE_BYTES = 100000;
+  const state = { report: null, benchmarkEnabled: false };
+  const byId = (id) => document.getElementById(id);
 
-    function toggleTheme() {
-        const h = document.documentElement;
-        const isDark = h.getAttribute('data-theme') === 'dark';
-        h.setAttribute('data-theme', isDark ? 'light' : 'dark');
-        document.getElementById('themeIcon').className = isDark ? 'bi bi-moon-stars-fill' : 'bi bi-sun-fill';
+  function setError(message = "") {
+    const element = byId("pageError");
+    element.textContent = message;
+    element.classList.toggle("hidden", !message);
+  }
+
+  function setBusy(button, busy, label) {
+    button.disabled = busy;
+    button.textContent = label;
+    button.classList.toggle("busy", busy);
+  }
+
+  function extractError(payload, fallback) {
+    if (!payload) return fallback;
+    const detail = payload.detail;
+    if (typeof detail === "string") return detail;
+    if (detail && typeof detail.message === "string") {
+      const diagnostics = Array.isArray(detail.diagnostics)
+        ? detail.diagnostics.map((item) => `строка ${item.line}: ${item.message}`).join("; ")
+        : "";
+      return diagnostics ? `${detail.message}: ${diagnostics}` : detail.message;
     }
+    if (Array.isArray(detail)) return detail.map((item) => item.msg || String(item)).join("; ");
+    return fallback;
+  }
 
-    function importFile(event) {
-        const file = event.target.files[0];
-        const reader = new FileReader();
-        reader.onload = (e) => document.getElementById('codeEditor').value = e.target.result;
-        reader.readAsText(file);
+  async function requestJson(url, options = {}) {
+    const response = await fetch(url, options);
+    const text = await response.text();
+    let payload = null;
+    try { payload = text ? JSON.parse(text) : null; } catch (_) { /* handled below */ }
+    if (!response.ok) throw new Error(extractError(payload, `HTTP ${response.status}`));
+    return payload;
+  }
+
+  function clearNode(node, emptyText = "") {
+    node.replaceChildren();
+    if (emptyText) {
+      node.className = "empty";
+      node.textContent = emptyText;
+    } else {
+      node.className = "";
     }
+  }
 
-    function getIconForMetric(name, value) {
-        if (name.includes('Паттерн')) {
-            if (value === 'sequential') return '<i class="bi bi-arrow-right text-success"></i>';
-            if (value === 'strided') return '<i class="bi bi-arrow-left-right text-warning"></i>';
-            return '<i class="bi bi-question text-danger"></i>';
+  function appendText(parent, className, text) {
+    const element = document.createElement("div");
+    element.className = className;
+    element.textContent = text;
+    parent.appendChild(element);
+    return element;
+  }
+
+  function parseLlmMeta(value) {
+    const result = {};
+    for (const part of String(value || "").split(";")) {
+      const index = part.indexOf("=");
+      if (index > 0) result[part.slice(0, index)] = part.slice(index + 1);
+    }
+    return result;
+  }
+
+  function renderOverview(report) {
+    const suggestions = report.llm_suggestions || [];
+    const metas = suggestions.map((item) => parseLlmMeta(item.extra_info));
+    const loops = new Set(
+      (report.alignment_properties || []).map((item) => item.loop_id).filter(Boolean)
+    );
+    metas.map((item) => item.loop_id).filter(Boolean).forEach((item) => loops.add(item));
+    const verified = metas.filter((item) => item.status === "verified").length;
+    const selected = metas.some(
+      (item) => item.selected === "true" && Number(item.speedup || 0) > 1
+    );
+    byId("summaryLoops").textContent = loops.size || "—";
+    byId("summaryIssues").textContent = (report.issues || []).length;
+    byId("summaryLlm").textContent = suggestions.length;
+    byId("summaryVerified").textContent = verified;
+
+    const setFlow = (id, stateName) => {
+      const node = byId(id);
+      node.classList.remove("done", "attention");
+      if (stateName) node.classList.add(stateName);
+    };
+    setFlow("flowEvidence", "done");
+    setFlow("flowCandidate", suggestions.length ? "done" : "attention");
+    setFlow("flowVerify", verified ? "done" : suggestions.length ? "attention" : "");
+    setFlow("flowSpeedup", selected ? "done" : verified ? "attention" : "");
+  }
+
+  function switchTab(tabId) {
+    document.querySelectorAll(".tab").forEach(t => t.classList.toggle("active", t.dataset.tab === tabId));
+    document.querySelectorAll(".tab-content").forEach(tc => tc.classList.toggle("active", tc.id === `tab-${tabId}`));
+  }
+
+  // Tab click handlers
+  document.querySelectorAll(".tab").forEach(tab => {
+    tab.addEventListener("click", () => switchTab(tab.dataset.tab));
+  });
+
+  function renderMetrics(metrics) {
+    const list = byId("metricsList");
+    clearNode(list, metrics.length ? "" : "Метрики не найдены");
+    for (const metric of metrics) {
+      const card = document.createElement("div");
+      card.className = "metric";
+      const row = document.createElement("div");
+      row.className = "metric-line";
+      appendText(row, "metric-name", `${metric.name} · строка ${metric.line}`);
+      appendText(row, "metric-value", metric.value);
+      card.appendChild(row);
+      appendText(card, "detail", metric.description);
+      appendText(card, "detail", metric.context);
+      list.appendChild(card);
+    }
+  }
+
+  function renderAlignmentProperties(properties) {
+    const list = byId("alignmentList");
+    clearNode(list, properties.length ? "" : "AST-факты доступа не найдены");
+    if (!properties.length) return;
+
+    const table = document.createElement("table");
+    const header = table.createTHead().insertRow();
+    for (const text of ["Свойство", "Функция", "Цикл", "Переменная", "Значение"]) {
+      const cell = document.createElement("th");
+      cell.textContent = text;
+      header.appendChild(cell);
+    }
+    const body = table.createTBody();
+    for (const item of properties) {
+      const row = body.insertRow();
+      for (const value of [
+        item.property,
+        item.function,
+        item.loop_id,
+        item.variable || "—",
+        formatPropertyValue(item.value),
+      ]) {
+        const cell = row.insertCell();
+        cell.textContent = String(value);
+      }
+    }
+    list.appendChild(table);
+  }
+
+  function formatPropertyValue(value) {
+    if (value === null || value === undefined) return "—";
+    if (typeof value !== "object") return value;
+    if ("normalized" in value) {
+      const flags = [
+        value.is_affine ? "affine" : "non-affine",
+        value.has_indirect ? "indirect" : "",
+        value.has_non_affine ? "blocked" : "",
+      ].filter(Boolean).join(", ");
+      return `${value.normalized} (${flags})`;
+    }
+    if ("verified" in value) {
+      if (value.verified) {
+        return `verified reduction ${value.op || "?"} · stmt ${value.statement ?? "?"}`;
+      }
+      return `blocked: ${value.reason || "unknown"} · stmt ${value.statement ?? "?"}`;
+    }
+    if ("region" in value) {
+      const offset = value.element_offset ? ` · offset ${value.element_offset}` : "";
+      const range = value.offset_range ? ` · range [${value.offset_range[0]}, ${value.offset_range[1]}]` : "";
+      const byteRange = value.byte_offset_range ? ` · bytes [${value.byte_offset_range[0]}, ${value.byte_offset_range[1]}]` : "";
+      return `${value.region} · ${value.kind || "unknown"} · ${value.access_type || "?"}${offset}${range}${byteRange}`;
+    }
+    return JSON.stringify(value);
+  }
+
+  function renderIssues(issues) {
+    const list = byId("issuesList");
+    clearNode(list, issues.length ? "" : "Замечаний не найдено");
+    for (const issue of issues) {
+      const card = document.createElement("div");
+      card.className = "issue";
+      const row = document.createElement("div");
+      row.className = "issue-line";
+      appendText(row, "issue-title", `Строка ${issue.line}: ${issue.title}`);
+      const badges = document.createElement("div");
+      badges.style.cssText = "display:flex;gap:4px;align-items:center;flex-shrink:0";
+      if (issue.suggested_rewrite) {
+        const badge = document.createElement("span");
+        badge.className = `severity severity-${issue.severity}`;
+        badge.textContent = issue.auto_safe ? "AUTO" : "REVIEW";
+        badge.title = issue.auto_safe
+          ? "Исправление безопасно и будет применено автоматически"
+          : "Исправление требует подтверждения";
+        badges.appendChild(badge);
+      }
+      const sevBadge = document.createElement("span");
+      sevBadge.className = `severity severity-${issue.severity}`;
+      sevBadge.textContent = issue.severity;
+      badges.appendChild(sevBadge);
+      row.appendChild(badges);
+      card.appendChild(row);
+      appendText(card, "detail", issue.detail);
+      if (issue.recommendation) appendText(card, "detail recommendation", issue.recommendation);
+      list.appendChild(card);
+    }
+  }
+
+  function renderLlmSuggestions(suggestions) {
+    const list = byId("llmList");
+    clearNode(list, suggestions.length ? "" : "Нет данных");
+    byId("exportLlm").disabled = suggestions.length === 0;
+    for (const s of suggestions) {
+      const meta = parseLlmMeta(s.extra_info);
+      const selected = meta.selected === "true";
+      const verified = meta.status === "verified";
+      const card = document.createElement("div");
+      card.className = `issue llm-card ${selected ? "selected" : verified ? "" : "rejected"}`;
+      const row = document.createElement("div");
+      row.className = "issue-line";
+      const label = document.createElement("span");
+      label.className = "issue-title";
+      label.textContent = `[${s.category_id}] ${s.title}`;
+      row.appendChild(label);
+      const badges = document.createElement("div");
+      badges.style.cssText = "display:flex;gap:4px;align-items:center;flex-shrink:0";
+      const sevBadge = document.createElement("span");
+      sevBadge.className = `severity severity-${s.severity}`;
+      sevBadge.textContent = s.severity;
+      badges.appendChild(sevBadge);
+      row.appendChild(badges);
+      card.appendChild(row);
+      const pipeline = document.createElement("div");
+      pipeline.className = "badge-row";
+      const pipelineItems = [
+        ["Evidence", true],
+        [`Candidate #${meta.candidate || "—"}`, meta.status !== "unsupported"],
+        [meta.strategy || "none", verified],
+        [meta.stage || "verify", verified],
+        [selected ? "selected" : (meta.status || "not selected"), selected],
+      ];
+      for (const [text, passed] of pipelineItems) {
+        const badge = document.createElement("span");
+        badge.className = `micro-badge ${passed ? "good" : "warn"}`;
+        badge.textContent = text;
+        pipeline.appendChild(badge);
+      }
+      if (meta.speedup) {
+        const badge = document.createElement("span");
+        badge.className = `micro-badge ${Number(meta.speedup) > 1 ? "good" : "warn"}`;
+        badge.textContent = `${Number(meta.speedup).toFixed(3)}×`;
+        pipeline.appendChild(badge);
+      }
+      card.appendChild(pipeline);
+      appendText(card, "detail", s.detail);
+      if (s.recommendation) appendText(card, "detail recommendation", s.recommendation);
+      if (s.suggested_rewrite) {
+        const pre = document.createElement("pre");
+        pre.className = "code-snippet";
+        pre.textContent = s.suggested_rewrite;
+        card.appendChild(pre);
+      }
+      list.appendChild(card);
+    }
+    // Hide LLM tab if no suggestions
+    const tab = document.querySelector('.tab[data-tab="llm"]');
+    if (tab) tab.style.display = suggestions.length ? "" : "none";
+  }
+
+  function renderDiagnostics(diagnostics) {
+    const list = byId("diagnosticsList");
+    list.replaceChildren();
+    for (const diagnostic of diagnostics) {
+      appendText(
+        list,
+        "diagnostic detail",
+        `${diagnostic.severity} ${diagnostic.line}:${diagnostic.column} — ${diagnostic.message}`
+      );
+    }
+    const tab = document.querySelector('.tab[data-tab="diagnostics"]');
+    if (tab) tab.style.display = diagnostics.length ? "" : "none";
+  }
+
+  function renderVerification(verification) {
+    const summary = byId("verificationSummary");
+    const diffsContainer = byId("verificationDiffs");
+    summary.replaceChildren();
+    diffsContainer.replaceChildren();
+    const tab = document.querySelector('.tab[data-tab="verification"]');
+    if (!verification) {
+      if (tab) tab.style.display = "none";
+      return;
+    }
+    if (tab) tab.style.display = "";
+    const passed = verification.ast_equivalent && verification.dfg_equivalent && verification.runtime_passed !== false;
+    const icon = passed ? "✓" : "✗";
+    const cls = passed ? "good" : "bad";
+    appendText(summary, cls, `${icon} ${verification.explanation}`);
+    if (verification.similarity !== undefined && verification.similarity < 1.0) {
+      appendText(summary, "detail", `Сходство DFG: ${(verification.similarity * 100).toFixed(1)}%`);
+    }
+    const diffs = verification.diffs || [];
+    if (!diffs.length) return;
+    const table = document.createElement("table");
+    const header = table.createTHead().insertRow();
+    for (const text of ["Свойство", "Было", "Стало", "Важность"]) {
+      const cell = document.createElement("th");
+      cell.textContent = text;
+      header.appendChild(cell);
+    }
+    const body = table.createTBody();
+    for (const diff of diffs) {
+      const row = body.insertRow();
+      const cells = [
+        diff.property_name || diff.path || "—",
+        diff.original_value || "—",
+        diff.optimized_value || "—",
+        diff.severity || "info",
+      ];
+      cells.forEach((value, idx) => {
+        const cell = row.insertCell();
+        cell.textContent = value;
+        if (idx === 3) {
+          cell.className = value === "error" ? "bad" : value === "warning" ? "warn" : "";
         }
-        return '';
+      });
     }
+    diffsContainer.appendChild(table);
+  }
 
-    // ОСНОВНАЯ ФУНКЦИЯ АНАЛИЗА
-    async function runAnalysis() {
-        const code = document.getElementById('codeEditor').value;
-        const mList = document.getElementById('metricsList');
-        const iList = document.getElementById('issuesList');
-        const benchmarkBtn = document.getElementById('benchmarkBtn');
-        const benchmarkResult = document.getElementById('benchmarkResult');
+  function getSelectedMode() {
+    const checked = document.querySelector('input[name="mode"]:checked');
+    return checked ? checked.value : "annotate";
+  }
 
-        mList.innerHTML = iList.innerHTML = '<div class="text-center py-4"><div class="spinner-border spinner-border-sm text-primary"></div></div>';
-        benchmarkBtn.style.display = 'none';
-        benchmarkResult.innerText = 'Нажмите "Запустить бенчмарк" после анализа.';
-
-        try {
-            const res = await fetch('http://localhost:8000/analyze', {
-                method: 'POST',
-                headers: {'Content-Type': 'application/json'},
-                body: JSON.stringify({code})
-            });
-            const data = await res.json();
-            lastResults = data;
-
-            // Группировка метрик
-            const grouped = data.metrics.reduce((acc, m) => {
-                const key = `Строка ${m.line} (${m.context})`;
-                if (!acc[key]) acc[key] = [];
-                acc[key].push(m);
-                return acc;
-            }, {});
-
-            mList.innerHTML = Object.keys(grouped).map(groupName => `
-                <div class="group-label">${groupName}</div>
-                ${grouped[groupName].map(m => `
-                    <div class="metric-row">
-                        <span class="metric-name">${getIconForMetric(m.name, m.value)} ${m.name}</span>
-                        <span class="metric-value">${m.value}</span>
-                    </div>
-                `).join('')}
-            `).join('') || '<div class="text-muted small text-center py-4">Метрики не найдены</div>';
-
-            iList.innerHTML = data.issues.map(i => `
-                <div class="issue-card severity-${i.severity}">
-                    <div class="fw-bold small mb-1">Стр ${i.line}: ${i.title}</div>
-                    <div class="text-muted" style="font-size: 0.75rem;">${i.detail}</div>
-                </div>
-            `).join('') || '<div class="text-success small text-center py-4">Дефектов не обнаружено</div>';
-
-            document.getElementById('fixedCode').innerText = data.fixed_code;
-            document.getElementById('copyBtn').style.display = 'block';
-            benchmarkBtn.style.display = 'block';
-
-        } catch (e) {
-            mList.innerHTML = iList.innerHTML = '<div class="alert alert-danger small">Ошибка соединения с бэкендом</div>';
-        }
+  function getSelectedLevels() {
+    const checkboxes = document.querySelectorAll('.level-group input[type="checkbox"]');
+    const values = [];
+    for (const cb of checkboxes) {
+      if (cb.checked) values.push(cb.value);
     }
+    return values.join(",") || "1,2,3,4,5,6,7";
+  }
 
-    // НОВАЯ ФУНКЦИЯ БЕНЧМАРКА (С ТАБЛИЦЕЙ)
-    async function runBenchmark() {
-        const originalCode = document.getElementById('codeEditor').value;
-        const optimizedCode = lastResults.fixed_code;
-        const btn = document.getElementById('benchmarkBtn');
-        const resultDiv = document.getElementById('benchmarkResult');
+  async function analyze() {
+    setError();
+    const button = byId("analyzeButton");
+    setBusy(button, true, "Анализ");
+    try {
+      const code = byId("codeEditor").value;
+      const mode = getSelectedMode();
+      const levels = getSelectedLevels();
+      const report = await requestJson("/api/analyze", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ code, annotate: true, mode, levels }),
+      });
+      state.report = report;
 
-        if (!optimizedCode) return alert("Сначала выполните анализ");
+      // Render all panels
+      renderMetrics(report.metrics);
+      renderAlignmentProperties(report.alignment_properties || []);
+      renderIssues(report.issues);
+      renderLlmSuggestions(report.llm_suggestions || []);
+      renderDiagnostics(report.diagnostics);
+      renderVerification(report.verification);
+      renderOverview(report);
 
-        btn.disabled = true;
-        resultDiv.innerHTML = '<div class="spinner-border spinner-border-sm text-danger"></div> Тестирование и верификация (GCC/Clang)...';
+      byId("annotatedCode").value = report.annotated_code;
+      byId("diffOutput").textContent = report.diff || "Изменения не потребовались.";
 
-        try {
-            const res = await fetch('http://localhost:8000/benchmark', {
-                method: 'POST',
-                headers: {'Content-Type': 'application/json'},
-                body: JSON.stringify({original_code: originalCode, optimized_code: optimizedCode})
-            });
-            const data = await res.json();
+      if (mode === "rewrite" || mode === "rewrite_all") {
+        byId("codePanelTitle").textContent = "Исправленный код";
+        byId("codePanelHint").textContent =
+          mode === "rewrite"
+            ? "Автоматически безопасные исправления применены."
+            : "Все исправления применены. Проверьте результат.";
+      } else {
+        byId("codePanelTitle").textContent = "Аннотированный код";
+        byId("codePanelHint").textContent =
+          "Комментарии безопасны для семантики. Отредактируйте код перед бенчмарком.";
+      }
 
-            if (data.success) {
-                // Общий статус корректности
-                const statusHeader = data.validation_passed
-                    ? '<div class="badge bg-success-subtle text-success border border-success mb-3 p-2 w-100"><i class="bi bi-check-circle-fill me-2"></i>Результаты верифицированы: точность соблюдена</div>'
-                    : '<div class="badge bg-danger-subtle text-danger border border-danger mb-3 p-2 w-100"><i class="bi bi-exclamation-triangle-fill me-2"></i>Внимание: обнаружено расхождение результатов</div>';
-
-                let html = statusHeader + `
-                    <table class="table table-sm table-borderless mt-2 text-start" style="font-size: 0.85rem; color: inherit;">
-                        <thead>
-                            <tr class="text-muted border-bottom">
-                                <th>Конфигурация</th>
-                                <th>Оригинал</th>
-                                <th>Оптимизир.</th>
-                                <th class="text-center">Статус</th>
-                                <th class="text-end">Ускорение</th>
-                            </tr>
-                        </thead>
-                        <tbody>`;
-
-                data.results.forEach(r => {
-                    const statusCell = r.valid
-                        ? '<span class="text-success"><i class="bi bi-shield-check"></i> PASSED</span>'
-                        : '<span class="text-danger"><i class="bi bi-shield-exclamation"></i> FAILED</span>';
-
-                    html += `
-                        <tr>
-                            <td class="fw-bold">${r.config}</td>
-                            <td>${r.original.toFixed(1)} μs</td>
-                            <td>${r.optimized.toFixed(1)} μs</td>
-                            <td class="text-center">${statusCell}</td>
-                            <td class="text-end text-success fw-bold">${r.speedup.toFixed(2)}x</td>
-                        </tr>`;
-                });
-                html += `</tbody></table>`;
-                resultDiv.innerHTML = html;
-            } else {
-                resultDiv.innerHTML = `<div class="alert alert-danger small mt-2">${data.error}</div>`;
-            }
-        } catch (e) {
-            resultDiv.innerHTML = `<div class="text-danger small mt-2">Ошибка сети: ${e.message}</div>`;
-        } finally {
-            btn.disabled = false;
-        }
+      byId("resultSection").classList.remove("hidden");
+      switchTab("annotations");
+      byId("exportMetrics").disabled = false;
+      byId("exportAlignment").disabled = !(report.alignment_properties || []).length;
+      byId("exportIssues").disabled = false;
+      byId("benchmarkButton").disabled = !state.benchmarkEnabled;
+    } catch (error) {
+      setError(error.message || "Не удалось выполнить анализ");
+    } finally {
+      setBusy(button, false, "Запустить анализ");
     }
+  }
 
-    function copyToClipboard() {
-        const text = document.getElementById('fixedCode').innerText;
-        navigator.clipboard.writeText(text).then(() => {
-            const btn = document.getElementById('copyBtn');
-            const oldHtml = btn.innerHTML;
-            btn.innerHTML = '<i class="bi bi-check-lg"></i> Готово!';
-            setTimeout(() => btn.innerHTML = oldHtml, 2000);
-        });
+  function renderBenchmark(data) {
+    const output = byId("benchmarkOutput");
+    output.replaceChildren();
+    output.className = "";
+    if (!data.success) {
+      appendText(output, "notice notice-error", data.error || "Бенчмарк завершился ошибкой");
+      return;
     }
+    appendText(
+      output,
+      data.validation_passed ? "notice notice-info" : "notice notice-error",
+      data.validation_passed
+        ? "Выходные массивы совпадают в заданном допуске."
+        : "Выходные массивы различаются."
+    );
+    const validRows = (data.results || []).filter((item) => item.valid && item.speedup != null);
+    if (validRows.length) {
+      const summary = document.createElement("div");
+      summary.className = "benchmark-summary";
+      const best = Math.max(...validRows.map((item) => Number(item.speedup)));
+      const minCi = Math.min(...validRows.map((item) => Number(item.speedup_ci_low ?? item.speedup)));
+      const maxCv = Math.max(...validRows.map((item) => Number(item.speedup_cv ?? 0)));
+      for (const [label, value] of [
+        ["Лучший median speedup", `${best.toFixed(3)}×`],
+        ["Консервативный CI low", `${minCi.toFixed(3)}×`],
+        ["Максимальный CV", `${(maxCv * 100).toFixed(2)}%`],
+      ]) {
+        const card = document.createElement("div");
+        card.className = "benchmark-kpi";
+        appendText(card, "summary-label", label);
+        const strong = document.createElement("strong");
+        strong.textContent = value;
+        card.appendChild(strong);
+        summary.appendChild(card);
+      }
+      output.appendChild(summary);
+    }
+    const table = document.createElement("table");
+    const header = table.createTHead().insertRow();
+    for (const text of ["Компилятор", "Median orig, μs", "Median cand, μs", "Speedup", "CV", "95% CI", "N", "Correctness"]) {
+      const cell = document.createElement("th");
+      cell.textContent = text;
+      header.appendChild(cell);
+    }
+    const body = table.createTBody();
+    for (const result of data.results) {
+      const row = body.insertRow();
+      const values = [
+        result.config,
+        Number(result.original).toFixed(2),
+        Number(result.optimized).toFixed(2),
+        `${Number(result.speedup).toFixed(2)}×`,
+        result.speedup_cv == null ? "—" : `${(Number(result.speedup_cv) * 100).toFixed(2)}%`,
+        result.speedup_ci_low == null ? "—" : `[${Number(result.speedup_ci_low).toFixed(3)}; ${Number(result.speedup_ci_high).toFixed(3)}]`,
+        result.sample_count ?? "—",
+        result.valid ? "PASSED" : `FAILED (${result.mismatches})`
+      ];
+      values.forEach((value, index) => {
+        const cell = row.insertCell();
+        cell.textContent = value;
+        if (index === 7) cell.className = result.valid ? "good" : "bad";
+      });
+    }
+    output.appendChild(table);
+  }
 
-    function exportData(type) {
-        const data = type === 'metrics' ? lastResults.metrics : lastResults.issues;
-        const blob = new Blob([JSON.stringify(data, null, 4)], {type: 'application/json'});
-        const a = document.createElement('a');
-        a.href = URL.createObjectURL(blob);
-        a.download = `hpc_${type}_report.json`;
-        a.click();
+  async function benchmark() {
+    setError();
+    const button = byId("benchmarkButton");
+    setBusy(button, true, "Бенчмарк");
+    byId("benchmarkOutput").className = "empty busy";
+    byId("benchmarkOutput").textContent = "Компиляция и измерения";
+    try {
+      const data = await requestJson("/api/benchmark", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          original_code: byId("codeEditor").value,
+          optimized_code: byId("annotatedCode").value
+        })
+      });
+      renderBenchmark(data);
+    } catch (error) {
+      renderBenchmark({ success: false, error: error.message });
+    } finally {
+      setBusy(button, false, "Запустить");
+      button.disabled = !state.benchmarkEnabled;
     }
+  }
+
+  function exportJson(kind) {
+    if (!state.report) return;
+    let data;
+    if (kind === "metrics") data = state.report.metrics;
+    else if (kind === "alignment") data = state.report.alignment_properties;
+    else if (kind === "llm") data = state.report.llm_suggestions;
+    else data = state.report.issues;
+    const blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json" });
+    const url = URL.createObjectURL(blob);
+    const anchor = document.createElement("a");
+    anchor.href = url;
+    anchor.download = `hpc-${kind}.json`;
+    anchor.click();
+    URL.revokeObjectURL(url);
+  }
+
+  function clearResults() {
+    state.report = null;
+    byId("resultSection").classList.add("hidden");
+    byId("annotatedCode").value = "";
+    byId("diffOutput").textContent = "";
+    clearNode(byId("metricsList"), "Нет данных");
+    clearNode(byId("alignmentList"), "Нет данных");
+    clearNode(byId("issuesList"), "Нет данных");
+    clearNode(byId("llmList"), "Нет данных");
+    byId("diagnosticsList").replaceChildren();
+    byId("verificationSummary").replaceChildren();
+    byId("verificationDiffs").replaceChildren();
+    byId("benchmarkOutput").className = "empty";
+    byId("benchmarkOutput").textContent = "Сначала выполните анализ и при необходимости отредактируйте кандидат.";
+    byId("benchmarkButton").disabled = true;
+    byId("exportMetrics").disabled = true;
+    byId("exportAlignment").disabled = true;
+    byId("exportIssues").disabled = true;
+    byId("exportLlm").disabled = true;
+    for (const id of ["summaryLoops", "summaryIssues", "summaryLlm", "summaryVerified"]) {
+      byId(id).textContent = "0";
+    }
+    // Reset tab visibility
+    document.querySelectorAll(".tab").forEach(t => t.style.display = "");
+    setError();
+  }
+
+  function init() {
+    byId("analyzeButton").addEventListener("click", analyze);
+    byId("benchmarkButton").addEventListener("click", benchmark);
+    byId("clearButton").addEventListener("click", clearResults);
+    byId("exportMetrics").addEventListener("click", () => exportJson("metrics"));
+    byId("exportAlignment").addEventListener("click", () => exportJson("alignment"));
+    byId("exportIssues").addEventListener("click", () => exportJson("issues"));
+    byId("exportLlm").addEventListener("click", () => exportJson("llm"));
+    const examples = {
+      masked: `void abs_values(float* out, const float* in, int n) {\n    for (int i = 0; i < n; ++i) {\n        if (in[i] > 0.0f) out[i] = in[i];\n        else out[i] = -in[i];\n    }\n}`,
+      array: `void scale(float* __restrict out, const float* __restrict in, int n) {\n    for (int i = 0; i < n; ++i) out[i] = 2.0f * in[i] + 1.0f;\n}`,
+      reduction: `double sum_values(const double* values, int n) {\n    double sum = 0.0;\n    for (int i = 0; i < n; ++i) sum += values[i];\n    return sum;\n}`,
+      unsafe: `void unsafe(float* out, const float* in, int* count, int n) {\n    for (int i = 0; i < n; ++i) {\n        if (in[i] > 0.0f) { out[i] = in[i]; count[i] += 1; }\n        else out[i] = -in[i];\n    }\n}`,
+    };
+    document.querySelectorAll("[data-example]").forEach((button) => {
+      button.addEventListener("click", () => {
+        byId("codeEditor").value = examples[button.dataset.example];
+        clearResults();
+      });
+    });
+    byId("copyButton").addEventListener("click", async () => {
+      await navigator.clipboard.writeText(byId("annotatedCode").value);
+      byId("copyButton").textContent = "Скопировано";
+      setTimeout(() => { byId("copyButton").textContent = "Копировать"; }, 1200);
+    });
+    byId("fileInput").addEventListener("change", async (event) => {
+      const file = event.target.files[0];
+      if (!file) return;
+      if (file.size > MAX_FILE_BYTES) {
+        setError(`Файл больше ${MAX_FILE_BYTES} байт`);
+        return;
+      }
+      byId("codeEditor").value = await file.text();
+      clearResults();
+    });
+    byId("themeButton").addEventListener("click", () => {
+      const root = document.documentElement;
+      const next = root.dataset.theme === "dark" ? "light" : "dark";
+      root.dataset.theme = next;
+      try { localStorage.setItem("hpc-theme", next); } catch (_) { /* private browsing */ }
+    });
+
+    try {
+      document.documentElement.dataset.theme = localStorage.getItem("hpc-theme") || "light";
+    } catch (_) {
+      document.documentElement.dataset.theme = "light";
+    }
+    requestJson("/api/health")
+      .then((health) => {
+        state.benchmarkEnabled = Boolean(health.benchmark_enabled);
+        byId("serviceStatus").textContent = "Анализатор";
+        byId("serviceStatus").className = "status ok";
+        byId("llmStatus").textContent = health.llm_available ? "LLM online" : "LLM offline";
+        byId("llmStatus").className = `status ${health.llm_available ? "ok" : "off"}`;
+        byId("runnerStatus").textContent = state.benchmarkEnabled ? "Runner ready" : "Runner off";
+        byId("runnerStatus").className = `status ${state.benchmarkEnabled ? "ok" : "off"}`;
+      })
+      .catch(() => {
+        byId("serviceStatus").textContent = "Сервис недоступен";
+        byId("llmStatus").className = "status off";
+        byId("runnerStatus").className = "status off";
+      });
+  }
+
+  document.addEventListener("DOMContentLoaded", init);
 </script>
 </body>
 </html>

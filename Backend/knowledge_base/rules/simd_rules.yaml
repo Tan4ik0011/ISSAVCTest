@@ -1,0 +1,177 @@
+# SIMD Rules — когда и как применять intrinsic-векторизацию
+rules:
+  - id: SIMD_INTRINSIC_01
+    name: "SIMD intrinsics для DAXPY"
+    description: "Заменить DAXPY-цикл на SIMD intrinsics (SSE/AVX2/AVX-512)"
+    category: simd
+    priority: 30
+    confidence: 0.85
+    conditions:
+      - fact: has_pattern
+        params: { pattern: "daxpy" }
+      - fact: no_loop_carried_dependence
+        params: {}
+    not:
+      - fact: has_pointer_swap
+        params: {}
+    action: rewrite_intrinsics
+    action_params:
+      template: "daxpy"
+      remainder: true
+      guards: true
+    architectures: ["x86-SSE", "x86-AVX2", "x86-AVX512", "ARM-NEON"]
+    patterns: ["daxpy"]
+
+  - id: SIMD_INTRINSIC_02
+    name: "SIMD intrinsics для 2D stencil"
+    description: >
+      Заменить 2D 5-pt stencil на SIMD intrinsics.
+      Внешний цикл (y) stride=1, внутренний (x) stride=N.
+    category: simd
+    priority: 30
+    confidence: 0.85
+    conditions:
+      - fact: has_pattern
+        params: { pattern: "stencil_2d_5pt" }
+      - fact: no_loop_carried_dependence
+        params: {}
+    not:
+      - fact: has_pointer_swap
+        params: {}
+    action: rewrite_intrinsics
+    action_params:
+      template: "stencil_2d_5pt"
+      vector_outer_stride: 1  # ЗАПРЕЩЁН y += N
+      vector_inner_stride: "auto"  # N = elements/double
+      remainder: true
+      guards: true
+    architectures: ["x86-SSE", "x86-AVX2", "x86-AVX512"]
+    patterns: ["stencil_2d_5pt"]
+
+  - id: SIMD_INTRINSIC_03
+    name: "SIMD reduction sum"
+    description: "Заменить sum reduction на SIMD с горизонтальным сложением"
+    category: simd
+    priority: 30
+    confidence: 0.8
+    conditions:
+      - fact: has_pattern
+        params: { pattern: "sum_reduction" }
+      - fact: no_loop_carried_dependence
+        params: {}
+    not: []
+    action: rewrite_intrinsics
+    action_params:
+      template: "sum_reduction"
+      remainder: true
+      horizontal_reduction: true
+    architectures: ["x86-SSE", "x86-AVX2", "x86-AVX512"]
+    patterns: ["sum_reduction"]
+
+  - id: SIMD_INTRINSIC_04
+    name: "SIMD copy/fill"
+    description: "Заменить copy или fill на SIMD intrinsics"
+    category: simd
+    priority: 35
+    confidence: 0.9
+    conditions:
+      - fact: has_pattern
+        params: { pattern: "copy" }
+      - fact: no_loop_carried_dependence
+        params: {}
+    not: []
+    action: rewrite_intrinsics
+    action_params:
+      template: "copy"
+      remainder: true
+    architectures: ["x86-SSE", "x86-AVX2", "x86-AVX512", "ARM-NEON"]
+    patterns: ["copy", "fill"]
+
+  - id: SIMD_INTRINSIC_05
+    name: "SIMD dot product"
+    description: "Заменить dot product на FMA SIMD"
+    category: simd
+    priority: 30
+    confidence: 0.85
+    conditions:
+      - fact: has_pattern
+        params: { pattern: "dot_product" }
+      - fact: no_loop_carried_dependence
+        params: {}
+    not: []
+    action: rewrite_intrinsics
+    action_params:
+      template: "dot_product"
+      remainder: true
+      horizontal_reduction: true
+    architectures: ["x86-AVX2", "x86-AVX512"]
+    patterns: ["dot_product"]
+
+  - id: PRAGMA_SIMD_ALI01
+    name: "SIMD aligned для выровненных массивов"
+    description: >
+      Если первый элемент каждого массива выровнен (offset=0),
+      добавить #pragma omp simd aligned(var:alignment) для aligned SIMD
+    category: pragma
+    priority: 16
+    confidence: 0.7
+    conditions:
+      - fact: loop_exists
+        params: {}
+      - fact: no_loop_carried_dependence
+        params: {}
+      - fact: has_aligned_access
+        params: {}
+    not:
+      - fact: has_pointer_swap
+        params: {}
+    action: add_pragma
+    action_params:
+      pragma: "omp simd aligned(${aligned_vars}:${aligned_align})"
+      line: "before_loop"
+    patterns: ["generic"]
+
+  - id: PRAGMA_SIMD_ALI02
+    name: "SIMD без aligned для невыровненных массивов"
+    description: >
+      Если первый элемент массива смещён (offset > 0),
+      добавить #pragma omp simd без aligned clause
+    category: pragma
+    priority: 16
+    confidence: 0.65
+    conditions:
+      - fact: loop_exists
+        params: {}
+      - fact: no_loop_carried_dependence
+        params: {}
+      - fact: has_misaligned_access
+        params: {}
+    not:
+      - fact: has_aligned_access
+        params: {}
+      - fact: has_pointer_swap
+        params: {}
+    action: add_pragma
+    action_params:
+      pragma: "omp simd"
+      line: "before_loop"
+    patterns: ["generic"]
+
+  - id: SIMD_NO_STRIDE_01
+    name: "Запрет vector stride по внешнему циклу в 2D"
+    description: >
+      2D стена: НЕЛЬЗЯ делать y += N. Только x += N.
+      Это правило защиты — срабатывает если LLM сгенерировала y += N.
+    category: simd
+    priority: 1  # максимальный приоритет
+    confidence: 1.0
+    conditions:
+      - fact: has_2d_loop
+        params: {}
+      - fact: has_outer_stride
+        params: { stride_gt: 1 }
+    not: []
+    action: reject_suggestion
+    action_params:
+      reason: "Внешний цикл 2D-стенсила НЕЛЬЗЯ векторизовать по y (stride=1)"
+    patterns: ["stencil_2d_5pt", "stencil_2d_9pt", "jacobi_2d"]

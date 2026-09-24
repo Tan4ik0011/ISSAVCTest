@@ -1,0 +1,221 @@
+# Loop Transformation Rules — модификация структуры циклов
+rules:
+  - id: LOOP_TIL01
+    level: 5
+    name: "Tiling для вложенных циклов"
+    description: >
+      Разбить итерационное пространство на блоки (tiles) размером 32
+      для улучшения локальности кэша
+    category: loop
+    priority: 40
+    confidence: 0.6
+    conditions:
+      - fact: loop_exists
+        params: { shape: "two_d_perfect" }
+      - fact: no_loop_carried_dependence
+        params: {}
+      - fact: has_memory_access
+        params: { pattern: "sequential" }
+    not:
+      - fact: has_pointer_swap
+        params: {}
+    action: loop_tile
+    action_params:
+      tile_size: 32
+      tile_inner: true
+      check_bounds: true
+    patterns: ["stencil_2d_5pt", "stencil_2d_9pt", "generic"]
+
+  - id: LOOP_TIL03
+    level: 5
+    name: "Tiling с выравниванием первого блока"
+    description: >
+      Если первый блок смещён (first_block_offset > 0),
+      добавить peeling перед tiling для выравнивания
+    category: loop
+    priority: 42
+    confidence: 0.5
+    conditions:
+      - fact: is_tiled
+        params: {}
+      - fact: has_first_block_offset
+        params: { offset_gt: 0 }
+    not: []
+    action: loop_peel
+    action_params:
+      peel_count: 4
+      alignment: 64
+      peel_before_tile: true
+    patterns: ["generic"]
+
+  - id: LOOP_FUS01
+    level: 5
+    name: "Fusion соседних циклов"
+    description: >
+      Слить два последовательных цикла с одинаковыми границами
+      в один для улучшения локальности
+    category: loop
+    priority: 50
+    confidence: 0.5
+    conditions:
+      - fact: has_adjacent_loops
+        params: { same_bounds: true }
+      - fact: no_loop_carried_dependence
+        params: {}
+      - fact: no_pointer_swap
+        params: {}
+    not: []
+    action: loop_fuse
+    action_params:
+      check_dependencies: true
+    patterns: ["generic"]
+
+  - id: LOOP_PEE01
+    level: 5
+    name: "Peeling для выравнивания"
+    description: >
+      Отщипнуть несколько итераций в начале цикла для выравнивания
+      адресов по границе кэш-линии
+    category: loop
+    priority: 55
+    confidence: 0.4
+    conditions:
+      - fact: loop_exists
+        params: { shape: "one_d" }
+      - fact: no_loop_carried_dependence
+        params: {}
+      - fact: has_sequential_access
+        params: {}
+    not: []
+    action: loop_peel
+    action_params:
+      peel_count: 4
+      alignment: 64
+      use_block_offset: true  # если есть first_block_offset, вычислить точный peel
+    patterns: ["daxpy", "copy", "fill", "generic"]
+
+  - id: LOOP_LIH01
+    level: 5
+    name: "Hoisting инвариантных вычислений"
+    description: >
+      Вынести инвариантную часть составного индекса
+      (y * width) из внутреннего цикла
+    category: loop
+    priority: 45
+    confidence: 0.7
+    conditions:
+      - fact: has_invariant_expr
+        params: { min_length: 6, min_operators: 1 }
+    not: []
+    action: hoist_invariant
+    action_params:
+      extract_base_pointer: true
+    patterns: ["stencil_2d_5pt", "stencil_2d_9pt", "jacobi_2d"]
+
+  - id: LOOP_MEM02
+    level: 5
+    name: "Предзагрузка инвариантной части индекса"
+    description: >
+      Составной индекс y * width + x — инвариантная часть
+      y * width может быть вычислена один раз
+    category: loop
+    priority: 45
+    confidence: 0.65
+    conditions:
+      - fact: has_compound_index
+        params: { dimensions: 2 }
+    not: []
+    action: hoist_invariant
+    action_params:
+      comment_only: true
+      suggestion: "double* row = src + y * width;"
+    patterns: ["stencil_2d_5pt", "jacobi_2d"]
+
+  - id: LOOP_INTER01
+    level: 5
+    name: "Loop interchange для не-unit stride"
+    description: >
+      Внутренний индуктор участвует в умножении (stride > 1).
+      Loop interchange улучшит локальность и векторизацию
+    category: loop
+    priority: 53
+    confidence: 0.5
+    conditions:
+      - fact: non_unit_stride_inner
+        params: {}
+    not: []
+    action: add_annotation
+    action_params:
+      message: "Loop interchange рекомендован — внутренний цикл имеет страйд > 1"
+      line: "before_loop"
+    patterns: ["generic"]
+
+  - id: LOOP_CACHE01
+    level: 5
+    name: "Диагностика tile_size относительно кэша L1/L2"
+    description: >
+      Если рабочий набор тайла превышает размер кэша L1 (32KB),
+      рекомендовать уменьшить tile_size для улучшения локальности
+    category: loop
+    priority: 55
+    confidence: 0.4
+    conditions:
+      - fact: tile_footprint_warning
+        params: {}
+    not: []
+    action: add_annotation
+    action_params:
+      message: "Tile рабочий набор превышает кэш L1 — рекомендуется уменьшить tile_size"
+      line: "before_loop"
+    patterns: ["generic"]
+
+  - id: LOOP_STR01
+    level: 5
+    name: "Strip-mining для векторизации"
+    description: >
+      1D-цикл без loop-carried зависимостей — кандидат для strip-mining.
+      Разбить на внешний (шаг S) и внутренний (длину S) циклы для
+      улучшения SIMD-векторизации и prefetching-а
+    category: loop
+    priority: 52
+    confidence: 0.45
+    conditions:
+      - fact: loop_exists
+        params: { shape: "one_d" }
+      - fact: no_loop_carried_dependence
+        params: {}
+    not:
+      - fact: has_existing_pragma
+        params: {}
+      - fact: has_pointer_swap
+        params: {}
+    action: add_annotation
+    action_params:
+      message: "Strip-mining рекомендован: разбейте цикл на блоки по 32/64 итерации для улучшения SIMD и cache locality"
+      line: "before_loop"
+    patterns: ["generic"]
+
+  - id: LOOP_STR02
+    level: 5
+    name: "Strip-mining с выравниванием"
+    description: >
+      1D-цикл с невыровненным первым элементом — strip-mining
+      с учётом peeling для выравнивания границ блоков
+    category: loop
+    priority: 53
+    confidence: 0.4
+    conditions:
+      - fact: loop_exists
+        params: { shape: "one_d" }
+      - fact: no_loop_carried_dependence
+        params: {}
+      - fact: has_misaligned_access
+        params: {}
+    not:
+      - fact: has_existing_pragma
+        params: {}
+    action: add_annotation
+    action_params:
+      message: "Strip-mining + peeling: разбейте цикл на блоки по 64 итерации с учётом смещения offset итераций"
+      line: "before_loop"
+    patterns: ["generic"]

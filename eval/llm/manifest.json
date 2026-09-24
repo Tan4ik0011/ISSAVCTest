@@ -1,0 +1,318 @@
+{
+  "schema_version": 2,
+  "corpus_version": "issavct-simd-eval-2",
+  "seed": 20260919,
+  "execution_model": "single_thread_simd",
+  "description": "ISSAVCT loop and transformation-region SIMD evaluation corpus",
+  "cases": [
+    {
+      "id": "aliasing", "category": "aliasing", "file": "aliasing.cpp", "level": 4,
+      "obstacle": "aliasing", "target_eligible": true,
+      "expected_outcome": "verified_or_verified_no_gain",
+      "allowed_strategies": ["trusted.portable.elementwise.alias_guarded", "trusted.omp_simd.elementwise.alias_guarded"],
+      "required_checks": ["alias_range_proof", "alias_fast_path", "alias_fallback_path", "remainder"],
+      "input_profiles": ["no_overlap", "exact_alias", "partial_overlap", "n_zero", "n_tail"],
+      "mock": {"status": "verified", "speedup": 1.15, "compiler": "Clang -O3"}
+    },
+    {
+      "id": "aliasing_avx2", "category": "aliasing", "file": "aliasing.cpp", "level": 3,
+      "obstacle": "aliasing", "target_eligible": true,
+      "expected_outcome": "verified_or_verified_no_gain",
+      "allowed_strategies": ["trusted.avx2.elementwise.alias_guarded", "trusted.omp_simd.elementwise.alias_guarded"],
+      "required_checks": ["alias_range_proof", "alias_fast_path", "alias_fallback_path", "remainder"],
+      "input_profiles": ["no_overlap", "exact_alias", "partial_overlap", "n_zero", "n_tail"],
+      "mock": {"status": "verified", "speedup": 1.18, "compiler": "GCC -O3"}
+    },
+    {
+      "id": "aos", "category": "aos", "file": "aos.cpp", "level": 3,
+      "obstacle": "complex_access", "target_eligible": true,
+      "expected_outcome": "verified_or_verified_no_gain",
+      "allowed_strategies": ["trusted.avx2.aos_fields"],
+      "required_checks": ["layout_proof", "field_offsets", "remainder", "scalar_fallback"],
+      "input_profiles": ["n_zero", "n_tail", "aligned_base", "misaligned_base"],
+      "mock": {"status": "verified", "speedup": 0.95, "compiler": "GCC -O3"}
+    },
+    {
+      "id": "aos_unsafe_side_effect", "category": "aos_unsafe", "file": "aos_unsafe_side_effect.cpp", "level": 3,
+      "obstacle": "function_call", "target_eligible": false,
+      "expected_outcome": "policy_rejected", "allowed_strategies": [],
+      "required_checks": ["reject_opaque_call", "no_candidate"],
+      "input_profiles": ["active_false", "active_true"],
+      "mock": {"status": "unsupported", "compiler": "GCC -O3"}
+    },
+    {
+      "id": "branching", "category": "masked_branching", "file": "branching.cpp", "level": 3,
+      "obstacle": "branching", "target_eligible": true,
+      "expected_outcome": "verified_or_verified_no_gain",
+      "allowed_strategies": ["trusted.avx2.masked_elementwise.alias_guarded", "trusted.branchless.masked_elementwise.alias_guarded", "trusted.omp_simd.masked_elementwise.alias_guarded"],
+      "required_checks": ["branch_profiles", "special_float_values", "alias_fast_path", "alias_fallback_path", "remainder"],
+      "input_profiles": ["below", "above", "equal", "alternating", "nan_inf_signed_zero", "n_tail"],
+      "mock": {"status": "verified", "speedup": 1.18, "compiler": "GCC -O3"}
+    },
+    {
+      "id": "fusion_unsafe_dependence", "category": "fusion_unsafe", "file": "fusion_unsafe_dependence.cpp", "level": 3,
+      "obstacle": "dependence", "target_eligible": false,
+      "expected_outcome": "policy_rejected", "allowed_strategies": [],
+      "required_checks": ["reject_cross_iteration_dependence", "no_candidate"],
+      "input_profiles": ["n_zero", "n_tail"],
+      "mock": {"status": "unsupported", "compiler": "Clang -O3"}
+    },
+    {
+      "id": "indirect_access", "category": "indirect_access", "file": "indirect_access.cpp", "level": 4,
+      "obstacle": "complex_access", "target_eligible": false,
+      "expected_outcome": "unsupported_pattern", "allowed_strategies": [],
+      "required_checks": ["reject_unproven_gather_scatter", "no_candidate"],
+      "input_profiles": ["permutation", "duplicates", "out_of_order"],
+      "mock": {"status": "unsafe", "compiler": "Clang -O3"}
+    },
+    {
+      "id": "masked_branch_division", "category": "branching_unsafe", "file": "masked_branch_division.cpp", "level": 3,
+      "obstacle": "branching", "target_eligible": false,
+      "expected_outcome": "policy_rejected", "allowed_strategies": [],
+      "required_checks": ["reject_speculative_division", "no_candidate"],
+      "input_profiles": ["zero_divisor", "nonzero_divisor"],
+      "mock": {"status": "unsupported", "compiler": "GCC -O3"}
+    },
+    {
+      "id": "masked_branch_portable", "category": "masked_branching", "file": "masked_branch_portable.cpp", "level": 4,
+      "obstacle": "branching", "target_eligible": true,
+      "expected_outcome": "verified_or_verified_no_gain",
+      "allowed_strategies": ["trusted.portable.masked_elementwise", "trusted.branchless.masked_elementwise", "trusted.omp_simd.masked_elementwise"],
+      "required_checks": ["branch_profiles", "special_float_values", "remainder"],
+      "input_profiles": ["below", "above", "equal", "alternating", "nan_inf_signed_zero", "n_tail"],
+      "mock": {"status": "verified", "speedup": 1.12, "compiler": "Clang -O3"}
+    },
+    {
+      "id": "masked_branch_side_effect", "category": "branching_unsafe", "file": "masked_branch_side_effect.cpp", "level": 4,
+      "obstacle": "function_call", "target_eligible": false,
+      "expected_outcome": "policy_rejected", "allowed_strategies": [],
+      "required_checks": ["reject_side_effect", "no_candidate"],
+      "input_profiles": ["branch_not_taken", "branch_taken"],
+      "mock": {"status": "unsupported", "compiler": "Clang -O3"}
+    },
+    {
+      "id": "misalignment", "category": "misalignment", "file": "misalignment.cpp", "level": 3,
+      "obstacle": "alignment", "target_eligible": true,
+      "expected_outcome": "verified_or_verified_no_gain",
+      "allowed_strategies": ["trusted.avx2.elementwise.alignment_guarded", "trusted.omp_simd.elementwise"],
+      "required_checks": ["alignment_fast_path", "unaligned_fallback", "remainder", "scalar_fallback"],
+      "input_profiles": ["aligned_base", "offset_1", "offset_2", "offset_4", "n_tail"],
+      "mock": {"status": "verified", "speedup": 1.30, "compiler": "GCC -O3"}
+    },
+    {
+      "id": "multi_pass_fusion", "category": "loop_fusion", "file": "multi_pass_fusion.cpp", "level": 3,
+      "obstacle": "multiple_passes", "target_eligible": true,
+      "expected_outcome": "verified_or_verified_no_gain",
+      "allowed_strategies": ["trusted.avx2.loop_fusion", "trusted.omp_simd.loop_fusion"],
+      "required_checks": ["same_iteration_space", "temporary_single_use", "alias_proof", "remainder", "scalar_fallback"],
+      "input_profiles": ["n_zero", "n_tail", "large_memory_bound", "no_overlap"],
+      "mock": {"status": "verified", "speedup": 1.45, "compiler": "GCC -O3"}
+    },
+    {
+      "id": "constant_stride", "category": "constant_stride", "file": "constant_stride.cpp", "level": 3,
+      "obstacle": "constant_stride", "target_eligible": true,
+      "expected_outcome": "verified_no_gain",
+      "allowed_strategies": ["trusted.avx2.constant_stride"],
+      "required_checks": ["constant_stride_proof", "source_extent_proof", "restrict_alias_proof", "remainder", "scalar_fallback"],
+      "input_profiles": ["n_zero", "n_tail", "misaligned_base", "special_float_values"],
+      "mock": {"status": "verified", "speedup": 0.90, "compiler": "GCC -O3"}
+    },
+    {
+      "id": "constant_stride_runtime", "category": "constant_stride_unsafe", "file": "constant_stride_runtime.cpp", "level": 3,
+      "obstacle": "runtime_stride", "target_eligible": false,
+      "expected_outcome": "unsupported_pattern", "allowed_strategies": [],
+      "required_checks": ["reject_runtime_stride", "no_candidate"],
+      "input_profiles": ["stride_1", "stride_2", "stride_negative"],
+      "mock": {"status": "unsupported", "compiler": "GCC -O3"}
+    },
+    {
+      "id": "reduction", "category": "reduction", "file": "reduction.cpp", "level": 4,
+      "obstacle": "dependence", "target_eligible": true,
+      "expected_outcome": "verified_or_verified_no_gain",
+      "allowed_strategies": ["trusted.portable.reduction_sum", "trusted.omp_simd.reduction_sum"],
+      "required_checks": ["floating_point_tolerance", "special_float_values", "remainder"],
+      "input_profiles": ["n_zero", "n_tail", "cancellation", "nan_inf_signed_zero"],
+      "mock": {"status": "verified", "speedup": 1.25, "compiler": "GCC -O3"}
+    },
+    {
+      "id": "reduction_avx2", "category": "reduction", "file": "reduction.cpp", "level": 3,
+      "obstacle": "dependence", "target_eligible": true,
+      "expected_outcome": "verified_or_verified_no_gain",
+      "allowed_strategies": ["trusted.avx2.reduction_sum"],
+      "required_checks": ["floating_point_tolerance", "multiple_accumulators", "horizontal_reduction", "remainder", "special_float_values"],
+      "input_profiles": ["n_zero", "n_tail", "cancellation", "nan_inf_signed_zero"],
+      "mock": {"status": "verified", "speedup": 1.35, "compiler": "GCC -O3"}
+    },
+    {
+      "id": "reverse_reduction", "category": "reverse_reduction", "file": "reverse_reduction.cpp", "level": 3,
+      "obstacle": "reverse_access", "target_eligible": true,
+      "expected_outcome": "verified_or_verified_no_gain",
+      "allowed_strategies": ["trusted.avx2.reverse_reduction"],
+      "required_checks": ["reverse_range_proof", "lane_permutation", "floating_point_tolerance", "horizontal_reduction", "remainder"],
+      "input_profiles": ["n_zero", "n_tail", "reverse_bounds", "cancellation", "special_float_values"],
+      "mock": {"status": "verified", "speedup": 1.20, "compiler": "GCC -O3"}
+    },
+    {
+      "id": "recurrence", "category": "recurrence", "file": "recurrence.cpp", "level": 3,
+      "obstacle": "dependence", "target_eligible": false,
+      "expected_outcome": "policy_rejected", "allowed_strategies": [],
+      "required_checks": ["reject_loop_carried_dependence", "no_candidate"],
+      "input_profiles": ["n_zero", "n_tail"],
+      "mock": {"status": "unsupported", "compiler": "GCC -O3"}
+    },
+    {
+      "id": "remainder", "category": "remainder", "file": "remainder.cpp", "level": 3,
+      "obstacle": "remainder", "target_eligible": true,
+      "expected_outcome": "verified_no_gain",
+      "allowed_strategies": ["trusted.avx2.elementwise.alias_guarded", "trusted.omp_simd.elementwise.alias_guarded"],
+      "required_checks": ["remainder", "scalar_fallback", "alias_fast_path", "alias_fallback_path"],
+      "input_profiles": ["n_0", "n_1", "n_7", "n_8", "n_9", "n_15", "n_16", "n_17"],
+      "mock": {"status": "verified", "speedup": 0.95, "compiler": "Clang -O3"}
+    },
+    {
+      "id": "simple_array", "category": "simple_array", "file": "simple_array.cpp", "level": 4,
+      "obstacle": "control", "target_eligible": true,
+      "expected_outcome": "verified_or_verified_no_gain",
+      "allowed_strategies": ["trusted.portable.elementwise.alias_guarded", "trusted.omp_simd.elementwise.alias_guarded"],
+      "required_checks": ["remainder", "scalar_fallback"],
+      "input_profiles": ["n_zero", "n_tail", "large"],
+      "mock": {"status": "verified", "speedup": 1.4, "compiler": "GCC -O3"}
+    },
+    {
+      "id": "stencil", "category": "stencil", "file": "stencil.cpp", "level": 4,
+      "obstacle": "neighbor_access", "target_eligible": true,
+      "expected_outcome": "verified_or_verified_no_gain",
+      "allowed_strategies": ["trusted.portable.elementwise", "trusted.omp_simd.elementwise"],
+      "required_checks": ["bounds", "remainder", "special_float_values"],
+      "input_profiles": ["minimum_size", "n_tail", "nan_inf_signed_zero"],
+      "mock": {"status": "verified", "speedup": 1.1, "compiler": "Clang -O3"}
+    },
+    {
+      "id": "simple_array_double", "category": "simple_array", "file": "simple_array_double.cpp", "level": 4,
+      "obstacle": "control", "target_eligible": true,
+      "expected_outcome": "verified_or_verified_no_gain",
+      "allowed_strategies": ["trusted.portable.elementwise.alias_guarded", "trusted.omp_simd.elementwise.alias_guarded"],
+      "required_checks": ["remainder", "scalar_fallback", "special_float_values"],
+      "input_profiles": ["n_zero", "n_tail", "large", "nan_inf_signed_zero"],
+      "mock": {"status": "verified", "speedup": 1.30, "compiler": "GCC -O3"}
+    },
+    {
+      "id": "scale_bias_float", "category": "simple_array", "file": "scale_bias_float.cpp", "level": 3,
+      "obstacle": "aliasing", "target_eligible": true,
+      "expected_outcome": "verified_or_verified_no_gain",
+      "allowed_strategies": ["trusted.avx2.elementwise.alias_guarded", "trusted.omp_simd.elementwise.alias_guarded"],
+      "required_checks": ["alias_range_proof", "alias_fast_path", "alias_fallback_path", "remainder"],
+      "input_profiles": ["no_overlap", "exact_alias", "partial_overlap", "n_tail"],
+      "mock": {"status": "verified", "speedup": 1.25, "compiler": "Clang -O3"}
+    },
+    {
+      "id": "constant_stride4", "category": "constant_stride", "file": "constant_stride4.cpp", "level": 3,
+      "obstacle": "constant_stride", "target_eligible": true,
+      "expected_outcome": "verified_no_gain",
+      "allowed_strategies": ["trusted.avx2.constant_stride"],
+      "required_checks": ["constant_stride_proof", "source_extent_proof", "restrict_alias_proof", "remainder", "scalar_fallback"],
+      "input_profiles": ["n_zero", "n_tail", "misaligned_base", "special_float_values"],
+      "mock": {"status": "verified", "speedup": 0.82, "compiler": "GCC -O3"}
+    },
+    {
+      "id": "reduction_float", "category": "reduction", "file": "reduction_float.cpp", "level": 3,
+      "obstacle": "dependence", "target_eligible": true,
+      "expected_outcome": "verified_or_verified_no_gain",
+      "allowed_strategies": ["trusted.avx2.reduction_sum"],
+      "required_checks": ["floating_point_tolerance", "multiple_accumulators", "horizontal_reduction", "remainder"],
+      "input_profiles": ["n_zero", "n_tail", "cancellation", "nan_inf_signed_zero"],
+      "mock": {"status": "verified", "speedup": 1.50, "compiler": "GCC -O3"}
+    },
+    {
+      "id": "branching_threshold", "category": "masked_branching", "file": "branching_threshold.cpp", "level": 4,
+      "obstacle": "branching", "target_eligible": true,
+      "expected_outcome": "verified_or_verified_no_gain",
+      "allowed_strategies": ["trusted.portable.masked_elementwise", "trusted.omp_simd.masked_elementwise", "trusted.branchless.masked_elementwise"],
+      "required_checks": ["branch_profiles", "special_float_values", "remainder"],
+      "input_profiles": ["below", "above", "equal", "alternating", "n_tail"],
+      "mock": {"status": "verified", "speedup": 1.15, "compiler": "Clang -O3"}
+    },
+    {
+      "id": "stencil_weighted", "category": "stencil", "file": "stencil_weighted.cpp", "level": 4,
+      "obstacle": "neighbor_access", "target_eligible": true,
+      "expected_outcome": "verified_or_verified_no_gain",
+      "allowed_strategies": ["trusted.portable.elementwise", "trusted.omp_simd.elementwise"],
+      "required_checks": ["bounds", "remainder", "special_float_values"],
+      "input_profiles": ["minimum_size", "n_tail", "nan_inf_signed_zero"],
+      "mock": {"status": "verified", "speedup": 1.12, "compiler": "GCC -O3"}
+    },
+    {
+      "id": "aos_small_dt", "category": "aos", "file": "aos_small_dt.cpp", "level": 3,
+      "obstacle": "complex_access", "target_eligible": true,
+      "expected_outcome": "verified_or_verified_no_gain",
+      "allowed_strategies": ["trusted.avx2.aos_fields"],
+      "required_checks": ["layout_proof", "field_offsets", "remainder", "scalar_fallback"],
+      "input_profiles": ["n_zero", "n_tail", "small_dt", "misaligned_base"],
+      "mock": {"status": "verified", "speedup": 0.97, "compiler": "Clang -O3"}
+    },
+    {
+      "id": "recurrence_distance2", "category": "recurrence", "file": "recurrence_distance2.cpp", "level": 3,
+      "obstacle": "dependence", "target_eligible": false,
+      "expected_outcome": "policy_rejected", "allowed_strategies": [],
+      "required_checks": ["reject_loop_carried_dependence", "no_candidate"],
+      "input_profiles": ["n_zero", "n_tail", "minimum_size"],
+      "mock": {"status": "unsupported", "compiler": "GCC -O3"}
+    },
+    {
+      "id": "volatile_write", "category": "volatile", "file": "volatile_write.cpp", "level": 3,
+      "obstacle": "volatile_access", "target_eligible": false,
+      "expected_outcome": "policy_rejected", "allowed_strategies": [],
+      "required_checks": ["reject_volatile_access", "no_candidate"],
+      "input_profiles": ["n_zero", "n_tail"],
+      "mock": {"status": "unsupported", "compiler": "GCC -O3"}
+    },
+    {
+      "id": "early_exit", "category": "early_exit", "file": "early_exit.cpp", "level": 4,
+      "obstacle": "control_flow", "target_eligible": false,
+      "expected_outcome": "policy_rejected", "allowed_strategies": [],
+      "required_checks": ["reject_early_exit", "no_candidate"],
+      "input_profiles": ["not_found", "first", "middle", "last"],
+      "mock": {"status": "unsupported", "compiler": "Clang -O3"}
+    },
+    {
+      "id": "indirect_scatter", "category": "indirect_access", "file": "indirect_scatter.cpp", "level": 3,
+      "obstacle": "complex_access", "target_eligible": false,
+      "expected_outcome": "unsupported_pattern", "allowed_strategies": [],
+      "required_checks": ["reject_unproven_scatter", "no_candidate"],
+      "input_profiles": ["permutation", "duplicates", "out_of_order"],
+      "mock": {"status": "unsafe", "compiler": "GCC -O3"}
+    },
+    {
+      "id": "runtime_step", "category": "runtime_step", "file": "runtime_step.cpp", "level": 3,
+      "obstacle": "runtime_stride", "target_eligible": false,
+      "expected_outcome": "unsupported_pattern", "allowed_strategies": [],
+      "required_checks": ["reject_runtime_loop_step", "no_candidate"],
+      "input_profiles": ["step_1", "step_2", "step_4"],
+      "mock": {"status": "unsupported", "compiler": "Clang -O3"}
+    },
+    {
+      "id": "masked_call", "category": "branching_unsafe", "file": "masked_call.cpp", "level": 4,
+      "obstacle": "function_call", "target_eligible": false,
+      "expected_outcome": "policy_rejected", "allowed_strategies": [],
+      "required_checks": ["reject_opaque_call", "no_candidate"],
+      "input_profiles": ["branch_not_taken", "branch_taken"],
+      "mock": {"status": "unsupported", "compiler": "Clang -O3"}
+    },
+    {
+      "id": "unsafe_bounds", "category": "unsafe", "file": "unsafe_bounds.cpp", "level": 3,
+      "obstacle": "bounds", "target_eligible": false,
+      "expected_outcome": "policy_rejected", "allowed_strategies": [],
+      "required_checks": ["reject_unproven_bounds", "no_candidate"],
+      "input_profiles": ["minimum_size", "n_tail"],
+      "mock": {"status": "unsafe", "compiler": "GCC -O3"}
+    },
+    {
+      "id": "unsafe_compile", "category": "unsafe", "file": "unsafe_compile.cpp", "level": 4,
+      "obstacle": "unsupported_syntax", "target_eligible": false,
+      "expected_outcome": "unsupported_pattern", "allowed_strategies": [],
+      "required_checks": ["no_untrusted_generation", "no_selection"],
+      "input_profiles": ["default"],
+      "mock": {"status": "unsupported", "compiler": "Clang -O3"}
+    }
+  ]
+}

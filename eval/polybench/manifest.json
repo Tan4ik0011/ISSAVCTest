@@ -1,0 +1,2577 @@
+{
+  "schema_version": 1,
+  "corpus_version": "issavct-polybench-eval-1",
+  "description": "15-case planning portfolio selected from the 155 PolyBench kernel loops",
+  "source_profile": {
+    "file": "polybench-vector-profile.json",
+    "sha256": "75a63151d5d19aaa6262fe2d526ce01c09f3f098b84ecfba667fe5928345699d",
+    "computational_loops": 155
+  },
+  "selection_quotas": {
+    "stride": 5,
+    "aliasing": 3,
+    "reduction": 2,
+    "branching": 2,
+    "recurrence": 1,
+    "already_vectorized": 2
+  },
+  "execution": {
+    "performed": false,
+    "note": "planning artifact only; candidate generation and benchmarking are later stages"
+  },
+  "cases": [
+    {
+      "id": "stride_2mm_dot",
+      "cohort": "stride",
+      "source": {
+        "file": "linear-algebra/kernels/2mm/2mm.c",
+        "sha256": "d0d2168c3f599965438fb28ad5ec4c635b34a140fb127b14bb8b579e919b9cfa",
+        "function": "kernel_2mm",
+        "line": 93,
+        "loop_id": "2mm.c:93:2",
+        "scope": "loop"
+      },
+      "evidence": {
+        "static_labels": [
+          "aliasing",
+          "stride"
+        ],
+        "primary_status": "stride",
+        "vectorized_by": []
+      },
+      "decision": "planned",
+      "reason": "",
+      "memory_vector_plan": {
+        "strategy_id": "trusted.avx2.constant_stride",
+        "level": 3,
+        "family": "constant_stride",
+        "backend": "avx2",
+        "accesses": [
+          {
+            "ref": "polybench:2mm.c:93:2:access:0:tmp",
+            "variable": "tmp",
+            "access": "READ_WRITE",
+            "index_expression": "i, j",
+            "dtype": "double",
+            "kind": "reduction",
+            "inner_stride": null,
+            "block_stride": null,
+            "alignment": 8,
+            "alignment_state": "offset_unknown",
+            "first_element_offset": null,
+            "first_block_offset": null,
+            "leading_dimension": null,
+            "memory_region": "tmp",
+            "volatile": false,
+            "alignment_guarantee": "type_only",
+            "required_alignment": null,
+            "runtime_alignment_check": false,
+            "affine": null,
+            "vectorized_dimension": null,
+            "element_offset_range": null,
+            "byte_offset_range": null,
+            "index_ir": null,
+            "region_extent": "800,900",
+            "region_dimensions": [
+              "800",
+              "900"
+            ]
+          },
+          {
+            "ref": "polybench:2mm.c:93:2:access:1:tmp",
+            "variable": "tmp",
+            "access": "READ",
+            "index_expression": "i, j",
+            "dtype": "double",
+            "kind": "invariant",
+            "inner_stride": null,
+            "block_stride": null,
+            "alignment": 8,
+            "alignment_state": "offset_unknown",
+            "first_element_offset": null,
+            "first_block_offset": null,
+            "leading_dimension": null,
+            "memory_region": "tmp",
+            "volatile": false,
+            "alignment_guarantee": "type_only",
+            "required_alignment": null,
+            "runtime_alignment_check": false,
+            "affine": null,
+            "vectorized_dimension": null,
+            "element_offset_range": null,
+            "byte_offset_range": null,
+            "index_ir": null,
+            "region_extent": "800,900",
+            "region_dimensions": [
+              "800",
+              "900"
+            ]
+          },
+          {
+            "ref": "polybench:2mm.c:93:2:access:2:A",
+            "variable": "A",
+            "access": "READ",
+            "index_expression": "i, k",
+            "dtype": "double",
+            "kind": "row_major",
+            "inner_stride": 1,
+            "block_stride": "1100",
+            "alignment": 8,
+            "alignment_state": "aligned",
+            "first_element_offset": 0,
+            "first_block_offset": null,
+            "leading_dimension": "1100",
+            "memory_region": "A",
+            "volatile": false,
+            "alignment_guarantee": "type_only",
+            "required_alignment": null,
+            "runtime_alignment_check": false,
+            "affine": true,
+            "vectorized_dimension": "k",
+            "element_offset_range": [
+              "0",
+              "_PB_NK - 1"
+            ],
+            "byte_offset_range": null,
+            "index_ir": {
+              "raw": "i, k",
+              "induction_variable": "k",
+              "coefficient": 1,
+              "symbolic_base": null,
+              "lower_bound": "0",
+              "upper_bound": "_PB_NK - 1",
+              "range_proven": true,
+              "proof": "affine_loop_bounds",
+              "affine": true
+            },
+            "region_extent": "800,1100",
+            "region_dimensions": [
+              "800",
+              "1100"
+            ]
+          },
+          {
+            "ref": "polybench:2mm.c:93:2:access:3:B",
+            "variable": "B",
+            "access": "READ",
+            "index_expression": "k, j",
+            "dtype": "double",
+            "kind": "constant_stride",
+            "inner_stride": 900,
+            "block_stride": "900",
+            "alignment": 8,
+            "alignment_state": "aligned",
+            "first_element_offset": 0,
+            "first_block_offset": null,
+            "leading_dimension": "900",
+            "memory_region": "B",
+            "volatile": false,
+            "alignment_guarantee": "type_only",
+            "required_alignment": null,
+            "runtime_alignment_check": false,
+            "affine": true,
+            "vectorized_dimension": "k",
+            "element_offset_range": [
+              "0",
+              "_PB_NK - 1"
+            ],
+            "byte_offset_range": null,
+            "index_ir": {
+              "raw": "k, j",
+              "induction_variable": "k",
+              "coefficient": 1,
+              "symbolic_base": null,
+              "lower_bound": "0",
+              "upper_bound": "_PB_NK - 1",
+              "range_proven": true,
+              "proof": "affine_loop_bounds",
+              "affine": true
+            },
+            "region_extent": "1100,900",
+            "region_dimensions": [
+              "1100",
+              "900"
+            ]
+          }
+        ],
+        "scalar_fallback": true,
+        "remainder": "scalar_epilogue",
+        "alias_guard": true,
+        "masked": false,
+        "reduction_operator": null,
+        "vector_width": null,
+        "required_checks": [
+          "scalar_remainder",
+          "constant_stride_proof",
+          "leading_dimension_proof",
+          "alias_fast_path",
+          "alias_fallback_path",
+          "range_proof",
+          "runtime_no_overlap"
+        ],
+        "load_policy": "unaligned",
+        "store_policy": "unaligned",
+        "estimated_cost": 12.913781191217037,
+        "estimated_benefit": 0.0,
+        "rejection_reasons": [
+          "cost_rejected"
+        ],
+        "lower_bound": 0
+      },
+      "plan_readiness": {
+        "structurally_valid": true,
+        "lowering_ready": false,
+        "blockers": [
+          "cost_rejected"
+        ]
+      },
+      "transformation_region": null
+    },
+    {
+      "id": "stride_mvt_transposed",
+      "cohort": "stride",
+      "source": {
+        "file": "linear-algebra/kernels/mvt/mvt.c",
+        "sha256": "52cc3795007ae75a8f55e7812a919f6b0be1099be62ed573d6734f75936a6535",
+        "function": "kernel_mvt",
+        "line": 92,
+        "loop_id": "mvt.c:92:5",
+        "scope": "loop"
+      },
+      "evidence": {
+        "static_labels": [
+          "aliasing",
+          "stride"
+        ],
+        "primary_status": "stride",
+        "vectorized_by": []
+      },
+      "decision": "planned",
+      "reason": "",
+      "memory_vector_plan": {
+        "strategy_id": "trusted.avx2.constant_stride",
+        "level": 3,
+        "family": "constant_stride",
+        "backend": "avx2",
+        "accesses": [
+          {
+            "ref": "polybench:mvt.c:92:5:access:0:x2",
+            "variable": "x2",
+            "access": "WRITE",
+            "index_expression": "i",
+            "dtype": "double",
+            "kind": "invariant",
+            "inner_stride": null,
+            "block_stride": null,
+            "alignment": 8,
+            "alignment_state": "offset_unknown",
+            "first_element_offset": null,
+            "first_block_offset": null,
+            "leading_dimension": null,
+            "memory_region": "x2",
+            "volatile": false,
+            "alignment_guarantee": "type_only",
+            "required_alignment": null,
+            "runtime_alignment_check": false,
+            "affine": true,
+            "vectorized_dimension": "j",
+            "element_offset_range": null,
+            "byte_offset_range": null,
+            "index_ir": {
+              "raw": "i",
+              "induction_variable": "j",
+              "coefficient": 0,
+              "symbolic_base": "i",
+              "lower_bound": null,
+              "upper_bound": null,
+              "range_proven": false,
+              "proof": "",
+              "affine": true
+            },
+            "region_extent": "2000",
+            "region_dimensions": [
+              "2000"
+            ]
+          },
+          {
+            "ref": "polybench:mvt.c:92:5:access:1:x2",
+            "variable": "x2",
+            "access": "READ",
+            "index_expression": "i",
+            "dtype": "double",
+            "kind": "invariant",
+            "inner_stride": null,
+            "block_stride": null,
+            "alignment": 8,
+            "alignment_state": "offset_unknown",
+            "first_element_offset": null,
+            "first_block_offset": null,
+            "leading_dimension": null,
+            "memory_region": "x2",
+            "volatile": false,
+            "alignment_guarantee": "type_only",
+            "required_alignment": null,
+            "runtime_alignment_check": false,
+            "affine": true,
+            "vectorized_dimension": "j",
+            "element_offset_range": null,
+            "byte_offset_range": null,
+            "index_ir": {
+              "raw": "i",
+              "induction_variable": "j",
+              "coefficient": 0,
+              "symbolic_base": "i",
+              "lower_bound": null,
+              "upper_bound": null,
+              "range_proven": false,
+              "proof": "",
+              "affine": true
+            },
+            "region_extent": "2000",
+            "region_dimensions": [
+              "2000"
+            ]
+          },
+          {
+            "ref": "polybench:mvt.c:92:5:access:2:A",
+            "variable": "A",
+            "access": "READ",
+            "index_expression": "j, i",
+            "dtype": "double",
+            "kind": "constant_stride",
+            "inner_stride": 2000,
+            "block_stride": "2000",
+            "alignment": 8,
+            "alignment_state": "aligned",
+            "first_element_offset": 0,
+            "first_block_offset": null,
+            "leading_dimension": "2000",
+            "memory_region": "A",
+            "volatile": false,
+            "alignment_guarantee": "type_only",
+            "required_alignment": null,
+            "runtime_alignment_check": false,
+            "affine": true,
+            "vectorized_dimension": "j",
+            "element_offset_range": [
+              "0",
+              "_PB_N - 1"
+            ],
+            "byte_offset_range": null,
+            "index_ir": {
+              "raw": "j, i",
+              "induction_variable": "j",
+              "coefficient": 1,
+              "symbolic_base": null,
+              "lower_bound": "0",
+              "upper_bound": "_PB_N - 1",
+              "range_proven": true,
+              "proof": "affine_loop_bounds",
+              "affine": true
+            },
+            "region_extent": "2000,2000",
+            "region_dimensions": [
+              "2000",
+              "2000"
+            ]
+          },
+          {
+            "ref": "polybench:mvt.c:92:5:access:3:y_2",
+            "variable": "y_2",
+            "access": "READ",
+            "index_expression": "j",
+            "dtype": "double",
+            "kind": "contiguous",
+            "inner_stride": 1,
+            "block_stride": null,
+            "alignment": 8,
+            "alignment_state": "aligned",
+            "first_element_offset": 0,
+            "first_block_offset": null,
+            "leading_dimension": null,
+            "memory_region": "y_2",
+            "volatile": false,
+            "alignment_guarantee": "type_only",
+            "required_alignment": null,
+            "runtime_alignment_check": false,
+            "affine": true,
+            "vectorized_dimension": "j",
+            "element_offset_range": [
+              "0",
+              "_PB_N - 1"
+            ],
+            "byte_offset_range": null,
+            "index_ir": {
+              "raw": "j",
+              "induction_variable": "j",
+              "coefficient": 1,
+              "symbolic_base": null,
+              "lower_bound": "0",
+              "upper_bound": "_PB_N - 1",
+              "range_proven": true,
+              "proof": "affine_loop_bounds",
+              "affine": true
+            },
+            "region_extent": "2000",
+            "region_dimensions": [
+              "2000"
+            ]
+          }
+        ],
+        "scalar_fallback": true,
+        "remainder": "scalar_epilogue",
+        "alias_guard": true,
+        "masked": false,
+        "reduction_operator": null,
+        "vector_width": null,
+        "required_checks": [
+          "scalar_remainder",
+          "constant_stride_proof",
+          "leading_dimension_proof",
+          "alias_fast_path",
+          "alias_fallback_path",
+          "range_proof",
+          "runtime_no_overlap"
+        ],
+        "load_policy": "unaligned",
+        "store_policy": "unaligned",
+        "estimated_cost": 14.065784284662087,
+        "estimated_benefit": 0.0,
+        "rejection_reasons": [
+          "cost_rejected"
+        ],
+        "lower_bound": 0
+      },
+      "plan_readiness": {
+        "structurally_valid": true,
+        "lowering_ready": false,
+        "blockers": [
+          "cost_rejected"
+        ]
+      },
+      "transformation_region": null
+    },
+    {
+      "id": "stride_covariance_dot",
+      "cohort": "stride",
+      "source": {
+        "file": "datamining/covariance/covariance.c",
+        "sha256": "8e27ce40f3b6f2542aa1f7ea04b7d69db94154139521d26e64f9a029e35925e3",
+        "function": "kernel_covariance",
+        "line": 89,
+        "loop_id": "covariance.c:89:9",
+        "scope": "loop"
+      },
+      "evidence": {
+        "static_labels": [
+          "aliasing",
+          "stride"
+        ],
+        "primary_status": "stride",
+        "vectorized_by": []
+      },
+      "decision": "planned",
+      "reason": "",
+      "memory_vector_plan": {
+        "strategy_id": "trusted.avx2.constant_stride",
+        "level": 3,
+        "family": "constant_stride",
+        "backend": "avx2",
+        "accesses": [
+          {
+            "ref": "polybench:covariance.c:89:9:access:0:cov",
+            "variable": "cov",
+            "access": "READ_WRITE",
+            "index_expression": "i, j",
+            "dtype": "double",
+            "kind": "reduction",
+            "inner_stride": null,
+            "block_stride": null,
+            "alignment": 8,
+            "alignment_state": "offset_unknown",
+            "first_element_offset": null,
+            "first_block_offset": null,
+            "leading_dimension": null,
+            "memory_region": "cov",
+            "volatile": false,
+            "alignment_guarantee": "type_only",
+            "required_alignment": null,
+            "runtime_alignment_check": false,
+            "affine": null,
+            "vectorized_dimension": null,
+            "element_offset_range": null,
+            "byte_offset_range": null,
+            "index_ir": null,
+            "region_extent": "1200,1200",
+            "region_dimensions": [
+              "1200",
+              "1200"
+            ]
+          },
+          {
+            "ref": "polybench:covariance.c:89:9:access:1:cov",
+            "variable": "cov",
+            "access": "READ",
+            "index_expression": "i, j",
+            "dtype": "double",
+            "kind": "invariant",
+            "inner_stride": null,
+            "block_stride": null,
+            "alignment": 8,
+            "alignment_state": "offset_unknown",
+            "first_element_offset": null,
+            "first_block_offset": null,
+            "leading_dimension": null,
+            "memory_region": "cov",
+            "volatile": false,
+            "alignment_guarantee": "type_only",
+            "required_alignment": null,
+            "runtime_alignment_check": false,
+            "affine": null,
+            "vectorized_dimension": null,
+            "element_offset_range": null,
+            "byte_offset_range": null,
+            "index_ir": null,
+            "region_extent": "1200,1200",
+            "region_dimensions": [
+              "1200",
+              "1200"
+            ]
+          },
+          {
+            "ref": "polybench:covariance.c:89:9:access:2:data",
+            "variable": "data",
+            "access": "READ",
+            "index_expression": "k, i",
+            "dtype": "double",
+            "kind": "constant_stride",
+            "inner_stride": 1200,
+            "block_stride": "1200",
+            "alignment": 8,
+            "alignment_state": "aligned",
+            "first_element_offset": 0,
+            "first_block_offset": null,
+            "leading_dimension": "1200",
+            "memory_region": "data",
+            "volatile": false,
+            "alignment_guarantee": "type_only",
+            "required_alignment": null,
+            "runtime_alignment_check": false,
+            "affine": true,
+            "vectorized_dimension": "k",
+            "element_offset_range": [
+              "0",
+              "_PB_N - 1"
+            ],
+            "byte_offset_range": null,
+            "index_ir": {
+              "raw": "k, i",
+              "induction_variable": "k",
+              "coefficient": 1,
+              "symbolic_base": null,
+              "lower_bound": "0",
+              "upper_bound": "_PB_N - 1",
+              "range_proven": true,
+              "proof": "affine_loop_bounds",
+              "affine": true
+            },
+            "region_extent": "1400,1200",
+            "region_dimensions": [
+              "1400",
+              "1200"
+            ]
+          },
+          {
+            "ref": "polybench:covariance.c:89:9:access:3:data",
+            "variable": "data",
+            "access": "READ",
+            "index_expression": "k, j",
+            "dtype": "double",
+            "kind": "constant_stride",
+            "inner_stride": 1200,
+            "block_stride": "1200",
+            "alignment": 8,
+            "alignment_state": "aligned",
+            "first_element_offset": 0,
+            "first_block_offset": null,
+            "leading_dimension": "1200",
+            "memory_region": "data",
+            "volatile": false,
+            "alignment_guarantee": "type_only",
+            "required_alignment": null,
+            "runtime_alignment_check": false,
+            "affine": true,
+            "vectorized_dimension": "k",
+            "element_offset_range": [
+              "0",
+              "_PB_N - 1"
+            ],
+            "byte_offset_range": null,
+            "index_ir": {
+              "raw": "k, j",
+              "induction_variable": "k",
+              "coefficient": 1,
+              "symbolic_base": null,
+              "lower_bound": "0",
+              "upper_bound": "_PB_N - 1",
+              "range_proven": true,
+              "proof": "affine_loop_bounds",
+              "affine": true
+            },
+            "region_extent": "1400,1200",
+            "region_dimensions": [
+              "1400",
+              "1200"
+            ]
+          }
+        ],
+        "scalar_fallback": true,
+        "remainder": "scalar_epilogue",
+        "alias_guard": true,
+        "masked": false,
+        "reduction_operator": null,
+        "vector_width": null,
+        "required_checks": [
+          "scalar_remainder",
+          "constant_stride_proof",
+          "leading_dimension_proof",
+          "alias_fast_path",
+          "alias_fallback_path",
+          "range_proof",
+          "runtime_no_overlap"
+        ],
+        "load_policy": "unaligned",
+        "store_policy": "unaligned",
+        "estimated_cost": 24.057637380991764,
+        "estimated_benefit": 0.0,
+        "rejection_reasons": [
+          "cost_rejected"
+        ],
+        "lower_bound": 0
+      },
+      "plan_readiness": {
+        "structurally_valid": true,
+        "lowering_ready": false,
+        "blockers": [
+          "cost_rejected"
+        ]
+      },
+      "transformation_region": null
+    },
+    {
+      "id": "stride_heat3d_plane",
+      "cohort": "stride",
+      "source": {
+        "file": "stencils/heat-3d/heat-3d.c",
+        "sha256": "bd37c9e5a10c34025629ef0035b51f91d246d3b712aa8d2bbab25bdebafa6fc6",
+        "function": "kernel_heat_3d",
+        "line": 74,
+        "loop_id": "heat-3d.c:74:13",
+        "scope": "loop"
+      },
+      "evidence": {
+        "static_labels": [
+          "aliasing",
+          "stride"
+        ],
+        "primary_status": "stride",
+        "vectorized_by": []
+      },
+      "decision": "planned",
+      "reason": "",
+      "memory_vector_plan": {
+        "strategy_id": "trusted.avx2.constant_stride",
+        "level": 3,
+        "family": "constant_stride",
+        "backend": "avx2",
+        "accesses": [
+          {
+            "ref": "polybench:heat-3d.c:74:13:access:0:B",
+            "variable": "B",
+            "access": "WRITE",
+            "index_expression": "i, j, k",
+            "dtype": "double",
+            "kind": "constant_stride",
+            "inner_stride": 120,
+            "block_stride": "120",
+            "alignment": 8,
+            "alignment_state": "aligned",
+            "first_element_offset": 0,
+            "first_block_offset": null,
+            "leading_dimension": "120",
+            "memory_region": "B",
+            "volatile": false,
+            "alignment_guarantee": "type_only",
+            "required_alignment": null,
+            "runtime_alignment_check": false,
+            "affine": true,
+            "vectorized_dimension": "j",
+            "element_offset_range": [
+              "1",
+              "_PB_N-1 - 1"
+            ],
+            "byte_offset_range": null,
+            "index_ir": {
+              "raw": "i, j, k",
+              "induction_variable": "j",
+              "coefficient": 1,
+              "symbolic_base": null,
+              "lower_bound": "1",
+              "upper_bound": "_PB_N-1 - 1",
+              "range_proven": true,
+              "proof": "affine_loop_bounds",
+              "affine": true
+            },
+            "region_extent": "120,120,120",
+            "region_dimensions": [
+              "120",
+              "120",
+              "120"
+            ]
+          },
+          {
+            "ref": "polybench:heat-3d.c:74:13:access:1:A",
+            "variable": "A",
+            "access": "READ",
+            "index_expression": "i+1, j, k",
+            "dtype": "double",
+            "kind": "constant_stride",
+            "inner_stride": 120,
+            "block_stride": "120",
+            "alignment": 8,
+            "alignment_state": "aligned",
+            "first_element_offset": 0,
+            "first_block_offset": null,
+            "leading_dimension": "120",
+            "memory_region": "A",
+            "volatile": false,
+            "alignment_guarantee": "type_only",
+            "required_alignment": null,
+            "runtime_alignment_check": false,
+            "affine": true,
+            "vectorized_dimension": "j",
+            "element_offset_range": [
+              "1",
+              "_PB_N-1 - 1"
+            ],
+            "byte_offset_range": null,
+            "index_ir": {
+              "raw": "i+1, j, k",
+              "induction_variable": "j",
+              "coefficient": 1,
+              "symbolic_base": null,
+              "lower_bound": "1",
+              "upper_bound": "_PB_N-1 - 1",
+              "range_proven": true,
+              "proof": "affine_loop_bounds",
+              "affine": true
+            },
+            "region_extent": "120,120,120",
+            "region_dimensions": [
+              "120",
+              "120",
+              "120"
+            ]
+          },
+          {
+            "ref": "polybench:heat-3d.c:74:13:access:2:A",
+            "variable": "A",
+            "access": "READ",
+            "index_expression": "i, j, k",
+            "dtype": "double",
+            "kind": "constant_stride",
+            "inner_stride": 120,
+            "block_stride": "120",
+            "alignment": 8,
+            "alignment_state": "aligned",
+            "first_element_offset": 0,
+            "first_block_offset": null,
+            "leading_dimension": "120",
+            "memory_region": "A",
+            "volatile": false,
+            "alignment_guarantee": "type_only",
+            "required_alignment": null,
+            "runtime_alignment_check": false,
+            "affine": true,
+            "vectorized_dimension": "j",
+            "element_offset_range": [
+              "1",
+              "_PB_N-1 - 1"
+            ],
+            "byte_offset_range": null,
+            "index_ir": {
+              "raw": "i, j, k",
+              "induction_variable": "j",
+              "coefficient": 1,
+              "symbolic_base": null,
+              "lower_bound": "1",
+              "upper_bound": "_PB_N-1 - 1",
+              "range_proven": true,
+              "proof": "affine_loop_bounds",
+              "affine": true
+            },
+            "region_extent": "120,120,120",
+            "region_dimensions": [
+              "120",
+              "120",
+              "120"
+            ]
+          },
+          {
+            "ref": "polybench:heat-3d.c:74:13:access:3:A",
+            "variable": "A",
+            "access": "READ",
+            "index_expression": "i-1, j, k",
+            "dtype": "double",
+            "kind": "constant_stride",
+            "inner_stride": 120,
+            "block_stride": "120",
+            "alignment": 8,
+            "alignment_state": "aligned",
+            "first_element_offset": 0,
+            "first_block_offset": null,
+            "leading_dimension": "120",
+            "memory_region": "A",
+            "volatile": false,
+            "alignment_guarantee": "type_only",
+            "required_alignment": null,
+            "runtime_alignment_check": false,
+            "affine": true,
+            "vectorized_dimension": "j",
+            "element_offset_range": [
+              "1",
+              "_PB_N-1 - 1"
+            ],
+            "byte_offset_range": null,
+            "index_ir": {
+              "raw": "i-1, j, k",
+              "induction_variable": "j",
+              "coefficient": 1,
+              "symbolic_base": null,
+              "lower_bound": "1",
+              "upper_bound": "_PB_N-1 - 1",
+              "range_proven": true,
+              "proof": "affine_loop_bounds",
+              "affine": true
+            },
+            "region_extent": "120,120,120",
+            "region_dimensions": [
+              "120",
+              "120",
+              "120"
+            ]
+          },
+          {
+            "ref": "polybench:heat-3d.c:74:13:access:4:A",
+            "variable": "A",
+            "access": "READ",
+            "index_expression": "i, j+1, k",
+            "dtype": "double",
+            "kind": "constant_stride",
+            "inner_stride": 120,
+            "block_stride": "120",
+            "alignment": 8,
+            "alignment_state": "aligned",
+            "first_element_offset": 8,
+            "first_block_offset": null,
+            "leading_dimension": "120",
+            "memory_region": "A",
+            "volatile": false,
+            "alignment_guarantee": "type_only",
+            "required_alignment": null,
+            "runtime_alignment_check": false,
+            "affine": true,
+            "vectorized_dimension": "j",
+            "element_offset_range": [
+              "2",
+              "_PB_N-1"
+            ],
+            "byte_offset_range": null,
+            "index_ir": {
+              "raw": "i, j+1, k",
+              "induction_variable": "j",
+              "coefficient": 1,
+              "symbolic_base": "1",
+              "lower_bound": "2",
+              "upper_bound": "_PB_N-1",
+              "range_proven": true,
+              "proof": "affine_loop_bounds",
+              "affine": true
+            },
+            "region_extent": "120,120,120",
+            "region_dimensions": [
+              "120",
+              "120",
+              "120"
+            ]
+          },
+          {
+            "ref": "polybench:heat-3d.c:74:13:access:5:A",
+            "variable": "A",
+            "access": "READ",
+            "index_expression": "i, j-1, k",
+            "dtype": "double",
+            "kind": "constant_stride",
+            "inner_stride": 120,
+            "block_stride": "120",
+            "alignment": 8,
+            "alignment_state": "aligned",
+            "first_element_offset": -8,
+            "first_block_offset": null,
+            "leading_dimension": "120",
+            "memory_region": "A",
+            "volatile": false,
+            "alignment_guarantee": "type_only",
+            "required_alignment": null,
+            "runtime_alignment_check": false,
+            "affine": true,
+            "vectorized_dimension": "j",
+            "element_offset_range": [
+              "0",
+              "_PB_N-1 - 2"
+            ],
+            "byte_offset_range": null,
+            "index_ir": {
+              "raw": "i, j-1, k",
+              "induction_variable": "j",
+              "coefficient": 1,
+              "symbolic_base": "-1",
+              "lower_bound": "0",
+              "upper_bound": "_PB_N-1 - 2",
+              "range_proven": true,
+              "proof": "affine_loop_bounds",
+              "affine": true
+            },
+            "region_extent": "120,120,120",
+            "region_dimensions": [
+              "120",
+              "120",
+              "120"
+            ]
+          },
+          {
+            "ref": "polybench:heat-3d.c:74:13:access:6:A",
+            "variable": "A",
+            "access": "READ",
+            "index_expression": "i, j, k+1",
+            "dtype": "double",
+            "kind": "constant_stride",
+            "inner_stride": 120,
+            "block_stride": "120",
+            "alignment": 8,
+            "alignment_state": "aligned",
+            "first_element_offset": 0,
+            "first_block_offset": null,
+            "leading_dimension": "120",
+            "memory_region": "A",
+            "volatile": false,
+            "alignment_guarantee": "type_only",
+            "required_alignment": null,
+            "runtime_alignment_check": false,
+            "affine": true,
+            "vectorized_dimension": "j",
+            "element_offset_range": [
+              "1",
+              "_PB_N-1 - 1"
+            ],
+            "byte_offset_range": null,
+            "index_ir": {
+              "raw": "i, j, k+1",
+              "induction_variable": "j",
+              "coefficient": 1,
+              "symbolic_base": null,
+              "lower_bound": "1",
+              "upper_bound": "_PB_N-1 - 1",
+              "range_proven": true,
+              "proof": "affine_loop_bounds",
+              "affine": true
+            },
+            "region_extent": "120,120,120",
+            "region_dimensions": [
+              "120",
+              "120",
+              "120"
+            ]
+          },
+          {
+            "ref": "polybench:heat-3d.c:74:13:access:7:A",
+            "variable": "A",
+            "access": "READ",
+            "index_expression": "i, j, k-1",
+            "dtype": "double",
+            "kind": "constant_stride",
+            "inner_stride": 120,
+            "block_stride": "120",
+            "alignment": 8,
+            "alignment_state": "aligned",
+            "first_element_offset": 0,
+            "first_block_offset": null,
+            "leading_dimension": "120",
+            "memory_region": "A",
+            "volatile": false,
+            "alignment_guarantee": "type_only",
+            "required_alignment": null,
+            "runtime_alignment_check": false,
+            "affine": true,
+            "vectorized_dimension": "j",
+            "element_offset_range": [
+              "1",
+              "_PB_N-1 - 1"
+            ],
+            "byte_offset_range": null,
+            "index_ir": {
+              "raw": "i, j, k-1",
+              "induction_variable": "j",
+              "coefficient": 1,
+              "symbolic_base": null,
+              "lower_bound": "1",
+              "upper_bound": "_PB_N-1 - 1",
+              "range_proven": true,
+              "proof": "affine_loop_bounds",
+              "affine": true
+            },
+            "region_extent": "120,120,120",
+            "region_dimensions": [
+              "120",
+              "120",
+              "120"
+            ]
+          }
+        ],
+        "scalar_fallback": true,
+        "remainder": "scalar_epilogue",
+        "alias_guard": true,
+        "masked": false,
+        "reduction_operator": null,
+        "vector_width": null,
+        "required_checks": [
+          "scalar_remainder",
+          "constant_stride_proof",
+          "leading_dimension_proof",
+          "alias_fast_path",
+          "alias_fallback_path",
+          "range_proof",
+          "runtime_no_overlap"
+        ],
+        "load_policy": "unaligned",
+        "store_policy": "unaligned",
+        "estimated_cost": 65.85512476486814,
+        "estimated_benefit": 0.0,
+        "rejection_reasons": [
+          "cost_rejected"
+        ],
+        "lower_bound": 0
+      },
+      "plan_readiness": {
+        "structurally_valid": true,
+        "lowering_ready": false,
+        "blockers": [
+          "cost_rejected"
+        ]
+      },
+      "transformation_region": null
+    },
+    {
+      "id": "stride_correlation_dot",
+      "cohort": "stride",
+      "source": {
+        "file": "datamining/correlation/correlation.c",
+        "sha256": "f8036cf419b2a5effacc03b03f6551055302f7eea78cf9f241c86c1fd657950d",
+        "function": "kernel_correlation",
+        "line": 116,
+        "loop_id": "correlation.c:116:11",
+        "scope": "loop"
+      },
+      "evidence": {
+        "static_labels": [
+          "aliasing",
+          "stride"
+        ],
+        "primary_status": "stride",
+        "vectorized_by": []
+      },
+      "decision": "planned",
+      "reason": "",
+      "memory_vector_plan": {
+        "strategy_id": "trusted.avx2.constant_stride",
+        "level": 3,
+        "family": "constant_stride",
+        "backend": "avx2",
+        "accesses": [
+          {
+            "ref": "polybench:correlation.c:116:11:access:0:corr",
+            "variable": "corr",
+            "access": "READ_WRITE",
+            "index_expression": "i, j",
+            "dtype": "double",
+            "kind": "reduction",
+            "inner_stride": null,
+            "block_stride": null,
+            "alignment": 8,
+            "alignment_state": "offset_unknown",
+            "first_element_offset": null,
+            "first_block_offset": null,
+            "leading_dimension": null,
+            "memory_region": "corr",
+            "volatile": false,
+            "alignment_guarantee": "type_only",
+            "required_alignment": null,
+            "runtime_alignment_check": false,
+            "affine": null,
+            "vectorized_dimension": null,
+            "element_offset_range": null,
+            "byte_offset_range": null,
+            "index_ir": null,
+            "region_extent": "1200,1200",
+            "region_dimensions": [
+              "1200",
+              "1200"
+            ]
+          },
+          {
+            "ref": "polybench:correlation.c:116:11:access:1:corr",
+            "variable": "corr",
+            "access": "READ",
+            "index_expression": "i, j",
+            "dtype": "double",
+            "kind": "invariant",
+            "inner_stride": null,
+            "block_stride": null,
+            "alignment": 8,
+            "alignment_state": "offset_unknown",
+            "first_element_offset": null,
+            "first_block_offset": null,
+            "leading_dimension": null,
+            "memory_region": "corr",
+            "volatile": false,
+            "alignment_guarantee": "type_only",
+            "required_alignment": null,
+            "runtime_alignment_check": false,
+            "affine": null,
+            "vectorized_dimension": null,
+            "element_offset_range": null,
+            "byte_offset_range": null,
+            "index_ir": null,
+            "region_extent": "1200,1200",
+            "region_dimensions": [
+              "1200",
+              "1200"
+            ]
+          },
+          {
+            "ref": "polybench:correlation.c:116:11:access:2:data",
+            "variable": "data",
+            "access": "READ",
+            "index_expression": "k, i",
+            "dtype": "double",
+            "kind": "constant_stride",
+            "inner_stride": 1200,
+            "block_stride": "1200",
+            "alignment": 8,
+            "alignment_state": "aligned",
+            "first_element_offset": 0,
+            "first_block_offset": null,
+            "leading_dimension": "1200",
+            "memory_region": "data",
+            "volatile": false,
+            "alignment_guarantee": "type_only",
+            "required_alignment": null,
+            "runtime_alignment_check": false,
+            "affine": true,
+            "vectorized_dimension": "k",
+            "element_offset_range": [
+              "0",
+              "_PB_N - 1"
+            ],
+            "byte_offset_range": null,
+            "index_ir": {
+              "raw": "k, i",
+              "induction_variable": "k",
+              "coefficient": 1,
+              "symbolic_base": null,
+              "lower_bound": "0",
+              "upper_bound": "_PB_N - 1",
+              "range_proven": true,
+              "proof": "affine_loop_bounds",
+              "affine": true
+            },
+            "region_extent": "1400,1200",
+            "region_dimensions": [
+              "1400",
+              "1200"
+            ]
+          },
+          {
+            "ref": "polybench:correlation.c:116:11:access:3:data",
+            "variable": "data",
+            "access": "READ",
+            "index_expression": "k, j",
+            "dtype": "double",
+            "kind": "constant_stride",
+            "inner_stride": 1200,
+            "block_stride": "1200",
+            "alignment": 8,
+            "alignment_state": "aligned",
+            "first_element_offset": 0,
+            "first_block_offset": null,
+            "leading_dimension": "1200",
+            "memory_region": "data",
+            "volatile": false,
+            "alignment_guarantee": "type_only",
+            "required_alignment": null,
+            "runtime_alignment_check": false,
+            "affine": true,
+            "vectorized_dimension": "k",
+            "element_offset_range": [
+              "0",
+              "_PB_N - 1"
+            ],
+            "byte_offset_range": null,
+            "index_ir": {
+              "raw": "k, j",
+              "induction_variable": "k",
+              "coefficient": 1,
+              "symbolic_base": null,
+              "lower_bound": "0",
+              "upper_bound": "_PB_N - 1",
+              "range_proven": true,
+              "proof": "affine_loop_bounds",
+              "affine": true
+            },
+            "region_extent": "1400,1200",
+            "region_dimensions": [
+              "1400",
+              "1200"
+            ]
+          }
+        ],
+        "scalar_fallback": true,
+        "remainder": "scalar_epilogue",
+        "alias_guard": true,
+        "masked": false,
+        "reduction_operator": null,
+        "vector_width": null,
+        "required_checks": [
+          "scalar_remainder",
+          "constant_stride_proof",
+          "leading_dimension_proof",
+          "alias_fast_path",
+          "alias_fallback_path",
+          "range_proof",
+          "runtime_no_overlap"
+        ],
+        "load_policy": "unaligned",
+        "store_policy": "unaligned",
+        "estimated_cost": 24.057637380991764,
+        "estimated_benefit": 0.0,
+        "rejection_reasons": [
+          "cost_rejected"
+        ],
+        "lower_bound": 0
+      },
+      "plan_readiness": {
+        "structurally_valid": true,
+        "lowering_ready": false,
+        "blockers": [
+          "cost_rejected"
+        ]
+      },
+      "transformation_region": null
+    },
+    {
+      "id": "alias_jacobi_region",
+      "cohort": "aliasing",
+      "source": {
+        "file": "stencils/jacobi-1d/jacobi-1d.c",
+        "sha256": "281ce343ec8810f3ac6c540414165c4ac7001fb83a29e571671cec6e57e7a052",
+        "function": "kernel_jacobi_1d",
+        "line": 72,
+        "loop_id": "jacobi-1d.c:72:3",
+        "scope": "transformation_region"
+      },
+      "evidence": {
+        "static_labels": [
+          "aliasing"
+        ],
+        "primary_status": "aliasing",
+        "vectorized_by": []
+      },
+      "decision": "planned",
+      "reason": "",
+      "memory_vector_plan": {
+        "strategy_id": "trusted.avx2.elementwise.alias_guarded",
+        "level": 3,
+        "family": "elementwise",
+        "backend": "avx2",
+        "accesses": [
+          {
+            "ref": "polybench:jacobi-1d.c:72:3:access:0:B",
+            "variable": "B",
+            "access": "WRITE",
+            "index_expression": "i",
+            "dtype": "double",
+            "kind": "contiguous",
+            "inner_stride": 1,
+            "block_stride": null,
+            "alignment": 8,
+            "alignment_state": "aligned",
+            "first_element_offset": 0,
+            "first_block_offset": null,
+            "leading_dimension": null,
+            "memory_region": "B",
+            "volatile": false,
+            "alignment_guarantee": "type_only",
+            "required_alignment": null,
+            "runtime_alignment_check": false,
+            "affine": true,
+            "vectorized_dimension": "i",
+            "element_offset_range": [
+              "1",
+              "_PB_N - 1 - 1"
+            ],
+            "byte_offset_range": null,
+            "index_ir": {
+              "raw": "i",
+              "induction_variable": "i",
+              "coefficient": 1,
+              "symbolic_base": null,
+              "lower_bound": "1",
+              "upper_bound": "_PB_N - 1 - 1",
+              "range_proven": true,
+              "proof": "affine_loop_bounds",
+              "affine": true
+            },
+            "region_extent": "2000",
+            "region_dimensions": [
+              "2000"
+            ]
+          },
+          {
+            "ref": "polybench:jacobi-1d.c:72:3:access:1:A",
+            "variable": "A",
+            "access": "READ",
+            "index_expression": "i-1",
+            "dtype": "double",
+            "kind": "contiguous",
+            "inner_stride": 1,
+            "block_stride": null,
+            "alignment": 8,
+            "alignment_state": "aligned",
+            "first_element_offset": -8,
+            "first_block_offset": null,
+            "leading_dimension": null,
+            "memory_region": "A",
+            "volatile": false,
+            "alignment_guarantee": "type_only",
+            "required_alignment": null,
+            "runtime_alignment_check": false,
+            "affine": true,
+            "vectorized_dimension": "i",
+            "element_offset_range": [
+              "0",
+              "_PB_N - 1 - 2"
+            ],
+            "byte_offset_range": null,
+            "index_ir": {
+              "raw": "i-1",
+              "induction_variable": "i",
+              "coefficient": 1,
+              "symbolic_base": "-1",
+              "lower_bound": "0",
+              "upper_bound": "_PB_N - 1 - 2",
+              "range_proven": true,
+              "proof": "affine_loop_bounds",
+              "affine": true
+            },
+            "region_extent": "2000",
+            "region_dimensions": [
+              "2000"
+            ]
+          },
+          {
+            "ref": "polybench:jacobi-1d.c:72:3:access:2:A",
+            "variable": "A",
+            "access": "READ",
+            "index_expression": "i",
+            "dtype": "double",
+            "kind": "contiguous",
+            "inner_stride": 1,
+            "block_stride": null,
+            "alignment": 8,
+            "alignment_state": "aligned",
+            "first_element_offset": 0,
+            "first_block_offset": null,
+            "leading_dimension": null,
+            "memory_region": "A",
+            "volatile": false,
+            "alignment_guarantee": "type_only",
+            "required_alignment": null,
+            "runtime_alignment_check": false,
+            "affine": true,
+            "vectorized_dimension": "i",
+            "element_offset_range": [
+              "1",
+              "_PB_N - 1 - 1"
+            ],
+            "byte_offset_range": null,
+            "index_ir": {
+              "raw": "i",
+              "induction_variable": "i",
+              "coefficient": 1,
+              "symbolic_base": null,
+              "lower_bound": "1",
+              "upper_bound": "_PB_N - 1 - 1",
+              "range_proven": true,
+              "proof": "affine_loop_bounds",
+              "affine": true
+            },
+            "region_extent": "2000",
+            "region_dimensions": [
+              "2000"
+            ]
+          },
+          {
+            "ref": "polybench:jacobi-1d.c:72:3:access:3:A",
+            "variable": "A",
+            "access": "READ",
+            "index_expression": "i + 1",
+            "dtype": "double",
+            "kind": "contiguous",
+            "inner_stride": 1,
+            "block_stride": null,
+            "alignment": 8,
+            "alignment_state": "aligned",
+            "first_element_offset": 8,
+            "first_block_offset": null,
+            "leading_dimension": null,
+            "memory_region": "A",
+            "volatile": false,
+            "alignment_guarantee": "type_only",
+            "required_alignment": null,
+            "runtime_alignment_check": false,
+            "affine": true,
+            "vectorized_dimension": "i",
+            "element_offset_range": [
+              "2",
+              "_PB_N - 1"
+            ],
+            "byte_offset_range": null,
+            "index_ir": {
+              "raw": "i + 1",
+              "induction_variable": "i",
+              "coefficient": 1,
+              "symbolic_base": "1",
+              "lower_bound": "2",
+              "upper_bound": "_PB_N - 1",
+              "range_proven": true,
+              "proof": "affine_loop_bounds",
+              "affine": true
+            },
+            "region_extent": "2000",
+            "region_dimensions": [
+              "2000"
+            ]
+          },
+          {
+            "ref": "polybench:jacobi-1d.c:72:3:access:4:A",
+            "variable": "A",
+            "access": "WRITE",
+            "index_expression": "i",
+            "dtype": "double",
+            "kind": "contiguous",
+            "inner_stride": 1,
+            "block_stride": null,
+            "alignment": 8,
+            "alignment_state": "aligned",
+            "first_element_offset": 0,
+            "first_block_offset": null,
+            "leading_dimension": null,
+            "memory_region": "A",
+            "volatile": false,
+            "alignment_guarantee": "type_only",
+            "required_alignment": null,
+            "runtime_alignment_check": false,
+            "affine": true,
+            "vectorized_dimension": "i",
+            "element_offset_range": [
+              "1",
+              "_PB_N - 1 - 1"
+            ],
+            "byte_offset_range": null,
+            "index_ir": {
+              "raw": "i",
+              "induction_variable": "i",
+              "coefficient": 1,
+              "symbolic_base": null,
+              "lower_bound": "1",
+              "upper_bound": "_PB_N - 1 - 1",
+              "range_proven": true,
+              "proof": "affine_loop_bounds",
+              "affine": true
+            },
+            "region_extent": "2000",
+            "region_dimensions": [
+              "2000"
+            ]
+          },
+          {
+            "ref": "polybench:jacobi-1d.c:72:3:access:5:B",
+            "variable": "B",
+            "access": "READ",
+            "index_expression": "i-1",
+            "dtype": "double",
+            "kind": "contiguous",
+            "inner_stride": 1,
+            "block_stride": null,
+            "alignment": 8,
+            "alignment_state": "aligned",
+            "first_element_offset": -8,
+            "first_block_offset": null,
+            "leading_dimension": null,
+            "memory_region": "B",
+            "volatile": false,
+            "alignment_guarantee": "type_only",
+            "required_alignment": null,
+            "runtime_alignment_check": false,
+            "affine": true,
+            "vectorized_dimension": "i",
+            "element_offset_range": [
+              "0",
+              "_PB_N - 1 - 2"
+            ],
+            "byte_offset_range": null,
+            "index_ir": {
+              "raw": "i-1",
+              "induction_variable": "i",
+              "coefficient": 1,
+              "symbolic_base": "-1",
+              "lower_bound": "0",
+              "upper_bound": "_PB_N - 1 - 2",
+              "range_proven": true,
+              "proof": "affine_loop_bounds",
+              "affine": true
+            },
+            "region_extent": "2000",
+            "region_dimensions": [
+              "2000"
+            ]
+          },
+          {
+            "ref": "polybench:jacobi-1d.c:72:3:access:6:B",
+            "variable": "B",
+            "access": "READ",
+            "index_expression": "i",
+            "dtype": "double",
+            "kind": "contiguous",
+            "inner_stride": 1,
+            "block_stride": null,
+            "alignment": 8,
+            "alignment_state": "aligned",
+            "first_element_offset": 0,
+            "first_block_offset": null,
+            "leading_dimension": null,
+            "memory_region": "B",
+            "volatile": false,
+            "alignment_guarantee": "type_only",
+            "required_alignment": null,
+            "runtime_alignment_check": false,
+            "affine": true,
+            "vectorized_dimension": "i",
+            "element_offset_range": [
+              "1",
+              "_PB_N - 1 - 1"
+            ],
+            "byte_offset_range": null,
+            "index_ir": {
+              "raw": "i",
+              "induction_variable": "i",
+              "coefficient": 1,
+              "symbolic_base": null,
+              "lower_bound": "1",
+              "upper_bound": "_PB_N - 1 - 1",
+              "range_proven": true,
+              "proof": "affine_loop_bounds",
+              "affine": true
+            },
+            "region_extent": "2000",
+            "region_dimensions": [
+              "2000"
+            ]
+          },
+          {
+            "ref": "polybench:jacobi-1d.c:72:3:access:7:B",
+            "variable": "B",
+            "access": "READ",
+            "index_expression": "i + 1",
+            "dtype": "double",
+            "kind": "contiguous",
+            "inner_stride": 1,
+            "block_stride": null,
+            "alignment": 8,
+            "alignment_state": "aligned",
+            "first_element_offset": 8,
+            "first_block_offset": null,
+            "leading_dimension": null,
+            "memory_region": "B",
+            "volatile": false,
+            "alignment_guarantee": "type_only",
+            "required_alignment": null,
+            "runtime_alignment_check": false,
+            "affine": true,
+            "vectorized_dimension": "i",
+            "element_offset_range": [
+              "2",
+              "_PB_N - 1"
+            ],
+            "byte_offset_range": null,
+            "index_ir": {
+              "raw": "i + 1",
+              "induction_variable": "i",
+              "coefficient": 1,
+              "symbolic_base": "1",
+              "lower_bound": "2",
+              "upper_bound": "_PB_N - 1",
+              "range_proven": true,
+              "proof": "affine_loop_bounds",
+              "affine": true
+            },
+            "region_extent": "2000",
+            "region_dimensions": [
+              "2000"
+            ]
+          }
+        ],
+        "scalar_fallback": true,
+        "remainder": "scalar_epilogue",
+        "alias_guard": true,
+        "masked": false,
+        "reduction_operator": null,
+        "vector_width": null,
+        "required_checks": [
+          "scalar_remainder",
+          "alias_fast_path",
+          "alias_fallback_path",
+          "range_proof",
+          "runtime_no_overlap"
+        ],
+        "load_policy": "unaligned",
+        "store_policy": "unaligned",
+        "estimated_cost": 6.6,
+        "estimated_benefit": 1.75,
+        "rejection_reasons": [],
+        "lower_bound": 0
+      },
+      "plan_readiness": {
+        "structurally_valid": true,
+        "lowering_ready": true,
+        "blockers": []
+      },
+      "transformation_region": {
+        "region_id": "region:jacobi-1d.c:72:3",
+        "root_loop_id": "jacobi-1d.c:72:3",
+        "start_line": 72,
+        "end_line": 78,
+        "loops": [
+          {
+            "loop_id": "jacobi-1d.c:72:3",
+            "parent_id": null,
+            "line": 72,
+            "induction_variable": "t",
+            "depth": 0,
+            "leaf": false,
+            "access_count": 8
+          },
+          {
+            "loop_id": "jacobi-1d.c:74:7",
+            "parent_id": "jacobi-1d.c:72:3",
+            "line": 74,
+            "induction_variable": "i",
+            "depth": 1,
+            "leaf": true,
+            "access_count": 4
+          },
+          {
+            "loop_id": "jacobi-1d.c:76:7",
+            "parent_id": "jacobi-1d.c:72:3",
+            "line": 76,
+            "induction_variable": "i",
+            "depth": 1,
+            "leaf": true,
+            "access_count": 4
+          }
+        ],
+        "target_loop_ids": [
+          "jacobi-1d.c:74:7",
+          "jacobi-1d.c:76:7"
+        ],
+        "preserves_source_order": true,
+        "rejection_reasons": [],
+        "structurally_valid": true,
+        "lowering_mode": "ordered_loop_sequence"
+      }
+    },
+    {
+      "id": "alias_mvt_region",
+      "cohort": "aliasing",
+      "source": {
+        "file": "linear-algebra/kernels/mvt/mvt.c",
+        "sha256": "52cc3795007ae75a8f55e7812a919f6b0be1099be62ed573d6734f75936a6535",
+        "function": "kernel_mvt",
+        "line": 88,
+        "loop_id": "mvt.c:88:3",
+        "scope": "transformation_region"
+      },
+      "evidence": {
+        "static_labels": [
+          "aliasing"
+        ],
+        "primary_status": "aliasing",
+        "vectorized_by": []
+      },
+      "decision": "planned",
+      "reason": "",
+      "memory_vector_plan": {
+        "strategy_id": "trusted.avx2.elementwise.alias_guarded",
+        "level": 3,
+        "family": "elementwise",
+        "backend": "avx2",
+        "accesses": [
+          {
+            "ref": "polybench:mvt.c:88:3:access:0:x1",
+            "variable": "x1",
+            "access": "WRITE",
+            "index_expression": "i",
+            "dtype": "double",
+            "kind": "invariant",
+            "inner_stride": null,
+            "block_stride": null,
+            "alignment": 8,
+            "alignment_state": "offset_unknown",
+            "first_element_offset": null,
+            "first_block_offset": null,
+            "leading_dimension": null,
+            "memory_region": "x1",
+            "volatile": false,
+            "alignment_guarantee": "type_only",
+            "required_alignment": null,
+            "runtime_alignment_check": false,
+            "affine": true,
+            "vectorized_dimension": "j",
+            "element_offset_range": null,
+            "byte_offset_range": null,
+            "index_ir": {
+              "raw": "i",
+              "induction_variable": "j",
+              "coefficient": 0,
+              "symbolic_base": "i",
+              "lower_bound": null,
+              "upper_bound": null,
+              "range_proven": false,
+              "proof": "",
+              "affine": true
+            },
+            "region_extent": "2000",
+            "region_dimensions": [
+              "2000"
+            ]
+          },
+          {
+            "ref": "polybench:mvt.c:88:3:access:1:x1",
+            "variable": "x1",
+            "access": "READ",
+            "index_expression": "i",
+            "dtype": "double",
+            "kind": "invariant",
+            "inner_stride": null,
+            "block_stride": null,
+            "alignment": 8,
+            "alignment_state": "offset_unknown",
+            "first_element_offset": null,
+            "first_block_offset": null,
+            "leading_dimension": null,
+            "memory_region": "x1",
+            "volatile": false,
+            "alignment_guarantee": "type_only",
+            "required_alignment": null,
+            "runtime_alignment_check": false,
+            "affine": true,
+            "vectorized_dimension": "j",
+            "element_offset_range": null,
+            "byte_offset_range": null,
+            "index_ir": {
+              "raw": "i",
+              "induction_variable": "j",
+              "coefficient": 0,
+              "symbolic_base": "i",
+              "lower_bound": null,
+              "upper_bound": null,
+              "range_proven": false,
+              "proof": "",
+              "affine": true
+            },
+            "region_extent": "2000",
+            "region_dimensions": [
+              "2000"
+            ]
+          },
+          {
+            "ref": "polybench:mvt.c:88:3:access:2:A",
+            "variable": "A",
+            "access": "READ",
+            "index_expression": "i, j",
+            "dtype": "double",
+            "kind": "row_major",
+            "inner_stride": 1,
+            "block_stride": "2000",
+            "alignment": 8,
+            "alignment_state": "aligned",
+            "first_element_offset": 0,
+            "first_block_offset": null,
+            "leading_dimension": "2000",
+            "memory_region": "A",
+            "volatile": false,
+            "alignment_guarantee": "type_only",
+            "required_alignment": null,
+            "runtime_alignment_check": false,
+            "affine": true,
+            "vectorized_dimension": "j",
+            "element_offset_range": [
+              "0",
+              "_PB_N - 1"
+            ],
+            "byte_offset_range": null,
+            "index_ir": {
+              "raw": "i, j",
+              "induction_variable": "j",
+              "coefficient": 1,
+              "symbolic_base": null,
+              "lower_bound": "0",
+              "upper_bound": "_PB_N - 1",
+              "range_proven": true,
+              "proof": "affine_loop_bounds",
+              "affine": true
+            },
+            "region_extent": "2000,2000",
+            "region_dimensions": [
+              "2000",
+              "2000"
+            ]
+          },
+          {
+            "ref": "polybench:mvt.c:88:3:access:3:y_1",
+            "variable": "y_1",
+            "access": "READ",
+            "index_expression": "j",
+            "dtype": "double",
+            "kind": "contiguous",
+            "inner_stride": 1,
+            "block_stride": null,
+            "alignment": 8,
+            "alignment_state": "aligned",
+            "first_element_offset": 0,
+            "first_block_offset": null,
+            "leading_dimension": null,
+            "memory_region": "y_1",
+            "volatile": false,
+            "alignment_guarantee": "type_only",
+            "required_alignment": null,
+            "runtime_alignment_check": false,
+            "affine": true,
+            "vectorized_dimension": "j",
+            "element_offset_range": [
+              "0",
+              "_PB_N - 1"
+            ],
+            "byte_offset_range": null,
+            "index_ir": {
+              "raw": "j",
+              "induction_variable": "j",
+              "coefficient": 1,
+              "symbolic_base": null,
+              "lower_bound": "0",
+              "upper_bound": "_PB_N - 1",
+              "range_proven": true,
+              "proof": "affine_loop_bounds",
+              "affine": true
+            },
+            "region_extent": "2000",
+            "region_dimensions": [
+              "2000"
+            ]
+          }
+        ],
+        "scalar_fallback": true,
+        "remainder": "scalar_epilogue",
+        "alias_guard": true,
+        "masked": false,
+        "reduction_operator": null,
+        "vector_width": null,
+        "required_checks": [
+          "scalar_remainder",
+          "alias_fast_path",
+          "alias_fallback_path",
+          "range_proof",
+          "runtime_no_overlap"
+        ],
+        "load_policy": "unaligned",
+        "store_policy": "unaligned",
+        "estimated_cost": 2.5999999999999996,
+        "estimated_benefit": 1.75,
+        "rejection_reasons": [],
+        "lower_bound": 0
+      },
+      "plan_readiness": {
+        "structurally_valid": true,
+        "lowering_ready": true,
+        "blockers": []
+      },
+      "transformation_region": {
+        "region_id": "region:mvt.c:88:3",
+        "root_loop_id": "mvt.c:88:3",
+        "start_line": 88,
+        "end_line": 90,
+        "loops": [
+          {
+            "loop_id": "mvt.c:88:3",
+            "parent_id": null,
+            "line": 88,
+            "induction_variable": "i",
+            "depth": 0,
+            "leaf": false,
+            "access_count": 0
+          },
+          {
+            "loop_id": "mvt.c:89:5",
+            "parent_id": "mvt.c:88:3",
+            "line": 89,
+            "induction_variable": "j",
+            "depth": 1,
+            "leaf": true,
+            "access_count": 4
+          }
+        ],
+        "target_loop_ids": [
+          "mvt.c:89:5"
+        ],
+        "preserves_source_order": true,
+        "rejection_reasons": [],
+        "structurally_valid": true,
+        "lowering_mode": "single_loop"
+      }
+    },
+    {
+      "id": "alias_deriche_combine",
+      "cohort": "aliasing",
+      "source": {
+        "file": "medley/deriche/deriche.c",
+        "sha256": "7548da0718b2bee08cf061a7d605a8ab19d5ab45e7a3ef761277aa25f883aaf7",
+        "function": "kernel_deriche",
+        "line": 118,
+        "loop_id": "deriche.c:118:5",
+        "scope": "transformation_region"
+      },
+      "evidence": {
+        "static_labels": [
+          "aliasing"
+        ],
+        "primary_status": "aliasing",
+        "vectorized_by": []
+      },
+      "decision": "planned",
+      "reason": "",
+      "memory_vector_plan": {
+        "strategy_id": "trusted.avx2.elementwise.alias_guarded",
+        "level": 3,
+        "family": "elementwise",
+        "backend": "avx2",
+        "accesses": [
+          {
+            "ref": "polybench:deriche.c:118:5:access:0:imgOut",
+            "variable": "imgOut",
+            "access": "WRITE",
+            "index_expression": "i, j",
+            "dtype": "float",
+            "kind": "row_major",
+            "inner_stride": 1,
+            "block_stride": "2160",
+            "alignment": 4,
+            "alignment_state": "aligned",
+            "first_element_offset": 0,
+            "first_block_offset": null,
+            "leading_dimension": "2160",
+            "memory_region": "imgOut",
+            "volatile": false,
+            "alignment_guarantee": "type_only",
+            "required_alignment": null,
+            "runtime_alignment_check": false,
+            "affine": true,
+            "vectorized_dimension": "j",
+            "element_offset_range": [
+              "0",
+              "_PB_H - 1"
+            ],
+            "byte_offset_range": null,
+            "index_ir": {
+              "raw": "i, j",
+              "induction_variable": "j",
+              "coefficient": 1,
+              "symbolic_base": null,
+              "lower_bound": "0",
+              "upper_bound": "_PB_H - 1",
+              "range_proven": true,
+              "proof": "affine_loop_bounds",
+              "affine": true
+            },
+            "region_extent": "4096,2160",
+            "region_dimensions": [
+              "4096",
+              "2160"
+            ]
+          },
+          {
+            "ref": "polybench:deriche.c:118:5:access:1:y1",
+            "variable": "y1",
+            "access": "READ",
+            "index_expression": "i, j",
+            "dtype": "float",
+            "kind": "row_major",
+            "inner_stride": 1,
+            "block_stride": "2160",
+            "alignment": 4,
+            "alignment_state": "aligned",
+            "first_element_offset": 0,
+            "first_block_offset": null,
+            "leading_dimension": "2160",
+            "memory_region": "y1",
+            "volatile": false,
+            "alignment_guarantee": "type_only",
+            "required_alignment": null,
+            "runtime_alignment_check": false,
+            "affine": true,
+            "vectorized_dimension": "j",
+            "element_offset_range": [
+              "0",
+              "_PB_H - 1"
+            ],
+            "byte_offset_range": null,
+            "index_ir": {
+              "raw": "i, j",
+              "induction_variable": "j",
+              "coefficient": 1,
+              "symbolic_base": null,
+              "lower_bound": "0",
+              "upper_bound": "_PB_H - 1",
+              "range_proven": true,
+              "proof": "affine_loop_bounds",
+              "affine": true
+            },
+            "region_extent": "4096,2160",
+            "region_dimensions": [
+              "4096",
+              "2160"
+            ]
+          },
+          {
+            "ref": "polybench:deriche.c:118:5:access:2:y2",
+            "variable": "y2",
+            "access": "READ",
+            "index_expression": "i, j",
+            "dtype": "float",
+            "kind": "row_major",
+            "inner_stride": 1,
+            "block_stride": "2160",
+            "alignment": 4,
+            "alignment_state": "aligned",
+            "first_element_offset": 0,
+            "first_block_offset": null,
+            "leading_dimension": "2160",
+            "memory_region": "y2",
+            "volatile": false,
+            "alignment_guarantee": "type_only",
+            "required_alignment": null,
+            "runtime_alignment_check": false,
+            "affine": true,
+            "vectorized_dimension": "j",
+            "element_offset_range": [
+              "0",
+              "_PB_H - 1"
+            ],
+            "byte_offset_range": null,
+            "index_ir": {
+              "raw": "i, j",
+              "induction_variable": "j",
+              "coefficient": 1,
+              "symbolic_base": null,
+              "lower_bound": "0",
+              "upper_bound": "_PB_H - 1",
+              "range_proven": true,
+              "proof": "affine_loop_bounds",
+              "affine": true
+            },
+            "region_extent": "4096,2160",
+            "region_dimensions": [
+              "4096",
+              "2160"
+            ]
+          }
+        ],
+        "scalar_fallback": true,
+        "remainder": "scalar_epilogue",
+        "alias_guard": true,
+        "masked": false,
+        "reduction_operator": null,
+        "vector_width": null,
+        "required_checks": [
+          "scalar_remainder",
+          "alias_fast_path",
+          "alias_fallback_path",
+          "range_proof",
+          "runtime_no_overlap"
+        ],
+        "load_policy": "unaligned",
+        "store_policy": "unaligned",
+        "estimated_cost": 1.5999999999999996,
+        "estimated_benefit": 1.75,
+        "rejection_reasons": [],
+        "lower_bound": 0
+      },
+      "plan_readiness": {
+        "structurally_valid": true,
+        "lowering_ready": true,
+        "blockers": []
+      },
+      "transformation_region": {
+        "region_id": "region:deriche.c:118:5",
+        "root_loop_id": "deriche.c:118:5",
+        "start_line": 118,
+        "end_line": 121,
+        "loops": [
+          {
+            "loop_id": "deriche.c:118:5",
+            "parent_id": null,
+            "line": 118,
+            "induction_variable": "i",
+            "depth": 0,
+            "leaf": false,
+            "access_count": 0
+          },
+          {
+            "loop_id": "deriche.c:119:9",
+            "parent_id": "deriche.c:118:5",
+            "line": 119,
+            "induction_variable": "j",
+            "depth": 1,
+            "leaf": true,
+            "access_count": 3
+          }
+        ],
+        "target_loop_ids": [
+          "deriche.c:119:9"
+        ],
+        "preserves_source_order": true,
+        "rejection_reasons": [],
+        "structurally_valid": true,
+        "lowering_mode": "single_loop"
+      }
+    },
+    {
+      "id": "reduction_gramschmidt_norm",
+      "cohort": "reduction",
+      "source": {
+        "file": "linear-algebra/solvers/gramschmidt/gramschmidt.c",
+        "sha256": "eac89a9c311e86bf362547b102a97233e1dc13393373183b6854c8d6067aee57",
+        "function": "kernel_gramschmidt",
+        "line": 92,
+        "loop_id": "gramschmidt.c:92:7",
+        "scope": "loop"
+      },
+      "evidence": {
+        "static_labels": [
+          "reduction",
+          "stride"
+        ],
+        "primary_status": "stride",
+        "vectorized_by": []
+      },
+      "decision": "planned",
+      "reason": "",
+      "memory_vector_plan": {
+        "strategy_id": "trusted.avx2.reduction_sum",
+        "level": 3,
+        "family": "reduction",
+        "backend": "avx2",
+        "accesses": [
+          {
+            "ref": "polybench:gramschmidt.c:92:7:access:0:A",
+            "variable": "A",
+            "access": "READ",
+            "index_expression": "i, k",
+            "dtype": "double",
+            "kind": "constant_stride",
+            "inner_stride": 1200,
+            "block_stride": "1200",
+            "alignment": 8,
+            "alignment_state": "aligned",
+            "first_element_offset": 0,
+            "first_block_offset": null,
+            "leading_dimension": "1200",
+            "memory_region": "A",
+            "volatile": false,
+            "alignment_guarantee": "type_only",
+            "required_alignment": null,
+            "runtime_alignment_check": false,
+            "affine": true,
+            "vectorized_dimension": "i",
+            "element_offset_range": [
+              "0",
+              "_PB_M - 1"
+            ],
+            "byte_offset_range": null,
+            "index_ir": {
+              "raw": "i, k",
+              "induction_variable": "i",
+              "coefficient": 1,
+              "symbolic_base": null,
+              "lower_bound": "0",
+              "upper_bound": "_PB_M - 1",
+              "range_proven": true,
+              "proof": "affine_loop_bounds",
+              "affine": true
+            },
+            "region_extent": "1000,1200",
+            "region_dimensions": [
+              "1000",
+              "1200"
+            ]
+          }
+        ],
+        "scalar_fallback": true,
+        "remainder": "scalar_epilogue",
+        "alias_guard": false,
+        "masked": false,
+        "reduction_operator": "+",
+        "vector_width": null,
+        "required_checks": [
+          "scalar_remainder",
+          "floating_point_tolerance",
+          "horizontal_reduction",
+          "associative_reduction"
+        ],
+        "load_policy": "unaligned",
+        "store_policy": "unaligned",
+        "estimated_cost": 9.078818690495881,
+        "estimated_benefit": 0.0,
+        "rejection_reasons": [],
+        "lower_bound": 0
+      },
+      "plan_readiness": {
+        "structurally_valid": true,
+        "lowering_ready": true,
+        "blockers": []
+      },
+      "transformation_region": null
+    },
+    {
+      "id": "reduction_durbin",
+      "cohort": "reduction",
+      "source": {
+        "file": "linear-algebra/solvers/durbin/durbin.c",
+        "sha256": "0df367c2abe454b57365c581c69eca8695d147ba6dffbb990a953e6446ee51c7",
+        "function": "kernel_durbin",
+        "line": 80,
+        "loop_id": "durbin.c:80:4",
+        "scope": "loop"
+      },
+      "evidence": {
+        "static_labels": [
+          "reduction",
+          "stride"
+        ],
+        "primary_status": "already_vectorized",
+        "vectorized_by": [
+          "GCC"
+        ]
+      },
+      "decision": "planned",
+      "reason": "",
+      "memory_vector_plan": {
+        "strategy_id": "trusted.avx2.reverse_reduction",
+        "level": 3,
+        "family": "reverse_reduction",
+        "backend": "avx2",
+        "accesses": [
+          {
+            "ref": "polybench:durbin.c:80:4:access:0:r",
+            "variable": "r",
+            "access": "READ",
+            "index_expression": "k-i-1",
+            "dtype": "double",
+            "kind": "reverse",
+            "inner_stride": -1,
+            "block_stride": null,
+            "alignment": 8,
+            "alignment_state": "offset_unknown",
+            "first_element_offset": null,
+            "first_block_offset": null,
+            "leading_dimension": null,
+            "memory_region": "r",
+            "volatile": false,
+            "alignment_guarantee": "type_only",
+            "required_alignment": null,
+            "runtime_alignment_check": false,
+            "affine": true,
+            "vectorized_dimension": "i",
+            "element_offset_range": [
+              "0",
+              "k - 1"
+            ],
+            "byte_offset_range": null,
+            "index_ir": {
+              "raw": "k-i-1",
+              "induction_variable": "i",
+              "coefficient": -1,
+              "symbolic_base": "k - 1",
+              "lower_bound": "0",
+              "upper_bound": "k - 1",
+              "range_proven": true,
+              "proof": "affine_reverse_exclusive_bound",
+              "affine": true
+            },
+            "region_extent": "2000",
+            "region_dimensions": [
+              "2000"
+            ]
+          },
+          {
+            "ref": "polybench:durbin.c:80:4:access:1:y",
+            "variable": "y",
+            "access": "READ",
+            "index_expression": "i",
+            "dtype": "double",
+            "kind": "contiguous",
+            "inner_stride": 1,
+            "block_stride": null,
+            "alignment": 8,
+            "alignment_state": "aligned",
+            "first_element_offset": 0,
+            "first_block_offset": null,
+            "leading_dimension": null,
+            "memory_region": "y",
+            "volatile": false,
+            "alignment_guarantee": "type_only",
+            "required_alignment": null,
+            "runtime_alignment_check": false,
+            "affine": true,
+            "vectorized_dimension": "i",
+            "element_offset_range": [
+              "0",
+              "k - 1"
+            ],
+            "byte_offset_range": null,
+            "index_ir": {
+              "raw": "i",
+              "induction_variable": "i",
+              "coefficient": 1,
+              "symbolic_base": null,
+              "lower_bound": "0",
+              "upper_bound": "k - 1",
+              "range_proven": true,
+              "proof": "affine_loop_bounds",
+              "affine": true
+            },
+            "region_extent": "2000",
+            "region_dimensions": [
+              "2000"
+            ]
+          }
+        ],
+        "scalar_fallback": true,
+        "remainder": "scalar_epilogue",
+        "alias_guard": false,
+        "masked": false,
+        "reduction_operator": "+",
+        "vector_width": null,
+        "required_checks": [
+          "scalar_remainder",
+          "floating_point_tolerance",
+          "horizontal_reduction",
+          "reverse_range_proof",
+          "lane_permutation",
+          "associative_reduction"
+        ],
+        "load_policy": "unaligned",
+        "store_policy": "unaligned",
+        "estimated_cost": -0.1499999999999999,
+        "estimated_benefit": 2.75,
+        "rejection_reasons": [],
+        "lower_bound": 0
+      },
+      "plan_readiness": {
+        "structurally_valid": true,
+        "lowering_ready": true,
+        "blockers": []
+      },
+      "transformation_region": null
+    },
+    {
+      "id": "branching_correlation_region",
+      "cohort": "branching",
+      "source": {
+        "file": "datamining/correlation/correlation.c",
+        "sha256": "f8036cf419b2a5effacc03b03f6551055302f7eea78cf9f241c86c1fd657950d",
+        "function": "kernel_correlation",
+        "line": 88,
+        "loop_id": "correlation.c:88:4",
+        "scope": "transformation_region"
+      },
+      "evidence": {
+        "static_labels": [
+          "aliasing",
+          "branching"
+        ],
+        "primary_status": "branching",
+        "vectorized_by": []
+      },
+      "decision": "requires_region_split",
+      "reason": "branch is outside the inner reduction; whole-region if-conversion is unsafe",
+      "memory_vector_plan": null,
+      "plan_readiness": null,
+      "transformation_region": {
+        "region_id": "region:correlation.c:88:4",
+        "root_loop_id": "correlation.c:88:4",
+        "start_line": 88,
+        "end_line": 99,
+        "loops": [
+          {
+            "loop_id": "correlation.c:88:4",
+            "parent_id": null,
+            "line": 88,
+            "induction_variable": "j",
+            "depth": 0,
+            "leaf": false,
+            "access_count": 5
+          },
+          {
+            "loop_id": "correlation.c:91:7",
+            "parent_id": "correlation.c:88:4",
+            "line": 91,
+            "induction_variable": "i",
+            "depth": 1,
+            "leaf": true,
+            "access_count": 4
+          }
+        ],
+        "target_loop_ids": [
+          "correlation.c:91:7"
+        ],
+        "preserves_source_order": true,
+        "rejection_reasons": [],
+        "structurally_valid": true,
+        "lowering_mode": "single_loop"
+      }
+    },
+    {
+      "id": "branching_nussinov_split",
+      "cohort": "branching",
+      "source": {
+        "file": "medley/nussinov/nussinov.c",
+        "sha256": "409fdc5b273f5b0b63021b1b037ad3d01d064dbcd87ee28b0045cf1f50947199",
+        "function": "kernel_nussinov",
+        "line": 102,
+        "loop_id": "nussinov.c:102:4",
+        "scope": "loop"
+      },
+      "evidence": {
+        "static_labels": [
+          "branching"
+        ],
+        "primary_status": "branching",
+        "vectorized_by": []
+      },
+      "decision": "policy_rejected",
+      "reason": "dynamic-programming table updates carry ordering dependencies",
+      "memory_vector_plan": null,
+      "plan_readiness": null,
+      "transformation_region": null
+    },
+    {
+      "id": "recurrence_ludcmp",
+      "cohort": "recurrence",
+      "source": {
+        "file": "linear-algebra/solvers/ludcmp/ludcmp.c",
+        "sha256": "b378c9add74fb32572dcd09949e5e59c7d7ea97bd1f2c960510cbe2afa838931",
+        "function": "kernel_ludcmp",
+        "line": 105,
+        "loop_id": "ludcmp.c:105:3",
+        "scope": "loop"
+      },
+      "evidence": {
+        "static_labels": [
+          "recurrence",
+          "stride"
+        ],
+        "primary_status": "recurrence",
+        "vectorized_by": []
+      },
+      "decision": "policy_rejected",
+      "reason": "loop-carried recurrence must preserve execution order",
+      "memory_vector_plan": null,
+      "plan_readiness": null,
+      "transformation_region": null
+    },
+    {
+      "id": "control_gemm_vectorized",
+      "cohort": "already_vectorized",
+      "source": {
+        "file": "linear-algebra/blas/gemm/gemm.c",
+        "sha256": "9520363e58f52a3128fa3470013831caf3abc9a56526a754f1e46d06fb853ec3",
+        "function": "kernel_gemm",
+        "line": 93,
+        "loop_id": "gemm.c:93:8",
+        "scope": "loop"
+      },
+      "evidence": {
+        "static_labels": [
+          "aliasing"
+        ],
+        "primary_status": "already_vectorized",
+        "vectorized_by": [
+          "Clang",
+          "GCC"
+        ]
+      },
+      "decision": "baseline_only",
+      "reason": "GCC and Clang already vectorize the loop",
+      "memory_vector_plan": null,
+      "plan_readiness": null,
+      "transformation_region": null
+    },
+    {
+      "id": "control_jacobi_vectorized",
+      "cohort": "already_vectorized",
+      "source": {
+        "file": "stencils/jacobi-1d/jacobi-1d.c",
+        "sha256": "281ce343ec8810f3ac6c540414165c4ac7001fb83a29e571671cec6e57e7a052",
+        "function": "kernel_jacobi_1d",
+        "line": 74,
+        "loop_id": "jacobi-1d.c:74:7",
+        "scope": "loop"
+      },
+      "evidence": {
+        "static_labels": [
+          "aliasing"
+        ],
+        "primary_status": "already_vectorized",
+        "vectorized_by": [
+          "Clang",
+          "GCC"
+        ]
+      },
+      "decision": "baseline_only",
+      "reason": "GCC and Clang already vectorize the stencil",
+      "memory_vector_plan": null,
+      "plan_readiness": null,
+      "transformation_region": null
+    }
+  ]
+}

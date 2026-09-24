@@ -1,0 +1,255 @@
+# SIMD Architecture Definitions
+# Каждая архитектура описывает набор типов, с которыми работает,
+# и intrinsic-суффиксы для load/store/arith операций.
+
+x86-SSE:
+  vector_bits: 128
+  feature_flag: sse
+  supports_gather: false
+  supports_scatter: false
+  supports_fma: false
+  supports_masking: false
+  types:
+    double:
+      vector_type: __m128d
+      elements: 2
+      load_suffix: _pd
+      store_suffix: _pd
+      arith_suffix: _pd
+      set_suffix: _pd
+    float:
+      vector_type: __m128
+      elements: 4
+      load_suffix: _ps
+      store_suffix: _ps
+      arith_suffix: _ps
+      set_suffix: _ps
+    int32_t:
+      vector_type: __m128i
+      elements: 4
+      load_suffix: _si128
+      store_suffix: _si128
+      arith_suffix: _epi32
+      set_suffix: _epi32
+    int16_t:
+      vector_type: __m128i
+      elements: 8
+      load_suffix: _si128
+      store_suffix: _si128
+      arith_suffix: _epi16
+      set_suffix: _epi16
+    int8_t:
+      vector_type: __m128i
+      elements: 16
+      load_suffix: _si128
+      store_suffix: _si128
+      arith_suffix: _epi8
+      set_suffix: _epi8
+    int64_t:
+      vector_type: __m128i
+      elements: 2
+      load_suffix: _si128
+      store_suffix: _si128
+      arith_suffix: _epi64
+      set_suffix: _epi64
+
+x86-AVX2:
+  vector_bits: 256
+  feature_flag: avx2
+  supports_gather: true
+  supports_scatter: false
+  supports_fma: true
+  supports_masking: false
+  types:
+    double:
+      vector_type: __m256d
+      elements: 4
+      load_suffix: _pd
+      store_suffix: _pd
+      arith_suffix: _pd
+      set_suffix: _pd
+    float:
+      vector_type: __m256
+      elements: 8
+      load_suffix: _ps
+      store_suffix: _ps
+      arith_suffix: _ps
+      set_suffix: _ps
+    int32_t:
+      vector_type: __m256i
+      elements: 8
+      load_suffix: _si256
+      store_suffix: _si256
+      arith_suffix: _epi32
+      set_suffix: _epi32
+    int16_t:
+      vector_type: __m256i
+      elements: 16
+      load_suffix: _si256
+      store_suffix: _si256
+      arith_suffix: _epi16
+      set_suffix: _epi16
+    int8_t:
+      vector_type: __m256i
+      elements: 32
+      load_suffix: _si256
+      store_suffix: _si256
+      arith_suffix: _epi8
+      set_suffix: _epi8
+    int64_t:
+      vector_type: __m256i
+      elements: 4
+      load_suffix: _si256
+      store_suffix: _si256
+      arith_suffix: _epi64
+      set_suffix: _epi64
+
+x86-AVX512:
+  vector_bits: 512
+  feature_flag: avx512f
+  supports_gather: true
+  supports_scatter: true
+  supports_fma: true
+  supports_masking: true
+  types:
+    double:
+      vector_type: __m512d
+      elements: 8
+      load_suffix: _pd
+      store_suffix: _pd
+      arith_suffix: _pd
+      set_suffix: _pd
+      mask_type: __mmask8
+    float:
+      vector_type: __m512
+      elements: 16
+      load_suffix: _ps
+      store_suffix: _ps
+      arith_suffix: _ps
+      set_suffix: _ps
+      mask_type: __mmask16
+    int32_t:
+      vector_type: __m512i
+      elements: 16
+      load_suffix: _si512
+      store_suffix: _si512
+      arith_suffix: _epi32
+      set_suffix: _epi32
+      mask_type: __mmask16
+    int16_t:
+      vector_type: __m512i
+      elements: 32
+      load_suffix: _si512
+      store_suffix: _si512
+      arith_suffix: _epi16
+      set_suffix: _epi16
+      mask_type: __mmask32
+    int8_t:
+      vector_type: __m512i
+      elements: 64
+      load_suffix: _si512
+      store_suffix: _si512
+      arith_suffix: _epi8
+      set_suffix: _epi8
+      mask_type: __mmask64
+    int64_t:
+      vector_type: __m512i
+      elements: 8
+      load_suffix: _si512
+      store_suffix: _si512
+      arith_suffix: _epi64
+      set_suffix: _epi64
+      mask_type: __mmask8
+
+ARM-NEON:
+  vector_bits: 128
+  feature_flag: neon
+  supports_gather: false
+  supports_scatter: false
+  supports_fma: true
+  supports_masking: false
+  types:
+    double:
+      vector_type: float64x2_t
+      elements: 2
+      load_suffix: _f64
+      store_suffix: _f64
+      arith_suffix: _f64
+      set_suffix: _f64
+    float:
+      vector_type: float32x4_t
+      elements: 4
+      load_suffix: _f32
+      store_suffix: _f32
+      arith_suffix: _f32
+      set_suffix: _f32
+    int32_t:
+      vector_type: int32x4_t
+      elements: 4
+      load_suffix: _s32
+      store_suffix: _s32
+      arith_suffix: _s32
+      set_suffix: _s32
+    int16_t:
+      vector_type: int16x8_t
+      elements: 8
+      load_suffix: _s16
+      store_suffix: _s16
+      arith_suffix: _s16
+      set_suffix: _s16
+    int8_t:
+      vector_type: int8x16_t
+      elements: 16
+      load_suffix: _s8
+      store_suffix: _s8
+      arith_suffix: _s8
+      set_suffix: _s8
+
+ARM-SVE:
+  vector_bits: 256  # typical (128-2048)
+  feature_flag: sve
+  supports_gather: true
+  supports_scatter: true
+  supports_fma: true
+  supports_masking: true
+  types:
+    double:
+      vector_type: svfloat64_t
+      elements: 4
+      load_suffix: _f64
+      store_suffix: _f64
+      arith_suffix: _f64
+      set_suffix: _f64
+      mask_type: svbool_t
+    float:
+      vector_type: svfloat32_t
+      elements: 8
+      load_suffix: _f32
+      store_suffix: _f32
+      arith_suffix: _f32
+      set_suffix: _f32
+      mask_type: svbool_t
+    int32_t:
+      vector_type: svint32_t
+      elements: 8
+      load_suffix: _s32
+      store_suffix: _s32
+      arith_suffix: _s32
+      set_suffix: _s32
+      mask_type: svbool_t
+    int16_t:
+      vector_type: svint16_t
+      elements: 16
+      load_suffix: _s16
+      store_suffix: _s16
+      arith_suffix: _s16
+      set_suffix: _s16
+      mask_type: svbool_t
+    int8_t:
+      vector_type: svint8_t
+      elements: 32
+      load_suffix: _s8
+      store_suffix: _s8
+      arith_suffix: _s8
+      set_suffix: _s8
+      mask_type: svbool_t
