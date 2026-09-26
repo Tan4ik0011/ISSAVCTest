@@ -12,6 +12,8 @@ PolyBench хранится рядом с его манифестом:
 - [TESTS_AND_EXAMPLES.md](TESTS_AND_EXAMPLES.md) — актуальные тесты, eval и примеры;
 - [RESEARCH_DIRECTIONS.md](RESEARCH_DIRECTIONS.md) — научные направления,
   методика исследования и литература.
+- [research/README.md](research/README.md) — родственные системы и альтернативные
+  подходы к LLM-векторизации, супероптимизации и выбору преобразований.
 - [eval/polybench/README.md](eval/polybench/README.md) — автоматически формируемая
   таблица planning portfolio PolyBench.
 
