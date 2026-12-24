@@ -65,7 +65,8 @@ def median_confidence_interval(
     """Return a conservative distribution-free confidence interval for a median.
 
     The bounds are binomial order statistics.  The returned third value is the
-    actual coverage, which can be slightly higher than the requested confidence.
+    actual coverage. For small samples even the full range can fall short
+    of the requested confidence.
     """
     if not 0.0 < confidence < 1.0:
         raise ValueError("confidence must be between zero and one")
@@ -74,7 +75,8 @@ def median_confidence_interval(
         raise ValueError("confidence interval requires at least one value")
     count = len(ordered)
     selected_k = 1
-    selected_coverage = 0.0
+    # The full range misses the median when all observations lie on one side.
+    selected_coverage = 1.0 - 2.0 ** (1 - count)
     for k in range(1, (count + 1) // 2 + 1):
         tail = sum(math.comb(count, index) for index in range(k)) / (2 ** count)
         coverage = max(0.0, 1.0 - 2.0 * tail)
