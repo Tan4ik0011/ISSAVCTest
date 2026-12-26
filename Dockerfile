@@ -17,7 +17,7 @@ RUN pip install --no-cache-dir -r requirements.txt
 FROM analysis-deps AS toolchain-deps
 
 RUN apt-get update \
-    && apt-get install -y --no-install-recommends build-essential clang-14 \
+    && apt-get install -y --no-install-recommends build-essential clang-14 libclang-rt-14-dev \
     && rm -rf /var/lib/apt/lists/* \
     && ln -sf /usr/bin/clang++-14 /usr/local/bin/clang++
 

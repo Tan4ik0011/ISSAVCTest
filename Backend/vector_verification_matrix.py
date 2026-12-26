@@ -38,6 +38,8 @@ class VerificationInputCase:
     leading_dimension: int | None = None
     stride: int = 1
     expected_path: str = "fast"
+    overlap_distance: int = 1
+    data_seed: int = 0
 
 
 @dataclass(frozen=True, slots=True)
@@ -226,6 +228,10 @@ def verification_matrix_from_dict(payload: Mapping[str, object]) -> Verification
         size = int(raw.get("size", -1))
         alignment_offset = int(raw.get("alignment_offset", -1))
         stride = int(raw.get("stride", 1))
+        overlap_distance = int(raw.get("overlap_distance", 1))
+        data_seed = int(raw.get("data_seed", 0))
+        if not 1 <= overlap_distance <= 32 or not 0 <= data_seed <= 2147483647:
+            raise ValueError("verification overlap distance or data seed is out of range")
         if not 0 <= size <= 10_000_000:
             raise ValueError("verification case size is out of range")
         if not 0 <= alignment_offset <= 4096:
@@ -249,6 +255,8 @@ def verification_matrix_from_dict(payload: Mapping[str, object]) -> Verification
             leading_dimension=leading_dimension,
             stride=stride,
             expected_path=str(raw.get("expected_path", "fast")),
+            overlap_distance=overlap_distance,
+            data_seed=data_seed,
         ))
 
     compilers: list[CompilerVerificationConfig] = []

@@ -41,8 +41,9 @@ class BenchmarkPolicyError(BenchmarkError):
 class BenchmarkStageError(BenchmarkError):
     """Failure attributed to one explicit P4 verification stage."""
 
-    def __init__(self, stage: str, message: str):
+    def __init__(self, stage: str, message: str, *, details=None):
         self.stage = stage
+        self.details = details
         super().__init__(message)
 
 
@@ -51,6 +52,16 @@ class CompilerConfig:
     name: str
     executable: str
     flags: tuple[str, ...]
+
+
+def _supports_first_pointer_alias(sig: dict[str, object]) -> bool:
+    """Whether another pointer may share the first pointer's storage."""
+    pointers = sig.get("pointers", [])
+    return bool(
+        not sig.get("has_restrict")
+        and len(pointers) > 1
+        and any(dtype == pointers[0][0] for dtype, _name in pointers[1:])
+    )
 
 
 _BANNED_PATTERNS: tuple[tuple[re.Pattern[str], str], ...] = (
@@ -86,7 +97,7 @@ _ALIAS_GUARD_MARKERS = (
 )
 
 
-def _instrument_alias_guard(code: str) -> tuple[str, bool]:
+def _instrument_alias_guard(code: str, *, checked_alias: bool = False) -> tuple[str, bool]:
     """Instrument a generated alias guard only inside the verifier wrapper.
 
     The production candidate remains counter-free.  The wrapper uses the two
@@ -94,6 +105,27 @@ def _instrument_alias_guard(code: str) -> tuple[str, bool]:
     the fast and scalar fallback branches respectively.
     """
 
+    checked_markers = (
+        "ISAC_CHECKED_ALIAS_GUARD_V1",
+        "ISAC_CHECKED_ALIAS_FAST_PATH",
+        "ISAC_CHECKED_ALIAS_FALLBACK_PATH",
+    )
+    if checked_alias:
+        if any(marker in code for marker in _ALIAS_GUARD_MARKERS):
+            raise BenchmarkPolicyError("mixed alias guard contracts")
+        if [code.count(marker) for marker in checked_markers] != [1, 1, 2]:
+            raise BenchmarkPolicyError("incomplete checked alias guard contract")
+        fast = "/* ISAC_CHECKED_ALIAS_FAST_PATH */"
+        fallback = "/* ISAC_CHECKED_ALIAS_FALLBACK_PATH */"
+        if code.index(fast) >= code.index(fallback):
+            raise BenchmarkPolicyError("checked alias guard branches are out of order")
+        return code.replace(
+            fast, fast + "\n        ++__issavct_alias_fast_path_hits;", 1
+        ).replace(
+            fallback, fallback + "\n    ++__issavct_alias_fallback_path_hits;"
+        ), True
+    if any(marker in code for marker in checked_markers):
+        raise BenchmarkPolicyError("checked alias guard requires a validated plan")
     present = [marker in code for marker in _ALIAS_GUARD_MARKERS]
     if not any(present):
         return code, False
@@ -341,7 +373,9 @@ def _libclang_diagnostics(code: str) -> list[str]:
     ]
 
 
-def validate_benchmark_source(code: str, *, max_bytes: int = 100_000) -> dict:
+def validate_benchmark_source(
+    code: str, *, max_bytes: int = 100_000, checked_alias: bool = False,
+) -> dict:
     """Validate a C++ kernel for benchmarking and return its parsed signature.
 
     Returns a signature dict (see ``_parse_kernel_sig``) on success.
@@ -373,6 +407,12 @@ def validate_benchmark_source(code: str, *, max_bytes: int = 100_000) -> dict:
         # the preprocessor allow-list deliberately narrower than a general
         # macro facility.
         if stripped in {"#if defined(__AVX2__)", "#endif"}:
+            continue
+        if checked_alias and stripped in {
+            "#if defined(__x86_64__) && (defined(__GNUC__) || defined(__clang__)) && defined(__UINTPTR_TYPE__) && defined(__SIZE_TYPE__)",
+            "#if defined(__clang__)", "#else", "#pragma clang loop vectorize(enable)",
+            "#pragma GCC ivdep",
+        }:
             continue
         if stripped.startswith(("#", "%:")) and not re.fullmatch(
             r"#\s*pragma\s+(?:"
@@ -511,13 +551,43 @@ class BenchmarkEngine:
         optimized_code: str,
         *,
         verification_matrix: VerificationMatrix | None = None,
+        checked_plan: object | None = None,
+        on_progress=None,
+        single_size_parameter: str | None = None,
+        tight_size_arrays: bool = False,
+        benchmark_size: int = 1024 * 1024,
     ) -> dict[str, object]:
+        progress = on_progress or (lambda stage: None)
+        progress("policy_and_parse")
+        checked_alias = False
+        if checked_plan is not None:
+            from .checked_transformations import (
+                ALIAS_VERSIONING, PlanRejected, TransformationPlan, apply_checked_plan,
+            )
+            if not isinstance(checked_plan, TransformationPlan):
+                raise BenchmarkPolicyError("checked plan has an invalid type")
+            try:
+                expected = apply_checked_plan(original_code, checked_plan).code
+            except PlanRejected as exc:
+                raise BenchmarkPolicyError(f"checked plan rejected: {exc.code}: {exc}") from exc
+            if optimized_code != expected:
+                raise BenchmarkPolicyError("candidate differs from the checked plan output")
+            checked_alias = checked_plan.template_id == ALIAS_VERSIONING
         original_sig = validate_benchmark_source(original_code, max_bytes=self.max_code_bytes)
-        optimized_sig = validate_benchmark_source(optimized_code, max_bytes=self.max_code_bytes)
+        optimized_sig = validate_benchmark_source(
+            optimized_code, max_bytes=self.max_code_bytes, checked_alias=checked_alias,
+        )
         if _signature_contract(original_sig) != _signature_contract(optimized_sig):
             raise BenchmarkPolicyError(
                 "Original and optimised kernels have different public signatures"
             )
+        if single_size_parameter:
+            original_sig["single_size_parameter"] = single_size_parameter
+        if tight_size_arrays:
+            original_sig["pointer_extent_factors"]={name:1 for _,name in original_sig["pointers"]}
+        if not 1 <= benchmark_size <= 10_000_000:
+            raise BenchmarkPolicyError("Benchmark size out of range")
+        original_sig["benchmark_size"]=benchmark_size
 
         original_diagnostics = _libclang_diagnostics(original_code)
         if original_diagnostics:
@@ -539,6 +609,7 @@ class BenchmarkEngine:
             optimized_code,
             original_sig,
             verification_matrix=verification_matrix,
+            checked_alias=checked_alias,
         )
         matrix_cases: list[tuple[str, list[str]]] = []
         skipped_matrix_cases: tuple[str, ...] = ()
@@ -550,7 +621,10 @@ class BenchmarkEngine:
             boundary_case_ids = [case_id for case_id, _args in matrix_cases]
         else:
             boundary_arguments = self._verification_arguments(original_sig)
-            boundary_case_ids = []
+            boundary_case_ids = [
+                self._default_case_id(original_sig, arguments)
+                for arguments in boundary_arguments
+            ]
         probe = branch_probe(original_code, original_sig)
         if probe:
             if verification_matrix is not None:
@@ -564,11 +638,15 @@ class BenchmarkEngine:
                 boundary_arguments.extend(args for _case_id, args in profiled)
                 boundary_case_ids.extend(case_id for case_id, _args in profiled)
             else:
-                modes = [0, 1] + ([3, 4, 5] if not original_sig.get('has_restrict') else [])
-                boundary_arguments.extend(
-                    [str(size), str(mode), str(profile)]
-                    for size in (8, 9, 33, 129) for mode in modes for profile in range(1, 6)
-                )
+                modes = [0, 1] + ([3, 4, 5] if _supports_first_pointer_alias(original_sig) else [])
+                for size in (8, 9, 33, 129):
+                    for mode in modes:
+                        for profile in range(1, 6):
+                            arguments = [str(size), str(mode), str(profile)]
+                            boundary_arguments.append(arguments)
+                            boundary_case_ids.append(
+                                f"{self._default_case_id(original_sig, arguments)}_branch_{profile}"
+                            )
 
         sanitizer_results: list[dict[str, object]] = []
         sanitizer_compiler = shutil.which("g++") or shutil.which("clang++")
@@ -580,6 +658,7 @@ class BenchmarkEngine:
             }
         sanitizer_executable = Path(sanitizer_compiler).name
         for sanitizer_name, flags in self.sanitizer_flags:
+            progress(sanitizer_name.lower())
             config = CompilerConfig(
                 f"{sanitizer_executable} {sanitizer_name}",
                 sanitizer_executable,
@@ -597,8 +676,10 @@ class BenchmarkEngine:
             except BenchmarkStageError as exc:
                 return {
                     "success": False,
+                    "validation_passed": False,
                     "failure_stage": exc.stage,
                     "error": f"{config.name}: {exc}",
+                    "execution_failure": exc.details,
                     "sanitizers": sanitizer_results,
                 }
             sanitizer_results.append(sanitizer_result)
@@ -629,6 +710,7 @@ class BenchmarkEngine:
         results: list[dict[str, object]] = []
         errors: list[tuple[str, str]] = []
         for config in self.configs:
+            progress(config.name + ": correctness_and_measurement")
             compiler = shutil.which(config.executable)
             if compiler is None:
                 continue
@@ -721,7 +803,7 @@ class BenchmarkEngine:
             result = [[str(size), str(size), str(size)] for size in sizes]
             result.extend([["31", "33", "7"], ["127", "129", "3"]])
             result.extend([["33", "35", "3", "1"], ["33", "35", "3", "2"]])
-            if not sig.get("has_restrict") and len({t for t, _ in sig.get("pointers", [])}) == 1:
+            if _supports_first_pointer_alias(sig):
                 result.extend([
                     ["33", "35", "3", "3"],
                     ["33", "35", "3", "4"],
@@ -732,7 +814,7 @@ class BenchmarkEngine:
             result = [[str(size), str(size)] for size in sizes]
             result.extend([["31", "33"], ["127", "129"]])
             result.extend([["33", "35", "1"], ["33", "35", "2"]])
-            if not sig.get("has_restrict") and len({t for t, _ in sig.get("pointers", [])}) == 1:
+            if _supports_first_pointer_alias(sig):
                 result.extend([
                     ["33", "35", "3"],
                     ["33", "35", "4"],
@@ -741,9 +823,23 @@ class BenchmarkEngine:
             return result
         result = [[str(size)] for size in sizes]
         result.extend([["33", "1"], ["33", "2"]])
-        if not sig.get("has_restrict") and len({t for t, _ in sig.get("pointers", [])}) == 1:
+        if _supports_first_pointer_alias(sig):
             result.extend([["33", "3"], ["33", "4"], ["33", "5"]])
         return result
+
+    @classmethod
+    def _default_case_id(cls, sig: dict[str, object], arguments: list[str]) -> str:
+        dimension_count = cls._verification_dimension_count(sig)
+        mode = arguments[dimension_count] if len(arguments) > dimension_count else "0"
+        mode_name = {
+            "0": "separate",
+            "1": "misaligned",
+            "2": "special_values",
+            "3": "alias_exact",
+            "4": "alias_forward",
+            "5": "alias_backward",
+        }.get(mode, f"mode_{mode}")
+        return f"size_{'x'.join(arguments[:dimension_count])}_{mode_name}"
 
     @staticmethod
     def _verification_dimension_count(sig: dict[str, object]) -> int:
@@ -756,6 +852,8 @@ class BenchmarkEngine:
 
     @staticmethod
     def _verification_extra_int_names(sig: dict[str, object]) -> tuple[str, ...]:
+        if sig.get("single_size_parameter"):
+            return ()
         size_names = {
             "width", "height", "depth", "N", "n", "M", "m", "size",
             "K", "k", "len", "length", "count", "rows", "cols", "nx",
@@ -774,8 +872,7 @@ class BenchmarkEngine:
         """Преобразовать типизированные профили в аргументы wrapper-а."""
         dimension_count = cls._verification_dimension_count(sig)
         extra_names = cls._verification_extra_int_names(sig)
-        pointer_types = {dtype for dtype, _name in sig.get("pointers", [])}
-        supports_alias = not sig.get("has_restrict") and len(pointer_types) == 1
+        supports_alias = _supports_first_pointer_alias(sig)
         leading_names = {"lda", "ldb", "ldc", "ld", "pitch", "leading_dim"}
         stride_names = {"stride", "step"}
         cases: list[tuple[str, list[str]]] = []
@@ -801,10 +898,17 @@ class BenchmarkEngine:
                 skipped.append(item.case_id)
                 continue
             mode = mode_by_overlap[item.overlap]
+            if item.overlap_distance != 1:
+                if not 1 <= item.overlap_distance <= 32:
+                    raise ValueError("Unsupported overlap distance")
+                if item.overlap is OverlapMode.FORWARD:
+                    mode = 200 + item.overlap_distance
+                elif item.overlap is OverlapMode.BACKWARD:
+                    mode = 300 + item.overlap_distance
             if item.special_values:
                 mode = 2
             elif item.alignment_offset:
-                mode = 1
+                mode = 1 if item.alignment_offset == 1 else 100 + item.alignment_offset
             dimensions = [str(item.size)] * dimension_count
             if dimension_count >= 2 and item.leading_dimension is not None:
                 dimensions[1] = str(item.leading_dimension)
@@ -823,6 +927,7 @@ class BenchmarkEngine:
                     extras.append("128")
             cases.append((
                 item.case_id,
+                [*dimensions, str(mode), "0", *extras, str(item.data_seed)] if item.data_seed else
                 [*dimensions, str(mode), "0", *extras],
             ))
         return cases, tuple(skipped)
@@ -924,6 +1029,7 @@ class BenchmarkEngine:
         sig: dict,
         *,
         verification_matrix: VerificationMatrix | None = None,
+        checked_alias: bool = False,
     ) -> str:
         extra_includes, cleaned = _extract_allowed_includes(original_code, optimized_code)
         original_code, optimized_code = cleaned
@@ -942,7 +1048,9 @@ static bool __issavct_probe(bool value) {
             ' << " branch_false=" << baseline_check::branch_false'
             if probe else ''
         )
-        optimized_code, alias_guard_required = _instrument_alias_guard(optimized_code)
+        optimized_code, alias_guard_required = _instrument_alias_guard(
+            optimized_code, checked_alias=checked_alias,
+        )
         alias_counter_declarations = (
             "static unsigned long long __issavct_alias_fast_path_hits = 0;\n"
             "static unsigned long long __issavct_alias_fallback_path_hits = 0;\n"
@@ -991,6 +1099,7 @@ static bool __issavct_probe(bool value) {
         verification_mode_arg_index = dimension_count + 1
         branch_profile_arg_index = verification_mode_arg_index + 1
         extra_int_names = self._verification_extra_int_names(sig)
+        data_seed_arg_index = branch_profile_arg_index + 1 + len(extra_int_names)
         extra_arg_indices = {
             name: branch_profile_arg_index + 1 + index
             for index, name in enumerate(extra_int_names)
@@ -1019,22 +1128,20 @@ static bool __issavct_probe(bool value) {
             verify_size_def = (
                 "const int C_N = argc > 1 ? std::max(0, std::atoi(argv[1])) : 1024;"
             )
-            bench_size_def = "const int B_N = 1024 * 1024;"
+            bench_size_def = f"const int B_N = {sig.get('benchmark_size',1024 * 1024)};"
 
         # ---- Build arg lists ----
         first_pointer = pointers[0][1]
-        supports_alias_case = (
-            not sig.get("has_restrict") and len({t for t, _ in pointers}) == 1
-        )
+        supports_alias_case = _supports_first_pointer_alias(sig)
         def _verification_pointer(owner: str, pointer_name: str, index: int) -> str:
             own = f"{pointer_name}_{owner}.data() + verification_offset"
-            if index == 0 or not supports_alias_case:
+            if index == 0 or not supports_alias_case or pointers[index][0] != pointers[0][0]:
                 return own
             first = f"{first_pointer}_{owner}.data() + verification_offset"
             return (
-                f"(verification_mode == 3 ? {first} : "
-                f"verification_mode == 4 ? {first} + 1 : "
-                f"verification_mode == 5 ? {first} - 1 : {own})"
+                f"(verification_alias_exact ? {first} : "
+                f"verification_alias_forward ? {first} + verification_distance : "
+                f"verification_alias_backward ? {first} - verification_distance : {own})"
             )
 
         ref_ptrs = [
@@ -1050,6 +1157,8 @@ static bool __issavct_probe(bool value) {
             """Вернуть значение int-параметра по имени переменной.
             mode='verify' для проверки, 'bench' для бенчмарка."""
             fast = mode == "verify"
+            if pn == sig.get("single_size_parameter"):
+                return "C_N" if fast else "B_N"
             # Именованные параметры геометрии
             named = {
                 "width": "C_W" if fast else "B_W",
@@ -1080,7 +1189,8 @@ static bool __issavct_probe(bool value) {
             return value
 
         verify_int_values = [_int_default(pn, "verify") for _, pn in ints]
-        verify_double_values = list(scalar_values(sig).values())
+        verify_double_values = [f'(argc > {data_seed_arg_index + 1 + index} ? std::strtod(argv[{data_seed_arg_index + 1 + index}], nullptr) : {value})'
+                                for index, value in enumerate(scalar_values(sig).values())]
 
         baseline_ptrs = [f"{pn}_baseline.data()" for (t, pn) in pointers]
         candidate_ptrs = [f"{pn}_candidate.data()" for (t, pn) in pointers]
@@ -1125,15 +1235,16 @@ static bool __issavct_probe(bool value) {
         )
 
         # ---- Per-pointer init code ----
-        def _init_expr(t: str) -> str:
+        def _init_expr(t: str, pointer_name: str) -> str:
+            seed = 17 + next(index for index, (_, name) in enumerate(pointers) if name == pointer_name) * 7919
             if _is_int_ptr(t):
-                return f"static_cast<{t}>((_i * 48271LL + 17) % 10007)"
+                return f"static_cast<{t}>((_i * 48271LL + {seed}) % 10007)"
             else:
                 # Deterministic signed data makes correctness runs exercise
                 # both sides of simple element-wise predicates.
                 return (
                     f"static_cast<{t}>(static_cast<long long>("
-                    "(_i * 48271ULL + 17ULL) % 20011ULL) - 10005LL) / "
+                    f"(_i * 48271ULL + {seed}ULL + data_seed * 104729ULL) % 20011ULL) - 10005LL) / "
                     f"static_cast<{t}>(10007.0)"
                 )
 
@@ -1146,7 +1257,7 @@ static bool __issavct_probe(bool value) {
             if _is_struct_ptr(ti):
                 assignments = []
                 for field_index, (field_type, field_name) in enumerate(struct_fields[ti]):
-                    ie = _init_expr(field_type).replace("_i *", f"(_i + {field_index}U) *")
+                    ie = _init_expr(field_type, pn).replace("_i *", f"(_i + {field_index}U) *")
                     assignments.extend((
                         f"        {pn}_ref[_i].{field_name} = {ie};",
                         f"        {pn}_opt[_i].{field_name} = {ie};",
@@ -1156,7 +1267,7 @@ static bool __issavct_probe(bool value) {
                     + "\n".join(assignments) + "\n    }"
                 )
             else:
-                ie = _init_expr(ti)
+                ie = _init_expr(ti, pn)
                 init_lines.append(
                     f"""    for (std::size_t _i = 0; _i < {storage_bound}; ++_i) {{
         {pn}_ref[_i] = {ie};
@@ -1164,18 +1275,16 @@ static bool __issavct_probe(bool value) {
     }}"""
                 )
         special_value_lines: list[str] = []
-        for ti, pn in pointers:
+        for pointer_index, (ti, pn) in enumerate(pointers):
             extent = max(1, int(pointer_extent_factors.get(pn, 1)))
             if _is_float_ptr(ti):
                 special_value_lines.append(
                     f"""    if (verification_special_values && size >= 6) {{
-        {pn}_ref[verification_offset] = static_cast<{ti}>(0.0);
-        {pn}_ref[verification_offset + {extent}] = static_cast<{ti}>(-0.0);
-        {pn}_ref[verification_offset + {2 * extent}] = std::numeric_limits<{ti}>::quiet_NaN();
-        {pn}_ref[verification_offset + {3 * extent}] = std::numeric_limits<{ti}>::infinity();
-        {pn}_ref[verification_offset + {4 * extent}] = -std::numeric_limits<{ti}>::infinity();
-        {pn}_ref[verification_offset + {5 * extent}] = std::numeric_limits<{ti}>::denorm_min();
+        const {ti} special[] = {{static_cast<{ti}>(0.0), static_cast<{ti}>(-0.0),
+            std::numeric_limits<{ti}>::quiet_NaN(), std::numeric_limits<{ti}>::infinity(),
+            -std::numeric_limits<{ti}>::infinity(), std::numeric_limits<{ti}>::denorm_min()}};
         for (std::size_t _j = 0; _j < 6; ++_j) {{
+            {pn}_ref[verification_offset + _j * {extent}U] = special[(_j + {pointer_index}U) % 6U];
             {pn}_opt[verification_offset + _j * {extent}U] = {pn}_ref[verification_offset + _j * {extent}U];
         }}
     }}"""
@@ -1206,7 +1315,7 @@ static bool __issavct_probe(bool value) {
                 baseline_assignments = []
                 candidate_assignments = []
                 for field_index, (field_type, field_name) in enumerate(struct_fields[ti]):
-                    ie = _init_expr(field_type).replace("_i *", f"(_i + {field_index}U) *")
+                    ie = _init_expr(field_type, pn).replace("_i *", f"(_i + {field_index}U) *")
                     baseline_assignments.append(
                         f"                {pn}_baseline[_i].{field_name} = {ie};"
                     )
@@ -1222,7 +1331,7 @@ static bool __issavct_probe(bool value) {
                     + "\n".join(candidate_assignments) + "\n            }"
                 )
             else:
-                ie = _init_expr(ti)
+                ie = _init_expr(ti, pn)
                 reset_baseline_lines.append(
                     f"""            for (std::size_t _i = 0; _i < {bench_bound}; ++_i) {{
                 {pn}_baseline[_i] = {ie};
@@ -1313,25 +1422,25 @@ static bool __issavct_probe(bool value) {
         def _compare_body(t: str, pn: str) -> str:
             if _is_int_ptr(t):
                 return f"""\
-        const {t} left = _a_{pn}[_i + verification_offset];
-        const {t} right = _b_{pn}[_i + verification_offset];
-        if (left != right) {{ ++mismatches; }}
+        const {t} left = _a_{pn}[_i];
+        const {t} right = _b_{pn}[_i];
+        if (left != right) {{ record_mismatch("{pn}", _i, left, right); }}
         const double diff_val = static_cast<double>(left > right
             ? static_cast<unsigned long long>(left) - static_cast<unsigned long long>(right)
             : static_cast<unsigned long long>(right) - static_cast<unsigned long long>(left));
         max_abs_diff = std::max(max_abs_diff, diff_val);"""
             else:
                 return f"""\
-        const {t} left = _a_{pn}[_i + verification_offset];
-        const {t} right = _b_{pn}[_i + verification_offset];
-        if (left == 0 && right == 0 && std::signbit(left) != std::signbit(right)) {{ ++mismatches; continue; }}
+        const {t} left = _a_{pn}[_i];
+        const {t} right = _b_{pn}[_i];
+        if (left == 0 && right == 0 && std::signbit(left) != std::signbit(right)) {{ record_mismatch("{pn}", _i, left, right); continue; }}
         if (left == right || (std::isnan(left) && std::isnan(right))) {{ continue; }}
         const double diff_val = std::abs(static_cast<double>(left - right));
         // A non-finite disagreement is a correctness failure, not malformed
         // benchmark output. max_abs_diff summarizes finite differences only.
-        if (!std::isfinite(diff_val)) {{ ++mismatches; continue; }}
+        if (!std::isfinite(diff_val)) {{ record_mismatch("{pn}", _i, left, right); continue; }}
         max_abs_diff = std::max(max_abs_diff, diff_val);
-        if ({_floating_failure(t, 'left', 'right', 'diff_val')}) {{ ++mismatches; }}"""
+        if ({_floating_failure(t, 'left', 'right', 'diff_val')}) {{ record_mismatch("{pn}", _i, left, right); }}"""
 
         compare_loops: list[str] = []
         for ti, pn in pointers:
@@ -1341,8 +1450,8 @@ static bool __issavct_probe(bool value) {
                 for field_type, field_name in struct_fields[ti]:
                     field_bodies.append(
                         "        {\n" + _compare_body(field_type, pn).replace(
-                            "[_i + verification_offset]",
-                            f"[_i + verification_offset].{field_name}",
+                            "[_i]",
+                            f"[_i].{field_name}",
                         ) + "\n        }"
                     )
                 compare_body = "\n".join(field_bodies)
@@ -1351,7 +1460,7 @@ static bool __issavct_probe(bool value) {
             compare_loops.append(
                 f"""    const auto& _a_{pn} = {pn}_ref;
     const auto& _b_{pn} = {pn}_opt;
-    for (std::size_t _i = 0; _i < size * {extent}U; ++_i) {{
+    for (std::size_t _i = 0; _i < storage_size * {extent}U; ++_i) {{
 {compare_body}
     }}"""
             )
@@ -1365,7 +1474,8 @@ static bool __issavct_probe(bool value) {
     const bool ret_equal = base_ret == cand_ret || (std::isnan(base_ret) && std::isnan(cand_ret));
     const double ret_diff = ret_equal ? 0.0 : std::abs(base_ret - cand_ret);
     if (std::isfinite(ret_diff)) max_abs_diff = std::max(max_abs_diff, ret_diff);
-    if (!ret_equal && (!std::isfinite(ret_diff) || {_floating_failure('double', 'base_ret', 'cand_ret', 'ret_diff')})) {{ ++mismatches; }}"""
+    if ((base_ret == 0 && cand_ret == 0 && std::signbit(base_ret) != std::signbit(cand_ret)) ||
+        (!ret_equal && (!std::isfinite(ret_diff) || {_floating_failure('double', 'base_ret', 'cand_ret', 'ret_diff')}))) {{ record_mismatch("return", 0, base_ret, cand_ret); }}"""
             call_baseline = f"    /* return captured above */"
             call_candidate = f"    /* return captured above */"
         else:
@@ -1375,6 +1485,25 @@ static bool __issavct_probe(bool value) {
 
         if probe:
             call_baseline = call_baseline.replace('baseline::', 'baseline_check::')
+
+        snapshot_helpers, input_snapshot = "", ""
+        if sig.get("single_size_parameter"):
+            from .input_snapshot import CPP_HELPERS, snapshot_code
+            snapshot_helpers = CPP_HELPERS
+            parameter_types = {name: dtype for (_, dtype), (_, name) in
+                               zip(sig.get("parameters", []), sig.get("parameter_order", []))}
+            parameters = {pn: f"static_cast<long double>(static_cast<{parameter_types.get(pn, ti)}>({value}))"
+                          for (ti, pn), value in zip(ints + doubles, verify_int_values + verify_double_values)}
+            pointer_views = []
+            for index, (ti, pn) in enumerate(pointers):
+                shared = index > 0 and supports_alias_case and ti == pointers[0][0]
+                buffer = f'(verification_alias ? "{first_pointer}" : "{pn}")' if shared else f'"{pn}"'
+                offset = "verification_offset + (verification_alias_forward ? verification_distance : 0U) - (verification_alias_backward ? verification_distance : 0U)" if shared else "verification_offset"
+                pointer_views.append((pn, buffer, offset))
+            code = snapshot_code(parameters, pointer_views,
+                [(pn, ti, f"{pn}_ref.data()", f"{pn}_ref.size()") for ti, pn in pointers],
+                {"verification_mode": "verification_mode", "branch_profile": "branch_profile", "data_seed": "data_seed"})
+            input_snapshot = "if(argc>1) {\n" + code + "\n}"
 
         return f"""\
 #include <algorithm>
@@ -1388,22 +1517,28 @@ static bool __issavct_probe(bool value) {
 #include <utility>
 #include <vector>
 {chr(10).join(extra_includes)}
+{snapshot_helpers}
 
 #ifndef __restrict
 #define __restrict __restrict__
 #endif
 
 namespace baseline {{
+#line 1 "original.cpp"
 {original_code}
+#line 1 "harness.cpp"
 }}
 {probe_namespace}
 
 namespace candidate {{
 {alias_counter_declarations}
+#line 1 "candidate.cpp"
 {optimized_code}
+#line 1 "harness.cpp"
 }}
 
 /* ISSAVCT_FP_POLICY: {fp_policy.value} */
+/* ISSAVCT_TIMING_PROTOCOL: paired_equal_repetitions_v2 */
 
 static constexpr int SAMPLES = {self.performance_samples};
 static constexpr int MAX_SAMPLES = {self.adaptive_max_samples};
@@ -1425,7 +1560,8 @@ static double measure_once(
     double local_guard = 0.0;
     const auto start = std::chrono::steady_clock::now();
     for (int iteration = 0; iteration < iterations; ++iteration) {{
-        // The kernel inputs intentionally stay identical inside one sample.
+        // Both kernels start from the same reset state and run the same number
+        // of calls. Stateful inputs may evolve between calls within a sample.
         // A memory clobber prevents GCC/Clang from hoisting a pure reduction
         // out of this timing loop while adding no measured memory operation.
         __asm__ __volatile__("" ::: "memory");
@@ -1478,29 +1614,23 @@ static std::pair<int, int> measure_paired(
         measure_once(baseline, reset_baseline, guard, BENCH_ITERS);
     const double calibration_candidate =
         measure_once(candidate, reset_candidate, guard, BENCH_ITERS);
-    const int baseline_iterations = std::max(
+    const int paired_iterations = std::max(
         BENCH_ITERS,
         std::min(
             MAX_BENCH_ITERS,
             static_cast<int>(std::ceil(
-                TARGET_SAMPLE_US / std::max(0.001, calibration_baseline)))
+                TARGET_SAMPLE_US / std::max(0.001,
+                    std::min(calibration_baseline, calibration_candidate))))
         )
     );
-    const int candidate_iterations = std::max(
-        BENCH_ITERS,
-        std::min(
-            MAX_BENCH_ITERS,
-            static_cast<int>(std::ceil(
-                TARGET_SAMPLE_US / std::max(0.001, calibration_candidate)))
-        )
-    );
+    int measured_iterations = paired_iterations;
     for (int warmup = 0; warmup < WARMUP_SAMPLES; ++warmup) {{
         if (warmup % 2 == 0) {{
-            measure_once(baseline, reset_baseline, guard, baseline_iterations);
-            measure_once(candidate, reset_candidate, guard, candidate_iterations);
+            measure_once(baseline, reset_baseline, guard, paired_iterations);
+            measure_once(candidate, reset_candidate, guard, paired_iterations);
         }} else {{
-            measure_once(candidate, reset_candidate, guard, candidate_iterations);
-            measure_once(baseline, reset_baseline, guard, baseline_iterations);
+            measure_once(candidate, reset_candidate, guard, paired_iterations);
+            measure_once(baseline, reset_baseline, guard, paired_iterations);
         }}
     }}
     baseline_samples.reserve(MAX_SAMPLES);
@@ -1523,7 +1653,7 @@ static std::pair<int, int> measure_paired(
         candidate_samples.push_back(candidate_time);
     }};
     for (int sample = 0; sample < SAMPLES; ++sample) {{
-        collect_sample(sample, baseline_iterations, candidate_iterations);
+        collect_sample(sample, paired_iterations, paired_iterations);
     }}
     double preliminary_speedup = 0.0;
     const double preliminary_cv = preliminary_speedup_cv(
@@ -1533,18 +1663,18 @@ static std::pair<int, int> measure_paired(
         && preliminary_speedup > 1.0
         && preliminary_cv > ADAPTIVE_CV_TRIGGER
     ) {{
-        const int adaptive_baseline_iterations = std::min(
+        measured_iterations = std::min(
             MAX_BENCH_ITERS,
-            baseline_iterations * ADAPTIVE_ITERATION_MULTIPLIER);
-        const int adaptive_candidate_iterations = std::min(
-            MAX_BENCH_ITERS,
-            candidate_iterations * ADAPTIVE_ITERATION_MULTIPLIER);
-        for (int sample = SAMPLES; sample < MAX_SAMPLES; ++sample) {{
-            collect_sample(
-                sample, adaptive_baseline_iterations, adaptive_candidate_iterations);
+            paired_iterations * ADAPTIVE_ITERATION_MULTIPLIER);
+        // The pilot and the longer samples represent different stateful input
+        // trajectories. Do not mix them in one final confidence interval.
+        baseline_samples.clear();
+        candidate_samples.clear();
+        for (int sample = 0; sample < MAX_SAMPLES; ++sample) {{
+            collect_sample(sample, measured_iterations, measured_iterations);
         }}
     }}
-    return {{baseline_iterations, candidate_iterations}};
+    return {{measured_iterations, measured_iterations}};
 }}
 
 static void print_samples(const std::vector<double>& samples) {{
@@ -1558,14 +1688,22 @@ int main(int argc, char** argv) {{
     {bench_size_def}
     const int verification_mode = argc > {verification_mode_arg_index}
         ? std::atoi(argv[{verification_mode_arg_index}]) : 0;
+    const bool verification_alias_exact = verification_mode == 3;
+    const bool verification_alias_forward = verification_mode == 4 || (verification_mode >= 201 && verification_mode <= 232);
+    const bool verification_alias_backward = verification_mode == 5 || (verification_mode >= 301 && verification_mode <= 332);
+    const bool verification_alias = verification_alias_exact || verification_alias_forward || verification_alias_backward;
+    const std::size_t verification_distance = verification_mode >= 301 && verification_mode <= 332 ? verification_mode - 300 :
+        verification_mode >= 201 && verification_mode <= 232 ? verification_mode - 200 : 1U;
     const std::size_t verification_offset =
-        (verification_mode == 1 || verification_mode == 5) ? 1U : 0U;
-    const std::size_t verification_tail = verification_mode == 4 ? 1U : 0U;
+        verification_alias_backward ? verification_distance : verification_mode == 1 ? 1U :
+        (verification_mode >= 102 && verification_mode <= 107) ? static_cast<std::size_t>(verification_mode - 100) : 0U;
+    const std::size_t verification_tail = verification_alias_forward ? verification_distance : 0U;
     const bool verification_special_values = verification_mode == 2;
     const std::size_t size = {verify_size_code};
     const std::size_t storage_size = size + verification_offset + verification_tail;
     const int branch_profile = argc > {branch_profile_arg_index}
         ? std::atoi(argv[{branch_profile_arg_index}]) : 0;
+    const unsigned long long data_seed = argc > {data_seed_arg_index} ? std::strtoull(argv[{data_seed_arg_index}], nullptr, 10) : 0ULL;
     const std::size_t bench_size = {bench_size_code};
 
     {verify_decls}
@@ -1573,12 +1711,20 @@ int main(int argc, char** argv) {{
     {chr(10).join(init_lines)}
     {chr(10).join(special_value_lines)}
     {probe.inputs() if probe else ''}
+    {input_snapshot}
 
     {call_baseline}
     {call_candidate}
     const unsigned alias_path = {alias_path_expression};
 
     std::size_t mismatches = 0;
+    const char* first_buffer = "none";
+    std::size_t first_index = 0;
+    long double first_expected = 0, first_actual = 0;
+    auto record_mismatch = [&](const char* buffer, std::size_t index, long double expected, long double actual) {{
+        if (mismatches == 0) {{ first_buffer = buffer; first_index = index; first_expected = expected; first_actual = actual; }}
+        ++mismatches;
+    }};
     double max_abs_diff = 0.0;
     {return_compare_loops}
     {chr(10).join(compare_loops)}
@@ -1588,7 +1734,10 @@ int main(int argc, char** argv) {{
                   << "__HPC_RESULT__ "
                   << (mismatches == 0 ? 1 : 0) << ' '
                   << mismatches << ' '
-                  << max_abs_diff << " 0 0 0" {branch_output} << " alias_path=" << alias_path << '\\n';
+                  << max_abs_diff << " 0 0 0" {branch_output}
+                  << " first_buffer=" << first_buffer << " first_index=" << first_index
+                  << " first_expected=" << first_expected << " first_actual=" << first_actual
+                  << " alias_path=" << alias_path << '\\n';
         return 0;
     }}
 
@@ -1636,7 +1785,20 @@ int main(int argc, char** argv) {{
         run_arguments: list[list[str]] | None = None,
         run_case_ids: list[str] | None = None,
         measure_performance: bool = True,
+        translation_units: list[dict] | None = None,
     ) -> dict[str, object]:
+        def run_stage_process(command, *, stage, case_id=None, arguments=None, **limits):
+            try:
+                return self._run_process(command, **limits)
+            except BenchmarkStageError:
+                raise
+            except BenchmarkError as exc:
+                details = None
+                if stage != "compile":
+                    from .verification_feedback import execution_failure
+                    details = execution_failure(str(exc), config.name, case_id, arguments)
+                raise BenchmarkStageError(stage, str(exc), details=details) from exc
+
         with tempfile.TemporaryDirectory(prefix="hpc-benchmark-") as directory_name:
             directory = Path(directory_name)
             if self.sandbox_uid is not None and os.name == "posix":
@@ -1660,16 +1822,28 @@ int main(int argc, char** argv) {{
                 )
                 source.chmod(0o660)
 
-            compile_result = self._run_process(
-                [compiler, *config.flags, str(source), "-o", str(executable)],
-                cwd=directory,
-                timeout=self.compile_timeout,
-                memory_limit=1_500 * 1024 * 1024,
-                cpu_limit=self.compile_timeout,
+            objects=[]
+            if translation_units:
+                for index,unit in enumerate([{'code':code,'flags':config.flags},*translation_units]):
+                    unit_source=directory/f'unit-{index}.cpp';unit_object=directory/f'unit-{index}.o'
+                    unit_source.write_text(unit['code'],encoding='utf8');unit_source.chmod(0o644)
+                    compiled = run_stage_process(
+                        [compiler, *unit['flags'], '-fno-lto', '-c', str(unit_source),
+                         '-o', str(unit_object)],
+                        stage="compile", cwd=directory, timeout=self.compile_timeout,
+                        memory_limit=1_500*1024*1024, cpu_limit=self.compile_timeout,
+                    )
+                    if compiled.returncode!=0:
+                        raise BenchmarkStageError('compile',f'translation unit {index} failed: '+(compiled.stderr or compiled.stdout)[:3000])
+                    objects.append(str(unit_object))
+            compile_result = run_stage_process(
+                [compiler, *config.flags, *objects, '-o', str(executable)] if objects else
+                [compiler, *config.flags, str(source), '-o', str(executable)],
+                stage="compile", cwd=directory, timeout=self.compile_timeout,
+                memory_limit=1_500*1024*1024, cpu_limit=self.compile_timeout,
             )
-            if compile_result.returncode != 0:
-                error = (compile_result.stderr or compile_result.stdout).strip()
-                raise BenchmarkStageError("compile", f"compilation failed: {error[:3000]}")
+            if compile_result.returncode!=0:
+                raise BenchmarkStageError('compile','compilation failed: '+(compile_result.stderr or compile_result.stdout)[:3000])
 
             cases = run_arguments or ([[]] if measure_performance else [])
             case_ids: list[str | None] = list(run_case_ids or ())
@@ -1702,8 +1876,11 @@ int main(int argc, char** argv) {{
                 run_memory_limit = (
                     None if "ASan" in config.name else 768 * 1024 * 1024
                 )
-                run_result = self._run_process(
+                run_result = run_stage_process(
                     [str(executable), *arguments],
+                    stage="sanitizer" if not measure_performance else "execute",
+                    case_id=case_id,
+                    arguments=arguments,
                     cwd=directory,
                     timeout=self.run_timeout,
                     memory_limit=run_memory_limit,
@@ -1711,10 +1888,16 @@ int main(int argc, char** argv) {{
                 )
                 if run_result.returncode != 0:
                     error = (run_result.stderr or run_result.stdout).strip()
+                    from .verification_feedback import execution_failure
+                    details = execution_failure(error, config.name, case_id, arguments)
                     raise BenchmarkStageError(
                         "sanitizer" if not measure_performance else "execute",
-                        f"execution failed for args {arguments}: {error[:2000]}",
+                        f"execution failed for args {arguments}: {details['raw_log'][:2000]}",
+                        details=details,
                     )
+
+                from .verification_feedback import parse_replay, locate_difference
+                replay = parse_replay(run_result.stderr or "")
 
                 marker = next(
                     (
@@ -1729,6 +1912,23 @@ int main(int argc, char** argv) {{
                         "execute", "benchmark output did not contain a result marker"
                     )
                 parts = marker.split()
+                numeric_metrics={}
+                for key in ('numerical_max_rel','numerical_max_scaled','numerical_samples','special_mismatches'):
+                    entries=[p for p in parts if p.startswith(key+'=')]
+                    if entries:
+                        try:value=float(entries[0].split('=',1)[1])
+                        except ValueError as exc:raise BenchmarkStageError('execute','Invalid numerical metric') from exc
+                        if not math.isfinite(value) or value<0:raise BenchmarkStageError('execute','Invalid numerical metric')
+                        numeric_metrics[key]=value;parts.remove(entries[0])
+                counterexample = {}
+                for key in ("first_buffer", "first_index", "first_expected", "first_actual"):
+                    entries = [part for part in parts if part.startswith(key + "=")]
+                    if entries:
+                        counterexample[key] = entries[0].split("=", 1)[1]
+                        parts.remove(entries[0])
+                if counterexample.get("first_buffer") == "none":
+                    counterexample = {}
+                counterexample = locate_difference(counterexample, replay)
                 branch_counts = {}
                 for key in ('branch_true', 'branch_false'):
                     matches = [p for p in parts if p.startswith(key + '=')]
@@ -1826,12 +2026,15 @@ int main(int argc, char** argv) {{
                     baseline_iterations_per_sample = case_baseline_iterations
                     optimized_iterations_per_sample = case_optimized_iterations
                 case_results.append({
+                    **numeric_metrics,
                     **branch_counts,
                     "arguments": arguments,
                     "case_id": case_id,
                     "valid": case_valid,
                     "mismatches": case_mismatches,
                     "max_abs_diff": case_max_diff,
+                    "counterexample": counterexample or None,
+                    "replay": replay if not case_valid else None,
                     "alias_guard_path": (
                         "both" if case_alias_path == 3
                         else "fallback" if case_alias_path == 2
@@ -1879,6 +2082,13 @@ int main(int argc, char** argv) {{
                 ),
                 "baseline_iterations_per_sample": baseline_iterations_per_sample,
                 "optimized_iterations_per_sample": optimized_iterations_per_sample,
+                "timing_protocol": (
+                    "not_measured" if not original_samples else
+                    "restored_original_global_arrays_v4" if
+                    "ISSAVCT_TIMING_PROTOCOL: restored_original_global_arrays_v4" in code else
+                    "paired_equal_repetitions_v2" if
+                    "ISSAVCT_TIMING_PROTOCOL: paired_equal_repetitions_v2" in code else "legacy"
+                ),
                 "adaptive_sampling_used": len(original_samples) > self.performance_samples,
                 "initial_sample_count": self.performance_samples,
                 "adaptive_max_sample_count": self.adaptive_max_samples,

@@ -529,7 +529,7 @@ class ASTTransformerEngine:
             # Без скобок — тело до конца строки
             hdr_end = _find_for_end(loop_text)
             if hdr_end >= 0:
-                return loop_text[hdr_end:].strip().rstrip(";").strip()
+                return loop_text[hdr_end:].strip()
             return loop_text
         # Со скобками
         depth = 0
@@ -749,6 +749,22 @@ class ASTTransformerEngine:
                 tmp = Path(f.name)
 
             try:
+                # LoopIRExtractor intentionally recovers from parser errors so it
+                # can collect partial facts.  A transformed candidate, however,
+                # must be syntactically valid before equivalence is considered.
+                import clang.cindex
+
+                index = clang.cindex.Index.create()
+                translation_unit = index.parse(
+                    str(tmp),
+                    args=["-x", "c++", "-std=c++17", "-Wno-unknown-pragmas"],
+                )
+                if any(
+                    diagnostic.severity >= clang.cindex.Diagnostic.Error
+                    for diagnostic in translation_unit.diagnostics
+                ):
+                    return False, False, 0.0
+
                 rew_ext = LoopIRExtractor(tmp)
                 rew_ir = rew_ext.extract()
             except Exception:

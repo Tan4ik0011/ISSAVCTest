@@ -306,7 +306,7 @@ class AnalysisPipeline:
     @staticmethod
     def _build_verification_summary(ast_ok, dfg_ok, n_diffs, similarity):
         if ast_ok and dfg_ok:
-            return "✓ AST и DFG не изменились — семантика сохранена"
+            return "AST и DFG совпадают; корректность исполнения ещё не проверена"
         parts = []
         if not ast_ok:
             parts.append("AST изменился")
@@ -844,8 +844,12 @@ class AnalysisPipeline:
                 orig = indentation + loop_source.lstrip() if loop_source else loop_source
                 indented_loop = indentation + loop_source.lstrip() if loop_source else ""
                 suggested = indentation + p + "\n" + indented_loop if loop_source else indentation + p
+                # Vectorization/parallelization pragmas are promises to the
+                # compiler, not semantics-neutral edits.  Without runtime
+                # verification they must stay review-only: a missed alias can
+                # turn e.g. ``omp simd`` into a wrong-code transformation.
                 return [AnalysisIssue(line=line, category_id=ir.rule_id, title=rname, detail=ir.summary,
-                                      severity="LOW", recommendation=p, fix_type="pragma", auto_safe=True,
+                                      severity="LOW", recommendation=p, fix_type="pragma", auto_safe=False,
                                       original_fragment=orig, suggested_rewrite=suggested if loop_source else None)]
         elif ir.action_type == "add_annotation":
             msg = ir.action_params.get("message", ir.summary)

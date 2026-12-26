@@ -9,6 +9,8 @@ import re
 import threading
 from dataclasses import asdict
 from pathlib import Path
+from typing import Literal
+from contextlib import asynccontextmanager
 
 from fastapi import FastAPI, HTTPException, Request, status
 from fastapi.middleware.cors import CORSMiddleware
@@ -27,8 +29,78 @@ INDEX_FILE = PROJECT_ROOT / "index.html"
 logger = logging.getLogger(__name__)
 
 
+STATIC_ANALYSIS_LEVELS = frozenset({1, 2, 5, 6, 7})
+
+ANALYSIS_MODULES: tuple[dict[str, object], ...] = (
+    {"id": 1, "name": "Зависимости и рекомендации", "description": "Свойства цикла и статические рекомендации.", "group": "static", "default_enabled": True},
+    {"id": 2, "name": "Диагностика GCC/Clang", "description": "Отчёты успешной и пропущенной векторизации.", "group": "static", "default_enabled": True},
+    {"id": 5, "name": "Геометрия циклов", "description": "Границы, шаги и структура вложенных циклов.", "group": "static", "default_enabled": True},
+    {"id": 6, "name": "Статические метрики", "description": "Bytes/FLOPs и свойства доступов.", "group": "insights", "default_enabled": True},
+    {"id": 7, "name": "Память и выравнивание", "description": "Смещения, шаги, leading dimension и выравнивание.", "group": "insights", "default_enabled": True},
+)
+ANALYSIS_MODULE_GROUPS = (
+    {"id": "static", "name": "Анализ и рекомендации"},
+    {"id": "insights", "name": "Метрики и память"},
+)
+
+
+def _llm_is_available(settings: Settings) -> bool:
+    if not settings.llm_enabled:
+        return False
+    try:
+        from .llm_engine import get_llm_engine
+
+        return get_llm_engine().is_available()
+    except Exception:
+        return False
+
+
+def _analysis_capabilities() -> dict[str, object]:
+    modules: list[dict[str, object]] = []
+    for definition in ANALYSIS_MODULES:
+        module = dict(definition)
+        module["available"] = True
+        module["reason"] = ""
+        modules.append(module)
+
+    return {
+        "schema_version": 2,
+        "groups": [dict(group) for group in ANALYSIS_MODULE_GROUPS],
+        "modules": modules,
+        "workflow": {
+            "id": "qwen_code_generation",
+            "status": "implemented",
+            "available": True,
+            "max_attempts": 20,
+            "default_review_mode": "step",
+            "plan_document": "docs/QWEN_CODE_GENERATION_PLAN.md",
+        },
+    }
+
+
 class AnalysisProcessError(RuntimeError):
     pass
+
+
+def _with_loop_evidence(source_path, result):
+    """Bounded AST summaries for static-only workbench display, inside isolation."""
+    from .loop_evidence import collect_loop_evidence
+
+    try:
+        evidence = collect_loop_evidence(Path(source_path))
+        loops = evidence['loops'][:128]
+        for loop in loops:
+            text = loop.get('source') or ''
+            loop['source'] = text[:4096]
+            loop['source_truncated'] = len(text) > 4096
+            for field in ('accesses', 'dependencies'):
+                loop[field] = loop.get(field, [])[:128]
+        evidence['truncated'] = len(evidence['loops']) > 128
+        evidence['loops'] = loops
+        return {**result, 'loop_evidence': evidence}
+    except Exception:
+        logger.debug('Optional workbench loop summary unavailable', exc_info=True)
+        return {**result, 'loop_evidence': {'loops': [], 'status': 'unavailable'}}
 
 
 def _analysis_worker(
@@ -45,7 +117,8 @@ def _analysis_worker(
         result = AnalyzerEngine(NullRepository(), levels=levels).analyze(
             source_path, annotate=annotate, mode=mode
         )
-        connection.send({"kind": "ok", "result": result.to_dict()})
+        connection.send({"kind": "ok", "result":
+                         _with_loop_evidence(source_path, result.to_dict())})
     except CppParseError as exc:
         connection.send(
             {
@@ -121,13 +194,13 @@ class StrictModel(BaseModel):
 class CodeRequest(StrictModel):
     code: str = Field(min_length=1)
     annotate: bool = True
-    mode: str = Field(default="annotate", pattern=r"^(annotate|rewrite|rewrite_all)$")
+    mode: Literal["annotate"] = "annotate"
     levels: str = Field(
-        default="1,2,3,4,5,6,7",
+        default="1,2,5,6,7",
         description=(
             "Comma-separated level numbers to run. "
             "1=pragma-annotations, 2=compiler-reports, "
-            "3=LLM intrinsics, 4=LLM portable SIMD, "
+            "3/4 are retired template-selection modes; "
             "5=loop-transforms, 6=performance, 7=architectural"
         ),
     )
@@ -202,6 +275,7 @@ class AnalysisResponse(StrictModel):
     annotated_code: str
     diff: str
     verification: VerificationResponse | None = None
+    loop_evidence: dict[str, object] | None = None
 
 
 def _validate_size(code: str, settings: Settings) -> None:
@@ -253,15 +327,72 @@ def _runner_is_ready(settings: Settings) -> bool:
         return False
 
 
-def create_app(settings: Settings | None = None) -> FastAPI:
+def _workbench_analysis(result: dict[str, object]) -> dict[str, object]:
+    """Keep SIMD evidence; retire thread parallelism and assumed alignment advice."""
+    from .workbench_policy import allowed_recommendation
+    issues = []
+    for original in result.get("issues", []):
+        issue = dict(original)
+        category = str(issue.get("category_id", ""))
+        if not allowed_recommendation(issue):
+            continue
+        if category == "DEP_SAFE01":
+            note = "Извлечённый анализ не обнаружил межитерационных зависимостей. Кандидат требует проверки на стенде."
+            issue.update(detail=note, recommendation=note)
+        issues.append(issue)
+    metrics = []
+    for original in result.get("metrics", []):
+        metric = dict(original)
+        if metric.get("name") == "FLOPs/iter":
+            metric.update(value="неизвестно", description="Прежний эвристический счётчик не квалифицирован для входа Qwen.")
+        metrics.append(metric)
+    return {**result, "issues": issues, "metrics": metrics}
+
+
+def create_app(settings: Settings | None = None, *, session_service=None) -> FastAPI:
     settings = settings or Settings.from_env()
+    service_lock = threading.Lock()
+    service_instance = session_service
+
+    def analyze_session(source):
+        with tempfile.TemporaryDirectory(prefix="qwen-analysis-") as directory:
+            path = Path(directory) / "source.cpp"
+            path.write_text(source, encoding="utf-8")
+            if settings.isolate_analysis:
+                result = _run_isolated_analysis(path, annotate=False, mode="annotate",
+                    levels=STATIC_ANALYSIS_LEVELS, timeout=settings.analysis_timeout_seconds)
+            else:
+                result = AnalyzerEngine(NullRepository(), levels=STATIC_ANALYSIS_LEVELS).analyze(path, annotate=False).to_dict()
+                result = _with_loop_evidence(path, result)
+        return _workbench_analysis(result)
+
+    def get_service():
+        nonlocal service_instance
+        with service_lock:
+            if service_instance is None:
+                from .session_service import SessionService
+                service_instance = SessionService(settings, analyze_session)
+            service_instance.start()
+        return service_instance
+
+    @asynccontextmanager
+    async def lifespan(application):
+        get_service()  # Recover persisted interrupted jobs even without a new browser request.
+        yield
+        service_instance.close()
+
     application = FastAPI(
-        title="HPC Kernel Analyzer API",
+        title="Qwen Vectorization Workbench API",
         version="2.0.1",
         docs_url="/api/docs",
         openapi_url="/api/openapi.json",
+        lifespan=lifespan,
     )
     application.state.settings = settings
+    from .session_api import install_session_routes
+    install_session_routes(application, get_service, lambda code: _validate_size(code, settings))
+    from .tsvc_dashboard import install_tsvc_routes
+    install_tsvc_routes(application, get_service)
     analysis_slots = threading.BoundedSemaphore(settings.analysis_concurrency)
 
     if settings.cors_origins:
@@ -299,24 +430,31 @@ def create_app(settings: Settings | None = None) -> FastAPI:
 
     @application.get("/api/health")
     def health() -> dict[str, object]:
-        llm_available = False
-        try:
-            from .llm_engine import get_llm_engine
-            llm_available = get_llm_engine().is_available()
-        except Exception:
-            pass
+        llm_available = _llm_is_available(settings)
         return {
             "status": "ok",
             "benchmark_enabled": _runner_is_ready(settings),
             "llm_enabled": settings.llm_enabled,
             "llm_available": llm_available,
+            "generation_context_tokens": settings.generation_context_tokens,
+            "generation_max_tokens": settings.generation_max_tokens,
         }
+
+    @application.get("/api/capabilities")
+    def capabilities() -> dict[str, object]:
+        """Describe analysis modules so the frontend does not hard-code them."""
+        return _analysis_capabilities()
 
     @application.post("/api/analyze", response_model=AnalysisResponse)
     def analyze_code(payload: CodeRequest) -> dict[str, object]:
         _validate_size(payload.code, settings)
         _validate_analysis_source(payload.code)
         levels = _parse_levels(payload.levels)
+        if not levels <= STATIC_ANALYSIS_LEVELS:
+            raise HTTPException(
+                status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
+                detail="Web analysis is static-only. Levels 3/4 (template selection) are retired.",
+            )
         if not analysis_slots.acquire(blocking=False):
             raise HTTPException(
                 status_code=status.HTTP_429_TOO_MANY_REQUESTS,
@@ -350,6 +488,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
                         result = AnalyzerEngine(NullRepository(), levels=levels).analyze(
                             source_path, annotate=payload.annotate, mode=payload.mode
                         ).to_dict()
+                        result = _with_loop_evidence(source_path, result)
                     except CppParseError as exc:
                         raise HTTPException(
                             status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
@@ -380,9 +519,10 @@ def create_app(settings: Settings | None = None) -> FastAPI:
                     # Compiler report is optional — never break the main analysis
                     pass
 
-            return result
+            return _workbench_analysis(result)
         finally:
             analysis_slots.release()
+
 
     @application.post("/api/benchmark")
     def run_benchmark(payload: BenchmarkRequest) -> dict[str, object]:
@@ -407,47 +547,6 @@ def create_app(settings: Settings | None = None) -> FastAPI:
                 detail=str(exc),
             ) from exc
 
-    @application.post("/api/analyze-benchmark")
-    def analyze_benchmark(payload: BenchmarkRequest) -> dict[str, object]:
-        """Use LLM to analyse benchmark results and suggest optimizations."""
-        from .llm_engine import LLMEngine
-
-        _validate_size(payload.original_code, settings)
-        _validate_size(payload.optimized_code, settings)
-        if not _runner_is_ready(settings):
-            raise HTTPException(
-                status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
-                detail="The isolated benchmark runner is disabled or not ready.",
-            )
-        try:
-            benchmark_result = BenchmarkQueueClient(
-                settings.benchmark_spool_dir,
-                timeout_seconds=settings.benchmark_timeout_seconds,
-            ).run(payload.original_code, payload.optimized_code)
-        except BenchmarkQueueError as exc:
-            logger.warning("Benchmark feedback runner failed: %s", exc)
-            raise HTTPException(
-                status_code=status.HTTP_504_GATEWAY_TIMEOUT,
-                detail=str(exc),
-            ) from exc
-
-        engine = LLMEngine()
-        try:
-            analysis = engine.suggest_benchmark_analysis(
-                original_code=payload.original_code,
-                optimized_code=payload.optimized_code,
-                benchmark_result=benchmark_result,
-            )
-        except Exception as exc:
-            logger.exception("LLM benchmark analysis failed")
-            raise HTTPException(
-                status_code=status.HTTP_502_BAD_GATEWAY,
-                detail=f"LLM benchmark analysis failed: {exc}",
-            ) from exc
-        return {
-            "analysis": analysis or "LLM analysis is disabled.",
-            "benchmark": benchmark_result,
-        }
 
     return application
 

@@ -1526,7 +1526,7 @@ class LoopIRExtractor:
                     info.pattern = (
                         AccessPatternKind.SCATTER
                         if info.pattern == AccessPatternKind.GATHER
-                        else AccessPatternKind.REDUCTION
+                        else info.pattern
                     )
                     self._record_memory_rhs_scalar_uses(
                         loop,
@@ -1619,7 +1619,7 @@ class LoopIRExtractor:
                         info.pattern = (
                             AccessPatternKind.SCATTER
                             if info.pattern == AccessPatternKind.GATHER
-                            else AccessPatternKind.REDUCTION
+                            else info.pattern
                         )
                         self._record_memory_rhs_scalar_uses(
                             loop,
@@ -1808,7 +1808,7 @@ class LoopIRExtractor:
                 coefficient = self._parse_int_literal(index_affine.coefficient)
                 if coefficient is not None and abs(coefficient) == 1:
                     pattern, stride, leading_dim = (
-                        AccessPatternKind.SEQUENTIAL, coefficient, None
+                        AccessPatternKind.SEQUENTIAL, coefficient, leading_dim
                     )
                 elif coefficient is not None:
                     pattern, stride, leading_dim = (

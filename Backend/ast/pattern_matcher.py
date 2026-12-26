@@ -818,8 +818,6 @@ class PatternMatcher:
         if loop.shape != LoopShape.TWO_D_PERFECT:
             return None
 
-        accesses = self._collect_accesses(loop)
-
         # Look for same array accessed with both i and j
         inner = loop.nested[0] if loop.nested else None
         outer_iv = loop.induction_var or ""
@@ -828,67 +826,48 @@ class PatternMatcher:
         if not outer_iv or not inner_iv:
             return None
 
-        # Group accesses by variable
-        var_accesses: dict[str, list[MemoryAccessInfo]] = {}
-        for acc in accesses:
-            var_accesses.setdefault(acc.variable, []).append(acc)
+        outputs: set[str] = set()
+        for acc in inner.memory_accesses:
+            if (
+                acc.access_type != AccessType.READ_WRITE
+                or self._access_affine_offset(acc, outer_iv) != 0
+                or self._has_identifier(acc.index_expr, inner_iv)
+            ):
+                continue
+            for use in inner.scalar_uses:
+                if use.role != "memory_write_rhs" or use.statement_idx != acc.statement_idx:
+                    continue
+                pair_indices: dict[str, set[str]] = {}
+                for node in self._walk_expression(use.expression.root):
+                    if node.kind != "subscript" or not node.spelling or not node.children:
+                        continue
+                    index = node.children[-1].text
+                    for induction, other in ((outer_iv, inner_iv), (inner_iv, outer_iv)):
+                        if (
+                            self._affine_offset(index, induction) == 0
+                            and not self._has_identifier(index, other)
+                        ):
+                            pair_indices.setdefault(node.spelling, set()).add(induction)
+                if any(
+                    indices == {outer_iv, inner_iv} for indices in pair_indices.values()
+                ):
+                    outputs.add(acc.variable)
 
-        has_outer_index = False
-        has_inner_index = False
-        shared_var = ""
-
-        for var, accs in var_accesses.items():
-            uses_outer = any(
-                self._has_identifier(a.index_expr, outer_iv)
-                for a in accs
-            )
-            uses_inner = any(
-                self._has_identifier(a.index_expr, inner_iv)
-                for a in accs
-            )
-            if uses_outer and uses_inner:
-                has_outer_index = True
-                has_inner_index = True
-                shared_var = var
-                break
-            if uses_outer:
-                has_outer_index = True
-            if uses_inner:
-                has_inner_index = True
-
-        if not has_outer_index or not has_inner_index:
-            return None
-
-        # Check for accumulation (READ_WRITE)
-        has_read_write = any(
-            a.access_type == AccessType.READ_WRITE
-            for a in accesses
-        )
-        # Check for distinct i and j patterns on same variable
-        same_var_both_iv = shared_var != ""
-
-        if has_read_write and same_var_both_iv:
+        if outputs:
             return MatchResult(
                 pattern_name="nbody_pairwise",
                 confidence=0.8,
                 loop_id=loop.id,
                 matched=True,
-                is_parallel_safe=has_read_write,
+                # Recognition does not prove disjoint input/output storage or
+                # permit reassociation of the inner accumulation.
+                is_parallel_safe=False,
                 is_vectorizable=False,
                 needs_reduction=True,
-                reduction_vars=[shared_var] if shared_var else [],
-                reduction_op="+",
-            )
-
-        # Without clear read-write, lower confidence
-        if same_var_both_iv:
-            return MatchResult(
-                pattern_name="nbody_pairwise",
-                confidence=0.6,
-                loop_id=loop.id,
-                matched=True,
-                is_parallel_safe=True,
-                is_vectorizable=False,
+                reduction_vars=sorted(outputs),
+                # MemoryAccessInfo records an update, not its compound operator.
+                # Keep the operator unknown instead of inventing a '+' promise.
+                reduction_op="",
             )
 
         return None
@@ -930,7 +909,7 @@ class PatternMatcher:
         }
         write_vars = {
             a.variable for a in accesses
-            if a.access_type in (AccessType.WRITE, AccessType.READ_WRITE)
+            if a.access_type == AccessType.WRITE
         }
         # A variable is "swapped" if it appears in both read and write sets
         swap_vars = read_vars & write_vars
@@ -960,6 +939,11 @@ class PatternMatcher:
                    self._has_symbol_offset(acc.index_expr, iv, -1):
                     has_adjacent_offset = True
                     break
+
+        # A carried accumulation is not sorting. Require an ordering comparison
+        # or adjacent movement as well as a plain store (not merely op=).
+        if not has_comparison and not has_adjacent_offset:
+            return None
 
         if (has_lc or has_comparison) and swap_vars:
             confidence = 0.85 if has_comparison else 0.7

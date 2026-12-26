@@ -1,0 +1,36 @@
+name: Deliver ISAC images
+on:
+  push:
+    branches: [delivery/ghcr]
+  workflow_dispatch:
+permissions:
+  contents: read
+  packages: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build and verify both images
+        env:
+          ISAC_TAG: ${{ github.sha }}
+        run: |
+          set -eu
+          for target in web runner; do
+            docker build --target "$target" -t "ghcr.io/tan4ik0011/isac-$target:$ISAC_TAG" .
+          done
+          docker compose -f compose.delivery.yml up -d --wait --wait-timeout 120
+          curl --fail http://localhost:8000/api/health
+          docker compose -f compose.delivery.yml down -v
+      - uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - name: Publish commit tags
+        env:
+          ISAC_TAG: ${{ github.sha }}
+        run: |
+          for target in web runner; do
+            docker push "ghcr.io/tan4ik0011/isac-$target:$ISAC_TAG"
+          done

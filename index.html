@@ -1,1108 +1,300 @@
 <!doctype html>
-<html lang="ru" data-theme="light">
+<html lang="ru">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>HPC Kernel Analyzer</title>
-  <style>
-    :root {
-      color-scheme: light;
-      --bg: #f4f7fb;
-      --panel: #ffffff;
-      --panel-soft: #f8fafc;
-      --text: #142033;
-      --muted: #66758c;
-      --border: #dce4ef;
-      --primary: #2457d6;
-      --primary-hover: #1947ba;
-      --good: #087f5b;
-      --warn: #b35b00;
-      --danger: #c92a2a;
-      --code: #111827;
-      --code-text: #e5edf8;
-      --shadow: 0 12px 35px rgba(29, 50, 79, .08);
-    }
-    [data-theme="dark"] {
-      color-scheme: dark;
-      --bg: #0b1220;
-      --panel: #141e2e;
-      --panel-soft: #101827;
-      --text: #eaf0f8;
-      --muted: #9aabc1;
-      --border: #2b3b51;
-      --primary: #6d93ff;
-      --primary-hover: #84a5ff;
-      --good: #4bd4a8;
-      --warn: #ffb454;
-      --danger: #ff7b7b;
-      --code: #070b12;
-      --code-text: #dbe7f6;
-      --shadow: 0 12px 35px rgba(0, 0, 0, .25);
-    }
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      background: var(--bg);
-      color: var(--text);
-      font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
-    }
-    button, textarea, input { font: inherit; }
-    header {
-      background: var(--panel);
-      border-bottom: 1px solid var(--border);
-      position: sticky;
-      top: 0;
-      z-index: 10;
-    }
-    .header-inner, main { width: min(1440px, calc(100% - 32px)); margin: auto; }
-    .header-inner {
-      min-height: 76px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 18px;
-    }
-    h1 { margin: 0; font-size: clamp(1.25rem, 2.5vw, 1.8rem); }
-    .subtitle { margin: 5px 0 0; color: var(--muted); font-size: .88rem; }
-    .header-actions { display: flex; align-items: center; gap: 10px; }
-    .status {
-      border: 1px solid var(--border);
-      border-radius: 999px;
-      padding: 7px 11px;
-      color: var(--muted);
-      font-size: .78rem;
-      white-space: nowrap;
-    }
-    main { padding: 24px 0 48px; }
-    .tab-bar {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 4px;
-      margin-bottom: 16px;
-      border-bottom: 1px solid var(--border);
-      padding-bottom: 4px;
-    }
-    .tab {
-      appearance: none;
-      border: none;
-      background: none;
-      color: var(--muted);
-      padding: 8px 14px;
-      cursor: pointer;
-      font-weight: 600;
-      font-size: .82rem;
-      border-radius: 8px 8px 0 0;
-      transition: .15s ease;
-      border-bottom: 2px solid transparent;
-    }
-    .tab:hover { color: var(--text); background: var(--panel-soft); }
-    .tab.active { color: var(--primary); border-bottom-color: var(--primary); }
-    .tab-content { display: none; }
-    .tab-content.active { display: block; }
-    .panel {
-      background: var(--panel);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      box-shadow: var(--shadow);
-      padding: 20px;
-      margin-bottom: 20px;
-    }
-    .panel-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 14px;
-    }
-    h2 { margin: 0; font-size: 1rem; }
-    .hint { color: var(--muted); font-size: .8rem; line-height: 1.45; }
-    textarea, pre {
-      width: 100%;
-      border: 1px solid var(--border);
-      border-radius: 11px;
-      background: var(--code);
-      color: var(--code-text);
-      font-family: "Cascadia Code", Consolas, monospace;
-      font-size: 13px;
-      line-height: 1.55;
-      tab-size: 4;
-    }
-    textarea { min-height: 430px; resize: vertical; padding: 16px; }
-    #annotatedCode { min-height: 360px; }
-    pre { margin: 0; padding: 16px; overflow: auto; max-height: 430px; white-space: pre-wrap; }
-    .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
-    button, .file-button {
-      appearance: none;
-      border: 1px solid var(--border);
-      border-radius: 9px;
-      background: var(--panel-soft);
-      color: var(--text);
-      padding: 10px 14px;
-      cursor: pointer;
-      font-weight: 650;
-      transition: .15s ease;
-    }
-    button:hover:not(:disabled), .file-button:hover { border-color: var(--primary); }
-    button.primary { background: var(--primary); border-color: var(--primary); color: #fff; }
-    button.primary:hover:not(:disabled) { background: var(--primary-hover); }
-    button:disabled { cursor: not-allowed; opacity: .48; }
-    input[type=file] { display: none; }
-    .empty { color: var(--muted); text-align: center; padding: 30px 10px; }
-    .metric, .issue, .diagnostic {
-      background: var(--panel-soft);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 12px;
-      margin-top: 10px;
-    }
-    .metric-line, .issue-line { display: flex; justify-content: space-between; gap: 12px; align-items: start; }
-    .metric-name, .issue-title { font-weight: 750; font-size: .88rem; }
-    .metric-value, .severity {
-      border-radius: 999px;
-      padding: 3px 8px;
-      font-size: .7rem;
-      font-weight: 800;
-      white-space: nowrap;
-    }
-    .metric-value { color: var(--primary); background: color-mix(in srgb, var(--primary) 12%, transparent); }
-    .severity-HIGH { color: var(--danger); background: color-mix(in srgb, var(--danger) 12%, transparent); }
-    .severity-MEDIUM { color: var(--warn); background: color-mix(in srgb, var(--warn) 13%, transparent); }
-    .severity-LOW { color: var(--primary); background: color-mix(in srgb, var(--primary) 12%, transparent); }
-    .detail { color: var(--muted); font-size: .78rem; line-height: 1.45; margin-top: 7px; }
-    .recommendation { border-left: 3px solid var(--primary); padding-left: 9px; }
-    .notice { border-radius: 10px; padding: 12px; font-size: .82rem; margin-bottom: 14px; }
-    .notice-info { color: var(--primary); background: color-mix(in srgb, var(--primary) 10%, transparent); }
-    .notice-error { color: var(--danger); background: color-mix(in srgb, var(--danger) 10%, transparent); }
-    table { width: 100%; border-collapse: collapse; font-size: .82rem; }
-    th, td { padding: 10px 8px; border-bottom: 1px solid var(--border); text-align: right; }
-    th:first-child, td:first-child { text-align: left; }
-    .good { color: var(--good); font-weight: 750; }
-    .bad { color: var(--danger); font-weight: 750; }
-    .warn { color: var(--warn); font-weight: 750; }
-    .hidden { display: none !important; }
-    .brand { display: flex; align-items: center; gap: 12px; }
-    .brand-mark {
-      width: 42px; height: 42px; border-radius: 13px; display: grid; place-items: center;
-      color: #fff; font-weight: 900; letter-spacing: -.06em;
-      background: linear-gradient(145deg, var(--primary), #6d5ce7);
-      box-shadow: 0 8px 20px color-mix(in srgb, var(--primary) 28%, transparent);
-    }
-    .status-cluster { display: flex; align-items: center; gap: 7px; }
-    .status::before { content: ""; display: inline-block; width: 7px; height: 7px; border-radius: 50%; margin-right: 7px; background: var(--muted); }
-    .status.ok::before { background: var(--good); box-shadow: 0 0 0 3px color-mix(in srgb, var(--good) 15%, transparent); }
-    .status.off::before { background: var(--warn); }
-    .workspace-panel { overflow: hidden; padding: 0; }
-    .workspace-panel > .panel-head { padding: 20px 20px 0; }
-    .workspace-grid { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 0; }
-    .editor-column { padding: 18px 20px 20px; min-width: 0; }
-    .control-rail { padding: 18px; border-left: 1px solid var(--border); background: var(--panel-soft); }
-    .control-block { margin-bottom: 18px; }
-    .control-title { font-size: .7rem; text-transform: uppercase; letter-spacing: .1em; color: var(--muted); font-weight: 850; margin-bottom: 9px; }
-    .preset-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
-    .preset { padding: 9px; text-align: left; font-size: .75rem; background: var(--panel); }
-    .control-rail .level-group { display: grid; grid-template-columns: 1fr; }
-    .control-rail .level-group label { white-space: normal; }
-    .control-rail .mode-group { display: grid; grid-template-columns: 1fr; }
-    .control-rail .mode-group label { border: 0; border-bottom: 1px solid var(--border); }
-    .control-rail .mode-group label:last-child { border-bottom: 0; }
-    .control-actions { display: grid; grid-template-columns: 1fr auto; gap: 8px; }
-    .control-actions .primary { min-height: 46px; }
-    .overview { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 14px; }
-    .summary-card { position: relative; overflow: hidden; background: var(--panel); border: 1px solid var(--border); border-radius: 14px; padding: 15px; box-shadow: var(--shadow); }
-    .summary-card::after { content: ""; position: absolute; inset: auto -20px -30px auto; width: 75px; height: 75px; border-radius: 50%; background: color-mix(in srgb, var(--primary) 8%, transparent); }
-    .summary-label { color: var(--muted); font-size: .72rem; font-weight: 750; }
-    .summary-value { font-size: 1.65rem; font-weight: 850; margin-top: 4px; letter-spacing: -.04em; }
-    .summary-note { color: var(--muted); font-size: .68rem; margin-top: 2px; }
-    .flow { display: grid; grid-template-columns: repeat(4, 1fr); background: var(--panel); border: 1px solid var(--border); border-radius: 14px; padding: 12px; margin-bottom: 18px; box-shadow: var(--shadow); }
-    .flow-step { display: flex; gap: 9px; align-items: center; padding: 7px 12px; position: relative; color: var(--muted); font-size: .75rem; }
-    .flow-step:not(:last-child)::after { content: "→"; position: absolute; right: -5px; color: var(--border); font-size: 1.1rem; }
-    .flow-index { display: grid; place-items: center; width: 25px; height: 25px; border-radius: 50%; background: var(--panel-soft); border: 1px solid var(--border); font-weight: 850; }
-    .flow-step.done { color: var(--text); }
-    .flow-step.done .flow-index { color: #fff; background: var(--good); border-color: var(--good); }
-    .flow-step.attention .flow-index { color: #fff; background: var(--warn); border-color: var(--warn); }
-    .tab-bar { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 5px; box-shadow: var(--shadow); }
-    .tab { border-radius: 8px; border-bottom: 0; }
-    .tab.active { color: #fff; background: var(--primary); }
-    .llm-card { border-left: 4px solid var(--primary); }
-    .llm-card.selected { border-left-color: var(--good); }
-    .llm-card.rejected { border-left-color: var(--warn); }
-    .badge-row { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; }
-    .micro-badge { border: 1px solid var(--border); border-radius: 999px; padding: 3px 8px; font-size: .68rem; font-weight: 750; color: var(--muted); background: var(--panel); }
-    .micro-badge.good { color: var(--good); border-color: color-mix(in srgb, var(--good) 35%, var(--border)); }
-    .micro-badge.warn { color: var(--warn); border-color: color-mix(in srgb, var(--warn) 35%, var(--border)); }
-    .code-snippet { margin-top: 12px; max-height: 320px; }
-    .benchmark-summary { display: grid; grid-template-columns: repeat(3, 1fr); gap: 9px; margin-bottom: 12px; }
-    .benchmark-kpi { background: var(--panel-soft); border: 1px solid var(--border); border-radius: 10px; padding: 10px; }
-    .benchmark-kpi strong { display: block; font-size: 1.15rem; margin-top: 3px; }
-    .mode-group {
-      display: flex;
-      border: 1px solid var(--border);
-      border-radius: 9px;
-      overflow: hidden;
-    }
-    .mode-group label {
-      padding: 8px 12px;
-      font-size: .82rem;
-      font-weight: 650;
-      cursor: pointer;
-      background: var(--panel-soft);
-      color: var(--muted);
-      transition: .15s ease;
-      border-right: 1px solid var(--border);
-      white-space: nowrap;
-    }
-    .mode-group label:last-child { border-right: none; }
-    .mode-group input[type="radio"] { display: none; }
-    .mode-group input[type="radio"]:checked + label {
-      background: var(--primary);
-      color: #fff;
-      border-color: var(--primary);
-    }
-    .mode-group label:hover:not(:has(+ input:checked)) { border-color: var(--primary); }
-    .level-group {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-    }
-    .level-group label {
-      padding: 5px 10px;
-      font-size: .78rem;
-      font-weight: 600;
-      border: 1px solid var(--border);
-      border-radius: 9px;
-      cursor: pointer;
-      background: var(--panel-soft);
-      color: var(--muted);
-      transition: .15s ease;
-      white-space: nowrap;
-    }
-    .level-group input[type="checkbox"] { display: none; }
-    .level-group input[type="checkbox"]:checked + label {
-      background: var(--primary);
-      color: #fff;
-      border-color: var(--primary);
-    }
-    .level-group label:hover:not(:has(+ input:not(:checked))) { border-color: var(--primary); }
-    .busy::after { content: "…"; animation: dots 1.2s steps(4, end) infinite; }
-    @keyframes dots { 0% { content: ""; } 25% { content: "."; } 50% { content: ".."; } 75%,100% { content: "..."; } }
-    @media (max-width: 960px) {
-      .status-cluster .status:not(:first-child) { display: none; }
-      .workspace-grid { grid-template-columns: 1fr; }
-      .control-rail { border-left: 0; border-top: 1px solid var(--border); }
-      .overview { grid-template-columns: repeat(2, 1fr); }
-      textarea { min-height: 330px; }
-    }
-    @media (max-width: 620px) {
-      .header-inner, main { width: min(100% - 20px, 1440px); }
-      .overview, .flow, .benchmark-summary { grid-template-columns: 1fr; }
-      .flow-step:not(:last-child)::after { display: none; }
-      .subtitle { display: none; }
-    }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ISAC · анализ и оптимизация C++</title>
+<style>
+:root{color-scheme:light;--bg:#f3f5f8;--panel:#fff;--text:#192c43;--muted:#586980;--line:#dce3ed;--accent:#136d72;--soft:#edf7f6;--warn:#9b641b;--bad:#a73838;--mono:Consolas,'Cascadia Code',monospace}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 system-ui,-apple-system,sans-serif}header,main{max-width:1480px;margin:auto;padding:22px 32px}header{display:flex;justify-content:space-between;align-items:center;gap:20px;border-bottom:1px solid var(--line)}.brand{font-size:23px;font-weight:750;letter-spacing:-.8px}.brand span{font-size:13px;font-weight:500;letter-spacing:0;color:var(--muted);margin-left:16px}h1{font-size:30px;letter-spacing:-.8px;margin:0 0 8px}h2{font-size:19px;letter-spacing:-.3px;margin:0 0 12px}h3{font-size:16px;margin:0 0 10px}p{margin:8px 0}.muted,.caption{color:var(--muted)}.caption{font-size:13px}.badge,.tag{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:20px;padding:5px 11px;font-size:12px;background:var(--panel)}.badge::before{content:'';width:7px;height:7px;border-radius:50%;background:var(--accent)}.page-nav{display:flex;gap:4px;margin:0 0 28px;border-bottom:1px solid var(--line)}.page-nav button{border:0;border-radius:0;background:none;padding:13px 18px;color:var(--muted);border-bottom:3px solid transparent}.page-nav button[aria-selected=true]{color:var(--accent);border-bottom-color:var(--accent);font-weight:650}.page-intro{display:flex;justify-content:space-between;align-items:start;gap:24px;margin-bottom:24px}.page-intro p{max-width:760px}.workflow{display:flex;gap:12px;margin:18px 0 24px;flex-wrap:wrap}.workflow span{font-size:13px;color:var(--muted)}.workflow b{display:inline-grid;place-items:center;border:1px solid var(--line);border-radius:50%;width:24px;height:24px;margin-right:7px;background:white;color:var(--accent)}section.card,.analysis-card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:24px;min-width:0}.columns{display:grid;grid-template-columns:1fr 1fr;gap:20px}.analysis{margin-top:20px}.section-head{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}.section-head h2{margin:0}.toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:14px 0}.toolbar label{margin:0}button,.file-button{border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--text);padding:9px 13px;cursor:pointer;font:inherit;font-size:13px;font-weight:550}button.primary{background:var(--accent);color:#fff;border-color:var(--accent)}button:hover:enabled,.file-button:hover{border-color:var(--accent);background:var(--soft);color:var(--accent)}button.primary:hover:enabled{background:#105c61;color:#fff}button:disabled{opacity:.45;cursor:default}button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid #49a9bd;outline-offset:3px}textarea{width:100%;min-height:300px;resize:vertical;border:1px solid #293d55;border-radius:9px;background:#142337;color:#edf3ff;padding:18px;font:13px/1.7 var(--mono);tab-size:4}textarea::placeholder{color:#a1b0c3}label{display:block;color:var(--muted);font-size:13px;margin:0 0 8px}select,input[type=number],input[type=search]{max-width:100%;padding:8px 10px;border:1px solid var(--line);border-radius:7px;background:#fff;color:var(--text);font:inherit;font-size:13px}input[type=file]{max-width:100%;font-size:12px}input[type=number]{width:95px}#loops{max-width:430px}small{font-size:12px;color:var(--muted)}.notice{padding:12px 15px;background:var(--soft);border-radius:8px;color:var(--accent);font-size:13px}.metric-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:20px 0}.metric{padding:16px;border:1px solid var(--line);border-radius:10px;min-width:0;background:#fafbfd}.metric-label{font-size:12px;color:var(--muted);margin:0 0 6px}.metric-value{font-size:24px;font-weight:700;letter-spacing:-.5px;overflow-wrap:anywhere;line-height:1.25}.metric-value.text{font-size:16px}.metric-note{font-size:12px;color:var(--muted);margin-top:9px}.metric.good{border-color:#b4d8ce;background:#f1faf6}.metric.warn{border-color:#e4cfaa;background:#fffbf3}.metric.bad{border-color:#e6bbbb;background:#fff6f6}.analysis-layout{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(260px,1fr);gap:24px}.loop-diagram{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}.loop-diagram span{padding:8px 10px;background:var(--soft);border:1px solid #cde4e2;border-radius:7px;font-size:12px}.recommendation{padding:15px 0;border-bottom:1px solid var(--line)}.recommendation:last-child{border:0}.recommendation h3{margin:0 0 6px}.recommendation .rank{display:inline-grid;place-items:center;width:23px;height:23px;border-radius:6px;background:var(--soft);color:var(--accent);font-size:12px;margin-right:7px}.recommendation p{font-size:13px;white-space:pre-wrap}.recommendation .tag{margin:0 0 7px}.empty{padding:22px;border:1px dashed var(--line);border-radius:10px;font-size:13px;color:var(--muted)}details{margin-top:16px}details.panel{border:1px solid var(--line);border-radius:10px;background:var(--panel);padding:16px 18px}summary{cursor:pointer;font-size:13px;font-weight:600;color:var(--accent)}details>summary{list-style-position:inside}details[open]>summary{margin-bottom:16px}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:12px/1.65 var(--mono);max-height:430px;overflow:auto;background:#f6f8fb;padding:14px;border-radius:8px}#note{min-height:80px;background:#f8fafc;color:var(--text);border-color:var(--line)}#status{color:var(--accent);min-height:22px;font-size:13px}table{border-collapse:collapse;width:100%;font-size:12px}th,td{text-align:left;vertical-align:top;padding:12px 10px;border-bottom:1px solid var(--line);overflow-wrap:anywhere}th{color:var(--muted);font-weight:600;background:#f8fafc}tr:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}.scroll{overflow:auto}.scroll table{min-width:650px}.study-grid{grid-template-columns:repeat(4,minmax(0,1fr))}progress{width:100%;height:10px;accent-color:var(--accent)}.winner-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px}.winner{padding:14px;border:1px solid #b4d8ce;border-radius:9px;background:#f1faf6}.winner button{margin-top:8px}.winner p{font-size:12px}.run-banner{padding:16px 20px;background:#eaf0f8;border:1px solid #cdd9e9;border-radius:10px;margin-bottom:20px}.run-banner strong{display:block;font-size:15px}.run-banner p{font-size:13px}#study-case-details{border-top:1px solid var(--line);margin-top:20px;padding-top:20px}a{color:var(--accent)}[hidden]{display:none!important}.sr-only{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.timing-summary{border-top:1px solid var(--line);padding-top:18px}.timing-row{margin:18px 0}.timing-row-head{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:13px}.timing-row-head strong{font-weight:650}.timing-track{height:28px;position:relative;background:#f2f5f9;border-radius:6px;margin-top:7px}.timing-ref{position:absolute;top:0;bottom:0;border-left:2px dashed #6c7d94;transform:translateX(-1px)}.timing-interval{position:absolute;height:6px;top:11px;background:var(--accent);min-width:2px}.timing-interval::before,.timing-interval::after{content:'';position:absolute;top:-4px;height:14px;border-left:2px solid var(--accent)}.timing-interval::before{left:0}.timing-interval::after{right:0}.timing-point{position:absolute;top:8px;width:12px;height:12px;border-radius:50%;background:var(--accent);border:2px solid white;transform:translateX(-50%)}.timing-axis{position:relative;height:24px;font-size:12px;color:var(--muted)}.timing-axis span{position:absolute;top:3px;transform:translateX(-50%);white-space:nowrap}.timing-axis .timing-baseline{color:var(--text);font-weight:600}.timing-row p{font-size:12px;color:var(--muted)}
+@media(max-width:1050px){.metric-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.analysis-layout{grid-template-columns:1fr}.columns{gap:14px}.page-intro{display:block}}@media(max-width:760px){header,main{padding:18px 16px}header{align-items:start}.brand span{display:block;margin:2px 0 0}.columns{grid-template-columns:1fr}h1{font-size:25px}.card,.analysis-card,section.card{padding:18px}.page-nav button{padding:12px;font-size:13px}.metric{padding:12px}.metric-value{font-size:22px}.toolbar button{white-space:normal}#loops{width:100%;max-width:none}.section-head label{width:100%}.page-intro{margin-bottom:18px}textarea{min-height:260px}.run-banner{padding:14px}.workflow{gap:10px}}
+</style>
 </head>
 <body>
-<header>
-  <div class="header-inner">
-    <div class="brand">
-      <div class="brand-mark">IS</div>
-      <div>
-        <h1>ISSAVCT Control Room</h1>
-        <p class="subtitle">От доказательств по циклу до воспроизводимого ускорения</p>
-      </div>
-    </div>
-    <div class="header-actions">
-      <div class="status-cluster">
-        <span id="serviceStatus" class="status">Анализатор…</span>
-        <span id="llmStatus" class="status">LLM…</span>
-        <span id="runnerStatus" class="status">Runner…</span>
-      </div>
-      <button id="themeButton" type="button" aria-label="Переключить тему">Тема</button>
-    </div>
-  </div>
-</header>
-
+<header><div class="brand">ISAC<span>Анализ и оптимизация C++17</span></div><span class="badge" id="health" role="status">Подключение…</span></header>
 <main>
-  <div id="pageError" class="notice notice-error hidden" role="alert"></div>
-
-  <div class="panel workspace-panel">
-    <div class="panel-head">
-      <div>
-        <h2>Исходный код</h2>
-        <div class="hint">C/C++17-ядро разбирается через libclang: циклы, доступы, редукции, вызовы и свойства выравнивания</div>
-      </div>
-      <label class="file-button" for="fileInput">Импорт .cpp</label>
-      <input id="fileInput" type="file" accept=".cpp,.cc,.cxx,text/plain">
-    </div>
-    <div class="workspace-grid">
-      <div class="editor-column">
-        <textarea id="codeEditor" spellcheck="false">void abs_values(float* out, const float* in, int n) {
-    for (int i = 0; i < n; ++i) {
-        if (in[i] > 0.0f) out[i] = in[i];
-        else out[i] = -in[i];
+<nav class="page-nav" role="tablist" aria-label="Основные страницы"><button id="workbench-tab" role="tab" aria-selected="true" aria-controls="workbench-panel" tabindex="0">Работа с кодом</button><button id="tsvc-tab" role="tab" aria-selected="false" aria-controls="tsvc-panel" tabindex="-1">Прогон TSVC2 · 151 функция</button></nav>
+<div id="workbench-panel" role="tabpanel" aria-labelledby="workbench-tab">
+<div class="page-intro"><div><h1>От исходника к проверенному кандидату</h1><p class="muted">Посмотрите метрики и препятствия выбранного цикла, запросите преобразование и проверьте его на стенде.</p></div></div>
+<div class="workflow" aria-label="Порядок работы"><span><b>1</b>Код и анализ</span><span aria-hidden="true">→</span><span><b>2</b>Преобразование</span><span aria-hidden="true">→</span><span><b>3</b>Проверка и замер</span></div>
+<div class="columns">
+<section class="card"><div class="section-head"><h2>Исходный код</h2><label for="file" class="file-button">Загрузить файл</label></div><input id="file" type="file" accept=".cpp,.cc,.cxx,.c,.txt" class="sr-only" aria-label="Загрузить исходник C++"><textarea id="source" spellcheck="false" aria-label="Исходный код C++">void update(double* __restrict a, const double* __restrict b, int n) {
+    for (int i = 0; i &lt; n; ++i) {
+        a[i] = a[i] + b[i];
     }
-}</textarea>
-      </div>
-      <aside class="control-rail">
-        <div class="control-block">
-          <div class="control-title">Быстрые примеры</div>
-          <div class="preset-grid">
-            <button class="preset" type="button" data-example="masked">Masked if</button>
-            <button class="preset" type="button" data-example="array">Elementwise</button>
-            <button class="preset" type="button" data-example="reduction">Reduction</button>
-            <button class="preset" type="button" data-example="unsafe">Unsafe branch</button>
-          </div>
-        </div>
-        <div class="control-block">
-          <div class="control-title">Глубина анализа</div>
-          <div class="level-group">
-        <input type="checkbox" id="lvl1" value="1" checked>
-        <label for="lvl1">Level 1: Pragma</label>
-        <input type="checkbox" id="lvl2" value="2" checked>
-        <label for="lvl2">Level 2: Отчёты</label>
-        <input type="checkbox" id="lvl3" value="3" checked>
-        <label for="lvl3">Level 3-4: LLM</label>
-        <input type="checkbox" id="lvl5" value="5" checked>
-        <label for="lvl5">Level 5: Loop-трансф.</label>
-        <input type="checkbox" id="lvl6" value="6" checked>
-        <label for="lvl6">Level 6: Произв.</label>
-        <input type="checkbox" id="lvl7" value="7" checked>
-        <label for="lvl7">Level 7: Архитектура</label>
-          </div>
-        </div>
-        <div class="control-block">
-          <div class="control-title">Режим результата</div>
-          <div class="mode-group">
-        <input type="radio" name="mode" id="modeAnnotate" value="annotate" checked>
-        <label for="modeAnnotate">Аннотации</label>
-        <input type="radio" name="mode" id="modeRewrite" value="rewrite">
-        <label for="modeRewrite">Исправления</label>
-        <input type="radio" name="mode" id="modeRewriteAll" value="rewrite_all">
-        <label for="modeRewriteAll">Все исправления</label>
-          </div>
-        </div>
-        <div class="control-actions">
-          <button id="analyzeButton" class="primary" type="button">Запустить анализ</button>
-          <button id="clearButton" type="button">Сброс</button>
-        </div>
-      </aside>
-    </div>
-  </div>
-
-  <div id="resultSection" class="hidden">
-    <div class="overview" aria-label="Итоги анализа">
-      <div class="summary-card"><div class="summary-label">Циклы в EvidencePack</div><div id="summaryLoops" class="summary-value">0</div><div class="summary-note">уникальные loop_id</div></div>
-      <div class="summary-card"><div class="summary-label">Рекомендации</div><div id="summaryIssues" class="summary-value">0</div><div class="summary-note">правила и диагностика</div></div>
-      <div class="summary-card"><div class="summary-label">LLM-кандидаты</div><div id="summaryLlm" class="summary-value">0</div><div class="summary-note">на уровне выбранного цикла</div></div>
-      <div class="summary-card"><div class="summary-label">Проверено</div><div id="summaryVerified" class="summary-value">0</div><div class="summary-note">correctness + benchmark</div></div>
-    </div>
-    <div class="flow" aria-label="Конвейер анализа">
-      <div id="flowEvidence" class="flow-step"><span class="flow-index">1</span><span><strong>Evidence</strong><br>границы и зависимости</span></div>
-      <div id="flowCandidate" class="flow-step"><span class="flow-index">2</span><span><strong>Candidate</strong><br>детерминированная стратегия</span></div>
-      <div id="flowVerify" class="flow-step"><span class="flow-index">3</span><span><strong>Verify</strong><br>compile + correctness</span></div>
-      <div id="flowSpeedup" class="flow-step"><span class="flow-index">4</span><span><strong>Speedup</strong><br>строгий выбор</span></div>
-    </div>
-    <div class="tab-bar">
-      <button class="tab active" data-tab="annotations">Аннотации</button>
-      <button class="tab" data-tab="diff">Изменения</button>
-      <button class="tab" data-tab="issues">Замечания</button>
-      <button class="tab" data-tab="metrics">Метрики</button>
-      <button class="tab" data-tab="alignment">AST-факты</button>
-      <button class="tab" data-tab="llm">LLM</button>
-      <button class="tab" data-tab="diagnostics">Диагностика</button>
-      <button class="tab" data-tab="verification">Верификация</button>
-    </div>
-
-    <!-- Annotations -->
-    <div id="tab-annotations" class="tab-content active">
-      <div class="panel">
-        <div class="panel-head">
-          <div>
-            <h2 id="codePanelTitle">Аннотированный код</h2>
-            <div class="hint" id="codePanelHint">Комментарии безопасны для семантики. Отредактируйте код вручную перед бенчмарком.</div>
-          </div>
-          <button id="copyButton" type="button">Копировать</button>
-        </div>
-        <textarea id="annotatedCode" spellcheck="false"></textarea>
-      </div>
-    </div>
-
-    <!-- Diff -->
-    <div id="tab-diff" class="tab-content">
-      <div class="panel">
-        <div class="panel-head"><h2>Изменения</h2></div>
-        <pre id="diffOutput"></pre>
-      </div>
-    </div>
-
-    <!-- Issues -->
-    <div id="tab-issues" class="tab-content">
-      <div class="panel">
-        <div class="panel-head">
-          <h2>Замечания</h2>
-          <button id="exportIssues" type="button" disabled>JSON</button>
-        </div>
-        <div id="issuesList" class="empty">Нет данных</div>
-      </div>
-    </div>
-
-    <!-- Metrics -->
-    <div id="tab-metrics" class="tab-content">
-      <div class="panel">
-        <div class="panel-head">
-          <h2>Метрики доступа</h2>
-          <button id="exportMetrics" type="button" disabled>JSON</button>
-        </div>
-        <div id="metricsList" class="empty">Нет данных</div>
-      </div>
-    </div>
-
-    <!-- Alignment -->
-    <div id="tab-alignment" class="tab-content">
-      <div class="panel">
-        <div class="panel-head">
-          <h2>AST-факты доступа</h2>
-          <button id="exportAlignment" type="button" disabled>JSON</button>
-        </div>
-        <div id="alignmentList" class="empty">Нет данных</div>
-      </div>
-    </div>
-
-    <!-- LLM -->
-    <div id="tab-llm" class="tab-content">
-      <div class="panel">
-        <div class="panel-head">
-          <h2>LLM-подсказки</h2>
-          <button id="exportLlm" type="button" disabled>JSON</button>
-        </div>
-        <div id="llmList" class="empty">Нет данных</div>
-      </div>
-    </div>
-
-    <!-- Diagnostics -->
-    <div id="tab-diagnostics" class="tab-content">
-      <div class="panel">
-        <div class="panel-head"><h2>Диагностика компилятора</h2></div>
-        <div id="diagnosticsList"></div>
-      </div>
-    </div>
-
-    <!-- Verification -->
-    <div id="tab-verification" class="tab-content">
-      <div class="panel">
-        <div class="panel-head"><h2>Верификация перезаписи</h2></div>
-        <div id="verificationSummary"></div>
-        <div id="verificationDiffs"></div>
-      </div>
-    </div>
-
-    <div class="panel">
-      <div class="panel-head">
-        <div>
-          <h2>Бенчмарк</h2>
-          <div class="hint">Сравнивает медианное время и весь выходной массив в изолированном runner-контейнере.</div>
-        </div>
-        <button id="benchmarkButton" type="button" disabled>Запустить</button>
-      </div>
-      <div id="benchmarkOutput" class="empty">Сначала выполните анализ и при необходимости отредактируйте кандидат.</div>
-    </div>
-  </div>
+}</textarea><div class="toolbar"><button id="analyze-source" class="primary">Анализировать код</button><button id="create">Создать сессию поиска</button></div><p id="analysis-status" class="caption" role="status">Статический анализ не обращается к модели. Сессия дополнительно проверяет исходник на стенде.</p>
+<details><summary>Настройки новой сессии</summary><div class="toolbar"><label>Лимит запросов <input id="limit" type="number" min="1" max="100" value="100"></label><label>Цель <select id="objective" aria-label="Цель поиска"><option value="vectorized_transformation">Проверенный SIMD</option><option value="correct_transformation">Корректное преобразование</option><option value="confirmed_acceleration" selected>Подтверждённое ускорение</option></select></label><label>Входной контракт <select id="verification-profile" aria-label="Область проверки"><option value="standard">Общий численный стенд</option><option value="tsvc1d_v1">TSVC: 1D, n кратно 40</option><option value="tsvc151_v1">TSVC: полная среда корпуса</option></select></label></div><p class="caption">Генерация и запуск кандидата доступны для функции с поддерживаемым входным контрактом. Для произвольного C++ остаётся статический анализ.</p></details></section>
+<section class="card"><div class="section-head"><h2>Код кандидата <small id="candidate-label"></small></h2><button id="download">Скачать код</button></div><textarea id="candidate" spellcheck="false" aria-label="Код кандидата" placeholder="После создания сессии запросите преобразование. Каждая попытка сохранится в истории."></textarea><div class="toolbar"><button id="verify" class="primary">Разрешить проверку</button><button id="repair">Запросить исправление</button><button id="confirm">Подтвердить ускорение</button></div><p id="verify-hint" class="caption" role="status" aria-live="polite"></p><p id="qualification" class="caption">Кандидат не проверен.</p><details><summary>Ручная правка и отклонение</summary><div class="toolbar"><button id="edit">Сохранить ручную правку</button><button id="reject">Отклонить преобразование</button></div><p class="caption">Правка создаёт новую ревизию. Результаты проверки прежней ревизии к ней не относятся.</p></details></section>
+</div>
+<section class="card analysis" aria-labelledby="analysis-title"><div class="section-head"><h2 id="analysis-title">Что видно в коде</h2><label>Выбранный цикл <select id="loops" aria-label="Цикл для анализа и преобразования"><option value="">Сначала выполните анализ</option></select></label></div><p id="analysis-summary" class="caption" aria-live="polite">Метрики появятся после анализа. Возможность SIMD и выигрыш скорости требуют отдельных проверок.</p><div id="metric-cards" class="metric-grid"></div><div class="analysis-layout"><div><h3>Рекомендации для выбранного цикла</h3><div id="recommendation-cards"><p class="empty">Здесь появятся препятствия, причины и конкретные варианты преобразования.</p></div><details id="global-issues-details" hidden><summary>Замечания ко всему исходнику</summary><div id="global-issues"></div></details></div><aside><h3>Память и зависимости</h3><div id="loop-diagram" class="loop-diagram"></div><p id="loop-explanation" class="caption">Анализ не выполнен.</p><details><summary>Фрагмент выбранного цикла</summary><pre id="loop-source">Цикл ещё не выбран.</pre></details><details><summary>Все статические метрики</summary><div id="metrics" class="scroll"></div></details><details><summary>Данные памяти и исходного компилятора</summary><pre id="memory"></pre></details></aside></div>
+<div class="toolbar"><button id="generate" class="primary">Запросить преобразование</button><button id="resume">Возобновить сессию</button><button id="pause">Пауза</button></div><p id="status" role="status" aria-live="polite">Для поиска создайте сессию.</p><div class="notice" id="workbench-notice">Статические сведения объясняют код. Совпадение на стенде, машинный SIMD и измеренное ускорение — отдельные результаты.</div>
+<details><summary>Управление поиском и дополнительные указания</summary><div class="toolbar"><select id="generation-mode" aria-label="Формат изменения кода"><option value="full">Переписать функцию</option><option value="patch">Точечные правки</option></select><button id="auto">Автоматический поиск и проверка</button><button id="step">Пошаговый режим</button><button id="stop">Остановить</button><button id="raise-budget">Повысить лимит</button><button id="reanalyze">Повторить анализ сессии</button></div><label for="note">Указание к следующему запросу / причина отклонения</label><textarea id="note" maxlength="2000" placeholder="Например: сохрани порядок суммирования и обработай хвост"></textarea><p class="caption">Каждый ответ модели, включая повтор и ошибку, расходует запрос. Пауза и остановка сохраняют историю и бюджет; активное задание может завершаться.</p></details>
+<details><summary>Входной и численный контракт</summary><p id="contract" class="caption"></p><p class="caption">Один поток, C++17. Проверка относится к записанному контракту и входам стенда. Автоматического доказательства эквивалентности для произвольных программ нет.</p></details></section>
+<section class="card analysis"><div class="section-head"><h2>Результат проверки</h2><span class="caption">Только для выбранной ревизии</span></div><div id="candidate-metrics" class="metric-grid"></div><p id="candidate-summary" class="caption">Кандидат пока не выбран.</p><div class="timing-summary"><h3>Скорость относительно исходника</h3><p class="caption" id="timing-explanation">1× — время исходника. Точка — медиана отношения времён, линия — доверительный интервал. Выигрыш требует отдельного подтверждения.</p><div id="timing-visual" aria-live="polite"></div></div><details id="check-details"><summary>Этапы проверки, интервалы скорости и отчёты</summary><div id="checks"></div></details><details><summary>Диагноз стоимости вычислений</summary><pre id="cost-diagnosis">Данных пока нет.</pre></details></section>
+<details class="panel analysis"><summary>История сессий и попыток <span id="count"></span></summary><div class="toolbar"><select id="saved" aria-label="Сохранённые сессии"></select><button id="open-saved">Открыть сессию</button><button id="export">Скачать историю JSON</button><button id="best">Скачать подтверждённый результат</button></div><div class="scroll" id="attempts"><p class="caption">Пока нет попыток.</p></div></details>
+<details class="panel"><summary>Запросы модели и исследовательские настройки</summary><div class="toolbar"><label>Входные данные новой сессии <select id="evidence-profile" aria-label="Входные данные новой сессии"><option value="standard">Обычный рабочий режим</option></select></label><label>Seed <input id="study-seed" type="number" min="0" max="2147483647" value="1001"></label></div><p id="session-study-mode" class="caption"></p><div class="toolbar"><select id="preview-profile" aria-label="Вариант запроса для просмотра"><option value="standard">Обычный рабочий режим</option></select><button id="preview-prompt">Подготовить запрос без модели</button><button id="download-prompt" disabled>Скачать запрос</button></div><details id="preview-details"><summary>Подготовленный запрос</summary><p id="preview-status" class="caption">Запрос пока не подготовлен.</p><pre id="prepared-prompt"></pre></details><details><summary>Отправленный запрос</summary><pre id="prompt"></pre></details><details><summary>Ответ модели</summary><pre id="response"></pre></details></details>
+<details class="panel"><summary>Диагностика и происхождение данных</summary><details><summary>Изменение кода</summary><pre id="diff"></pre></details><details><summary>Все рекомендации анализатора</summary><div id="recommendations"></div></details><details><summary>События сессии</summary><pre id="events"></pre></details><details><summary>Полная сессия, версии и SHA</summary><pre id="raw"></pre></details></details>
+</div>
+<div id="tsvc-panel" role="tabpanel" aria-labelledby="tsvc-tab" hidden>
+<div class="page-intro"><div><h1>Последний прогон TSVC2</h1><p class="muted">151 функция. Охват поиска, принятые SIMD-преобразования и ускорение на исходных массивах учитываются отдельно.</p></div><label>Численный режим <select id="study-mode"><option value="strict">Строгий</option><option value="tolerance">С погрешностью</option></select></label></div>
+<div class="run-banner"><strong id="study-run-state" role="status">Загрузка состояния…</strong><p id="study-status" role="status">Загрузка результатов…</p><p id="controller-health" class="caption" role="status"></p></div>
+<div id="study-overview" class="metric-grid study-grid"></div>
+<section class="card"><div class="section-head"><h2>Охват основного поиска</h2><button id="refresh-study">Обновить</button></div><progress id="study-progress" max="151" value="0" aria-label="Функции с запросами основного поиска"></progress><p id="study-progress-text" class="caption"></p><p id="study-completion" class="caption"></p><details id="study-technical-details"><summary>Контракт, версии и управление прогоном</summary><p id="study-contract" class="caption"></p><pre id="study-contract-details"></pre><pre id="study-provenance"></pre><details><summary>Записанное состояние контроллера и курсоры</summary><pre id="study-controller-details"></pre></details><p class="caption">Результаты старых версий сохраняются как история. Принятый код не означает новое SIMD или подтверждённое ускорение. Незавершённое сравнение не доказывает эффект метрик. Общий бюджет режимов и контроля — 100 запросов на функцию.</p><div class="toolbar"><button id="study-start">Запустить</button><button id="study-pause">Пауза</button><button id="study-resume">Возобновить</button></div><p id="study-command" class="caption" role="status"></p></details></section>
+<section class="card analysis"><div class="section-head"><h2>Подтверждённое ускорение</h2><span class="caption">Исходные глобальные массивы TSVC</span></div><p class="caption">Выигрыш прошёл критерии GCC и Clang в двух сериях. Это результат записанной версии и геометрии замера; перенос на другие размеры не установлен.</p><div id="study-winners" class="winner-list"></div><details><summary>Все замеры с исходным размещением, включая отказ</summary><p class="caption">Массивы выровнены на 64 байта, n=32000. Адаптированные и исторические стенды отмечены отдельно в истории функции.</p><div id="study-storage" class="scroll"></div></details></section>
+<section class="card analysis"><div class="section-head"><h2>Функции и группы</h2><label>Показать <select id="study-filter" aria-label="Фильтр функций"><option value="all">Все функции</option><option value="accepted">Принятые преобразования</option><option value="speed">С подтверждённым ускорением</option><option value="unstarted">Без запросов основного поиска</option></select></label></div><div class="toolbar"><select id="tsvc-case" aria-label="Функция TSVC2"></select><button id="load-tsvc">Открыть код и историю</button></div><div id="study-case-details"><h3>Выбранная функция</h3><p id="study-case-summary" class="caption"></p><div id="study-case-metrics" class="metric-grid"></div><p id="study-case-reason" class="caption"></p><details><summary>Квалификация, контроли и происхождение результатов</summary><pre id="study-case-facts"></pre></details></div><details><summary>Сравнение групп функций</summary><p class="caption">Группы пересекаются. Это текущие наблюдения, а не рейтинг завершённого исследования.</p><div id="study-groups" class="scroll"></div></details><details><summary>Все функции, состояния и ошибки</summary><div id="study-cases" class="scroll"></div></details></section>
+</div>
 </main>
-
 <script>
-  "use strict";
-  const MAX_FILE_BYTES = 100000;
-  const state = { report: null, benchmarkEnabled: false };
-  const byId = (id) => document.getElementById(id);
 
-  function setError(message = "") {
-    const element = byId("pageError");
-    element.textContent = message;
-    element.classList.toggle("hidden", !message);
+"use strict";
+function requestKey(){
+  if(typeof crypto.randomUUID==="function")return crypto.randomUUID();
+  const bytes=crypto.getRandomValues(new Uint8Array(16));
+  bytes[6]=(bytes[6]&15)|64;bytes[8]=(bytes[8]&63)|128;
+  const hex=Array.from(bytes,b=>b.toString(16).padStart(2,"0")).join("");
+  return `${hex.slice(0,8)}-${hex.slice(8,12)}-${hex.slice(12,16)}-${hex.slice(16,20)}-${hex.slice(20)}`;
+}
+const $=id=>document.getElementById(id), source=$("source"), candidate=$("candidate");
+const ablationPanel=document.createElement('details');ablationPanel.className='analysis';
+const ablationTitle=document.createElement('summary');ablationTitle.textContent='Контрольное сравнение диагностик и его история';
+const ablationStatus=document.createElement('p');ablationStatus.id='ablation-status';ablationStatus.className='muted';
+const ablationTable=document.createElement('div');ablationTable.id='ablation-profiles';ablationTable.className='scroll';
+const ablationToolbar=document.createElement('div');ablationToolbar.className='toolbar';
+const ablationChoice=document.createElement('select');ablationChoice.id='ablation-session';ablationChoice.setAttribute('aria-label','Контрольная сессия');
+const ablationOpen=document.createElement('button');ablationOpen.id='open-ablation';ablationOpen.textContent='Открыть контрольную историю';
+const ablationDownload=document.createElement('button');ablationDownload.id='download-ablation';ablationDownload.textContent='Скачать контрольное сравнение';
+ablationToolbar.append(ablationChoice,ablationOpen,ablationDownload);ablationPanel.append(ablationTitle,ablationStatus,ablationTable,ablationToolbar);$('study-groups').after(ablationPanel);
+const evidenceLabels={code_counterexample:'Код + контрпример',metrics_counterexample:'Все метрики + контрпример',adaptive_metrics_counterexample:'Отобранные метрики',adaptive_trusted_metrics_counterexample:'Отбор с учётом достоверности'};
+const strategyLabel=document.createElement('label');strategyLabel.textContent='Стратегия новой сессии ';
+const strategySelect=document.createElement('select');strategySelect.id='generation-strategy';strategySelect.setAttribute('aria-label','Стратегия генерации');
+const routeLabels={adaptive_hybrid:'Адаптивный выбор C/C++ и SIMD',hybrid:'C/C++ через компилятор, затем SIMD',source_refactor:'Только C/C++ через компилятор',direct_simd:'Прямые SIMD-преобразования'};
+for(const [value,label] of Object.entries(routeLabels)){const option=document.createElement('option');option.value=value;option.textContent=label;strategySelect.append(option);}strategySelect.value='adaptive_hybrid';
+const applyStrategy=document.createElement('button');applyStrategy.id='apply-strategy';applyStrategy.textContent='Применить к текущему поиску';strategyLabel.append(strategySelect,applyStrategy);$('verification-profile').parentElement.after(strategyLabel);
+const strategyStatus=document.createElement('p');strategyStatus.id='strategy-status';strategyStatus.className='muted';$('session-study-mode').after(strategyStatus);
+const simdObjective=document.createElement('option');simdObjective.value='simd_transformation';simdObjective.textContent='Проверенное SIMD-преобразование';$('objective').append(simdObjective);
+let session=null, selected=0, displayedHash=null, busy=false, dirty=false, epoch=0, eventCursor=0, eventLines=[], polling=false;
+const correctDownload=document.createElement("button");correctDownload.id="best-correct";correctDownload.textContent="Скачать код, прошедший проверки";correctDownload.disabled=true;$("best").after(correctDownload);
+correctDownload.onclick=()=>{if(session?.best_correct)download(session.best_correct.code,"candidate-checked.cpp");};
+let preparedPrompt=null,standaloneAnalysis=null,analysisBusy=false;
+function scopedAnalysis(analysis,loop){
+  const start=Number(loop?.line),end=Number(loop?.end_line??start),issues=analysis?.issues||[];
+  const order={HIGH:0,ERROR:0,WARNING:1,MEDIUM:1,LOW:2,INFO:3};
+  return {metrics:(analysis?.metrics||[]).filter(m=>!loop||Number(m.line)===start),
+    issues:issues.filter(i=>!loop||(Number(i.line)>=start&&Number(i.line)<=end)).slice().sort((a,b)=>(order[String(a.severity).toUpperCase()]??2)-(order[String(b.severity).toUpperCase()]??2)),
+    globalIssues:loop?issues.filter(i=>!i.line):[]};
+}
+function analysisLoops(analysis){
+  if(session?.evidence?.loops?.length)return session.evidence.loops;
+  if(analysis?.loop_evidence?.loops?.length)return analysis.loop_evidence.loops;
+  return [...new Set((analysis?.metrics||[]).map(m=>Number(m.line)).filter(n=>n>0))].sort((a,b)=>a-b).map(line=>({id:'analysis_line_'+line,line,end_line:line,function:'Цикл на строке '+line,static_only:true}));
+}
+function metricCard(label,value,note,tone=''){
+  const card=document.createElement('div');card.className='metric '+tone;
+  const name=document.createElement('p');name.className='metric-label';name.textContent=label;
+  const number=document.createElement('div');number.className='metric-value'+(String(value??'').length>16?' text':'');number.textContent=display(value);
+  const detail=document.createElement('p');detail.className='metric-note';detail.textContent=note||'';card.append(name,number,detail);return card;
+}
+function recommendationCard(issue,index){
+  const card=document.createElement('article');card.className='recommendation';
+  const title=document.createElement('h3'),rank=document.createElement('span');rank.className='rank';rank.textContent=index+1;title.append(rank);const text=document.createElement('span');text.textContent=issue.title||issue.category_id||'Замечание анализатора';title.append(text);
+  const badge=document.createElement('span');badge.className='tag';const severity=String(issue.severity||'').toUpperCase();badge.textContent=(severity==='HIGH'||severity==='ERROR'?'Высокий приоритет':severity==='MEDIUM'||severity==='WARNING'?'Средний приоритет':'Наблюдение')+' · строка '+(issue.line||'не привязана');
+  card.append(title,badge);
+  const detail=String(issue.detail||'').trim(),recommendation=String(issue.recommendation||'').trim();
+  if(detail&&detail!==recommendation){const why=document.createElement('p');why.textContent='Причина: '+issue.detail;card.append(why);}
+  if(recommendation){const change=document.createElement('p');change.textContent='Что попробовать: '+issue.recommendation;card.append(change);}
+  if(!detail&&!recommendation){const missing=document.createElement('p');missing.textContent='Подробный текст отсутствует в отчёте.';card.append(missing);}return card;
+}
+function recommendationGroups(issues){
+  const observation=issue=>issue.category_id==='RPT03'&&!['HIGH','ERROR'].includes(String(issue.severity||'').toUpperCase());
+  return {actions:issues.filter(issue=>!observation(issue)),observations:issues.filter(observation)};
+}
+function renderRecommendationList(root,issues,emptyText){
+  root.replaceChildren();const groups=recommendationGroups(issues),later=[];
+  groups.actions.forEach((issue,index)=>{if(index<3||['HIGH','ERROR'].includes(String(issue.severity||'').toUpperCase()))root.append(recommendationCard(issue,index));else later.push({issue,index});});
+  if(!groups.actions.length){const empty=document.createElement('p');empty.className='empty';empty.textContent=groups.observations.length?'Рекомендаций по изменению кода для выбранной области нет. Наблюдения компилятора приведены ниже.':emptyText;root.append(empty);}
+  if(later.length){const details=document.createElement('details'),summary=document.createElement('summary');details.className='more-recommendations';summary.textContent='Остальные рекомендации ('+later.length+')';details.append(summary);later.forEach(({issue,index})=>details.append(recommendationCard(issue,index)));root.append(details);}
+  if(groups.observations.length){const details=document.createElement('details'),summary=document.createElement('summary');details.className='compiler-observations';summary.textContent='Наблюдения компилятора: векторизация ('+groups.observations.length+')';details.append(summary);for(const issue of groups.observations){const row=document.createElement('p');row.className='caption';const title=document.createElement('strong');title.textContent=(issue.title||'Наблюдение компилятора')+' · строка '+(issue.line||'не указана')+': ';const remark=document.createElement('span');remark.textContent=issue.detail||issue.recommendation||'Текст замечания отсутствует.';row.append(title,remark);details.append(row);}root.append(details);}return groups;
+}
+function renderAnalysis(){
+  const analysis=session?.analysis||standaloneAnalysis,loops=analysisLoops(analysis),previous=$('loops').value;
+  if(!session){$('loops').replaceChildren();for(const loop of loops){const o=document.createElement('option');o.value=loop.id;o.textContent=loop.function+(loop.static_only?' · область тела не извлечена':' · строка '+loop.line);$('loops').append(o);}if(loops.some(l=>l.id===previous))$('loops').value=previous;else if(loops.length)$('loops').value=loops[0].id;}
+  const loop=loops.find(l=>l.id===$('loops').value)||loops[0],view=scopedAnalysis(analysis,loop),metric=name=>view.metrics.find(m=>m.name===name),cards=$('metric-cards');cards.replaceChildren();
+  const bytes=metric('Bytes/iter'),pattern=metric('Access pattern'),fp=loop?.floating_point_operations,dependencies=loop?.dependencies,baseline=session?.baseline?.compiler_feedback;
+  const flops=fp?.value!=null?fp.value:metric('FLOPs/iter')?.value;
+  cards.append(metricCard('Память / итерация',bytes?bytes.value+' Б':null,bytes?'Оценка суммы обращений AST; не трафик кеша. '+bytes.description:'Нет извлечённой оценки.'),metricCard('FP-операции / итерация',flops,fp?.reason||'Статическая оценка. Ветвления, вызовы и вложенные циклы могут делать её неизвестной.'),metricCard('Характер доступа',pattern?.value,pattern?'Описание адресов из AST; не доказательство отсутствия пересечений.':'Нет данных об адресах.'),metricCard('Зависимости цикла',dependencies?dependencies.length:null,dependencies?'Число извлечённых зависимостей; отсутствие записей не доказывает независимость.':'Для этого цикла сведения не извлечены.'));
+  const groups=renderRecommendationList($('recommendation-cards'),view.issues,analysis?'Для выбранной области анализатор не выдал рекомендаций. Это не гарантирует оптимальный код.':'Сначала выполните анализ исходника.');
+  $('global-issues-details').hidden=!view.globalIssues.length;renderRecommendationList($('global-issues'),view.globalIssues,'Замечаний ко всему исходнику нет.');
+  $('analysis-summary').textContent=analysis?`${loop?'Строка '+loop.line+(loop.function?' · '+loop.function:''):'Весь исходник'} · ${view.metrics.length} метрик · ${groups.actions.length} рекомендаций · ${groups.observations.length} наблюдений компилятора. Выигрыш скорости не предсказывается.`:'Метрики появятся после анализа. Возможность SIMD и выигрыш скорости требуют отдельных проверок.';
+  $('loop-source').textContent=loop?.source||(loop?source.value.split('\n').slice(loop.line-1,loop.end_line||loop.line).join('\n'):'Цикл не выбран.');
+  $('loop-diagram').replaceChildren();for(const item of [pattern?.value,dependencies?'Зависимости: '+dependencies.length:null,baseline?.packed_compute_operation_count!=null?'SIMD исходного ядра: '+baseline.packed_compute_operation_count+' вычисл. инструкций':null].filter(Boolean)){const box=document.createElement('span');box.textContent=item;$('loop-diagram').append(box);}
+  $('loop-explanation').textContent=loop?.static_only?'Статический отчёт привязан к строке цикла. Тело, границы, зависимости и выравнивание будут уточнены при создании сессии.':loop?'Геометрия: '+display(loop.shape)+' · шаг '+display(loop.step)+'. Выравнивание типов не гарантирует выравнивание адресов для SIMD.':'Нет извлечённого цикла. Статические замечания относятся ко всему исходнику.';
+  if(!session){table('metrics',[['Метрика','name'],['Значение','value'],['Описание','description'],['Строка','line']],analysis?.metrics||[]);pre('memory',{alignment_properties:analysis?.alignment_properties,diagnostics:analysis?.diagnostics});$('recommendations').replaceChildren();(analysis?.issues||[]).forEach((i,n)=>$('recommendations').append(recommendationCard(i,n)));}
+}
+async function analyzeSource(){
+  if(analysisBusy||busy||!source.value.trim())return;const captured=epoch,code=source.value;analysisBusy=true;$('analyze-source').disabled=true;$('analysis-status').textContent='Анализ структуры, памяти и рекомендаций…';
+  try{const result=await api('/api/analyze',{code,annotate:false,mode:'annotate',levels:'1,2,5,6,7'});if(captured!==epoch)return;standaloneAnalysis=result;renderAnalysis();$('analysis-status').textContent='Статический анализ завершён. Модель не вызывалась; скорость не измерялась.';}catch(e){if(captured===epoch)$('analysis-status').textContent=e.message;}finally{analysisBusy=false;buttons();}
+}
+function renderCandidateSummary(){
+  const a=attempt(),r=revision(),checked=!!r&&a?.checked_revision===r.number&&!dirty,result=checked?(a?.confirmation||a?.feedback):null,root=$('candidate-metrics');root.replaceChildren();
+  const correct=checkValue(result),compute=result?.compiler_feedback?.packed_compute_operation_count,eligible=result?.simd_transformation_decision?.eligible,speed=result?.decision?.eligible;
+  root.append(metricCard('Совпадение на стенде',correct==null?'Нет проверки':correct?'Пройдено':'Не пройдено','Для выбранной ревизии и входного контракта.',correct===true?'good':correct===false?'bad':''),metricCard('SIMD-вычисления',compute==null?'Не проверено':compute,'Число packed compute инструкций в проверенном ядре; не выигрыш скорости.'),metricCard('SIMD-преобразование',a?.structural_review?.decision==='rejected'?'Отклонено':eligible==null?'Не проверено':eligible?'На стенде': 'Не подтверждено','Машинный код и содержательность преобразования проверяются отдельно.'),metricCard('Выигрыш скорости',speed==null?'Нет решения':speed?(a?.confirmation?'Подтверждено':'Одна серия'):'Не подтверждён',a?.confirmation&&checked?'Есть повторная серия; область и интервалы — в отчёте.':'Одна серия ещё не подтверждает ускорение.',speed&&a?.confirmation&&checked?'good':''));
+  $('candidate-summary').textContent=dirty?'Ручной текст ещё не сохранён. Все результаты предыдущей ревизии требуют новой проверки.':!a?'Запросите преобразование после создания сессии.':!checked?'Для выбранной ревизии результата проверки нет.':failureText(result)||decisionLabel(result?.decision?.reason)||'Подробные критерии и наблюдения приведены в отчёте.';
+  pre('cost-diagnosis',result?.cost_diagnosis||{status:'unknown',reason:'Диагноз стоимости для этой ревизии не получен. Прогноз ускорения отсутствует.'});
+  renderTimingVisual(result,!!a?.confirmation);
+}
+function timingRows(result){
+  if(result?.validation_passed!==true)return [];
+  const known=value=>typeof value==='number'&&Number.isFinite(value)&&value>0;
+  return (Array.isArray(result.results)?result.results:[]).filter(row=>row?.valid===true&&known(row.speedup)&&known(row.speedup_ci_low)&&known(row.speedup_ci_high)&&row.speedup_ci_low<=row.speedup_ci_high).slice(0,4).map(row=>({compiler:String(row.config||'Компилятор не указан'),median:row.speedup,low:row.speedup_ci_low,high:row.speedup_ci_high,samples:known(row.sample_count)?row.sample_count:null,cv:typeof row.speedup_cv==='number'&&Number.isFinite(row.speedup_cv)&&row.speedup_cv>=0?row.speedup_cv:null,baseline:known(row.original_median_us)?row.original_median_us:null,candidate:known(row.optimized_median_us)?row.optimized_median_us:null}));
+}
+function renderTimingVisual(result,confirmation){
+  const root=$('timing-visual'),rows=timingRows(result);root.replaceChildren();
+  if(!rows.length){root.textContent='Нет полного замера с интервалом для текущей проверенной ревизии.';return;}
+  let low=Math.min(1,...rows.flatMap(row=>[row.low,row.median])),high=Math.max(1,...rows.flatMap(row=>[row.high,row.median]));
+  if(low===high){low=.8;high=1.2;}
+  const position=value=>8+84*((value-low)/(high-low)),number=value=>value.toFixed(3)+'×';
+  const scope=document.createElement('p');scope.className='caption';scope.textContent=(confirmation?'Подтверждающая серия':'Первая серия')+' · '+(result.measurement_protocol?.benchmark_storage==='original_global_arrays'?'исходные глобальные массивы':'область записанного стенда')+'. График показывает этот замер, а не итог независимой квалификации.';root.append(scope);
+  const axis=document.createElement('div');axis.className='timing-axis';axis.setAttribute('aria-hidden','true');
+  for(const value of new Set([low,1,high])){if(value!==1&&Math.abs(position(value)-position(1))<13)continue;const tick=document.createElement('span');tick.textContent=value===1?'1× · исходник':number(value);tick.style.left=position(value)+'%';if(value===1)tick.className='timing-baseline';axis.append(tick);}root.append(axis);
+  for(const row of rows){
+    const card=document.createElement('article');card.className='timing-row';const header=document.createElement('div');header.className='timing-row-head';const title=document.createElement('strong');title.textContent=row.compiler;const value=document.createElement('span');value.textContent=number(row.median)+' ['+number(row.low)+'; '+number(row.high)+']';header.append(title,value);
+    const track=document.createElement('div');track.className='timing-track';track.setAttribute('role','img');track.setAttribute('aria-label',row.compiler+': '+value.textContent+'; исходник — 1×');
+    const reference=document.createElement('span');reference.className='timing-ref';reference.style.left=position(1)+'%';const interval=document.createElement('span');interval.className='timing-interval';interval.style.left=position(row.low)+'%';interval.style.width=Math.max(0,position(row.high)-position(row.low))+'%';const point=document.createElement('span');point.className='timing-point';point.style.left=position(row.median)+'%';track.append(reference,interval,point);
+    const detail=document.createElement('p');const interpretation=row.low>1?'Интервал целиком выше 1×':row.high<1?'По этой серии кандидат медленнее':'Интервал включает 1× — уверенного выигрыша нет';detail.textContent=interpretation+' · замеров: '+display(row.samples)+' · CV: '+(row.cv===null?'неизвестно':row.cv.toFixed(3))+(row.cv!==null&&row.cv>.1?' · разброс выше допустимого':'')+(row.baseline!==null&&row.candidate!==null?' · исходник '+row.baseline.toFixed(2)+' мкс, кандидат '+row.candidate.toFixed(2)+' мкс':'');card.append(header,track,detail);root.append(card);
   }
+}
+function studyOverview(data){const cases=data?.cases||[],total=data?.total??151,finished=cases.filter(r=>r.finished===true).length;return {total,coverage:cases.filter(r=>r.primary_requests>0).length,accepted:data?.accepted??0,newSimd:data?.accepted_new_simd??0,speed:data?.original_storage_confirmed_speed??0,finished,complete:total>0&&cases.length===total&&finished===total,paused:data?.experiment_control?.paused===true};}
+function renderStudyOverview(){
+  const view=studyOverview(studyData);$('study-overview').replaceChildren();$('study-overview').append(metricCard('Основной поиск начат',view.coverage+' / '+view.total,'Функции с запросами основного поиска; контроль считается отдельно.'),metricCard('Принятые преобразования',view.accepted,'Совпадение, машинный SIMD и разбор кода. Это не число ускоренных функций.'),metricCard('Принятый новый SIMD',view.newSimd,'Только для исходно скалярных функций. Сохранённый SIMD сюда не входит.'),metricCard('Ускорение на исходных массивах',view.speed,'Принятый код, GCC и Clang, две серии; результаты записанных версий.','good'));
+  $('study-status').textContent=`Основной поиск: ${studyData.primary_requests??0} запросов · контроль: ${studyData.ablation?.requests??0} · законченных функций: ${view.finished}/${view.total}.`;
+  $('study-progress').max=view.total;$('study-progress').value=view.coverage;
+  $('study-progress-text').textContent=`Начаты ${view.coverage}/${view.total} функций основного поиска. Первый обход не означает завершения поиска или контроля.`;
+  $('study-completion').textContent=view.complete?'Все функции этого режима завершили сохранённый поиск. Итог контрольного сравнения оценивается отдельно.':`Поиск этого режима ещё не завершён. ${view.paused?'Сохранённый прогон на паузе; история и бюджет сохранены.':'Состояние выполнения показано выше.'} Принятые кандидаты и старые результаты не переоцениваются автоматически после обновления.`;
+  pre('study-provenance',{protocol:studyData.protocol,numerical_mode:studyData.numerical_mode,implementation_sha256:studyData.implementation_sha256||null,controller_sha256:studyData.controller_sha256||null,recorded_ui_sha256:studyData.recorded_ui_sha256||null,verification_scope:studyData.verification_scope,history:'Results retain their recorded revision and protocol; no automatic re-certification after an update.'});
+  const winners=(studyData.cases||[]).filter(r=>r.accepted&&r.original_storage_audit?.confirmed===true),root=$('study-winners');root.replaceChildren();
+  if(!winners.length){const p=document.createElement('p');p.className='empty';p.textContent='В выбранном режиме пока нет принятых кандидатов с подтверждённым ускорением на исходных массивах.';root.append(p);}
+  for(const row of winners){const card=document.createElement('article');card.className='winner';const title=document.createElement('h3');title.textContent=row.id;const timings=document.createElement('p');timings.textContent=(row.original_storage_audit.results||[]).map(r=>`${r.config}: ${Number(r.speedup).toFixed(3)}× · нижняя граница ${Number(r.speedup_ci_low).toFixed(3)}×`).join('\n');const button=document.createElement('button');button.textContent='Показать функцию';button.onclick=()=>{$('study-filter').value='all';renderStudyChoices(row.id);$('study-case-details').scrollIntoView({behavior:'smooth',block:'start'});};card.append(title,timings,button);root.append(card);}
+}
+function renderStudyChoices(selectedId){
+  if(!studyData)return;const selectedCase=selectedId||$('tsvc-case').value,filter=$('study-filter').value;
+  const rows=studyData.cases.filter(r=>filter==='all'||filter==='accepted'&&r.accepted||filter==='speed'&&r.accepted&&r.original_storage_audit?.confirmed===true||filter==='unstarted'&&!r.primary_requests||r.groups?.includes(filter));
+  $('tsvc-case').replaceChildren();for(const row of rows){const o=document.createElement('option');o.value=row.id;o.textContent=row.id+' · '+caseStudyStatus(row);$('tsvc-case').append(o);}if(rows.some(r=>r.id===selectedCase))$('tsvc-case').value=selectedCase;else $('tsvc-case').value=rows[0]?.id||'';
+  if(!rows.length){$('study-case-summary').textContent='По этому фильтру функций нет.';$('study-case-metrics').replaceChildren();$('study-case-reason').textContent='';$('study-case-facts').textContent='';$('load-tsvc').disabled=true;return;}renderStudyCase();
+}
+function isStudy(){return !!session&&session.evidence_profile&&session.evidence_profile!=="standard";}
+function clearPreview(){preparedPrompt=null;$("prepared-prompt").textContent="";$("preview-status").textContent="Запрос пока не подготовлен.";$("download-prompt").disabled=true;}
+const labels={policy_rejected:"Код отклонён до исполнения",time_budget_exhausted:"Лимит времени исчерпан",analyzing:"Анализ и проверка исходника",ready:"Можно запросить Qwen",preflight:"Проверка размера контекста",generating:"Qwen пишет код",awaiting_review:"Ожидает ручного разрешения",validating:"Проверка кандидата",needs_confirmation:"Нужен подтверждающий замер",confirming:"Повторный замер",confirmed:"Ускорение подтверждено на стенде",completed:"Цель поиска достигнута",checked:"Проверка завершена",invalid_response:"Непригодный ответ",duplicate:"Повтор кода",rejected:"Отклонён вручную",exhausted:"Лимит исчерпан",requires_harness:"Нужна отдельная обвязка",baseline_failed:"Исходник не прошёл стенд",preflight_failed:"Запрос не отправлен",infrastructure_error:"Сбой инфраструктуры",interrupted:"Работа прервана",paused:"Пауза",pausing:"Ожидание паузы",stopped:"Остановлено",stopping:"Ожидание остановки",confirmation_failed:"Повторный замер не подтвердил ускорение"};
+const tabs=["metrics","memory","recommendations","prompt","response","diff","checks","events"];
+function selectTab(name){for(const t of tabs)$(t).hidden=t!==name;for(const b of document.querySelectorAll("[data-tab]"))b.setAttribute("aria-selected",String(b.dataset.tab===name));}
+for(const b of document.querySelectorAll("[data-tab]"))b.onclick=()=>selectTab(b.dataset.tab);
+function display(v){return v==null?"неизвестно":typeof v==="boolean"?(v?"Да":"Нет"):typeof v==="object"?JSON.stringify(v):String(v);}
+function decisionLabel(reason){if(!reason)return "";const [key,...rest]=reason.split(":");const names={selected_strict:"Выигрыш прошёл критерии скорости",sanitizer_failed:"Санитайзер отклонил кандидат",benchmark_failed:"Запуск стенда не завершился успешно",verification_failed:"Кандидат не совпал с исходником",branch_paths_unverified:"Не проверены все профили ветвления",alias_range_unproven:"Не подтверждены границы пересечения буферов",alias_paths_unverified:"Не проверены пути для пересечения буферов",missing_compiler:"Нет успешного результата компилятора",insufficient_samples:"Недостаточно замеров",missing_statistics:"Нет полной статистики",unstable_cv:"Высокий разброс замеров",no_confident_gain:"Нет уверенного выигрыша скорости",simd_not_confirmed:"SIMD в проверенной сборке не подтверждён",numerical_computation_unchanged:"Численные вычисления не изменены"};return (names[key]||key)+(rest.length?": "+rest.join(":"):"");}
+function checkValue(r){if(!r)return null;if(r.validation_passed!=null)return r.validation_passed;return ["compile","sanitizer","sanitizer_correctness","correctness","execute"].includes(r.failure_stage)?false:null;}
+function feedbackFor(a){const direct=a?.confirmation||a?.feedback;if(direct)return direct;const hash=a?.revisions.at(-1)?.sha256;const checked=hash?session?.attempts.slice().reverse().find(p=>p.revisions.at(-1)?.sha256===hash&&p.checked_revision===p.revisions.at(-1)?.number&&(p.confirmation||p.feedback)):null;return checked?.confirmation||checked?.feedback;}
+function failureView(result){if(!result)return null;const f=result.execution_failure;if(f)return f;const error=result.error||"";if(!error.includes("AddressSanitizer")&&!error.includes("runtime error:"))return null;const access=error.match(/(READ|WRITE) of size (\d+)/),address=error.match(/on address (0x[0-9a-f]+)/i),region=error.match(/region \[(0x[0-9a-f]+),(0x[0-9a-f]+)\)/i);const outside=access&&address&&region&&(parseInt(address[1],16)<parseInt(region[1],16)||parseInt(address[1],16)+Number(access[2])>parseInt(region[2],16));let args;try{args=JSON.parse(error.match(/execution failed for args (\[[^\]]*\])/)[1].replace(/'/g,'"'));}catch{}return {tool:error.includes("AddressSanitizer")?"ASan":"UBSan",kind:outside||error.includes("buffer-overflow")?"out_of_bounds":"sanitizer_failure",memory_action:access?.[1].toLowerCase(),access_bytes:access?Number(access[2]):null,arguments:args,intrinsic:error.match(/(_mm\w+_[\w]+)\(/)?.[1]};}
+function failureText(result){const f=failureView(result);if(!f)return "";return `${f.tool||"Стенд"}: ${f.kind==="out_of_bounds"?"выход за границу массива":f.tool==="UBSan"?"неопределённое поведение":"ошибка исполнения"}${f.memory_action?" · "+(f.memory_action==="read"?"чтение":"запись")+" "+f.access_bytes+" байт":""}${f.intrinsic?" · "+f.intrinsic:""}. Скорость не измерялась; нужно исправить код.`;}
+function packedComputation(result){const count=result?.compiler_feedback?.packed_compute_operation_count;return typeof count==="number"?count>0:undefined;}
+function renderChecks(a){const root=$("checks");root.replaceChildren();const result=a?.confirmation||a?.feedback;if(result){const summary=document.createElement("p");summary.textContent=`Совпадение на стенде: ${display(checkValue(result))}. Новый SIMD относительно загруженного исходника: ${display(result.vectorization_decision?.eligible)}. SIMD-инструкции в ядре: ${display(result.compiler_feedback?.packed_simd_present)}. SIMD-вычисления в ядре: ${display(packedComputation(result))}. ${failureText(result)||decisionLabel(result.decision?.reason)}${result.error&&!failureView(result)?" · "+result.error.split("\n")[0].slice(0,180):""}`;root.append(summary);const failure=failureView(result);if(failure){const info=document.createElement("p");const args=failure.arguments;info.textContent=args&&session.harness_contract?.kind==="matrix_dot_update"?`Сбой на входе: rows=${args[0]}, lda=${args[1]}, start=${args[2]}, n=${args[3]}, смещение матрицы=${args[4]}, профиль=${args[5]}, пересечение=${args[6]}, смещение вектора=${args[7]}, точный размер выделения=${args[8]}.`:"";root.append(info);const next=document.createElement("p");next.textContent="Проверка завершена. Нажмите «Запросить исправление Qwen» для новой попытки с этим контрпримером или сохраните ручную правку. Повторная проверка того же кода не исправит ошибку.";root.append(next);}const stages=document.createElement("div");stages.id="check-stages";root.append(stages);const rows=[...(result.sanitizers||[]),...(result.results||[])];table("check-stages",[["Этап","config"],["Совпадение","valid"],["Расхождения","mismatches"],["Входов","cases"],["Скорость и интервал","speed"]],rows.map(r=>({...r,cases:r.cases?.length,speed:r.speedup==null?"не измерялась":`${Number(r.speedup).toFixed(3)}× [${Number(r.speedup_ci_low).toFixed(3)}; ${Number(r.speedup_ci_high).toFixed(3)}]`})));
+const failures=rows.flatMap(r=>(r.cases||[]).filter(c=>c.valid===false).slice(0,2).map(c=>({этап:r.config,вход:c.case_id,аргументы:c.arguments,контрпример:c.counterexample})));if(failures.length){const p=document.createElement("pre");p.textContent=JSON.stringify(failures,null,2);root.append(p);}}else{const p=document.createElement("p");p.textContent="Для этой попытки ещё нет результата проверки.";root.append(p);}const details=document.createElement("details"),label=document.createElement("summary"),raw=document.createElement("pre");label.textContent="Полные отчёты, входной контракт и исходный замер";raw.textContent=JSON.stringify({verification:a?.feedback,confirmation:a?.confirmation,checked_revision:a?.checked_revision,baseline:session.baseline},null,2);details.append(label,raw);root.append(details);}
+function pre(id,v){$(id).textContent=typeof v==="string"?v:JSON.stringify(v,null,2);}
+function table(id,columns,rows){const root=$(id);root.replaceChildren();const grid=document.createElement("table"),head=grid.createTHead().insertRow();for(const [label]of columns){const th=document.createElement("th");th.textContent=label;head.append(th);}const body=grid.createTBody();for(const row of rows){const tr=body.insertRow();for(const [,key]of columns){tr.insertCell().textContent=display(row[key]);}}root.append(grid);}
+async function api(path,payload){const response=await fetch(path,payload===undefined?{}:{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)});let data;try{data=await response.json();}catch{throw Error("Сервер вернул неполный ответ.");}if(!response.ok)throw Error(display(data.detail||data));return data;}
+function attempt(){return session?.attempts.find(a=>a.number===selected);}
+function revision(){return attempt()?.revisions.at(-1);}
+function generationBase(){if(isStudy())return null;const a=attempt();return a&&a.number<session.attempts.length?a.number:null;}
+function download(text,name){const url=URL.createObjectURL(new Blob([text],{type:"text/plain;charset=utf-8"}));const a=document.createElement("a");a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}
+function verificationBlock(){const a=attempt(),r=revision();if(busy)return "Запрос отправляется на сервер.";if(!session)return "Сначала создайте или откройте сессию.";if(session.active_job)return "Дождитесь завершения текущего запроса Qwen или проверки.";if(session.pause_requested||session.stop_requested)return "Сессия на паузе или остановлена. Нажмите «Возобновить».";if(!a)return "Выберите попытку в таблице.";if(dirty)return "Сначала нажмите «Сохранить ручную правку».";if(!r)return "Нет полного кода кандидата. Дождитесь ответа Qwen или сохраните ручную правку.";if(!["awaiting_review","interrupted","infrastructure_error","error","checked","confirmed","confirmation_failed","needs_confirmation","duplicate","rejected"].includes(a.status))return "Этот кандидат недоступен для исполнения: "+(labels[a.status]||a.status)+".";return "";}
+function buttons(){$("analyze-source").disabled=busy||analysisBusy;$("apply-strategy").disabled=busy||!session||!!session.active_job||session.mode==="auto"||session.query_budget?.role==="control";$("raise-budget").disabled=busy||!session||!!session.active_job;$("preview-prompt").disabled=busy||!session?.evidence||!session?.harness_contract;$("generation-mode").disabled=isStudy();if(isStudy())$("generation-mode").value="full";$("note").disabled=busy||!!session?.active_job;$("note").placeholder=isStudy()?"Причина отклонения преобразования для кнопки «Отклонить»":"Дополнение к запросу или причина отклонения";$("loops").disabled=isStudy()&&session.attempts.length>0;const a=attempt(),r=revision(),latest=a&&a.number===session.attempts.length,idle=session&&!session.active_job&&!session.pause_requested&&!session.stop_requested;for(const id of ["generate","auto","step","pause","resume","stop","export","best","verify","confirm","edit","reject","reanalyze","repair"])$(id).disabled=busy||!session;
+$("generation-mode").disabled=isStudy()||busy||!r||!!session?.active_job;$("create").disabled=busy||analysisBusy;$("generate").disabled=busy||!idle||!session?.baseline?.validation_passed||(session.query_budget?.remaining===0||session.attempts.length>=session.max_attempts)||["awaiting_review","needs_confirmation"].includes(session.attempts.at(-1)?.status);
+const base=generationBase();$("generate").textContent=base?"Qwen: изменить попытку "+base:"Следующая попытка Qwen";$("generate").title=base?"Новый запрос с кодом выбранной попытки как основой; расходует одну попытку. Напишите нужное изменение в дополнении.":"";
+$("auto").disabled=busy||!idle||!session?.baseline?.validation_passed||session.mode==="auto"||session.query_budget?.remaining===0||session.attempts.length>=session.max_attempts;const block=verificationBlock();$("repair").disabled=$("generate").disabled||dirty||!feedbackFor(a)||feedbackFor(a).validation_passed===true;$("repair").title=session?.attempts.length>=session?.max_attempts?"Лимит запросов к Qwen исчерпан.":"Новая попытка Qwen с отчётом ошибки; расходует один запрос к модели.";$("verify").disabled=!!block;$("verify").title=block;$("verify").textContent=a?.feedback||a?.confirmation?"Проверить заново":"Разрешить проверку";$("verify-hint").textContent=block||(latest&&feedbackFor(a)?.validation_passed===false?"Проверка завершена с ошибкой. Для изменения кода нажмите «Запросить исправление Qwen». Проверить заново — повторный запуск того же кода.":latest?"Проверка выбранной ревизии не расходует запросы к Qwen.":"Будет проверена выбранная попытка из истории. Сессия перейдёт в пошаговый режим.");$("confirm").disabled=busy||!idle||!r||dirty||!["needs_confirmation","interrupted","infrastructure_error","error"].includes(a?.status)||!a?.feedback?.decision?.eligible;
+$("edit").disabled=busy||!idle||!latest||!dirty||!candidate.value.trim();$("reject").disabled=busy||!idle||!latest||!r;$("best").disabled=!session?.best;correctDownload.disabled=!session?.best_correct;$("download").disabled=!candidate.value.trim();$("reanalyze").disabled=busy||!session||!!session.active_job||session.attempts.length>0;}
+function render(){const optimizationRow=studyData?.cases?.find(r=>r.session_id===session?.id);$("strategy-status").textContent=session?`Стратегия: ${routeLabels[session.generation_strategy||"direct_simd"]}. Последняя попытка: ${routeLabels[session.attempts.at(-1)?.generation_plan?.route]||"исторический протокол"}. Все обращения входят в общий лимит.`:"Адаптивный поиск меняет путь после повтора или отклонения и даёт одну попытку ремонта после ошибки проверки. Все обращения расходуют общий бюджет.";if(preparedPrompt&&preparedPrompt.session_revision!==session?.revision)clearPreview();$("session-study-mode").textContent=isStudy()?`Текущая сессия: ${session.evidence_profile}, seed ${session.study_seed??"не задан"}. Полная функция, фиксированные входные сведения, без ручных подсказок.`:"Текущая сессия использует обычный рабочий режим.";if(!session){$("contract").textContent="";renderAnalysis();renderCandidateSummary();buttons();return;}$("count").textContent=session.query_budget?.lifetime_limit?`${session.query_budget.role==="control"?"Контроль":"Основной поиск"}: ${session.query_budget.role_spent}/${session.query_budget.role_limit} · всего ${session.query_budget.lifetime_spent}/${session.query_budget.lifetime_limit} · доступно ${session.query_budget.remaining}`:`${session.attempts.length} / ${session.max_attempts}`;$("status").textContent=`${session.status==="checked"&&(session.attempts.at(-1)?.feedback?.validation_passed===false||session.attempts.at(-1)?.feedback?.failure_stage==="sanitizer")?"Проверка завершена: кандидат не прошёл стенд":labels[session.status]||session.status} · ${session.mode==="auto"?"автоматически":"пошагово"}${session.active_job&&session.stage?" · "+session.stage+" · "+Math.round(Date.now()/1000-(session.stage_started_at||session.created_at))+" с":""}${session.error?" · "+session.error:""}`;
+const contract=session.harness_contract;$("contract").textContent=contract?.kind==="matrix_dot_update"?`Стенд: ${contract.layout==="column_major"?"матрица по столбцам":"матрица по строкам"}, ${contract.scalar_type}; хвосты строк и столбцов, шаг lda, смещения и специальные числа. Пересечение matrix/vector: ${contract.alias_cases?"проверяется":"исключено исходным restrict"}. Замер скорости: rows=${contract.benchmark_geometry.rows}, n=${contract.benchmark_geometry.n}, lda=${contract.benchmark_geometry.lda}, start=${contract.benchmark_geometry.start}.`:contract?.kind==="tsvc_context"?`TSVC ${contract.case_id}: ${contract.size_domain}. Все массивы, наблюдаемый скаляр и завершение. Матрицы 256×256; специальные числа, ветвления и косвенные индексы.`:session.verification_profile==="tsvc1d_v1"?"TSVC1D: n ≥ 40, кратно 40; массивы ровно n элементов, смещения и специальные числа. Замер n=32000.":contract?"Стенд: один размер, численные массивы; хвосты, смещения и специальные числа.":"";
+if(session.numerical_contract){const numeric=session.numerical_contract;$("contract").textContent+=numeric.mode==="tolerance"?` Численный допуск: |кандидат − строгий исходник| ≤ ${numeric.atol} + ${numeric.rtol}·|строгий исходник|. NaN, знак Inf и нуля сохраняются. Контракт фиксирован.`:" Строгий численный контракт: точное совпадение, NaN как NaN, знак Inf и нуля сохраняются.";}
+const wanted=session.selected_loop,previous=$("loops").value;$("loops").replaceChildren();for(const l of session.evidence?.loops||[]){const o=document.createElement("option");o.value=l.id;o.textContent=`${l.function}: строка ${l.line}, ${l.induction}, шаг ${l.step}`;$("loops").append(o);}$("loops").value=[...$("loops").options].some(o=>o.value===previous)?previous:wanted||"";
+table("metrics",[["Метрика","name"],["Значение","value"],["Описание","description"],["Строка","line"]],session.analysis?.metrics||[]);pre("memory",{loop_evidence:session.evidence,alignment_properties:session.analysis?.alignment_properties,compiler_baseline:session.baseline?.compiler_feedback});
+$("recommendations").replaceChildren();for(const issue of session.analysis?.issues||[]){const d=document.createElement("div");d.className="recommendation";d.textContent=`Строка ${issue.line||"?"} · ${issue.title||issue.category_id}\n${issue.recommendation||issue.detail||""}`;$("recommendations").append(d);}
+table("attempts",[["№","number"],["Стратегия","route"],["Состояние","status"],["Ревизия","revision"],["Совпадение","correct"],["SIMD-инструкции","simd"],["SIMD-вычисления","compute"],["Новый SIMD","new_simd"],["GCC / Clang","speed"],["Размещение при замере","speed_scope"],["Решение","decision"]],session.attempts.map(a=>({number:a.number,route:routeLabels[a.generation_plan?.route]||"историческая",status:labels[a.status]||a.status,revision:a.revisions.at(-1)?.number,correct:checkValue(a.confirmation||a.feedback),simd:(a.confirmation||a.feedback)?.compiler_feedback?.packed_simd_present,compute:packedComputation(a.confirmation||a.feedback),new_simd:a.structural_review?.decision==="rejected"?false:(a.confirmation||a.feedback)?.vectorization_decision?.eligible,speed:((a.confirmation||a.feedback)?.results||[]).map(r=>`${r.config}: ${Number(r.speedup).toFixed(3)}× [${Number(r.speedup_ci_low).toFixed(3)}; ${Number(r.speedup_ci_high).toFixed(3)}]`).join(" / "),speed_scope:(a.confirmation||a.feedback)?.measurement_protocol?.benchmark_storage==="original_global_arrays"?"Исходные глобальные массивы":"Адаптированный / исторический стенд",decision:a.structural_review?.decision==="rejected"?a.structural_review.reason:failureText(a.confirmation||a.feedback)||decisionLabel((a.confirmation||a.feedback)?.decision?.reason)||(a.error||"").slice(0,200)})));
+const rows=$("attempts").querySelectorAll("tbody tr");rows.forEach((row,i)=>{row.tabIndex=0;row.style.cursor="pointer";row.style.background=session.attempts[i].number===selected?"var(--soft)":"";const pick=()=>{selected=session.attempts[i].number;dirty=false;displayedHash=null;render();};row.onclick=pick;row.onkeydown=e=>{if(e.key==="Enter")pick();};});
+const a=attempt(),r=revision();if(!dirty&&displayedHash!==r?.sha256){candidate.value=r?.code||"";displayedHash=r?.sha256;}$("candidate-label").textContent=a?`· попытка ${a.number}${r?", ревизия "+r.number:""}${a.base_attempt?", основа "+a.base_attempt:""}${a.repair_mode==="patch"?", точечные правки":""}`:"";
+pre("prompt",a?`${a.system_prompt}\n\nUSER\n${a.prompt}`:"Запрос ещё не отправлен.");pre("response",a?`${a.raw_response||"Ответ пока не получен."}\n\n${a.explanation||""}\n${a.error||""}`:"Нет ответа.");pre("diff",r?.diff||"Нет кандидата.");renderChecks(a);
+const latestResult=a?.confirmation||a?.feedback;$("qualification").textContent=a?.structural_review?.decision==="rejected"?"Преобразование отклонено при разборе кода. Следующая попытка получает причину отказа; бюджет сохраняется.":dirty?"Ручная правка не проверена. Сохраните её как новую ревизию.":a?.checked_revision===r?.number&&latestResult?.validation_passed?`Ревизия ${r.number}: совпадение на стенде. ${decisionLabel(latestResult.decision?.reason)}`:latestResult?"Эта ревизия не прошла последнюю проверку. Подробности во вкладке проверки.":"Эта ревизия не проверена.";
+if(session?.optimization_search_target){const retained=optimizationRow?.retained_accepted_candidates||0;$("qualification").textContent+=" Цель поиска: подтверждённое ускорение в исходных массивах (GCC и Clang, две серии). "+(optimizationRow?.optimization_confirmed?"Цель достигнута.":"Корректный SIMD сам по себе поиск не завершает.")+` Ранее принятых кандидатов сохранено: ${retained}.`;}
 
-  function setBusy(button, busy, label) {
-    button.disabled = busy;
-    button.textContent = label;
-    button.classList.toggle("busy", busy);
-  }
+pre("raw",session);renderAnalysis();renderCandidateSummary();buttons();}
+async function update(data){const oldLast=session?.attempts.length||0;if(session?.id!==data.id){clearPreview();$("evidence-profile").value=data.evidence_profile||"standard";$("preview-profile").value=data.evidence_profile||"standard";$("study-seed").value=data.study_seed??1001;$("objective").value=data.success_objective||"confirmed_acceleration";$("verification-profile").value=data.verification_profile||"standard";$("generation-strategy").value=data.generation_strategy||"direct_simd";}session=data;if(data.attempts.length>oldLast||!selected)selected=data.attempts.at(-1)?.number||0;localStorage.setItem("qwenSession",session.id);render();}
+async function action(path,payload){if(busy||!session)return;const captured=epoch,id=session.id;busy=true;buttons();try{const data=await api(`/api/sessions/${id}/${path}`,{request_key:requestKey(),...payload});if(epoch===captured)await update(data);}catch(e){if(epoch===captured)$("status").textContent=e.message;}finally{busy=false;buttons();}}
+$("raise-budget").onclick=()=>action("budget",{max_attempts:Number($("limit").value)});
+$("apply-strategy").onclick=async()=>{if(busy||!session)return;const captured=epoch,id=session.id,strategy=$("generation-strategy").value;busy=true;buttons();try{const data=await api(`/api/sessions/${id}/strategy`,{generation_strategy:strategy,request_key:requestKey()});if(captured===epoch&&session?.id===id)await update(data);}catch(e){if(captured===epoch&&session?.id===id)$("status").textContent=e.message;}finally{busy=false;buttons();}};
+$("create").onclick=async()=>{if(busy||analysisBusy||!source.value.trim())return;const code=source.value,limit=Number($("limit").value),captured=++epoch;busy=true;buttons();try{if(session?.active_job||session?.mode==="auto")await api(`/api/sessions/${session.id}/control`,{request_key:requestKey(),action:"stop"});const data=await api("/api/sessions",{code,max_attempts:limit,request_key:requestKey(),evidence_profile:$("evidence-profile").value,study_seed:$("evidence-profile").value==="standard"?null:Number($("study-seed").value),success_objective:$("objective").value,verification_profile:$("verification-profile").value,generation_strategy:$("generation-strategy").value,search_policy:$("generation-strategy").value==="adaptive_hybrid"?"contract_family_routes_v1":undefined});if(epoch===captured){session=null;selected=0;displayedHash=null;dirty=false;eventCursor=0;eventLines=[];await update(data);}}catch(e){$("status").textContent=e.message;}finally{busy=false;buttons();}};
+$("repair").onclick=()=>action("attempts",{loop_id:$("loops").value||null,note:isStudy()?"":$("note").value,base_attempt:generationBase(),repair_mode:$("generation-mode").value});
+$("generate").onclick=()=>action("attempts",{loop_id:$("loops").value||null,note:isStudy()?"":$("note").value,base_attempt:generationBase(),repair_mode:$("generation-mode").value});
+for(const name of ["auto","step","pause","resume","stop","reanalyze"])$(name).onclick=()=>action("control",{action:name});
+for(const name of ["verify","confirm","reject","edit"])$(name).onclick=async()=>{const a=attempt(),r=revision();if(!a||(!r&&name!=="edit"))return;await action("review",{action:name==="reject"&&isStudy()?"reject_transformation":name,attempt:a.number,revision:r?.number||0,code:name==="edit"?candidate.value:"",note:$("note").value||(name==="reject"?"Преобразование отклонено при разборе кода; продолжить поиск в оставшемся бюджете.":"")});if(name==="edit"&&revision()?.code===candidate.value){dirty=false;render();}};
+candidate.oninput=()=>{dirty=candidate.value!==revision()?.code;renderCandidateSummary();buttons();$("qualification").textContent="Текст изменён; новая ревизия требует новой проверки.";};
+source.oninput=()=>{standaloneAnalysis=null;clearPreview();$("contract").textContent="";for(const id of tabs)$(id).replaceChildren();$("raw").textContent="";$("count").textContent="";$("attempts").replaceChildren();$("qualification").textContent="Кандидат не проверен.";epoch++;const old=session;session=null;selected=0;dirty=false;displayedHash=null;candidate.value="";localStorage.removeItem("qwenSession");eventCursor=0;eventLines=[];if(old&&(old.active_job||old.mode==="auto"))api(`/api/sessions/${old.id}/control`,{request_key:requestKey(),action:"stop"}).catch(e=>{$("status").textContent=e.message;});$("status").textContent="Исходник изменён. Выполните анализ или создайте новую сессию; старая история сохранена.";$("analysis-status").textContent="Исходник изменён; предыдущие метрики очищены.";renderAnalysis();renderCandidateSummary();buttons();};
+$("file").onchange=async e=>{const f=e.target.files[0];if(f){source.value=await f.text();source.dispatchEvent(new Event("input"));}};
+$("download").onclick=()=>download(candidate.value,dirty?"candidate-unverified-edit.cpp":(attempt()?.confirmation||attempt()?.feedback)?.validation_passed&&attempt()?.checked_revision===revision()?.number?"candidate-checked.cpp":"candidate-unverified.cpp");
+$("best").onclick=()=>{if(session?.best)download(session.best.code,"candidate-confirmed.cpp");};$("export").onclick=()=>{if(session)window.location.href=`/api/sessions/${session.id}/export`;};
+async function poll(){if(!session||polling||busy)return;polling=true;const id=session.id,captured=epoch;try{const [data,events]=await Promise.all([api(`/api/sessions/${id}`),api(`/api/sessions/${id}/events?after=${eventCursor}`)]);if(captured!==epoch)return;await update(data);for(const e of events){eventCursor=e.id;eventLines.push(`${new Date(e.created*1000).toLocaleTimeString()} · ${e.kind} · ${JSON.stringify(e.detail)}`);}pre("events",eventLines.slice(-300).join("\n"));}catch(e){if(captured===epoch)$("status").textContent=`${e.message} · повтор подключения через 1,5 с`;}finally{polling=false;}}
+async function recent(){try{const rows=await api("/api/sessions");$("saved").replaceChildren();for(const row of rows){const o=document.createElement("option");o.value=row.id;o.textContent=`${new Date(row.updated_at*1000).toLocaleString()} · ${row.attempt_count}/${row.max_attempts} · ${labels[row.status]||row.status} · ${row.id.slice(0,8)}`;$("saved").append(o);}if(session)$("saved").value=session.id;}catch(e){$("saved").replaceChildren();}}
+$("open-saved").onclick=async()=>{if(!$("saved").value)return;const captured=++epoch;try{const data=await api(`/api/sessions/${$("saved").value}`);if(captured===epoch){source.value=data.source;session=null;selected=0;dirty=false;displayedHash=null;eventCursor=0;eventLines=[];await update(data);await poll();}}catch(e){$("status").textContent=e.message;}};
+$("preview-prompt").onclick=async()=>{if(!session)return;const captured=epoch,id=session.id;try{const query=new URLSearchParams({profile:$("preview-profile").value,loop_id:$("loops").value});if($("preview-profile").value!=="standard")query.set("seed",$("study-seed").value);const data=await api(`/api/sessions/${id}/prompt-preview?${query}`);if(captured!==epoch||session.id!==id)return;preparedPrompt=data;pre("prepared-prompt",`${data.system_prompt}\n\nUSER\n${data.prompt}`);$("preview-status").textContent=`${data.profile} · ${data.input_utf8_bytes} байт UTF-8 · запрос к Qwen не отправлен, попытка не расходуется.`;$("preview-details").open=true;$("download-prompt").disabled=false;}catch(e){$("preview-status").textContent=e.message;}};
+$("download-prompt").onclick=()=>{if(preparedPrompt)download(JSON.stringify(preparedPrompt,null,2),`qwen-prompt-${preparedPrompt.profile}.json`);};
+$("preview-profile").onchange=clearPreview;
+$("loops").addEventListener("change",()=>{clearPreview();renderAnalysis();});
+$("analyze-source").onclick=analyzeSource;
+let studyData=null,studyPolling=false,studyModeInitialized=false,studyModeChosen=false;
+$('study-technical-details').open=false;
+function selectInitialStudyMode(data,requestedMode){if(studyModeInitialized)return false;studyModeInitialized=true;if(studyModeChosen)return false;const latest=data?.experiment_control?.active_mode;if(!['strict','tolerance'].includes(latest)||latest===requestedMode)return false;$('study-mode').value=latest;return true;}
+const groupNames={direct_1d:"Одномерные ядра",matrix_or_flat2d:"Матрицы",indirect:"Косвенные индексы",control_flow:"Ветвления и выходы",reduction:"Редукции",dependency_documented:"Зависимости (описание TSVC)",independence_documented:"Независимость (описание TSVC)",pointer_alias:"Пересечения указателей",helper_or_math_call:"Вызовы и математика",runtime_argument:"Аргументы"};
+function caseStudyStatus(r){if(r.search_target){const states={optimized:"Ускорение подтверждено · поиск завершён",budget_exhausted_without_speed:"Бюджет исчерпан · ускорение не подтверждено",correct_simd_searching_speed:"SIMD принят · поиск ускорения продолжается",awaiting_review:"Ожидает разбора нового кандидата",paused:"Пауза",stopped:"Остановлен"};if(states[r.search_status])return states[r.search_status];}const q=r.qualification||{};return r.accepted?"Принят после всех проверок":q.code_review==="rejected"?"Отклонён при разборе кода":q.requalification_required?"Повторная квалификация":q.passed&&q.code_review==="pending"?"Ожидает разбора кода":labels[r.status]||r.status;}
+async function refreshStudy(){if(studyPolling)return;studyPolling=true;let retryMode=false;try{const requestedMode=$("study-mode").value;const response=await api("/api/tsvc151?mode="+requestedMode);if(requestedMode!==$("study-mode").value){retryMode=true;return;}if(selectInitialStudyMode(response,requestedMode)){retryMode=true;return;}studyData=response;$("study-status").textContent=`Начаты ${studyData.attempted}/${studyData.total} · запросов ${studyData.requests} (контроль ${studyData.ablation?.requests||0}) · приняты после всех проверок ${studyData.accepted} · принятый новый SIMD исходно скалярных ${studyData.accepted_new_simd??0} (кандидатов ${studyData.new_simd}) · новый SIMD в адаптированной обвязке ${studyData.adapted_new_simd} · подтверждённые замеры скорости ${studyData.confirmed_speed} · с исходным размещением массивов ${studyData.original_storage_confirmed_speed} · цель ускорения достигнута ${studyData.optimization_confirmed??0} · продолжают поиск ${studyData.optimization_search_active??0}`;
+renderControllerHealth(studyData);
+const chosen=$("tsvc-case").value;$("tsvc-case").replaceChildren();for(const row of studyData.cases){const o=document.createElement("option");o.value=row.id;o.textContent=`${row.id} · ${row.lifetime_requests??row.requests}/${row.lifetime_request_limit} всего · ${caseStudyStatus(row)}`;$("tsvc-case").append(o);}if(chosen)$("tsvc-case").value=chosen;renderStudyMode();renderStudyOverview();renderStudyChoices();const pending=studyData.pending_commands||[];if(pending.length)$("study-command").textContent=`Команда №${pending.at(-1).seq} ожидает завершения текущего задания.`;else $("study-command").textContent=studyData.experiment_control?.last_command?`Команда №${studyData.experiment_control.last_command} применена; курсор и история сохранены.`:"";
+table("study-groups",[["Группа","group"],["Всего","functions"],["Начаты с контролем","attempted"],["Основной поиск начат","primary_attempted"],["Новый SIMD исходно скалярных","new_simd"],["256 сценариев","heldout_passed"],["Приняты с разбором кода","accepted"],["Ускорены при исходном размещении","original_confirmed"]],studyData.groups.map(g=>({...g,primary_attempted:studyData.cases.filter(r=>r.groups.includes(g.group)&&r.primary_requests>0).length,original_confirmed:studyData.cases.filter(r=>r.groups.includes(g.group)&&r.optimization_confirmed).length,group:groupNames[g.group]||g.group})));
+const storageRows=[];for(const row of studyData.cases){const audit=row.original_storage_audit;if(!audit)continue;for(const r of audit.results||[])storageRows.push({id:row.id,compiler:r.config,speed:`${Number(r.speedup).toFixed(3)}× [${Number(r.speedup_ci_low).toFixed(3)}; ${Number(r.speedup_ci_high).toFixed(3)}]`,accepted:row.accepted,confirmed:audit.confirmed,scope:audit.scope?.startsWith("Unchanged legacy")?"1D: исходные массивы через вызов":"Полная функция TSVC"});}table("study-storage",[["Функция","id"],["Компилятор","compiler"],["Повторный замер / интервал","speed"],["Область","scope"],["Принят код","accepted"],["Выигрыш в двух замерах и компиляторах","confirmed"]],storageRows);
+const controls=studyData.ablation||{runs:[],profiles:[],requests:0};
+$('ablation-status').textContent=`${controls.status==='reserved_not_started'?'Зарезервировано, ещё не запущено':controls.status==='running'?'Выполняется':controls.status==='awaiting_structural_review'?'Ожидает разбора кода':controls.status==='completed'?'Завершено':controls.status||'Не подготовлено'}. Максимум ${controls.arm_budget??'—'} запроса на функцию в каждом режиме; входят в общий лимит ${studyData.lifetime_request_limit}. Модель: ${controls.runtime?.model||'фиксируется перед запуском'}. Незавершённое сравнение не доказывает эффект метрик.`;
+if(controls.comparison_excluded_cases?.length)$('ablation-status').textContent+=` Старые серии для ${controls.comparison_excluded_cases.join(', ')} исключены из вывода об эффекте метрик; запросы сохранены. Новые серии считаются отдельно.`;
+const comparison=studyData.paired_comparison||{};if(comparison.conclusion)$('ablation-status').textContent+=` ${comparison.conclusion} Закрыто ${comparison.completed_arms??0}/${comparison.total_arms??40} серий; ожидают разбора ${comparison.review_pending??0}; инфраструктурных отказов ${comparison.infrastructure_failures??0}.`;
+table('ablation-profiles', [['Режим','profile'],['Функций','cases'],['Начаты','attempted'],['Запросы','requests'],['SIMD на стенде','native_eligible'],['256 сценариев','heldout_passed'],['Приняты с разбором','accepted']],controls.profiles.map(r=>({...r,profile:evidenceLabels[r.profile]||r.profile})));
+const previousArm=$('ablation-session').value;$('ablation-session').replaceChildren();for(const r of controls.runs){const option=document.createElement('option');option.value=r.id;option.textContent=`${r.case} · ${evidenceLabels[r.profile]||r.profile} · ${r.requests}/${r.max_attempts} · ${labels[r.status]||r.status} · ${r.comparison_eligible===false?'история':r.cohort||'текущая серия'}`;$('ablation-session').append(option);}if(previousArm)$('ablation-session').value=previousArm;
+$('open-ablation').disabled=!controls.runs.some(r=>r.session_id);
+table("study-cases",[["Функция","id"],["Группы","groups"],["Исходный компилятор","compiler_stratum"],["Состояние","status"],["Всего запросов","requests"],["Поиск","primary_requests"],["Контроль","ablation_requests"],["Принят","accepted"],["Разбор","review"],["Ускорение","speed"],["Ошибка","error"]],studyData.cases.map(r=>({...r,groups:r.groups.map(g=>groupNames[g]||g).join(", "),status:caseStudyStatus(r)+(r.stage?" · "+r.stage:""),review:r.structural_audit?.decision==='accepted'?'Сертификат адресов и операций':r.structural_audit?.reason||((r.qualification||{}).code_review==='accepted'?'Индивидуальный разбор':''),speed:(r.speed||[]).map(v=>`${v.compiler}: ${Number(v.speedup).toFixed(3)}×`).join(" / "),requests:r.lifetime_requests??r.requests,error:r.error?.slice(0,240)})));
+}catch(e){$("study-status").textContent=e.message;}finally{studyPolling=false;if(retryMode)setTimeout(refreshStudy,0);}}
+$('download-ablation').onclick=()=>{if(studyData?.ablation)download(JSON.stringify(studyData.ablation,null,2),'tsvc-paired-controls.json');};
+$('open-ablation').onclick=async()=>{const arm=$('ablation-session').value,mode=$('study-mode').value,r=studyData?.ablation?.runs.find(r=>r.id===arm);if(!r?.session_id){$('ablation-status').textContent='Этот режим ещё не запускался; бюджет зарезервирован.';return;}const captured=++epoch,current=()=>captured===epoch&&arm===$('ablation-session').value&&mode===$('study-mode').value;try{const d=await api(`/api/sessions/${r.session_id}`);if(!current())return;source.value=d.source;session=null;selected=0;displayedHash=null;dirty=false;eventCursor=0;eventLines=[];await update(d);showMainTab("workbench");await poll();}catch(e){if(current())$('ablation-status').textContent=e.message;}};
+$("refresh-study").onclick=refreshStudy;
+$("load-tsvc").onclick=async()=>{const caseId=$("tsvc-case").value,mode=$("study-mode").value,row=studyData?.cases.find(r=>r.id===caseId);if(!row)return;const captured=++epoch,current=()=>captured===epoch&&caseId===$("tsvc-case").value&&mode===$("study-mode").value;try{if(row.session_id){const d=await api(`/api/sessions/${row.session_id}`);if(!current())return;source.value=d.source;session=null;selected=0;displayedHash=null;dirty=false;eventCursor=0;eventLines=[];await update(d);showMainTab("workbench");await poll();}else{const d=await api(`/api/tsvc151/source/${row.id}`);if(!current())return;source.value=d.code;source.oninput();$("verification-profile").value=d.verification_profile;$("objective").value=d.success_objective;$("status").textContent=`${row.id}: исходник загружен; создание сессии и генерация — кнопками выше.`;showMainTab("workbench");}}catch(e){if(current())$("study-status").textContent=e.message;}};
+renderAnalysis();renderCandidateSummary();refreshStudy();setInterval(refreshStudy,5000);
+api("/api/evidence-profiles").then(data=>{for(const id of ["evidence-profile","preview-profile"]){for(const profile of data.profiles){const option=document.createElement("option");option.value=profile.id;option.textContent=profile.label;$(id).append(option);}if(session)$(id).value=session.evidence_profile||"standard";}}).catch(e=>{$("preview-status").textContent=e.message;});
+recent();setInterval(recent,15000);setInterval(poll,1500);
+api("/api/health").then(d=>{$("health").textContent=`Модель: ${d.llm_available?"доступна":"недоступна"} · стенд: ${d.benchmark_enabled?"доступен":"недоступен"}`;}).catch(()=>{$("health").textContent="API недоступен";});
+(async()=>{const id=new URLSearchParams(location.search).get("session")||localStorage.getItem("qwenSession");if(id){const captured=epoch;try{const data=await api(`/api/sessions/${id}`);if(captured===epoch){source.value=data.source;$("limit").value=data.max_attempts;await update(data);await poll();}}catch(e){$("status").textContent=e.message;}}buttons();})();
 
-  function extractError(payload, fallback) {
-    if (!payload) return fallback;
-    const detail = payload.detail;
-    if (typeof detail === "string") return detail;
-    if (detail && typeof detail.message === "string") {
-      const diagnostics = Array.isArray(detail.diagnostics)
-        ? detail.diagnostics.map((item) => `строка ${item.line}: ${item.message}`).join("; ")
-        : "";
-      return diagnostics ? `${detail.message}: ${diagnostics}` : detail.message;
-    }
-    if (Array.isArray(detail)) return detail.map((item) => item.msg || String(item)).join("; ");
-    return fallback;
-  }
+function showMainTab(name){const study=name==="tsvc";$("tsvc-panel").hidden=!study;$("workbench-panel").hidden=study;$("workbench-notice").hidden=study;for(const id of ["tsvc-tab","workbench-tab"]){const active=(id==="tsvc-tab")===study;$(id).setAttribute("aria-selected",String(active));$(id).tabIndex=active?0:-1;}}
+$("tsvc-tab").onclick=()=>showMainTab("tsvc");$("workbench-tab").onclick=()=>showMainTab("workbench");
+for(const id of ["workbench-tab","tsvc-tab"])$(id).onkeydown=e=>{if(!["ArrowLeft","ArrowRight","Home","End"].includes(e.key))return;e.preventDefault();const next=e.key==="Home"?"workbench":e.key==="End"?"tsvc":id==="workbench-tab"?"tsvc":"workbench";showMainTab(next);$(next+"-tab").focus();};
+function controllerHealthLabel(health,paused=false){if(health?.status==='stopped')return 'остановлен';if(paused||health?.status==='paused'||health?.experiment_paused===true)return 'на паузе';const age=health?.updated_at?Date.now()/1000-health.updated_at:Infinity;if(age>(health?.stale_after_seconds||60))return 'связь потеряна, работа не подтверждена';return ({infrastructure_wait:'ожидает восстановления инфраструктуры',idle:'ожидает решений по коду или возобновления сессий',running:'работает',ready:'переходит к следующему запросу',needs_attention:'ошибка требует внимания',maintenance:'обновление контроллера'})[health?.status]||'статус неизвестен';}
+function controllerRunText(health){if(health?.status==='stopped')return "Контроллер остановлен.";if(health?.status==='paused'||health?.experiment_paused===true)return "Прогон на паузе.";const age=health?.updated_at?Date.now()/1000-health.updated_at:Infinity;if(age>(health?.stale_after_seconds||60))return "Связь с контроллером потеряна; выполнение не подтверждено.";return ({running:"Контроллер выполняет сохранённый прогон.",ready:"Контроллер переходит к следующему заданию.",idle:"Контроллер ожидает решения или продолжения поиска.",infrastructure_wait:"Контроллер ожидает восстановления инфраструктуры.",needs_attention:"Ошибка контроллера требует внимания.",maintenance:"Обновление контроллера."})[health?.status]||"Состояние контроллера уточняется.";}
+function studyActivityText(data){const health=data?.controller||{};if(health.status==='stopped')return String(health.phase||'').startsWith('user_stop')?'Остановлен пользователем; история сохранена.':'Прогон остановлен; история сохранена.';if(data?.experiment_control?.paused===true||health.status==='paused'||health.experiment_paused===true)return 'Прогон на паузе; история сохранена.';return controllerRunText(health);}
+function renderControllerHealth(data){const health=data.controller||{},paused=data.experiment_control?.paused===true||health.status==='paused'||health.experiment_paused===true,stopped=health.status==='stopped',root=$('controller-health'),age=health.updated_at?Math.max(0,Math.round(Date.now()/1000-health.updated_at)):null;root.hidden=stopped||paused;root.textContent=root.hidden?'':'Контроллер: '+controllerHealthLabel(health)+(health.error?' · '+health.error:'');pre('study-controller-details',{heartbeat_age_seconds:age,recorded_controller:health,experiment_control:data.experiment_control||null,scope:'Сохранённые метаданные и курсоры; не свидетельство активного выполнения.'});}
+function renderStudyMode(){const c=studyData.numerical_contract;$("study-contract").textContent=c.mode==="strict"?"Строгий режим: точное численное совпадение, знак нуля сохраняется; NaN сравнивается как NaN, Inf — с тем же знаком.":`Допуск: |кандидат − строгий исходник| ≤ ${c.atol} + ${c.rtol}·|строгий исходник|. NaN остаётся NaN, Inf сохраняет знак; нулевой результат исходника требует нуля того же знака.`;$("study-contract-details").textContent=JSON.stringify(c,null,2);$("study-run-state").textContent=studyActivityText(studyData)+` Показаны результаты ${c.mode==="tolerance"?"с погрешностью":"строгого режима"}.`;$("study-progress").value=studyData.attempted;$("study-progress-text").textContent=`Запросы модели: ${studyData.attempted}/${studyData.total} функций · основной поиск этого режима: ${studyData.primary_requests} запросов · профилирование исходника: ${studyData.cases.filter(r=>Object.keys(r.original_isa||{}).length).length}/${studyData.total}.`;}
+function renderStudyCase(){
+ const r=studyData?.cases.find(r=>r.id===$("tsvc-case").value);if(!r)return;$("load-tsvc").disabled=false;
+ $("study-case-summary").textContent=`${r.id} · ${caseStudyStatus(r)} · этап: ${r.stage||r.status||"не начат"}`;
+ const root=$("study-case-metrics");root.replaceChildren();root.append(metricCard('Основной поиск',r.primary_requests??0,'Запросы модели только в выбранном режиме.'),metricCard('Общий бюджет',(r.lifetime_requests??r.requests??0)+' / '+(r.lifetime_request_limit??100),'Все численные режимы и контроль; осталось '+display(r.remaining_requests)+'.'),metricCard('Принятое преобразование',r.accepted?'Да':'Нет','Пройденные этапы и разбор — в подробностях.'),metricCard('Исходные массивы: ускорение',r.accepted&&r.original_storage_audit?.confirmed===true?'Подтверждено':'Не подтверждено','Результат записанной версии, не прогноз.'));
+ $("study-case-reason").textContent=r.error||r.terminal_reason||'Группы: '+(r.groups||[]).map(g=>groupNames[g]||g).join(', ');
+ $("study-case-facts").textContent=JSON.stringify({группы:r.groups,причина_отказа:r.error||r.terminal_reason,численная_ошибка:r.numerical_error||"Ещё не измерена",полезный_SIMD:r.useful_simd,новый_SIMD:r.new_simd,принят_после_всех_проверок:r.accepted,подтверждённое_ускорение:r.optimization_confirmed,замеры_исходных_массивов:r.original_storage_audit||null,текущая_квалификация:r.current_qualification||r.qualification},null,2);
+}
+$("study-filter").onchange=()=>renderStudyChoices();
+for(const [key,label] of Object.entries(groupNames)){const o=document.createElement('option');o.value=key;o.textContent=label;$("study-filter").append(o);}
+$("tsvc-case").onchange=renderStudyCase;
+$("study-mode").onchange=()=>{studyModeChosen=true;$("study-contract").textContent="Загрузка контракта выбранного режима…";$("study-run-state").textContent="Загрузка состояния выбранного режима…";$("study-contract-details").textContent="";$("study-status").textContent="Загрузка результатов…";$("study-case-summary").textContent="Загрузка результатов…";$("study-case-facts").textContent="";$("load-tsvc").disabled=true;refreshStudy();};
+async function studyCommand(action){try{const result=await api("/api/tsvc151/control",{mode:$("study-mode").value,action,request_key:requestKey()});$("study-command").textContent=`Команда №${result.seq} ${result.status==="applied"?"применена":"поставлена в очередь"}. Текущее задание завершится; курсор и история сохраняются.`;await refreshStudy();}catch(e){$("study-command").textContent=e.message;}}
+$("study-start").onclick=()=>studyCommand("start");$("study-pause").onclick=()=>studyCommand("pause");$("study-resume").onclick=()=>studyCommand("resume");
 
-  async function requestJson(url, options = {}) {
-    const response = await fetch(url, options);
-    const text = await response.text();
-    let payload = null;
-    try { payload = text ? JSON.parse(text) : null; } catch (_) { /* handled below */ }
-    if (!response.ok) throw new Error(extractError(payload, `HTTP ${response.status}`));
-    return payload;
-  }
-
-  function clearNode(node, emptyText = "") {
-    node.replaceChildren();
-    if (emptyText) {
-      node.className = "empty";
-      node.textContent = emptyText;
-    } else {
-      node.className = "";
-    }
-  }
-
-  function appendText(parent, className, text) {
-    const element = document.createElement("div");
-    element.className = className;
-    element.textContent = text;
-    parent.appendChild(element);
-    return element;
-  }
-
-  function parseLlmMeta(value) {
-    const result = {};
-    for (const part of String(value || "").split(";")) {
-      const index = part.indexOf("=");
-      if (index > 0) result[part.slice(0, index)] = part.slice(index + 1);
-    }
-    return result;
-  }
-
-  function renderOverview(report) {
-    const suggestions = report.llm_suggestions || [];
-    const metas = suggestions.map((item) => parseLlmMeta(item.extra_info));
-    const loops = new Set(
-      (report.alignment_properties || []).map((item) => item.loop_id).filter(Boolean)
-    );
-    metas.map((item) => item.loop_id).filter(Boolean).forEach((item) => loops.add(item));
-    const verified = metas.filter((item) => item.status === "verified").length;
-    const selected = metas.some(
-      (item) => item.selected === "true" && Number(item.speedup || 0) > 1
-    );
-    byId("summaryLoops").textContent = loops.size || "—";
-    byId("summaryIssues").textContent = (report.issues || []).length;
-    byId("summaryLlm").textContent = suggestions.length;
-    byId("summaryVerified").textContent = verified;
-
-    const setFlow = (id, stateName) => {
-      const node = byId(id);
-      node.classList.remove("done", "attention");
-      if (stateName) node.classList.add(stateName);
-    };
-    setFlow("flowEvidence", "done");
-    setFlow("flowCandidate", suggestions.length ? "done" : "attention");
-    setFlow("flowVerify", verified ? "done" : suggestions.length ? "attention" : "");
-    setFlow("flowSpeedup", selected ? "done" : verified ? "attention" : "");
-  }
-
-  function switchTab(tabId) {
-    document.querySelectorAll(".tab").forEach(t => t.classList.toggle("active", t.dataset.tab === tabId));
-    document.querySelectorAll(".tab-content").forEach(tc => tc.classList.toggle("active", tc.id === `tab-${tabId}`));
-  }
-
-  // Tab click handlers
-  document.querySelectorAll(".tab").forEach(tab => {
-    tab.addEventListener("click", () => switchTab(tab.dataset.tab));
-  });
-
-  function renderMetrics(metrics) {
-    const list = byId("metricsList");
-    clearNode(list, metrics.length ? "" : "Метрики не найдены");
-    for (const metric of metrics) {
-      const card = document.createElement("div");
-      card.className = "metric";
-      const row = document.createElement("div");
-      row.className = "metric-line";
-      appendText(row, "metric-name", `${metric.name} · строка ${metric.line}`);
-      appendText(row, "metric-value", metric.value);
-      card.appendChild(row);
-      appendText(card, "detail", metric.description);
-      appendText(card, "detail", metric.context);
-      list.appendChild(card);
-    }
-  }
-
-  function renderAlignmentProperties(properties) {
-    const list = byId("alignmentList");
-    clearNode(list, properties.length ? "" : "AST-факты доступа не найдены");
-    if (!properties.length) return;
-
-    const table = document.createElement("table");
-    const header = table.createTHead().insertRow();
-    for (const text of ["Свойство", "Функция", "Цикл", "Переменная", "Значение"]) {
-      const cell = document.createElement("th");
-      cell.textContent = text;
-      header.appendChild(cell);
-    }
-    const body = table.createTBody();
-    for (const item of properties) {
-      const row = body.insertRow();
-      for (const value of [
-        item.property,
-        item.function,
-        item.loop_id,
-        item.variable || "—",
-        formatPropertyValue(item.value),
-      ]) {
-        const cell = row.insertCell();
-        cell.textContent = String(value);
-      }
-    }
-    list.appendChild(table);
-  }
-
-  function formatPropertyValue(value) {
-    if (value === null || value === undefined) return "—";
-    if (typeof value !== "object") return value;
-    if ("normalized" in value) {
-      const flags = [
-        value.is_affine ? "affine" : "non-affine",
-        value.has_indirect ? "indirect" : "",
-        value.has_non_affine ? "blocked" : "",
-      ].filter(Boolean).join(", ");
-      return `${value.normalized} (${flags})`;
-    }
-    if ("verified" in value) {
-      if (value.verified) {
-        return `verified reduction ${value.op || "?"} · stmt ${value.statement ?? "?"}`;
-      }
-      return `blocked: ${value.reason || "unknown"} · stmt ${value.statement ?? "?"}`;
-    }
-    if ("region" in value) {
-      const offset = value.element_offset ? ` · offset ${value.element_offset}` : "";
-      const range = value.offset_range ? ` · range [${value.offset_range[0]}, ${value.offset_range[1]}]` : "";
-      const byteRange = value.byte_offset_range ? ` · bytes [${value.byte_offset_range[0]}, ${value.byte_offset_range[1]}]` : "";
-      return `${value.region} · ${value.kind || "unknown"} · ${value.access_type || "?"}${offset}${range}${byteRange}`;
-    }
-    return JSON.stringify(value);
-  }
-
-  function renderIssues(issues) {
-    const list = byId("issuesList");
-    clearNode(list, issues.length ? "" : "Замечаний не найдено");
-    for (const issue of issues) {
-      const card = document.createElement("div");
-      card.className = "issue";
-      const row = document.createElement("div");
-      row.className = "issue-line";
-      appendText(row, "issue-title", `Строка ${issue.line}: ${issue.title}`);
-      const badges = document.createElement("div");
-      badges.style.cssText = "display:flex;gap:4px;align-items:center;flex-shrink:0";
-      if (issue.suggested_rewrite) {
-        const badge = document.createElement("span");
-        badge.className = `severity severity-${issue.severity}`;
-        badge.textContent = issue.auto_safe ? "AUTO" : "REVIEW";
-        badge.title = issue.auto_safe
-          ? "Исправление безопасно и будет применено автоматически"
-          : "Исправление требует подтверждения";
-        badges.appendChild(badge);
-      }
-      const sevBadge = document.createElement("span");
-      sevBadge.className = `severity severity-${issue.severity}`;
-      sevBadge.textContent = issue.severity;
-      badges.appendChild(sevBadge);
-      row.appendChild(badges);
-      card.appendChild(row);
-      appendText(card, "detail", issue.detail);
-      if (issue.recommendation) appendText(card, "detail recommendation", issue.recommendation);
-      list.appendChild(card);
-    }
-  }
-
-  function renderLlmSuggestions(suggestions) {
-    const list = byId("llmList");
-    clearNode(list, suggestions.length ? "" : "Нет данных");
-    byId("exportLlm").disabled = suggestions.length === 0;
-    for (const s of suggestions) {
-      const meta = parseLlmMeta(s.extra_info);
-      const selected = meta.selected === "true";
-      const verified = meta.status === "verified";
-      const card = document.createElement("div");
-      card.className = `issue llm-card ${selected ? "selected" : verified ? "" : "rejected"}`;
-      const row = document.createElement("div");
-      row.className = "issue-line";
-      const label = document.createElement("span");
-      label.className = "issue-title";
-      label.textContent = `[${s.category_id}] ${s.title}`;
-      row.appendChild(label);
-      const badges = document.createElement("div");
-      badges.style.cssText = "display:flex;gap:4px;align-items:center;flex-shrink:0";
-      const sevBadge = document.createElement("span");
-      sevBadge.className = `severity severity-${s.severity}`;
-      sevBadge.textContent = s.severity;
-      badges.appendChild(sevBadge);
-      row.appendChild(badges);
-      card.appendChild(row);
-      const pipeline = document.createElement("div");
-      pipeline.className = "badge-row";
-      const pipelineItems = [
-        ["Evidence", true],
-        [`Candidate #${meta.candidate || "—"}`, meta.status !== "unsupported"],
-        [meta.strategy || "none", verified],
-        [meta.stage || "verify", verified],
-        [selected ? "selected" : (meta.status || "not selected"), selected],
-      ];
-      for (const [text, passed] of pipelineItems) {
-        const badge = document.createElement("span");
-        badge.className = `micro-badge ${passed ? "good" : "warn"}`;
-        badge.textContent = text;
-        pipeline.appendChild(badge);
-      }
-      if (meta.speedup) {
-        const badge = document.createElement("span");
-        badge.className = `micro-badge ${Number(meta.speedup) > 1 ? "good" : "warn"}`;
-        badge.textContent = `${Number(meta.speedup).toFixed(3)}×`;
-        pipeline.appendChild(badge);
-      }
-      card.appendChild(pipeline);
-      appendText(card, "detail", s.detail);
-      if (s.recommendation) appendText(card, "detail recommendation", s.recommendation);
-      if (s.suggested_rewrite) {
-        const pre = document.createElement("pre");
-        pre.className = "code-snippet";
-        pre.textContent = s.suggested_rewrite;
-        card.appendChild(pre);
-      }
-      list.appendChild(card);
-    }
-    // Hide LLM tab if no suggestions
-    const tab = document.querySelector('.tab[data-tab="llm"]');
-    if (tab) tab.style.display = suggestions.length ? "" : "none";
-  }
-
-  function renderDiagnostics(diagnostics) {
-    const list = byId("diagnosticsList");
-    list.replaceChildren();
-    for (const diagnostic of diagnostics) {
-      appendText(
-        list,
-        "diagnostic detail",
-        `${diagnostic.severity} ${diagnostic.line}:${diagnostic.column} — ${diagnostic.message}`
-      );
-    }
-    const tab = document.querySelector('.tab[data-tab="diagnostics"]');
-    if (tab) tab.style.display = diagnostics.length ? "" : "none";
-  }
-
-  function renderVerification(verification) {
-    const summary = byId("verificationSummary");
-    const diffsContainer = byId("verificationDiffs");
-    summary.replaceChildren();
-    diffsContainer.replaceChildren();
-    const tab = document.querySelector('.tab[data-tab="verification"]');
-    if (!verification) {
-      if (tab) tab.style.display = "none";
-      return;
-    }
-    if (tab) tab.style.display = "";
-    const passed = verification.ast_equivalent && verification.dfg_equivalent && verification.runtime_passed !== false;
-    const icon = passed ? "✓" : "✗";
-    const cls = passed ? "good" : "bad";
-    appendText(summary, cls, `${icon} ${verification.explanation}`);
-    if (verification.similarity !== undefined && verification.similarity < 1.0) {
-      appendText(summary, "detail", `Сходство DFG: ${(verification.similarity * 100).toFixed(1)}%`);
-    }
-    const diffs = verification.diffs || [];
-    if (!diffs.length) return;
-    const table = document.createElement("table");
-    const header = table.createTHead().insertRow();
-    for (const text of ["Свойство", "Было", "Стало", "Важность"]) {
-      const cell = document.createElement("th");
-      cell.textContent = text;
-      header.appendChild(cell);
-    }
-    const body = table.createTBody();
-    for (const diff of diffs) {
-      const row = body.insertRow();
-      const cells = [
-        diff.property_name || diff.path || "—",
-        diff.original_value || "—",
-        diff.optimized_value || "—",
-        diff.severity || "info",
-      ];
-      cells.forEach((value, idx) => {
-        const cell = row.insertCell();
-        cell.textContent = value;
-        if (idx === 3) {
-          cell.className = value === "error" ? "bad" : value === "warning" ? "warn" : "";
-        }
-      });
-    }
-    diffsContainer.appendChild(table);
-  }
-
-  function getSelectedMode() {
-    const checked = document.querySelector('input[name="mode"]:checked');
-    return checked ? checked.value : "annotate";
-  }
-
-  function getSelectedLevels() {
-    const checkboxes = document.querySelectorAll('.level-group input[type="checkbox"]');
-    const values = [];
-    for (const cb of checkboxes) {
-      if (cb.checked) values.push(cb.value);
-    }
-    return values.join(",") || "1,2,3,4,5,6,7";
-  }
-
-  async function analyze() {
-    setError();
-    const button = byId("analyzeButton");
-    setBusy(button, true, "Анализ");
-    try {
-      const code = byId("codeEditor").value;
-      const mode = getSelectedMode();
-      const levels = getSelectedLevels();
-      const report = await requestJson("/api/analyze", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ code, annotate: true, mode, levels }),
-      });
-      state.report = report;
-
-      // Render all panels
-      renderMetrics(report.metrics);
-      renderAlignmentProperties(report.alignment_properties || []);
-      renderIssues(report.issues);
-      renderLlmSuggestions(report.llm_suggestions || []);
-      renderDiagnostics(report.diagnostics);
-      renderVerification(report.verification);
-      renderOverview(report);
-
-      byId("annotatedCode").value = report.annotated_code;
-      byId("diffOutput").textContent = report.diff || "Изменения не потребовались.";
-
-      if (mode === "rewrite" || mode === "rewrite_all") {
-        byId("codePanelTitle").textContent = "Исправленный код";
-        byId("codePanelHint").textContent =
-          mode === "rewrite"
-            ? "Автоматически безопасные исправления применены."
-            : "Все исправления применены. Проверьте результат.";
-      } else {
-        byId("codePanelTitle").textContent = "Аннотированный код";
-        byId("codePanelHint").textContent =
-          "Комментарии безопасны для семантики. Отредактируйте код перед бенчмарком.";
-      }
-
-      byId("resultSection").classList.remove("hidden");
-      switchTab("annotations");
-      byId("exportMetrics").disabled = false;
-      byId("exportAlignment").disabled = !(report.alignment_properties || []).length;
-      byId("exportIssues").disabled = false;
-      byId("benchmarkButton").disabled = !state.benchmarkEnabled;
-    } catch (error) {
-      setError(error.message || "Не удалось выполнить анализ");
-    } finally {
-      setBusy(button, false, "Запустить анализ");
-    }
-  }
-
-  function renderBenchmark(data) {
-    const output = byId("benchmarkOutput");
-    output.replaceChildren();
-    output.className = "";
-    if (!data.success) {
-      appendText(output, "notice notice-error", data.error || "Бенчмарк завершился ошибкой");
-      return;
-    }
-    appendText(
-      output,
-      data.validation_passed ? "notice notice-info" : "notice notice-error",
-      data.validation_passed
-        ? "Выходные массивы совпадают в заданном допуске."
-        : "Выходные массивы различаются."
-    );
-    const validRows = (data.results || []).filter((item) => item.valid && item.speedup != null);
-    if (validRows.length) {
-      const summary = document.createElement("div");
-      summary.className = "benchmark-summary";
-      const best = Math.max(...validRows.map((item) => Number(item.speedup)));
-      const minCi = Math.min(...validRows.map((item) => Number(item.speedup_ci_low ?? item.speedup)));
-      const maxCv = Math.max(...validRows.map((item) => Number(item.speedup_cv ?? 0)));
-      for (const [label, value] of [
-        ["Лучший median speedup", `${best.toFixed(3)}×`],
-        ["Консервативный CI low", `${minCi.toFixed(3)}×`],
-        ["Максимальный CV", `${(maxCv * 100).toFixed(2)}%`],
-      ]) {
-        const card = document.createElement("div");
-        card.className = "benchmark-kpi";
-        appendText(card, "summary-label", label);
-        const strong = document.createElement("strong");
-        strong.textContent = value;
-        card.appendChild(strong);
-        summary.appendChild(card);
-      }
-      output.appendChild(summary);
-    }
-    const table = document.createElement("table");
-    const header = table.createTHead().insertRow();
-    for (const text of ["Компилятор", "Median orig, μs", "Median cand, μs", "Speedup", "CV", "95% CI", "N", "Correctness"]) {
-      const cell = document.createElement("th");
-      cell.textContent = text;
-      header.appendChild(cell);
-    }
-    const body = table.createTBody();
-    for (const result of data.results) {
-      const row = body.insertRow();
-      const values = [
-        result.config,
-        Number(result.original).toFixed(2),
-        Number(result.optimized).toFixed(2),
-        `${Number(result.speedup).toFixed(2)}×`,
-        result.speedup_cv == null ? "—" : `${(Number(result.speedup_cv) * 100).toFixed(2)}%`,
-        result.speedup_ci_low == null ? "—" : `[${Number(result.speedup_ci_low).toFixed(3)}; ${Number(result.speedup_ci_high).toFixed(3)}]`,
-        result.sample_count ?? "—",
-        result.valid ? "PASSED" : `FAILED (${result.mismatches})`
-      ];
-      values.forEach((value, index) => {
-        const cell = row.insertCell();
-        cell.textContent = value;
-        if (index === 7) cell.className = result.valid ? "good" : "bad";
-      });
-    }
-    output.appendChild(table);
-  }
-
-  async function benchmark() {
-    setError();
-    const button = byId("benchmarkButton");
-    setBusy(button, true, "Бенчмарк");
-    byId("benchmarkOutput").className = "empty busy";
-    byId("benchmarkOutput").textContent = "Компиляция и измерения";
-    try {
-      const data = await requestJson("/api/benchmark", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          original_code: byId("codeEditor").value,
-          optimized_code: byId("annotatedCode").value
-        })
-      });
-      renderBenchmark(data);
-    } catch (error) {
-      renderBenchmark({ success: false, error: error.message });
-    } finally {
-      setBusy(button, false, "Запустить");
-      button.disabled = !state.benchmarkEnabled;
-    }
-  }
-
-  function exportJson(kind) {
-    if (!state.report) return;
-    let data;
-    if (kind === "metrics") data = state.report.metrics;
-    else if (kind === "alignment") data = state.report.alignment_properties;
-    else if (kind === "llm") data = state.report.llm_suggestions;
-    else data = state.report.issues;
-    const blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json" });
-    const url = URL.createObjectURL(blob);
-    const anchor = document.createElement("a");
-    anchor.href = url;
-    anchor.download = `hpc-${kind}.json`;
-    anchor.click();
-    URL.revokeObjectURL(url);
-  }
-
-  function clearResults() {
-    state.report = null;
-    byId("resultSection").classList.add("hidden");
-    byId("annotatedCode").value = "";
-    byId("diffOutput").textContent = "";
-    clearNode(byId("metricsList"), "Нет данных");
-    clearNode(byId("alignmentList"), "Нет данных");
-    clearNode(byId("issuesList"), "Нет данных");
-    clearNode(byId("llmList"), "Нет данных");
-    byId("diagnosticsList").replaceChildren();
-    byId("verificationSummary").replaceChildren();
-    byId("verificationDiffs").replaceChildren();
-    byId("benchmarkOutput").className = "empty";
-    byId("benchmarkOutput").textContent = "Сначала выполните анализ и при необходимости отредактируйте кандидат.";
-    byId("benchmarkButton").disabled = true;
-    byId("exportMetrics").disabled = true;
-    byId("exportAlignment").disabled = true;
-    byId("exportIssues").disabled = true;
-    byId("exportLlm").disabled = true;
-    for (const id of ["summaryLoops", "summaryIssues", "summaryLlm", "summaryVerified"]) {
-      byId(id).textContent = "0";
-    }
-    // Reset tab visibility
-    document.querySelectorAll(".tab").forEach(t => t.style.display = "");
-    setError();
-  }
-
-  function init() {
-    byId("analyzeButton").addEventListener("click", analyze);
-    byId("benchmarkButton").addEventListener("click", benchmark);
-    byId("clearButton").addEventListener("click", clearResults);
-    byId("exportMetrics").addEventListener("click", () => exportJson("metrics"));
-    byId("exportAlignment").addEventListener("click", () => exportJson("alignment"));
-    byId("exportIssues").addEventListener("click", () => exportJson("issues"));
-    byId("exportLlm").addEventListener("click", () => exportJson("llm"));
-    const examples = {
-      masked: `void abs_values(float* out, const float* in, int n) {\n    for (int i = 0; i < n; ++i) {\n        if (in[i] > 0.0f) out[i] = in[i];\n        else out[i] = -in[i];\n    }\n}`,
-      array: `void scale(float* __restrict out, const float* __restrict in, int n) {\n    for (int i = 0; i < n; ++i) out[i] = 2.0f * in[i] + 1.0f;\n}`,
-      reduction: `double sum_values(const double* values, int n) {\n    double sum = 0.0;\n    for (int i = 0; i < n; ++i) sum += values[i];\n    return sum;\n}`,
-      unsafe: `void unsafe(float* out, const float* in, int* count, int n) {\n    for (int i = 0; i < n; ++i) {\n        if (in[i] > 0.0f) { out[i] = in[i]; count[i] += 1; }\n        else out[i] = -in[i];\n    }\n}`,
-    };
-    document.querySelectorAll("[data-example]").forEach((button) => {
-      button.addEventListener("click", () => {
-        byId("codeEditor").value = examples[button.dataset.example];
-        clearResults();
-      });
-    });
-    byId("copyButton").addEventListener("click", async () => {
-      await navigator.clipboard.writeText(byId("annotatedCode").value);
-      byId("copyButton").textContent = "Скопировано";
-      setTimeout(() => { byId("copyButton").textContent = "Копировать"; }, 1200);
-    });
-    byId("fileInput").addEventListener("change", async (event) => {
-      const file = event.target.files[0];
-      if (!file) return;
-      if (file.size > MAX_FILE_BYTES) {
-        setError(`Файл больше ${MAX_FILE_BYTES} байт`);
-        return;
-      }
-      byId("codeEditor").value = await file.text();
-      clearResults();
-    });
-    byId("themeButton").addEventListener("click", () => {
-      const root = document.documentElement;
-      const next = root.dataset.theme === "dark" ? "light" : "dark";
-      root.dataset.theme = next;
-      try { localStorage.setItem("hpc-theme", next); } catch (_) { /* private browsing */ }
-    });
-
-    try {
-      document.documentElement.dataset.theme = localStorage.getItem("hpc-theme") || "light";
-    } catch (_) {
-      document.documentElement.dataset.theme = "light";
-    }
-    requestJson("/api/health")
-      .then((health) => {
-        state.benchmarkEnabled = Boolean(health.benchmark_enabled);
-        byId("serviceStatus").textContent = "Анализатор";
-        byId("serviceStatus").className = "status ok";
-        byId("llmStatus").textContent = health.llm_available ? "LLM online" : "LLM offline";
-        byId("llmStatus").className = `status ${health.llm_available ? "ok" : "off"}`;
-        byId("runnerStatus").textContent = state.benchmarkEnabled ? "Runner ready" : "Runner off";
-        byId("runnerStatus").className = `status ${state.benchmarkEnabled ? "ok" : "off"}`;
-      })
-      .catch(() => {
-        byId("serviceStatus").textContent = "Сервис недоступен";
-        byId("llmStatus").className = "status off";
-        byId("runnerStatus").className = "status off";
-      });
-  }
-
-  document.addEventListener("DOMContentLoaded", init);
-</script>
-</body>
-</html>
+</script></body></html>
