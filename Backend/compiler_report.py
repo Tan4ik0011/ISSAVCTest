@@ -25,6 +25,7 @@ class VectorizationRemark:
     loop_variable: str = ""
     reason: str = ""
     reason_code: str = ""
+    blocker_code: str = ""
 
 
 @dataclass(frozen=True, slots=True)
@@ -48,21 +49,27 @@ class CompilerReport:
 class CompilerReportEngine:
     """Compiles source code and retrieves vectorization reports."""
 
-    def __init__(self) -> None:
+    def __init__(
+        self, *, sandbox_uid: int | None = None, sandbox_gid: int | None = None,
+        checked_benchmark_flags: bool = False,
+    ) -> None:
+        self.sandbox_uid = sandbox_uid
+        self.sandbox_gid = sandbox_gid
         self.compilers: list[tuple[str, str, tuple[str, ...]]] = []
         if shutil.which("g++"):
             self.compilers.append((
                 "GCC",
                 "g++",
                 ("-O3", "-march=native", "-std=c++17",
-                 "-fopt-info-vec-all", "-fopenmp-simd"),
+                 "-fopt-info-vec-all",
+                 "-fopenmp" if checked_benchmark_flags else "-fopenmp-simd"),
             ))
         if shutil.which("clang++"):
             self.compilers.append((
                 "Clang",
                 "clang++",
                 ("-O3", "-march=native", "-std=c++17",
-                 "-fopenmp-simd",
+                 "-fopenmp=libgomp" if checked_benchmark_flags else "-fopenmp-simd",
                  "-Rpass=loop-vectorize",
                  "-Rpass-missed=loop-vectorize",
                  "-Rpass-analysis=loop-vectorize"),
@@ -87,12 +94,19 @@ class CompilerReportEngine:
         with tempfile.TemporaryDirectory(prefix="hpc-report-") as d:
             src = Path(d) / "report.cpp"
             src.write_text(wrapped, encoding="utf-8")
+            run_options: dict[str, object] = {}
+            if self.sandbox_uid is not None and os.name == "posix":
+                group = self.sandbox_gid if self.sandbox_gid is not None else self.sandbox_uid
+                os.chown(d, self.sandbox_uid, group)
+                os.chown(src, self.sandbox_uid, group)
+                run_options.update(user=self.sandbox_uid, group=group)
             try:
                 result = subprocess.run(
                     [compiler_path, *flags, "-c", str(src), "-o", str(Path(d) / "report.o")],
                     capture_output=True,
                     text=True,
                     timeout=30,
+                    **run_options,
                 )
             except subprocess.TimeoutExpired:
                 return CompilerReport(
@@ -116,6 +130,7 @@ class CompilerReportEngine:
                 loop_variable=item.loop_variable,
                 reason=item.reason,
                 reason_code=item.reason_code,
+                blocker_code=item.blocker_code,
             )
             for item in self._parse_remarks(combined, compiler_name)
         ]
@@ -179,7 +194,11 @@ class CompilerReportEngine:
                 diagnostic_kind = m.group(2).lower()
                 msg = m.group(3).strip()
                 lowered = msg.lower()
-                if "vectorized" in lowered and "not" not in lowered:
+                if re.search(r"\bvectorized\s+\d+\s+loops?\s+in\s+function\b", lowered):
+                    # Function totals, especially zero, are not loop-scoped
+                    # vectorization successes at this diagnostic's source line.
+                    kind = "unavailable"
+                elif "vectorized" in lowered and "not" not in lowered:
                     kind = "vectorized"
                 elif (
                     "not vectorized" in lowered
@@ -196,6 +215,9 @@ class CompilerReportEngine:
                         message=msg[:200],
                         reason=self._extract_reason(msg),
                         reason_code=self._classify_reason(msg),
+                        blocker_code=(
+                            self._classify_blocker(msg) if kind == "not_vectorized" else ""
+                        ),
                     )
                 )
 
@@ -225,6 +247,9 @@ class CompilerReportEngine:
                         message=msg[:200],
                         reason=self._extract_reason(msg),
                         reason_code=self._classify_reason(msg),
+                        blocker_code=(
+                            self._classify_blocker(msg) if kind == "not_vectorized" else ""
+                        ),
                     )
                 )
 
@@ -270,6 +295,41 @@ class CompilerReportEngine:
                 return category
         return "other"
 
+    @staticmethod
+    def _classify_blocker(message: str) -> str:
+        """Conservative five-class feedback label; generic remarks stay unknown."""
+        lowered = message.lower()
+        patterns = (
+            ("possible_aliasing", (
+                "possible aliasing", "may alias", "might alias",
+                "may overlap", "might overlap",
+            )),
+            ("reduction_not_recognized", (
+                "could not be identified as reduction",
+                "reduction could not be identified",
+                "not recognized as a reduction",
+                "not recognised as a reduction",
+            )),
+            ("complex_control_flow", (
+                "control flow", "if-convert", "if conversion",
+                "cannot be substituted for a select", "loop contains a switch",
+            )),
+            ("unsupported_call", (
+                "call instruction cannot be vectorized",
+                "function call cannot be vectorized",
+                "unvectorizable call", "unsupported call",
+            )),
+            ("non_contiguous_access", (
+                "not consecutive", "non-consecutive", "non consecutive",
+                "non-contiguous", "non contiguous", "gather", "scatter",
+                "strided access",
+            )),
+        )
+        for code, phrases in patterns:
+            if any(phrase in lowered for phrase in phrases):
+                return code
+        return "unknown"
+
 
 def compiler_evidence_for_loop(
     reports: list[CompilerReport],
@@ -280,6 +340,7 @@ def compiler_evidence_for_loop(
     """Create bounded, loop-scoped compiler evidence for an EvidencePack."""
     compiler_items: list[dict[str, Any]] = []
     normalized_obstacles: set[str] = set()
+    normalized_blockers: set[str] = set()
     for report in reports:
         scoped = [
             item for item in report.remarks
@@ -301,8 +362,14 @@ def compiler_evidence_for_loop(
         for item in missed:
             code = item.reason_code or "other"
             normalized_obstacles.add(code)
+            blocker = item.blocker_code or CompilerReportEngine._classify_blocker(
+                item.message
+            )
+            if blocker != "unknown":
+                normalized_blockers.add(blocker)
             reasons.append({
                 "code": code,
+                "blocker_code": blocker,
                 "detail": item.reason or item.message,
                 "line": item.line,
             })
@@ -319,6 +386,7 @@ def compiler_evidence_for_loop(
         "scope": {"start_line": start_line, "end_line": end_line},
         "compilers": compiler_items,
         "normalized_obstacles": sorted(normalized_obstacles),
+        "normalized_blockers": sorted(normalized_blockers),
     }
 
 

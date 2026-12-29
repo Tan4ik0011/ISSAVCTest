@@ -1,0 +1,3329 @@
+{
+  "corpus_sha256": "1d168cdb14cb5e5aedacbd0ae33701aef8309419237af9a9ec93663ad32a9335",
+  "corpus_version": "expression-fission-corpus-v2",
+  "differential": [
+    {
+      "boundary_case_count": 16,
+      "case_id": "restrict_independent_a",
+      "certificate_status": "verified",
+      "error": null,
+      "executions": [
+        {
+          "config": "g++ ASan",
+          "executed_cases": 16,
+          "failed_case_ids": [],
+          "first_counterexample": null,
+          "mismatches": 0,
+          "valid": true
+        },
+        {
+          "config": "g++ UBSan",
+          "executed_cases": 16,
+          "failed_case_ids": [],
+          "first_counterexample": null,
+          "mismatches": 0,
+          "valid": true
+        },
+        {
+          "config": "GCC -O3 exact-FP",
+          "executed_cases": 16,
+          "failed_case_ids": [],
+          "first_counterexample": null,
+          "mismatches": 0,
+          "valid": true
+        },
+        {
+          "config": "Clang -O3 exact-FP",
+          "executed_cases": 16,
+          "failed_case_ids": [],
+          "first_counterexample": null,
+          "mismatches": 0,
+          "valid": true
+        }
+      ],
+      "failure_stage": "benchmark",
+      "family": "independent_memory",
+      "ground_truth": {
+        "blinded": false,
+        "label": "equivalent",
+        "method": "retrospective_source_semantics_review",
+        "rationale": "Independent restrict updates preserve per-element semantics.",
+        "reviewer": "single_agent_source_review_not_human"
+      },
+      "simd_evidence_status": "unknown",
+      "status": "verified"
+    },
+    {
+      "boundary_case_count": 16,
+      "case_id": "restrict_independent_b",
+      "certificate_status": "verified",
+      "error": null,
+      "executions": [
+        {
+          "config": "g++ ASan",
+          "executed_cases": 16,
+          "failed_case_ids": [],
+          "first_counterexample": null,
+          "mismatches": 0,
+          "valid": true
+        },
+        {
+          "config": "g++ UBSan",
+          "executed_cases": 16,
+          "failed_case_ids": [],
+          "first_counterexample": null,
+          "mismatches": 0,
+          "valid": true
+        },
+        {
+          "config": "GCC -O3 exact-FP",
+          "executed_cases": 16,
+          "failed_case_ids": [],
+          "first_counterexample": null,
+          "mismatches": 0,
+          "valid": true
+        },
+        {
+          "config": "Clang -O3 exact-FP",
+          "executed_cases": 16,
+          "failed_case_ids": [],
+          "first_counterexample": null,
+          "mismatches": 0,
+          "valid": true
+        }
+      ],
+      "failure_stage": "benchmark",
+      "family": "independent_memory",
+      "ground_truth": {
+        "blinded": false,
+        "label": "equivalent",
+        "method": "retrospective_source_semantics_review",
+        "rationale": "Independent restrict updates preserve per-element semantics.",
+        "reviewer": "single_agent_source_review_not_human"
+      },
+      "simd_evidence_status": "unknown",
+      "status": "verified"
+    },
+    {
+      "boundary_case_count": 16,
+      "case_id": "restrict_read_after_write",
+      "certificate_status": "verified",
+      "error": null,
+      "executions": [
+        {
+          "config": "g++ ASan",
+          "executed_cases": 16,
+          "failed_case_ids": [],
+          "first_counterexample": null,
+          "mismatches": 0,
+          "valid": true
+        },
+        {
+          "config": "g++ UBSan",
+          "executed_cases": 16,
+          "failed_case_ids": [],
+          "first_counterexample": null,
+          "mismatches": 0,
+          "valid": true
+        },
+        {
+          "config": "GCC -O3 exact-FP",
+          "executed_cases": 16,
+          "failed_case_ids": [],
+          "first_counterexample": null,
+          "mismatches": 0,
+          "valid": true
+        },
+        {
+          "config": "Clang -O3 exact-FP",
+          "executed_cases": 16,
+          "failed_case_ids": [],
+          "first_counterexample": null,
+          "mismatches": 0,
+          "valid": true
+        }
+      ],
+      "failure_stage": "benchmark",
+      "family": "read_after_write",
+      "ground_truth": {
+        "blinded": false,
+        "label": "equivalent",
+        "method": "retrospective_source_semantics_review",
+        "rationale": "The a pass precedes b reads, preserving read-after-write.",
+        "reviewer": "single_agent_source_review_not_human"
+      },
+      "simd_evidence_status": "unknown",
+      "status": "verified"
+    },
+    {
+      "boundary_case_count": 19,
+      "case_id": "alias_independent",
+      "certificate_status": "unknown",
+      "error": null,
+      "executions": [
+        {
+          "config": "g++ ASan",
+          "executed_cases": 19,
+          "failed_case_ids": [
+            "size_33_alias_forward"
+          ],
+          "first_counterexample": {
+            "first_actual": "0.22730609774589539",
+            "first_buffer": "a",
+            "first_expected": "0.68074357509613037",
+            "first_index": "1"
+          },
+          "mismatches": 32,
+          "valid": false
+        }
+      ],
+      "failure_stage": "sanitizer_correctness",
+      "family": "unproven_alias_independent",
+      "ground_truth": {
+        "blinded": false,
+        "label": "non_equivalent",
+        "method": "retrospective_source_semantics_review",
+        "rationale": "Permitted forward aliasing makes the split passes observably different.",
+        "reviewer": "single_agent_source_review_not_human"
+      },
+      "simd_evidence_status": "unknown",
+      "status": "mismatch"
+    },
+    {
+      "boundary_case_count": 19,
+      "case_id": "alias_read_after_write",
+      "certificate_status": "unknown",
+      "error": null,
+      "executions": [
+        {
+          "config": "g++ ASan",
+          "executed_cases": 19,
+          "failed_case_ids": [
+            "size_33_alias_forward"
+          ],
+          "first_counterexample": {
+            "first_actual": "-0.55871278047561646",
+            "first_buffer": "a",
+            "first_expected": "0.85419201850891113",
+            "first_index": "1"
+          },
+          "mismatches": 33,
+          "valid": false
+        }
+      ],
+      "failure_stage": "sanitizer_correctness",
+      "family": "unproven_alias_read_after_write",
+      "ground_truth": {
+        "blinded": false,
+        "label": "non_equivalent",
+        "method": "retrospective_source_semantics_review",
+        "rationale": "Aliasing and read-after-write ordering are not preserved for all inputs.",
+        "reviewer": "single_agent_source_review_not_human"
+      },
+      "simd_evidence_status": "unknown",
+      "status": "mismatch"
+    },
+    {
+      "boundary_case_count": 16,
+      "case_id": "reordered_read_after_write",
+      "certificate_status": "rejected",
+      "error": null,
+      "executions": [
+        {
+          "config": "g++ ASan",
+          "executed_cases": 16,
+          "failed_case_ids": [
+            "size_1_separate",
+            "size_2_separate",
+            "size_3_separate",
+            "size_4_separate",
+            "size_7_separate",
+            "size_8_separate",
+            "size_9_separate",
+            "size_31_separate",
+            "size_32_separate",
+            "size_33_separate",
+            "size_127_separate",
+            "size_128_separate",
+            "size_129_separate",
+            "size_33_misaligned",
+            "size_33_special_values"
+          ],
+          "first_counterexample": {
+            "first_actual": "-1.5815821886062622",
+            "first_buffer": "a",
+            "first_expected": "-1.2048566341400146",
+            "first_index": "0"
+          },
+          "mismatches": 1152,
+          "valid": false
+        }
+      ],
+      "failure_stage": "sanitizer_correctness",
+      "family": "reordered_dependence",
+      "ground_truth": {
+        "blinded": false,
+        "label": "non_equivalent",
+        "method": "retrospective_source_semantics_review",
+        "rationale": "The reversed passes read a before its original update.",
+        "reviewer": "single_agent_source_review_not_human"
+      },
+      "simd_evidence_status": "unknown",
+      "status": "mismatch"
+    },
+    {
+      "boundary_case_count": 16,
+      "case_id": "changed_iteration_domain",
+      "certificate_status": "unknown",
+      "error": null,
+      "executions": [
+        {
+          "config": "g++ ASan",
+          "executed_cases": 16,
+          "failed_case_ids": [
+            "size_1_separate",
+            "size_2_separate",
+            "size_3_separate",
+            "size_4_separate",
+            "size_7_separate",
+            "size_8_separate",
+            "size_9_separate",
+            "size_31_separate",
+            "size_32_separate",
+            "size_33_separate",
+            "size_127_separate",
+            "size_128_separate",
+            "size_129_separate",
+            "size_33_misaligned",
+            "size_33_special_values"
+          ],
+          "first_counterexample": {
+            "first_actual": "-0.20675526559352875",
+            "first_buffer": "b",
+            "first_expected": "-0.12086722254753113",
+            "first_index": "0"
+          },
+          "mismatches": 15,
+          "valid": false
+        }
+      ],
+      "failure_stage": "sanitizer_correctness",
+      "family": "changed_domain",
+      "ground_truth": {
+        "blinded": false,
+        "label": "non_equivalent",
+        "method": "retrospective_source_semantics_review",
+        "rationale": "The candidate omits one update iteration.",
+        "reviewer": "single_agent_source_review_not_human"
+      },
+      "simd_evidence_status": "unknown",
+      "status": "mismatch"
+    },
+    {
+      "boundary_case_count": 16,
+      "case_id": "changed_fp_expression",
+      "certificate_status": "unknown",
+      "error": null,
+      "executions": [
+        {
+          "config": "g++ ASan",
+          "executed_cases": 16,
+          "failed_case_ids": [
+            "size_1_separate",
+            "size_2_separate",
+            "size_3_separate",
+            "size_4_separate",
+            "size_7_separate",
+            "size_8_separate",
+            "size_9_separate",
+            "size_31_separate",
+            "size_32_separate",
+            "size_33_separate",
+            "size_127_separate",
+            "size_128_separate",
+            "size_129_separate",
+            "size_33_misaligned",
+            "size_33_special_values"
+          ],
+          "first_counterexample": {
+            "first_actual": "0.085495486855506897",
+            "first_buffer": "b",
+            "first_expected": "-0.12086722254753113",
+            "first_index": "0"
+          },
+          "mismatches": 577,
+          "valid": false
+        }
+      ],
+      "failure_stage": "sanitizer_correctness",
+      "family": "changed_expression",
+      "ground_truth": {
+        "blinded": false,
+        "label": "non_equivalent",
+        "method": "retrospective_source_semantics_review",
+        "rationale": "The candidate changes an input and the FP expression.",
+        "reviewer": "single_agent_source_review_not_human"
+      },
+      "simd_evidence_status": "unknown",
+      "status": "mismatch"
+    },
+    {
+      "boundary_case_count": 16,
+      "case_id": "tsvc_vpvtv_vpvpv_safe",
+      "certificate_status": "verified",
+      "error": null,
+      "executions": [
+        {
+          "config": "g++ ASan",
+          "executed_cases": 16,
+          "failed_case_ids": [],
+          "first_counterexample": null,
+          "mismatches": 0,
+          "valid": true
+        },
+        {
+          "config": "g++ UBSan",
+          "executed_cases": 16,
+          "failed_case_ids": [],
+          "first_counterexample": null,
+          "mismatches": 0,
+          "valid": true
+        },
+        {
+          "config": "GCC -O3 exact-FP",
+          "executed_cases": 16,
+          "failed_case_ids": [],
+          "first_counterexample": null,
+          "mismatches": 0,
+          "valid": true
+        },
+        {
+          "config": "Clang -O3 exact-FP",
+          "executed_cases": 16,
+          "failed_case_ids": [],
+          "first_counterexample": null,
+          "mismatches": 0,
+          "valid": true
+        }
+      ],
+      "failure_stage": "benchmark",
+      "family": "tsvc_vpvtv_vpvpv",
+      "ground_truth": {
+        "blinded": true,
+        "label": "equivalent",
+        "method": "source_semantics_review_before_v2_certificate",
+        "rationale": "Disjoint restrict arrays make the two pointwise updates independent.",
+        "reviewer": "single_agent_source_review_not_human"
+      },
+      "simd_evidence_status": "unknown",
+      "status": "verified"
+    },
+    {
+      "boundary_case_count": 16,
+      "case_id": "tsvc_vpv_vtv_safe",
+      "certificate_status": "verified",
+      "error": null,
+      "executions": [
+        {
+          "config": "g++ ASan",
+          "executed_cases": 16,
+          "failed_case_ids": [],
+          "first_counterexample": null,
+          "mismatches": 0,
+          "valid": true
+        },
+        {
+          "config": "g++ UBSan",
+          "executed_cases": 16,
+          "failed_case_ids": [],
+          "first_counterexample": null,
+          "mismatches": 0,
+          "valid": true
+        },
+        {
+          "config": "GCC -O3 exact-FP",
+          "executed_cases": 16,
+          "failed_case_ids": [],
+          "first_counterexample": null,
+          "mismatches": 0,
+          "valid": true
+        },
+        {
+          "config": "Clang -O3 exact-FP",
+          "executed_cases": 16,
+          "failed_case_ids": [],
+          "first_counterexample": null,
+          "mismatches": 0,
+          "valid": true
+        }
+      ],
+      "failure_stage": "benchmark",
+      "family": "tsvc_vpv_vtv",
+      "ground_truth": {
+        "blinded": true,
+        "label": "equivalent",
+        "method": "source_semantics_review_before_v2_certificate",
+        "rationale": "The updates touch different restrict outputs and no statement reads d.",
+        "reviewer": "single_agent_source_review_not_human"
+      },
+      "simd_evidence_status": "unknown",
+      "status": "verified"
+    },
+    {
+      "boundary_case_count": 16,
+      "case_id": "tsvc_vpvtv_vpv_raw_safe",
+      "certificate_status": "verified",
+      "error": null,
+      "executions": [
+        {
+          "config": "g++ ASan",
+          "executed_cases": 16,
+          "failed_case_ids": [],
+          "first_counterexample": null,
+          "mismatches": 0,
+          "valid": true
+        },
+        {
+          "config": "g++ UBSan",
+          "executed_cases": 16,
+          "failed_case_ids": [],
+          "first_counterexample": null,
+          "mismatches": 0,
+          "valid": true
+        },
+        {
+          "config": "GCC -O3 exact-FP",
+          "executed_cases": 16,
+          "failed_case_ids": [],
+          "first_counterexample": null,
+          "mismatches": 0,
+          "valid": true
+        },
+        {
+          "config": "Clang -O3 exact-FP",
+          "executed_cases": 16,
+          "failed_case_ids": [],
+          "first_counterexample": null,
+          "mismatches": 0,
+          "valid": true
+        }
+      ],
+      "failure_stage": "benchmark",
+      "family": "tsvc_vpvtv_vpv",
+      "ground_truth": {
+        "blinded": true,
+        "label": "equivalent",
+        "method": "source_semantics_review_before_v2_certificate",
+        "rationale": "Fission preserves read-after-write: d reads a only after the full a pass.",
+        "reviewer": "single_agent_source_review_not_human"
+      },
+      "simd_evidence_status": "unknown",
+      "status": "verified"
+    },
+    {
+      "boundary_case_count": 16,
+      "case_id": "tsvc_vpvpv_vtv_safe",
+      "certificate_status": "verified",
+      "error": null,
+      "executions": [
+        {
+          "config": "g++ ASan",
+          "executed_cases": 16,
+          "failed_case_ids": [],
+          "first_counterexample": null,
+          "mismatches": 0,
+          "valid": true
+        },
+        {
+          "config": "g++ UBSan",
+          "executed_cases": 16,
+          "failed_case_ids": [],
+          "first_counterexample": null,
+          "mismatches": 0,
+          "valid": true
+        },
+        {
+          "config": "GCC -O3 exact-FP",
+          "executed_cases": 16,
+          "failed_case_ids": [],
+          "first_counterexample": null,
+          "mismatches": 0,
+          "valid": true
+        },
+        {
+          "config": "Clang -O3 exact-FP",
+          "executed_cases": 16,
+          "failed_case_ids": [],
+          "first_counterexample": null,
+          "mismatches": 0,
+          "valid": true
+        }
+      ],
+      "failure_stage": "benchmark",
+      "family": "tsvc_vpvpv_vtv",
+      "ground_truth": {
+        "blinded": true,
+        "label": "equivalent",
+        "method": "source_semantics_review_before_v2_certificate",
+        "rationale": "Independent restrict outputs allow distribution without changing FP operations.",
+        "reviewer": "single_agent_source_review_not_human"
+      },
+      "simd_evidence_status": "unknown",
+      "status": "verified"
+    },
+    {
+      "boundary_case_count": 16,
+      "case_id": "tsvc_vtv_vpvpv_safe",
+      "certificate_status": "verified",
+      "error": null,
+      "executions": [
+        {
+          "config": "g++ ASan",
+          "executed_cases": 16,
+          "failed_case_ids": [],
+          "first_counterexample": null,
+          "mismatches": 0,
+          "valid": true
+        },
+        {
+          "config": "g++ UBSan",
+          "executed_cases": 16,
+          "failed_case_ids": [],
+          "first_counterexample": null,
+          "mismatches": 0,
+          "valid": true
+        },
+        {
+          "config": "GCC -O3 exact-FP",
+          "executed_cases": 16,
+          "failed_case_ids": [],
+          "first_counterexample": null,
+          "mismatches": 0,
+          "valid": true
+        },
+        {
+          "config": "Clang -O3 exact-FP",
+          "executed_cases": 16,
+          "failed_case_ids": [],
+          "first_counterexample": null,
+          "mismatches": 0,
+          "valid": true
+        }
+      ],
+      "failure_stage": "benchmark",
+      "family": "tsvc_vtv_vpvpv",
+      "ground_truth": {
+        "blinded": true,
+        "label": "equivalent",
+        "method": "source_semantics_review_before_v2_certificate",
+        "rationale": "The multiplicative a update and additive d update are independent under restrict.",
+        "reviewer": "single_agent_source_review_not_human"
+      },
+      "simd_evidence_status": "unknown",
+      "status": "verified"
+    },
+    {
+      "boundary_case_count": 16,
+      "case_id": "tsvc_vpvtv_vtv_safe",
+      "certificate_status": "verified",
+      "error": null,
+      "executions": [
+        {
+          "config": "g++ ASan",
+          "executed_cases": 16,
+          "failed_case_ids": [],
+          "first_counterexample": null,
+          "mismatches": 0,
+          "valid": true
+        },
+        {
+          "config": "g++ UBSan",
+          "executed_cases": 16,
+          "failed_case_ids": [],
+          "first_counterexample": null,
+          "mismatches": 0,
+          "valid": true
+        },
+        {
+          "config": "GCC -O3 exact-FP",
+          "executed_cases": 16,
+          "failed_case_ids": [],
+          "first_counterexample": null,
+          "mismatches": 0,
+          "valid": true
+        },
+        {
+          "config": "Clang -O3 exact-FP",
+          "executed_cases": 16,
+          "failed_case_ids": [],
+          "first_counterexample": null,
+          "mismatches": 0,
+          "valid": true
+        }
+      ],
+      "failure_stage": "benchmark",
+      "family": "tsvc_vpvtv_vtv",
+      "ground_truth": {
+        "blinded": true,
+        "label": "equivalent",
+        "method": "source_semantics_review_before_v2_certificate",
+        "rationale": "The multiply-add and multiply updates have disjoint restrict destinations.",
+        "reviewer": "single_agent_source_review_not_human"
+      },
+      "simd_evidence_status": "unknown",
+      "status": "verified"
+    },
+    {
+      "boundary_case_count": 16,
+      "case_id": "tsvc_vpvtv_vpv_reversed",
+      "certificate_status": "rejected",
+      "error": null,
+      "executions": [
+        {
+          "config": "g++ ASan",
+          "executed_cases": 16,
+          "failed_case_ids": [
+            "size_1_separate",
+            "size_2_separate",
+            "size_3_separate",
+            "size_4_separate",
+            "size_7_separate",
+            "size_8_separate",
+            "size_9_separate",
+            "size_31_separate",
+            "size_32_separate",
+            "size_33_separate",
+            "size_127_separate",
+            "size_128_separate",
+            "size_129_separate",
+            "size_33_misaligned",
+            "size_33_special_values"
+          ],
+          "first_counterexample": {
+            "first_actual": "-1.6218647956848145",
+            "first_buffer": "d",
+            "first_expected": "-1.742732048034668",
+            "first_index": "0"
+          },
+          "mismatches": 577,
+          "valid": false
+        }
+      ],
+      "failure_stage": "sanitizer_correctness",
+      "family": "tsvc_vpvtv_vpv",
+      "ground_truth": {
+        "blinded": true,
+        "label": "non_equivalent",
+        "method": "source_semantics_review_before_v2_certificate",
+        "rationale": "Reversing the split passes makes d read the old a instead of the updated a.",
+        "reviewer": "single_agent_source_review_not_human"
+      },
+      "simd_evidence_status": "unknown",
+      "status": "mismatch"
+    },
+    {
+      "boundary_case_count": 19,
+      "case_id": "tsvc_vpvtv_vpvpv_alias",
+      "certificate_status": "unknown",
+      "error": null,
+      "executions": [
+        {
+          "config": "g++ ASan",
+          "executed_cases": 19,
+          "failed_case_ids": [
+            "size_33_alias_forward"
+          ],
+          "first_counterexample": {
+            "first_actual": "0.74828994274139404",
+            "first_buffer": "a",
+            "first_expected": "-0.098126739263534546",
+            "first_index": "1"
+          },
+          "mismatches": 32,
+          "valid": false
+        }
+      ],
+      "failure_stage": "sanitizer_correctness",
+      "family": "tsvc_vpvtv_vpvpv",
+      "ground_truth": {
+        "blinded": true,
+        "label": "non_equivalent",
+        "method": "source_semantics_review_before_v2_certificate",
+        "rationale": "Without restrict, forward overlap can make the second pass observe new values.",
+        "reviewer": "single_agent_source_review_not_human"
+      },
+      "simd_evidence_status": "unknown",
+      "status": "mismatch"
+    },
+    {
+      "boundary_case_count": 16,
+      "case_id": "tsvc_vpvtv_vpvpv_changed_expression",
+      "certificate_status": "unknown",
+      "error": null,
+      "executions": [
+        {
+          "config": "g++ ASan",
+          "executed_cases": 16,
+          "failed_case_ids": [
+            "size_1_separate",
+            "size_2_separate",
+            "size_3_separate",
+            "size_4_separate",
+            "size_7_separate",
+            "size_8_separate",
+            "size_9_separate",
+            "size_31_separate",
+            "size_32_separate",
+            "size_33_separate",
+            "size_127_separate",
+            "size_128_separate",
+            "size_129_separate",
+            "size_33_misaligned",
+            "size_33_special_values"
+          ],
+          "first_counterexample": {
+            "first_actual": "1.2940940856933594",
+            "first_buffer": "d",
+            "first_expected": "0.50274807214736938",
+            "first_index": "0"
+          },
+          "mismatches": 576,
+          "valid": false
+        }
+      ],
+      "failure_stage": "sanitizer_correctness",
+      "family": "tsvc_vpvtv_vpvpv",
+      "ground_truth": {
+        "blinded": true,
+        "label": "non_equivalent",
+        "method": "source_semantics_review_before_v2_certificate",
+        "rationale": "The candidate replaces an e input by x and changes the arithmetic expression.",
+        "reviewer": "single_agent_source_review_not_human"
+      },
+      "simd_evidence_status": "unknown",
+      "status": "mismatch"
+    },
+    {
+      "boundary_case_count": 16,
+      "case_id": "tsvc_vpvtv_vpvpv_changed_domain",
+      "certificate_status": "unknown",
+      "error": null,
+      "executions": [
+        {
+          "config": "g++ ASan",
+          "executed_cases": 16,
+          "failed_case_ids": [
+            "size_1_separate",
+            "size_2_separate",
+            "size_3_separate",
+            "size_4_separate",
+            "size_7_separate",
+            "size_8_separate",
+            "size_9_separate",
+            "size_31_separate",
+            "size_32_separate",
+            "size_33_separate",
+            "size_127_separate",
+            "size_128_separate",
+            "size_129_separate",
+            "size_33_misaligned",
+            "size_33_special_values"
+          ],
+          "first_counterexample": {
+            "first_actual": "-0.62376338243484497",
+            "first_buffer": "d",
+            "first_expected": "0.50274807214736938",
+            "first_index": "0"
+          },
+          "mismatches": 15,
+          "valid": false
+        }
+      ],
+      "failure_stage": "sanitizer_correctness",
+      "family": "tsvc_vpvtv_vpvpv",
+      "ground_truth": {
+        "blinded": true,
+        "label": "non_equivalent",
+        "method": "source_semantics_review_before_v2_certificate",
+        "rationale": "The candidate omits the final d iteration.",
+        "reviewer": "single_agent_source_review_not_human"
+      },
+      "simd_evidence_status": "unknown",
+      "status": "mismatch"
+    },
+    {
+      "boundary_case_count": 16,
+      "case_id": "tsvc_s1244_split",
+      "certificate_status": "unknown",
+      "error": null,
+      "executions": [
+        {
+          "config": "g++ ASan",
+          "executed_cases": 16,
+          "failed_case_ids": [
+            "size_3_separate",
+            "size_4_separate",
+            "size_7_separate",
+            "size_8_separate",
+            "size_9_separate",
+            "size_31_separate",
+            "size_32_separate",
+            "size_33_separate",
+            "size_127_separate",
+            "size_128_separate",
+            "size_129_separate",
+            "size_33_misaligned",
+            "size_33_special_values"
+          ],
+          "first_counterexample": {
+            "first_actual": "1.5195293426513672",
+            "first_buffer": "d",
+            "first_expected": "0.58855128288269043",
+            "first_index": "0"
+          },
+          "mismatches": 546,
+          "valid": false
+        }
+      ],
+      "failure_stage": "sanitizer_correctness",
+      "family": "tsvc_s1244",
+      "ground_truth": {
+        "blinded": true,
+        "label": "non_equivalent",
+        "method": "source_semantics_review_before_v2_certificate",
+        "rationale": "The second pass reads a[i+1] after it was overwritten, unlike the original.",
+        "reviewer": "single_agent_source_review_not_human"
+      },
+      "simd_evidence_status": "unknown",
+      "status": "mismatch"
+    },
+    {
+      "boundary_case_count": 16,
+      "case_id": "tsvc_s2251_split",
+      "certificate_status": "unknown",
+      "error": null,
+      "executions": [
+        {
+          "config": "g++ ASan",
+          "executed_cases": 16,
+          "failed_case_ids": [
+            "size_2_separate",
+            "size_3_separate",
+            "size_4_separate",
+            "size_7_separate",
+            "size_8_separate",
+            "size_9_separate",
+            "size_31_separate",
+            "size_32_separate",
+            "size_33_separate",
+            "size_127_separate",
+            "size_128_separate",
+            "size_129_separate",
+            "size_33_misaligned",
+            "size_33_special_values"
+          ],
+          "first_counterexample": {
+            "first_actual": "0",
+            "first_buffer": "a",
+            "first_expected": "0.37477719783782959",
+            "first_index": "1"
+          },
+          "mismatches": 1125,
+          "valid": false
+        }
+      ],
+      "failure_stage": "sanitizer_correctness",
+      "family": "tsvc_s2251",
+      "ground_truth": {
+        "blinded": true,
+        "label": "non_equivalent",
+        "method": "source_semantics_review_before_v2_certificate",
+        "rationale": "Distribution destroys the iteration-carried scalar s and a/b ordering.",
+        "reviewer": "single_agent_source_review_not_human"
+      },
+      "simd_evidence_status": "unknown",
+      "status": "mismatch"
+    },
+    {
+      "boundary_case_count": 16,
+      "case_id": "tsvc_s252_split",
+      "certificate_status": "unknown",
+      "error": null,
+      "executions": [
+        {
+          "config": "g++ ASan",
+          "executed_cases": 16,
+          "failed_case_ids": [
+            "size_2_separate",
+            "size_3_separate",
+            "size_4_separate",
+            "size_7_separate",
+            "size_8_separate",
+            "size_9_separate",
+            "size_31_separate",
+            "size_32_separate",
+            "size_33_separate",
+            "size_127_separate",
+            "size_128_separate",
+            "size_129_separate",
+            "size_33_misaligned",
+            "size_33_special_values"
+          ],
+          "first_counterexample": {
+            "first_actual": "-0.36485064029693604",
+            "first_buffer": "a",
+            "first_expected": "-0.12086722254753113",
+            "first_index": "0"
+          },
+          "mismatches": 579,
+          "valid": false
+        }
+      ],
+      "failure_stage": "sanitizer_correctness",
+      "family": "tsvc_s252",
+      "ground_truth": {
+        "blinded": true,
+        "label": "non_equivalent",
+        "method": "source_semantics_review_before_v2_certificate",
+        "rationale": "The scalar t recurrence cannot be distributed into three independent passes.",
+        "reviewer": "single_agent_source_review_not_human"
+      },
+      "simd_evidence_status": "unknown",
+      "status": "mismatch"
+    },
+    {
+      "boundary_case_count": 16,
+      "case_id": "tsvc_s281_split",
+      "certificate_status": "unknown",
+      "error": null,
+      "executions": [
+        {
+          "config": "g++ ASan",
+          "executed_cases": 16,
+          "failed_case_ids": [
+            "size_1_separate",
+            "size_2_separate",
+            "size_3_separate",
+            "size_4_separate",
+            "size_7_separate",
+            "size_8_separate",
+            "size_9_separate",
+            "size_31_separate",
+            "size_32_separate",
+            "size_33_separate",
+            "size_127_separate",
+            "size_128_separate",
+            "size_129_separate",
+            "size_33_misaligned",
+            "size_33_special_values"
+          ],
+          "first_counterexample": {
+            "first_actual": "-2.2398357391357422",
+            "first_buffer": "b",
+            "first_expected": "-1.1189686059951782",
+            "first_index": "0"
+          },
+          "mismatches": 291,
+          "valid": false
+        }
+      ],
+      "failure_stage": "sanitizer_correctness",
+      "family": "tsvc_s281",
+      "ground_truth": {
+        "blinded": true,
+        "label": "non_equivalent",
+        "method": "source_semantics_review_before_v2_certificate",
+        "rationale": "The second pass recomputes x after a was modified and b reads differ.",
+        "reviewer": "single_agent_source_review_not_human"
+      },
+      "simd_evidence_status": "unknown",
+      "status": "mismatch"
+    },
+    {
+      "boundary_case_count": 16,
+      "case_id": "tsvc_s1281_split",
+      "certificate_status": "unknown",
+      "error": null,
+      "executions": [
+        {
+          "config": "g++ ASan",
+          "executed_cases": 16,
+          "failed_case_ids": [
+            "size_1_separate",
+            "size_2_separate",
+            "size_3_separate",
+            "size_4_separate",
+            "size_7_separate",
+            "size_8_separate",
+            "size_9_separate",
+            "size_31_separate",
+            "size_32_separate",
+            "size_33_separate",
+            "size_127_separate",
+            "size_128_separate",
+            "size_129_separate",
+            "size_33_misaligned",
+            "size_33_special_values"
+          ],
+          "first_counterexample": {
+            "first_actual": "0.25299742817878723",
+            "first_buffer": "b",
+            "first_expected": "0.66929453611373901",
+            "first_index": "0"
+          },
+          "mismatches": 574,
+          "valid": false
+        }
+      ],
+      "failure_stage": "sanitizer_correctness",
+      "family": "tsvc_s1281",
+      "ground_truth": {
+        "blinded": true,
+        "label": "non_equivalent",
+        "method": "source_semantics_review_before_v2_certificate",
+        "rationale": "Recomputing x in the b pass observes the already updated a values.",
+        "reviewer": "single_agent_source_review_not_human"
+      },
+      "simd_evidence_status": "unknown",
+      "status": "mismatch"
+    },
+    {
+      "boundary_case_count": 56,
+      "case_id": "tsvc_s258_split",
+      "certificate_status": "unknown",
+      "error": null,
+      "executions": [
+        {
+          "config": "g++ ASan",
+          "executed_cases": 56,
+          "failed_case_ids": [
+            "size_3_separate",
+            "size_4_separate",
+            "size_7_separate",
+            "size_8_separate",
+            "size_9_separate",
+            "size_31_separate",
+            "size_32_separate",
+            "size_33_separate",
+            "size_127_separate",
+            "size_128_separate",
+            "size_129_separate",
+            "size_33_misaligned",
+            "size_8_separate_branch_4",
+            "size_8_separate_branch_5",
+            "size_8_misaligned_branch_5",
+            "size_9_separate_branch_4",
+            "size_9_separate_branch_5",
+            "size_9_misaligned_branch_5",
+            "size_33_separate_branch_4",
+            "size_33_separate_branch_5",
+            "size_33_misaligned_branch_5",
+            "size_129_separate_branch_4",
+            "size_129_separate_branch_5",
+            "size_129_misaligned_branch_5"
+          ],
+          "first_counterexample": {
+            "first_actual": "1.8701695203781128",
+            "first_buffer": "e",
+            "first_expected": "0.95892876386642456",
+            "first_index": "0"
+          },
+          "mismatches": 55,
+          "valid": false
+        }
+      ],
+      "failure_stage": "sanitizer_correctness",
+      "family": "tsvc_s258",
+      "ground_truth": {
+        "blinded": true,
+        "label": "non_equivalent",
+        "method": "source_semantics_review_before_v2_certificate",
+        "rationale": "The two passes do not preserve the conditional scalar-s recurrence.",
+        "reviewer": "single_agent_source_review_not_human"
+      },
+      "simd_evidence_status": "completed",
+      "status": "mismatch"
+    }
+  ],
+  "environment": {
+    "clang": "Debian clang version 14.0.6",
+    "isolated_container_required": true,
+    "network": "none",
+    "objdump": "GNU objdump (GNU Binutils for Debian) 2.40",
+    "platform": "Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.36",
+    "python": "3.11.16"
+  },
+  "ground_truth_evaluation": {
+    "all": {
+      "certificate": {
+        "cases": 24,
+        "decisive_accuracy": 1.0,
+        "decisive_coverage": 0.4583333333333333,
+        "end_to_end_accuracy": 0.4583333333333333,
+        "false_rejected": 0,
+        "false_verified": 0,
+        "labels": {
+          "equivalent": 9,
+          "non_equivalent": 15
+        },
+        "missed_verified": 0,
+        "outcomes": {
+          "rejected": 2,
+          "unknown": 13,
+          "verified": 9
+        },
+        "verified_rate": 0.375
+      },
+      "differential": {
+        "cases": 24,
+        "decisive_accuracy": 1.0,
+        "decisive_coverage": 1.0,
+        "end_to_end_accuracy": 1.0,
+        "false_rejected": 0,
+        "false_verified": 0,
+        "labels": {
+          "equivalent": 9,
+          "non_equivalent": 15
+        },
+        "missed_verified": 0,
+        "outcomes": {
+          "mismatch": 15,
+          "verified": 9
+        },
+        "verified_rate": 0.375
+      }
+    },
+    "blinded": {
+      "certificate": {
+        "cases": 16,
+        "decisive_accuracy": 1.0,
+        "decisive_coverage": 0.4375,
+        "end_to_end_accuracy": 0.4375,
+        "false_rejected": 0,
+        "false_verified": 0,
+        "labels": {
+          "equivalent": 6,
+          "non_equivalent": 10
+        },
+        "missed_verified": 0,
+        "outcomes": {
+          "rejected": 1,
+          "unknown": 9,
+          "verified": 6
+        },
+        "verified_rate": 0.375
+      },
+      "differential": {
+        "cases": 16,
+        "decisive_accuracy": 1.0,
+        "decisive_coverage": 1.0,
+        "end_to_end_accuracy": 1.0,
+        "false_rejected": 0,
+        "false_verified": 0,
+        "labels": {
+          "equivalent": 6,
+          "non_equivalent": 10
+        },
+        "missed_verified": 0,
+        "outcomes": {
+          "mismatch": 10,
+          "verified": 6
+        },
+        "verified_rate": 0.375
+      }
+    }
+  },
+  "limitations": [
+    "Source labels are a single-agent semantics review, not human annotation.",
+    "Sixteen blinded TSVC-derived cases are reported separately from eight retrospectively labeled synthetic cases.",
+    "Differential testing covers bounded inputs and is not a formal proof.",
+    "Mixed vector-body/scalar-epilogue provenance remains unknown by design.",
+    "Timing and speedup fields are discarded; no performance claim is made."
+  ],
+  "matrix_report_sha256": "d8b11cfae8eeb9a397f119e218351432cb07adc0ce767bd25f0f437e035e89e5",
+  "native_validation_sha256": "a696a0c18a97feec63f4a5c38b6e2f559e5e4568e8b6a620551c2870363bab01",
+  "numerical_contract": {
+    "optimized_flags": [
+      "-O3",
+      "-mavx2",
+      "-std=c++17",
+      "-ffp-contract=off"
+    ],
+    "policy": "exact existing BenchmarkEngine comparison",
+    "sanitizer_common_flags": [
+      "-O1",
+      "-g",
+      "-mavx2",
+      "-std=c++17",
+      "-ffp-contract=off"
+    ],
+    "scope": "Boundary sizes, misalignment, special values and supported alias profiles; bounded differential evidence, not a formal proof"
+  },
+  "protocol": "fission-expression-native-validation-v1",
+  "report_sha256": "d7d136a2d4463b8e0c5d4b17ab8e06ab65a7061070d49082cdbae9683b72ee9b",
+  "simd_mutation": {
+    "baseline": {
+      "artifacts": null,
+      "attributions": [
+        {
+          "destination": "a",
+          "expression_id": "expr_d11fd65cf2e2c05db528",
+          "ir_instructions": [
+            {
+              "family": "mul",
+              "function": "_Z6kernelPfS_S_",
+              "location": {
+                "column": 18,
+                "file": "kernel.cpp",
+                "inlined": false,
+                "line": 6
+              },
+              "opcode": "fmul",
+              "result": "%8",
+              "text": "%8 = fmul <8 x float> %5, %7, !dbg !19",
+              "vector_width": 8
+            },
+            {
+              "family": "add",
+              "function": "_Z6kernelPfS_S_",
+              "location": {
+                "column": 10,
+                "file": "kernel.cpp",
+                "inlined": false,
+                "line": 6
+              },
+              "opcode": "fadd",
+              "result": "%11",
+              "text": "%11 = fadd <8 x float> %10, %8, !dbg !20",
+              "vector_width": 8
+            },
+            {
+              "family": "mul",
+              "function": "_Z6kernelPfS_S_",
+              "location": {
+                "column": 18,
+                "file": "kernel.cpp",
+                "inlined": false,
+                "line": 6
+              },
+              "opcode": "fmul",
+              "result": "%20",
+              "text": "%20 = fmul <8 x float> %17, %19, !dbg !19",
+              "vector_width": 8
+            },
+            {
+              "family": "add",
+              "function": "_Z6kernelPfS_S_",
+              "location": {
+                "column": 10,
+                "file": "kernel.cpp",
+                "inlined": false,
+                "line": 6
+              },
+              "opcode": "fadd",
+              "result": "%23",
+              "text": "%23 = fadd <8 x float> %22, %20, !dbg !20",
+              "vector_width": 8
+            },
+            {
+              "family": "mul",
+              "function": "_Z6kernelPfS_S_",
+              "location": {
+                "column": 18,
+                "file": "kernel.cpp",
+                "inlined": false,
+                "line": 6
+              },
+              "opcode": "fmul",
+              "result": "%32",
+              "text": "%32 = fmul <8 x float> %29, %31, !dbg !19",
+              "vector_width": 8
+            },
+            {
+              "family": "add",
+              "function": "_Z6kernelPfS_S_",
+              "location": {
+                "column": 10,
+                "file": "kernel.cpp",
+                "inlined": false,
+                "line": 6
+              },
+              "opcode": "fadd",
+              "result": "%35",
+              "text": "%35 = fadd <8 x float> %34, %32, !dbg !20",
+              "vector_width": 8
+            },
+            {
+              "family": "mul",
+              "function": "_Z6kernelPfS_S_",
+              "location": {
+                "column": 18,
+                "file": "kernel.cpp",
+                "inlined": false,
+                "line": 6
+              },
+              "opcode": "fmul",
+              "result": "%44",
+              "text": "%44 = fmul <8 x float> %41, %43, !dbg !19",
+              "vector_width": 8
+            },
+            {
+              "family": "add",
+              "function": "_Z6kernelPfS_S_",
+              "location": {
+                "column": 10,
+                "file": "kernel.cpp",
+                "inlined": false,
+                "line": 6
+              },
+              "opcode": "fadd",
+              "result": "%47",
+              "text": "%47 = fadd <8 x float> %46, %44, !dbg !20",
+              "vector_width": 8
+            }
+          ],
+          "machine_instructions": [
+            {
+              "address": "0x4",
+              "family": "mul",
+              "function": "kernel(float*, float*, float*)",
+              "location": {
+                "column": 0,
+                "file": "/tmp/isac-provenance-_jhp838m/kernel.cpp",
+                "inlined": false,
+                "line": 6
+              },
+              "mnemonic": "vmulps",
+              "text": "4:\tc5 fc 59 02          \tvmulps (%rdx),%ymm0,%ymm0",
+              "vectorized": true
+            },
+            {
+              "address": "0x8",
+              "family": "add",
+              "function": "kernel(float*, float*, float*)",
+              "location": {
+                "column": 0,
+                "file": "/tmp/isac-provenance-_jhp838m/kernel.cpp",
+                "inlined": false,
+                "line": 6
+              },
+              "mnemonic": "vaddps",
+              "text": "8:\tc5 fc 58 07          \tvaddps (%rdi),%ymm0,%ymm0",
+              "vectorized": true
+            },
+            {
+              "address": "0x15",
+              "family": "mul",
+              "function": "kernel(float*, float*, float*)",
+              "location": {
+                "column": 0,
+                "file": "/tmp/isac-provenance-_jhp838m/kernel.cpp",
+                "inlined": false,
+                "line": 6
+              },
+              "mnemonic": "vmulps",
+              "text": "15:\tc5 fc 59 42 20       \tvmulps 0x20(%rdx),%ymm0,%ymm0",
+              "vectorized": true
+            },
+            {
+              "address": "0x1a",
+              "family": "add",
+              "function": "kernel(float*, float*, float*)",
+              "location": {
+                "column": 0,
+                "file": "/tmp/isac-provenance-_jhp838m/kernel.cpp",
+                "inlined": false,
+                "line": 6
+              },
+              "mnemonic": "vaddps",
+              "text": "1a:\tc5 fc 58 47 20       \tvaddps 0x20(%rdi),%ymm0,%ymm0",
+              "vectorized": true
+            },
+            {
+              "address": "0x29",
+              "family": "mul",
+              "function": "kernel(float*, float*, float*)",
+              "location": {
+                "column": 0,
+                "file": "/tmp/isac-provenance-_jhp838m/kernel.cpp",
+                "inlined": false,
+                "line": 6
+              },
+              "mnemonic": "vmulps",
+              "text": "29:\tc5 fc 59 42 40       \tvmulps 0x40(%rdx),%ymm0,%ymm0",
+              "vectorized": true
+            },
+            {
+              "address": "0x2e",
+              "family": "add",
+              "function": "kernel(float*, float*, float*)",
+              "location": {
+                "column": 0,
+                "file": "/tmp/isac-provenance-_jhp838m/kernel.cpp",
+                "inlined": false,
+                "line": 6
+              },
+              "mnemonic": "vaddps",
+              "text": "2e:\tc5 fc 58 47 40       \tvaddps 0x40(%rdi),%ymm0,%ymm0",
+              "vectorized": true
+            },
+            {
+              "address": "0x38",
+              "family": "mul",
+              "function": "kernel(float*, float*, float*)",
+              "location": {
+                "column": 0,
+                "file": "/tmp/isac-provenance-_jhp838m/kernel.cpp",
+                "inlined": false,
+                "line": 6
+              },
+              "mnemonic": "vmulps",
+              "text": "38:\tc5 f4 59 4a 60       \tvmulps 0x60(%rdx),%ymm1,%ymm1",
+              "vectorized": true
+            },
+            {
+              "address": "0x42",
+              "family": "add",
+              "function": "kernel(float*, float*, float*)",
+              "location": {
+                "column": 0,
+                "file": "/tmp/isac-provenance-_jhp838m/kernel.cpp",
+                "inlined": false,
+                "line": 6
+              },
+              "mnemonic": "vaddps",
+              "text": "42:\tc5 f4 58 47 60       \tvaddps 0x60(%rdi),%ymm1,%ymm0",
+              "vectorized": true
+            }
+          ],
+          "reason": "source_ir_machine_agree",
+          "semantic_key": "kernel\u001fint@=0;@<n;++@\u001f\u001fa\u001f+=b[@]*c[@]",
+          "source": {
+            "column_end": 24,
+            "column_start": 5,
+            "line": 6,
+            "path": "kernel.cpp"
+          },
+          "status": "resolved",
+          "vectorized": true
+        },
+        {
+          "destination": "b",
+          "expression_id": "expr_f763ae77a8334a9866c4",
+          "ir_instructions": [
+            {
+              "family": "mul",
+              "function": "_Z6kernelPfS_S_",
+              "location": {
+                "column": 18,
+                "file": "kernel.cpp",
+                "inlined": false,
+                "line": 9
+              },
+              "opcode": "fmul",
+              "result": "%51",
+              "text": "%51 = fmul <8 x float> %50, %50, !dbg !23",
+              "vector_width": 8
+            },
+            {
+              "family": "add",
+              "function": "_Z6kernelPfS_S_",
+              "location": {
+                "column": 10,
+                "file": "kernel.cpp",
+                "inlined": false,
+                "line": 9
+              },
+              "opcode": "fadd",
+              "result": "%54",
+              "text": "%54 = fadd <8 x float> %53, %51, !dbg !24",
+              "vector_width": 8
+            },
+            {
+              "family": "mul",
+              "function": "_Z6kernelPfS_S_",
+              "location": {
+                "column": 18,
+                "file": "kernel.cpp",
+                "inlined": false,
+                "line": 9
+              },
+              "opcode": "fmul",
+              "result": "%58",
+              "text": "%58 = fmul <8 x float> %57, %57, !dbg !23",
+              "vector_width": 8
+            },
+            {
+              "family": "add",
+              "function": "_Z6kernelPfS_S_",
+              "location": {
+                "column": 10,
+                "file": "kernel.cpp",
+                "inlined": false,
+                "line": 9
+              },
+              "opcode": "fadd",
+              "result": "%61",
+              "text": "%61 = fadd <8 x float> %60, %58, !dbg !24",
+              "vector_width": 8
+            },
+            {
+              "family": "mul",
+              "function": "_Z6kernelPfS_S_",
+              "location": {
+                "column": 18,
+                "file": "kernel.cpp",
+                "inlined": false,
+                "line": 9
+              },
+              "opcode": "fmul",
+              "result": "%65",
+              "text": "%65 = fmul <8 x float> %64, %64, !dbg !23",
+              "vector_width": 8
+            },
+            {
+              "family": "add",
+              "function": "_Z6kernelPfS_S_",
+              "location": {
+                "column": 10,
+                "file": "kernel.cpp",
+                "inlined": false,
+                "line": 9
+              },
+              "opcode": "fadd",
+              "result": "%68",
+              "text": "%68 = fadd <8 x float> %67, %65, !dbg !24",
+              "vector_width": 8
+            },
+            {
+              "family": "mul",
+              "function": "_Z6kernelPfS_S_",
+              "location": {
+                "column": 18,
+                "file": "kernel.cpp",
+                "inlined": false,
+                "line": 9
+              },
+              "opcode": "fmul",
+              "result": "%72",
+              "text": "%72 = fmul <8 x float> %71, %71, !dbg !23",
+              "vector_width": 8
+            },
+            {
+              "family": "add",
+              "function": "_Z6kernelPfS_S_",
+              "location": {
+                "column": 10,
+                "file": "kernel.cpp",
+                "inlined": false,
+                "line": 9
+              },
+              "opcode": "fadd",
+              "result": "%75",
+              "text": "%75 = fadd <8 x float> %74, %72, !dbg !24",
+              "vector_width": 8
+            }
+          ],
+          "machine_instructions": [
+            {
+              "address": "0x4b",
+              "family": "mul",
+              "function": "kernel(float*, float*, float*)",
+              "location": {
+                "column": 0,
+                "file": "/tmp/isac-provenance-_jhp838m/kernel.cpp",
+                "inlined": false,
+                "line": 9
+              },
+              "mnemonic": "vmulps",
+              "text": "4b:\tc5 f4 59 c9          \tvmulps %ymm1,%ymm1,%ymm1",
+              "vectorized": true
+            },
+            {
+              "address": "0x4f",
+              "family": "add",
+              "function": "kernel(float*, float*, float*)",
+              "location": {
+                "column": 0,
+                "file": "/tmp/isac-provenance-_jhp838m/kernel.cpp",
+                "inlined": false,
+                "line": 9
+              },
+              "mnemonic": "vaddps",
+              "text": "4f:\tc5 f4 58 0e          \tvaddps (%rsi),%ymm1,%ymm1",
+              "vectorized": true
+            },
+            {
+              "address": "0x5c",
+              "family": "mul",
+              "function": "kernel(float*, float*, float*)",
+              "location": {
+                "column": 0,
+                "file": "/tmp/isac-provenance-_jhp838m/kernel.cpp",
+                "inlined": false,
+                "line": 9
+              },
+              "mnemonic": "vmulps",
+              "text": "5c:\tc5 f4 59 c9          \tvmulps %ymm1,%ymm1,%ymm1",
+              "vectorized": true
+            },
+            {
+              "address": "0x60",
+              "family": "add",
+              "function": "kernel(float*, float*, float*)",
+              "location": {
+                "column": 0,
+                "file": "/tmp/isac-provenance-_jhp838m/kernel.cpp",
+                "inlined": false,
+                "line": 9
+              },
+              "mnemonic": "vaddps",
+              "text": "60:\tc5 f4 58 4e 20       \tvaddps 0x20(%rsi),%ymm1,%ymm1",
+              "vectorized": true
+            },
+            {
+              "address": "0x74",
+              "family": "mul",
+              "function": "kernel(float*, float*, float*)",
+              "location": {
+                "column": 0,
+                "file": "/tmp/isac-provenance-_jhp838m/kernel.cpp",
+                "inlined": false,
+                "line": 9
+              },
+              "mnemonic": "vmulps",
+              "text": "74:\tc5 fc 59 c0          \tvmulps %ymm0,%ymm0,%ymm0",
+              "vectorized": true
+            },
+            {
+              "address": "0x78",
+              "family": "add",
+              "function": "kernel(float*, float*, float*)",
+              "location": {
+                "column": 0,
+                "file": "/tmp/isac-provenance-_jhp838m/kernel.cpp",
+                "inlined": false,
+                "line": 9
+              },
+              "mnemonic": "vaddps",
+              "text": "78:\tc5 fc 58 46 40       \tvaddps 0x40(%rsi),%ymm0,%ymm0",
+              "vectorized": true
+            },
+            {
+              "address": "0x87",
+              "family": "mul",
+              "function": "kernel(float*, float*, float*)",
+              "location": {
+                "column": 0,
+                "file": "/tmp/isac-provenance-_jhp838m/kernel.cpp",
+                "inlined": false,
+                "line": 9
+              },
+              "mnemonic": "vmulps",
+              "text": "87:\tc5 fc 59 c0          \tvmulps %ymm0,%ymm0,%ymm0",
+              "vectorized": true
+            },
+            {
+              "address": "0x8b",
+              "family": "add",
+              "function": "kernel(float*, float*, float*)",
+              "location": {
+                "column": 0,
+                "file": "/tmp/isac-provenance-_jhp838m/kernel.cpp",
+                "inlined": false,
+                "line": 9
+              },
+              "mnemonic": "vaddps",
+              "text": "8b:\tc5 fc 58 46 60       \tvaddps 0x60(%rsi),%ymm0,%ymm0",
+              "vectorized": true
+            }
+          ],
+          "reason": "source_ir_machine_agree",
+          "semantic_key": "kernel\u001fint@=0;@<n;++@\u001f\u001fb\u001f+=c[@]*c[@]",
+          "source": {
+            "column_end": 24,
+            "column_start": 5,
+            "line": 9,
+            "path": "kernel.cpp"
+          },
+          "status": "resolved",
+          "vectorized": true
+        }
+      ],
+      "compiler": "Clang",
+      "effects": [
+        {
+          "destination": "a",
+          "domain": "int@=0;@<n;++@",
+          "expression_id": "expr_d11fd65cf2e2c05db528",
+          "function": "kernel",
+          "loop_id": "kernel.cpp:5:3",
+          "operations": [
+            "add",
+            "mul"
+          ],
+          "predicate": "",
+          "predicate_reads": [],
+          "reads": [
+            {
+              "array": "b",
+              "offset": 0
+            },
+            {
+              "array": "c",
+              "offset": 0
+            }
+          ],
+          "rhs": "b[@]*c[@]",
+          "semantic_key": "kernel\u001fint@=0;@<n;++@\u001f\u001fa\u001f+=b[@]*c[@]",
+          "span": {
+            "column_end": 24,
+            "column_start": 5,
+            "line": 6,
+            "path": "kernel.cpp"
+          },
+          "update_operator": "+="
+        },
+        {
+          "destination": "b",
+          "domain": "int@=0;@<n;++@",
+          "expression_id": "expr_f763ae77a8334a9866c4",
+          "function": "kernel",
+          "loop_id": "kernel.cpp:8:3",
+          "operations": [
+            "add",
+            "mul"
+          ],
+          "predicate": "",
+          "predicate_reads": [],
+          "reads": [
+            {
+              "array": "c",
+              "offset": 0
+            }
+          ],
+          "rhs": "c[@]*c[@]",
+          "semantic_key": "kernel\u001fint@=0;@<n;++@\u001f\u001fb\u001f+=c[@]*c[@]",
+          "span": {
+            "column_end": 24,
+            "column_start": 5,
+            "line": 9,
+            "path": "kernel.cpp"
+          },
+          "update_operator": "+="
+        }
+      ],
+      "flags": [
+        "-O3",
+        "-mavx2",
+        "-std=c++17",
+        "-ffp-contract=off",
+        "-gline-tables-only"
+      ],
+      "function": "kernel",
+      "llvm_ir_sha256": "fe469d1a56178502ca748404ca63d9a03401824e3f9a96fc76a9ec81d2bd6c26",
+      "object_sha256": "b81477e0bda0f6fa6069b0ea7bf97f41408dda322185efb3e02a4305c6e66480",
+      "scope": "supported flat loops; source -> optimized LLVM IR -> hashed ELF object; no runtime-path or speedup claim",
+      "source_sha256": "42af4710109559910d403ac72c50e9ced28d4ad2073cac529f39ca98a167e248",
+      "status": "completed",
+      "unsupported_loops": []
+    },
+    "compiler": "Clang",
+    "function": "kernel",
+    "mutations": [
+      {
+        "after": {
+          "artifacts": null,
+          "attributions": [
+            {
+              "destination": "a",
+              "expression_id": "expr_d11fd65cf2e2c05db528",
+              "ir_instructions": [
+                {
+                  "family": "mul",
+                  "function": "_Z6kernelPfS_S_",
+                  "location": {
+                    "column": 18,
+                    "file": "kernel.cpp",
+                    "inlined": false,
+                    "line": 7
+                  },
+                  "opcode": "fmul",
+                  "result": "%10",
+                  "text": "%10 = fmul float %7, %9, !dbg !20",
+                  "vector_width": 1
+                },
+                {
+                  "family": "add",
+                  "function": "_Z6kernelPfS_S_",
+                  "location": {
+                    "column": 10,
+                    "file": "kernel.cpp",
+                    "inlined": false,
+                    "line": 7
+                  },
+                  "opcode": "fadd",
+                  "result": "%13",
+                  "text": "%13 = fadd float %12, %10, !dbg !22",
+                  "vector_width": 1
+                }
+              ],
+              "machine_instructions": [
+                {
+                  "address": "0x15",
+                  "family": "mul",
+                  "function": "kernel(float*, float*, float*)",
+                  "location": {
+                    "column": 0,
+                    "file": "/tmp/isac-provenance-bma7awe9/kernel.cpp",
+                    "inlined": false,
+                    "line": 7
+                  },
+                  "mnemonic": "vmulss",
+                  "text": "15:\tc5 fa 59 04 82       \tvmulss (%rdx,%rax,4),%xmm0,%xmm0",
+                  "vectorized": false
+                },
+                {
+                  "address": "0x1a",
+                  "family": "add",
+                  "function": "kernel(float*, float*, float*)",
+                  "location": {
+                    "column": 0,
+                    "file": "/tmp/isac-provenance-bma7awe9/kernel.cpp",
+                    "inlined": false,
+                    "line": 7
+                  },
+                  "mnemonic": "vaddss",
+                  "text": "1a:\tc5 fa 58 04 87       \tvaddss (%rdi,%rax,4),%xmm0,%xmm0",
+                  "vectorized": false
+                }
+              ],
+              "reason": "source_ir_machine_agree",
+              "semantic_key": "kernel\u001fint@=0;@<n;++@\u001f\u001fa\u001f+=b[@]*c[@]",
+              "source": {
+                "column_end": 24,
+                "column_start": 5,
+                "line": 7,
+                "path": "kernel.cpp"
+              },
+              "status": "resolved",
+              "vectorized": false
+            },
+            {
+              "destination": "b",
+              "expression_id": "expr_f763ae77a8334a9866c4",
+              "ir_instructions": [
+                {
+                  "family": "mul",
+                  "function": "_Z6kernelPfS_S_",
+                  "location": {
+                    "column": 18,
+                    "file": "kernel.cpp",
+                    "inlined": false,
+                    "line": 10
+                  },
+                  "opcode": "fmul",
+                  "result": "%19",
+                  "text": "%19 = fmul <8 x float> %18, %18, !dbg !31",
+                  "vector_width": 8
+                },
+                {
+                  "family": "add",
+                  "function": "_Z6kernelPfS_S_",
+                  "location": {
+                    "column": 10,
+                    "file": "kernel.cpp",
+                    "inlined": false,
+                    "line": 10
+                  },
+                  "opcode": "fadd",
+                  "result": "%22",
+                  "text": "%22 = fadd <8 x float> %21, %19, !dbg !32",
+                  "vector_width": 8
+                },
+                {
+                  "family": "mul",
+                  "function": "_Z6kernelPfS_S_",
+                  "location": {
+                    "column": 18,
+                    "file": "kernel.cpp",
+                    "inlined": false,
+                    "line": 10
+                  },
+                  "opcode": "fmul",
+                  "result": "%28",
+                  "text": "%28 = fmul <8 x float> %27, %27, !dbg !31",
+                  "vector_width": 8
+                },
+                {
+                  "family": "add",
+                  "function": "_Z6kernelPfS_S_",
+                  "location": {
+                    "column": 10,
+                    "file": "kernel.cpp",
+                    "inlined": false,
+                    "line": 10
+                  },
+                  "opcode": "fadd",
+                  "result": "%31",
+                  "text": "%31 = fadd <8 x float> %30, %28, !dbg !32",
+                  "vector_width": 8
+                },
+                {
+                  "family": "mul",
+                  "function": "_Z6kernelPfS_S_",
+                  "location": {
+                    "column": 18,
+                    "file": "kernel.cpp",
+                    "inlined": false,
+                    "line": 10
+                  },
+                  "opcode": "fmul",
+                  "result": "%37",
+                  "text": "%37 = fmul <8 x float> %36, %36, !dbg !31",
+                  "vector_width": 8
+                },
+                {
+                  "family": "add",
+                  "function": "_Z6kernelPfS_S_",
+                  "location": {
+                    "column": 10,
+                    "file": "kernel.cpp",
+                    "inlined": false,
+                    "line": 10
+                  },
+                  "opcode": "fadd",
+                  "result": "%40",
+                  "text": "%40 = fadd <8 x float> %39, %37, !dbg !32",
+                  "vector_width": 8
+                },
+                {
+                  "family": "mul",
+                  "function": "_Z6kernelPfS_S_",
+                  "location": {
+                    "column": 18,
+                    "file": "kernel.cpp",
+                    "inlined": false,
+                    "line": 10
+                  },
+                  "opcode": "fmul",
+                  "result": "%46",
+                  "text": "%46 = fmul <8 x float> %45, %45, !dbg !31",
+                  "vector_width": 8
+                },
+                {
+                  "family": "add",
+                  "function": "_Z6kernelPfS_S_",
+                  "location": {
+                    "column": 10,
+                    "file": "kernel.cpp",
+                    "inlined": false,
+                    "line": 10
+                  },
+                  "opcode": "fadd",
+                  "result": "%49",
+                  "text": "%49 = fadd <8 x float> %48, %46, !dbg !32",
+                  "vector_width": 8
+                }
+              ],
+              "machine_instructions": [
+                {
+                  "address": "0x32",
+                  "family": "mul",
+                  "function": "kernel(float*, float*, float*)",
+                  "location": {
+                    "column": 0,
+                    "file": "/tmp/isac-provenance-bma7awe9/kernel.cpp",
+                    "inlined": false,
+                    "line": 10
+                  },
+                  "mnemonic": "vmulps",
+                  "text": "32:\tc5 fc 59 c0          \tvmulps %ymm0,%ymm0,%ymm0",
+                  "vectorized": true
+                },
+                {
+                  "address": "0x36",
+                  "family": "add",
+                  "function": "kernel(float*, float*, float*)",
+                  "location": {
+                    "column": 0,
+                    "file": "/tmp/isac-provenance-bma7awe9/kernel.cpp",
+                    "inlined": false,
+                    "line": 10
+                  },
+                  "mnemonic": "vaddps",
+                  "text": "36:\tc5 fc 58 06          \tvaddps (%rsi),%ymm0,%ymm0",
+                  "vectorized": true
+                },
+                {
+                  "address": "0x43",
+                  "family": "mul",
+                  "function": "kernel(float*, float*, float*)",
+                  "location": {
+                    "column": 0,
+                    "file": "/tmp/isac-provenance-bma7awe9/kernel.cpp",
+                    "inlined": false,
+                    "line": 10
+                  },
+                  "mnemonic": "vmulps",
+                  "text": "43:\tc5 fc 59 c0          \tvmulps %ymm0,%ymm0,%ymm0",
+                  "vectorized": true
+                },
+                {
+                  "address": "0x47",
+                  "family": "add",
+                  "function": "kernel(float*, float*, float*)",
+                  "location": {
+                    "column": 0,
+                    "file": "/tmp/isac-provenance-bma7awe9/kernel.cpp",
+                    "inlined": false,
+                    "line": 10
+                  },
+                  "mnemonic": "vaddps",
+                  "text": "47:\tc5 fc 58 46 20       \tvaddps 0x20(%rsi),%ymm0,%ymm0",
+                  "vectorized": true
+                },
+                {
+                  "address": "0x56",
+                  "family": "mul",
+                  "function": "kernel(float*, float*, float*)",
+                  "location": {
+                    "column": 0,
+                    "file": "/tmp/isac-provenance-bma7awe9/kernel.cpp",
+                    "inlined": false,
+                    "line": 10
+                  },
+                  "mnemonic": "vmulps",
+                  "text": "56:\tc5 fc 59 c0          \tvmulps %ymm0,%ymm0,%ymm0",
+                  "vectorized": true
+                },
+                {
+                  "address": "0x5a",
+                  "family": "add",
+                  "function": "kernel(float*, float*, float*)",
+                  "location": {
+                    "column": 0,
+                    "file": "/tmp/isac-provenance-bma7awe9/kernel.cpp",
+                    "inlined": false,
+                    "line": 10
+                  },
+                  "mnemonic": "vaddps",
+                  "text": "5a:\tc5 fc 58 46 40       \tvaddps 0x40(%rsi),%ymm0,%ymm0",
+                  "vectorized": true
+                },
+                {
+                  "address": "0x69",
+                  "family": "mul",
+                  "function": "kernel(float*, float*, float*)",
+                  "location": {
+                    "column": 0,
+                    "file": "/tmp/isac-provenance-bma7awe9/kernel.cpp",
+                    "inlined": false,
+                    "line": 10
+                  },
+                  "mnemonic": "vmulps",
+                  "text": "69:\tc5 fc 59 c0          \tvmulps %ymm0,%ymm0,%ymm0",
+                  "vectorized": true
+                },
+                {
+                  "address": "0x6d",
+                  "family": "add",
+                  "function": "kernel(float*, float*, float*)",
+                  "location": {
+                    "column": 0,
+                    "file": "/tmp/isac-provenance-bma7awe9/kernel.cpp",
+                    "inlined": false,
+                    "line": 10
+                  },
+                  "mnemonic": "vaddps",
+                  "text": "6d:\tc5 fc 58 46 60       \tvaddps 0x60(%rsi),%ymm0,%ymm0",
+                  "vectorized": true
+                }
+              ],
+              "reason": "source_ir_machine_agree",
+              "semantic_key": "kernel\u001fint@=0;@<n;++@\u001f\u001fb\u001f+=c[@]*c[@]",
+              "source": {
+                "column_end": 24,
+                "column_start": 5,
+                "line": 10,
+                "path": "kernel.cpp"
+              },
+              "status": "resolved",
+              "vectorized": true
+            }
+          ],
+          "compiler": "Clang",
+          "effects": [
+            {
+              "destination": "a",
+              "domain": "int@=0;@<n;++@",
+              "expression_id": "expr_d11fd65cf2e2c05db528",
+              "function": "kernel",
+              "loop_id": "kernel.cpp:6:3",
+              "operations": [
+                "add",
+                "mul"
+              ],
+              "predicate": "",
+              "predicate_reads": [],
+              "reads": [
+                {
+                  "array": "b",
+                  "offset": 0
+                },
+                {
+                  "array": "c",
+                  "offset": 0
+                }
+              ],
+              "rhs": "b[@]*c[@]",
+              "semantic_key": "kernel\u001fint@=0;@<n;++@\u001f\u001fa\u001f+=b[@]*c[@]",
+              "span": {
+                "column_end": 24,
+                "column_start": 5,
+                "line": 7,
+                "path": "kernel.cpp"
+              },
+              "update_operator": "+="
+            },
+            {
+              "destination": "b",
+              "domain": "int@=0;@<n;++@",
+              "expression_id": "expr_f763ae77a8334a9866c4",
+              "function": "kernel",
+              "loop_id": "kernel.cpp:9:3",
+              "operations": [
+                "add",
+                "mul"
+              ],
+              "predicate": "",
+              "predicate_reads": [],
+              "reads": [
+                {
+                  "array": "c",
+                  "offset": 0
+                }
+              ],
+              "rhs": "c[@]*c[@]",
+              "semantic_key": "kernel\u001fint@=0;@<n;++@\u001f\u001fb\u001f+=c[@]*c[@]",
+              "span": {
+                "column_end": 24,
+                "column_start": 5,
+                "line": 10,
+                "path": "kernel.cpp"
+              },
+              "update_operator": "+="
+            }
+          ],
+          "flags": [
+            "-O3",
+            "-mavx2",
+            "-std=c++17",
+            "-ffp-contract=off",
+            "-gline-tables-only"
+          ],
+          "function": "kernel",
+          "llvm_ir_sha256": "1fd0ae43dcbb1dfe81eb609709f4408bc08c15ad071f16cb6c13df97cfe25017",
+          "object_sha256": "7bbd4ee33c0a564d73c7aeb59574e7a57b545acc7920877c68adaa812cdfbd8e",
+          "scope": "supported flat loops; source -> optimized LLVM IR -> hashed ELF object; no runtime-path or speedup claim",
+          "source_sha256": "02addff0e8844d787b9eaf39196c25c3e9aa2d6cdabee694536c9b7923381074",
+          "status": "completed",
+          "unsupported_loops": []
+        },
+        "kind": "disable_vectorization",
+        "line": 5,
+        "loop_id": "kernel.cpp:5:3",
+        "mutation_id": "disable_vectorization:kernel.cpp:5:3",
+        "reason": "",
+        "scoped_expression_ids": [
+          "expr_d11fd65cf2e2c05db528"
+        ],
+        "source_sha256": "02addff0e8844d787b9eaf39196c25c3e9aa2d6cdabee694536c9b7923381074",
+        "status": "confirmed",
+        "target_expression_ids": [
+          "expr_d11fd65cf2e2c05db528"
+        ],
+        "transitions": {
+          "expr_d11fd65cf2e2c05db528": {
+            "after": {
+              "destination": "a",
+              "expression_id": "expr_d11fd65cf2e2c05db528",
+              "ir_instructions": [
+                {
+                  "family": "mul",
+                  "function": "_Z6kernelPfS_S_",
+                  "location": {
+                    "column": 18,
+                    "file": "kernel.cpp",
+                    "inlined": false,
+                    "line": 7
+                  },
+                  "opcode": "fmul",
+                  "result": "%10",
+                  "text": "%10 = fmul float %7, %9, !dbg !20",
+                  "vector_width": 1
+                },
+                {
+                  "family": "add",
+                  "function": "_Z6kernelPfS_S_",
+                  "location": {
+                    "column": 10,
+                    "file": "kernel.cpp",
+                    "inlined": false,
+                    "line": 7
+                  },
+                  "opcode": "fadd",
+                  "result": "%13",
+                  "text": "%13 = fadd float %12, %10, !dbg !22",
+                  "vector_width": 1
+                }
+              ],
+              "machine_instructions": [
+                {
+                  "address": "0x15",
+                  "family": "mul",
+                  "function": "kernel(float*, float*, float*)",
+                  "location": {
+                    "column": 0,
+                    "file": "/tmp/isac-provenance-bma7awe9/kernel.cpp",
+                    "inlined": false,
+                    "line": 7
+                  },
+                  "mnemonic": "vmulss",
+                  "text": "15:\tc5 fa 59 04 82       \tvmulss (%rdx,%rax,4),%xmm0,%xmm0",
+                  "vectorized": false
+                },
+                {
+                  "address": "0x1a",
+                  "family": "add",
+                  "function": "kernel(float*, float*, float*)",
+                  "location": {
+                    "column": 0,
+                    "file": "/tmp/isac-provenance-bma7awe9/kernel.cpp",
+                    "inlined": false,
+                    "line": 7
+                  },
+                  "mnemonic": "vaddss",
+                  "text": "1a:\tc5 fa 58 04 87       \tvaddss (%rdi,%rax,4),%xmm0,%xmm0",
+                  "vectorized": false
+                }
+              ],
+              "reason": "source_ir_machine_agree",
+              "semantic_key": "kernel\u001fint@=0;@<n;++@\u001f\u001fa\u001f+=b[@]*c[@]",
+              "source": {
+                "column_end": 24,
+                "column_start": 5,
+                "line": 7,
+                "path": "kernel.cpp"
+              },
+              "status": "resolved",
+              "vectorized": false
+            },
+            "before": {
+              "destination": "a",
+              "expression_id": "expr_d11fd65cf2e2c05db528",
+              "ir_instructions": [
+                {
+                  "family": "mul",
+                  "function": "_Z6kernelPfS_S_",
+                  "location": {
+                    "column": 18,
+                    "file": "kernel.cpp",
+                    "inlined": false,
+                    "line": 6
+                  },
+                  "opcode": "fmul",
+                  "result": "%8",
+                  "text": "%8 = fmul <8 x float> %5, %7, !dbg !19",
+                  "vector_width": 8
+                },
+                {
+                  "family": "add",
+                  "function": "_Z6kernelPfS_S_",
+                  "location": {
+                    "column": 10,
+                    "file": "kernel.cpp",
+                    "inlined": false,
+                    "line": 6
+                  },
+                  "opcode": "fadd",
+                  "result": "%11",
+                  "text": "%11 = fadd <8 x float> %10, %8, !dbg !20",
+                  "vector_width": 8
+                },
+                {
+                  "family": "mul",
+                  "function": "_Z6kernelPfS_S_",
+                  "location": {
+                    "column": 18,
+                    "file": "kernel.cpp",
+                    "inlined": false,
+                    "line": 6
+                  },
+                  "opcode": "fmul",
+                  "result": "%20",
+                  "text": "%20 = fmul <8 x float> %17, %19, !dbg !19",
+                  "vector_width": 8
+                },
+                {
+                  "family": "add",
+                  "function": "_Z6kernelPfS_S_",
+                  "location": {
+                    "column": 10,
+                    "file": "kernel.cpp",
+                    "inlined": false,
+                    "line": 6
+                  },
+                  "opcode": "fadd",
+                  "result": "%23",
+                  "text": "%23 = fadd <8 x float> %22, %20, !dbg !20",
+                  "vector_width": 8
+                },
+                {
+                  "family": "mul",
+                  "function": "_Z6kernelPfS_S_",
+                  "location": {
+                    "column": 18,
+                    "file": "kernel.cpp",
+                    "inlined": false,
+                    "line": 6
+                  },
+                  "opcode": "fmul",
+                  "result": "%32",
+                  "text": "%32 = fmul <8 x float> %29, %31, !dbg !19",
+                  "vector_width": 8
+                },
+                {
+                  "family": "add",
+                  "function": "_Z6kernelPfS_S_",
+                  "location": {
+                    "column": 10,
+                    "file": "kernel.cpp",
+                    "inlined": false,
+                    "line": 6
+                  },
+                  "opcode": "fadd",
+                  "result": "%35",
+                  "text": "%35 = fadd <8 x float> %34, %32, !dbg !20",
+                  "vector_width": 8
+                },
+                {
+                  "family": "mul",
+                  "function": "_Z6kernelPfS_S_",
+                  "location": {
+                    "column": 18,
+                    "file": "kernel.cpp",
+                    "inlined": false,
+                    "line": 6
+                  },
+                  "opcode": "fmul",
+                  "result": "%44",
+                  "text": "%44 = fmul <8 x float> %41, %43, !dbg !19",
+                  "vector_width": 8
+                },
+                {
+                  "family": "add",
+                  "function": "_Z6kernelPfS_S_",
+                  "location": {
+                    "column": 10,
+                    "file": "kernel.cpp",
+                    "inlined": false,
+                    "line": 6
+                  },
+                  "opcode": "fadd",
+                  "result": "%47",
+                  "text": "%47 = fadd <8 x float> %46, %44, !dbg !20",
+                  "vector_width": 8
+                }
+              ],
+              "machine_instructions": [
+                {
+                  "address": "0x4",
+                  "family": "mul",
+                  "function": "kernel(float*, float*, float*)",
+                  "location": {
+                    "column": 0,
+                    "file": "/tmp/isac-provenance-_jhp838m/kernel.cpp",
+                    "inlined": false,
+                    "line": 6
+                  },
+                  "mnemonic": "vmulps",
+                  "text": "4:\tc5 fc 59 02          \tvmulps (%rdx),%ymm0,%ymm0",
+                  "vectorized": true
+                },
+                {
+                  "address": "0x8",
+                  "family": "add",
+                  "function": "kernel(float*, float*, float*)",
+                  "location": {
+                    "column": 0,
+                    "file": "/tmp/isac-provenance-_jhp838m/kernel.cpp",
+                    "inlined": false,
+                    "line": 6
+                  },
+                  "mnemonic": "vaddps",
+                  "text": "8:\tc5 fc 58 07          \tvaddps (%rdi),%ymm0,%ymm0",
+                  "vectorized": true
+                },
+                {
+                  "address": "0x15",
+                  "family": "mul",
+                  "function": "kernel(float*, float*, float*)",
+                  "location": {
+                    "column": 0,
+                    "file": "/tmp/isac-provenance-_jhp838m/kernel.cpp",
+                    "inlined": false,
+                    "line": 6
+                  },
+                  "mnemonic": "vmulps",
+                  "text": "15:\tc5 fc 59 42 20       \tvmulps 0x20(%rdx),%ymm0,%ymm0",
+                  "vectorized": true
+                },
+                {
+                  "address": "0x1a",
+                  "family": "add",
+                  "function": "kernel(float*, float*, float*)",
+                  "location": {
+                    "column": 0,
+                    "file": "/tmp/isac-provenance-_jhp838m/kernel.cpp",
+                    "inlined": false,
+                    "line": 6
+                  },
+                  "mnemonic": "vaddps",
+                  "text": "1a:\tc5 fc 58 47 20       \tvaddps 0x20(%rdi),%ymm0,%ymm0",
+                  "vectorized": true
+                },
+                {
+                  "address": "0x29",
+                  "family": "mul",
+                  "function": "kernel(float*, float*, float*)",
+                  "location": {
+                    "column": 0,
+                    "file": "/tmp/isac-provenance-_jhp838m/kernel.cpp",
+                    "inlined": false,
+                    "line": 6
+                  },
+                  "mnemonic": "vmulps",
+                  "text": "29:\tc5 fc 59 42 40       \tvmulps 0x40(%rdx),%ymm0,%ymm0",
+                  "vectorized": true
+                },
+                {
+                  "address": "0x2e",
+                  "family": "add",
+                  "function": "kernel(float*, float*, float*)",
+                  "location": {
+                    "column": 0,
+                    "file": "/tmp/isac-provenance-_jhp838m/kernel.cpp",
+                    "inlined": false,
+                    "line": 6
+                  },
+                  "mnemonic": "vaddps",
+                  "text": "2e:\tc5 fc 58 47 40       \tvaddps 0x40(%rdi),%ymm0,%ymm0",
+                  "vectorized": true
+                },
+                {
+                  "address": "0x38",
+                  "family": "mul",
+                  "function": "kernel(float*, float*, float*)",
+                  "location": {
+                    "column": 0,
+                    "file": "/tmp/isac-provenance-_jhp838m/kernel.cpp",
+                    "inlined": false,
+                    "line": 6
+                  },
+                  "mnemonic": "vmulps",
+                  "text": "38:\tc5 f4 59 4a 60       \tvmulps 0x60(%rdx),%ymm1,%ymm1",
+                  "vectorized": true
+                },
+                {
+                  "address": "0x42",
+                  "family": "add",
+                  "function": "kernel(float*, float*, float*)",
+                  "location": {
+                    "column": 0,
+                    "file": "/tmp/isac-provenance-_jhp838m/kernel.cpp",
+                    "inlined": false,
+                    "line": 6
+                  },
+                  "mnemonic": "vaddps",
+                  "text": "42:\tc5 f4 58 47 60       \tvaddps 0x60(%rdi),%ymm1,%ymm0",
+                  "vectorized": true
+                }
+              ],
+              "reason": "source_ir_machine_agree",
+              "semantic_key": "kernel\u001fint@=0;@<n;++@\u001f\u001fa\u001f+=b[@]*c[@]",
+              "source": {
+                "column_end": 24,
+                "column_start": 5,
+                "line": 6,
+                "path": "kernel.cpp"
+              },
+              "status": "resolved",
+              "vectorized": true
+            },
+            "destination": "a",
+            "transition": "lost"
+          }
+        }
+      },
+      {
+        "after": {
+          "artifacts": null,
+          "attributions": [
+            {
+              "destination": "a",
+              "expression_id": "expr_d11fd65cf2e2c05db528",
+              "ir_instructions": [
+                {
+                  "family": "mul",
+                  "function": "_Z6kernelPfS_S_",
+                  "location": {
+                    "column": 18,
+                    "file": "kernel.cpp",
+                    "inlined": false,
+                    "line": 6
+                  },
+                  "opcode": "fmul",
+                  "result": "%8",
+                  "text": "%8 = fmul <8 x float> %5, %7, !dbg !19",
+                  "vector_width": 8
+                },
+                {
+                  "family": "add",
+                  "function": "_Z6kernelPfS_S_",
+                  "location": {
+                    "column": 10,
+                    "file": "kernel.cpp",
+                    "inlined": false,
+                    "line": 6
+                  },
+                  "opcode": "fadd",
+                  "result": "%11",
+                  "text": "%11 = fadd <8 x float> %10, %8, !dbg !20",
+                  "vector_width": 8
+                },
+                {
+                  "family": "mul",
+                  "function": "_Z6kernelPfS_S_",
+                  "location": {
+                    "column": 18,
+                    "file": "kernel.cpp",
+                    "inlined": false,
+                    "line": 6
+                  },
+                  "opcode": "fmul",
+                  "result": "%20",
+                  "text": "%20 = fmul <8 x float> %17, %19, !dbg !19",
+                  "vector_width": 8
+                },
+                {
+                  "family": "add",
+                  "function": "_Z6kernelPfS_S_",
+                  "location": {
+                    "column": 10,
+                    "file": "kernel.cpp",
+                    "inlined": false,
+                    "line": 6
+                  },
+                  "opcode": "fadd",
+                  "result": "%23",
+                  "text": "%23 = fadd <8 x float> %22, %20, !dbg !20",
+                  "vector_width": 8
+                },
+                {
+                  "family": "mul",
+                  "function": "_Z6kernelPfS_S_",
+                  "location": {
+                    "column": 18,
+                    "file": "kernel.cpp",
+                    "inlined": false,
+                    "line": 6
+                  },
+                  "opcode": "fmul",
+                  "result": "%32",
+                  "text": "%32 = fmul <8 x float> %29, %31, !dbg !19",
+                  "vector_width": 8
+                },
+                {
+                  "family": "add",
+                  "function": "_Z6kernelPfS_S_",
+                  "location": {
+                    "column": 10,
+                    "file": "kernel.cpp",
+                    "inlined": false,
+                    "line": 6
+                  },
+                  "opcode": "fadd",
+                  "result": "%35",
+                  "text": "%35 = fadd <8 x float> %34, %32, !dbg !20",
+                  "vector_width": 8
+                },
+                {
+                  "family": "mul",
+                  "function": "_Z6kernelPfS_S_",
+                  "location": {
+                    "column": 18,
+                    "file": "kernel.cpp",
+                    "inlined": false,
+                    "line": 6
+                  },
+                  "opcode": "fmul",
+                  "result": "%44",
+                  "text": "%44 = fmul <8 x float> %41, %43, !dbg !19",
+                  "vector_width": 8
+                },
+                {
+                  "family": "add",
+                  "function": "_Z6kernelPfS_S_",
+                  "location": {
+                    "column": 10,
+                    "file": "kernel.cpp",
+                    "inlined": false,
+                    "line": 6
+                  },
+                  "opcode": "fadd",
+                  "result": "%47",
+                  "text": "%47 = fadd <8 x float> %46, %44, !dbg !20",
+                  "vector_width": 8
+                }
+              ],
+              "machine_instructions": [
+                {
+                  "address": "0x4",
+                  "family": "mul",
+                  "function": "kernel(float*, float*, float*)",
+                  "location": {
+                    "column": 0,
+                    "file": "/tmp/isac-provenance-kz0nzswx/kernel.cpp",
+                    "inlined": false,
+                    "line": 6
+                  },
+                  "mnemonic": "vmulps",
+                  "text": "4:\tc5 fc 59 02          \tvmulps (%rdx),%ymm0,%ymm0",
+                  "vectorized": true
+                },
+                {
+                  "address": "0x8",
+                  "family": "add",
+                  "function": "kernel(float*, float*, float*)",
+                  "location": {
+                    "column": 0,
+                    "file": "/tmp/isac-provenance-kz0nzswx/kernel.cpp",
+                    "inlined": false,
+                    "line": 6
+                  },
+                  "mnemonic": "vaddps",
+                  "text": "8:\tc5 fc 58 07          \tvaddps (%rdi),%ymm0,%ymm0",
+                  "vectorized": true
+                },
+                {
+                  "address": "0x15",
+                  "family": "mul",
+                  "function": "kernel(float*, float*, float*)",
+                  "location": {
+                    "column": 0,
+                    "file": "/tmp/isac-provenance-kz0nzswx/kernel.cpp",
+                    "inlined": false,
+                    "line": 6
+                  },
+                  "mnemonic": "vmulps",
+                  "text": "15:\tc5 fc 59 42 20       \tvmulps 0x20(%rdx),%ymm0,%ymm0",
+                  "vectorized": true
+                },
+                {
+                  "address": "0x1a",
+                  "family": "add",
+                  "function": "kernel(float*, float*, float*)",
+                  "location": {
+                    "column": 0,
+                    "file": "/tmp/isac-provenance-kz0nzswx/kernel.cpp",
+                    "inlined": false,
+                    "line": 6
+                  },
+                  "mnemonic": "vaddps",
+                  "text": "1a:\tc5 fc 58 47 20       \tvaddps 0x20(%rdi),%ymm0,%ymm0",
+                  "vectorized": true
+                },
+                {
+                  "address": "0x29",
+                  "family": "mul",
+                  "function": "kernel(float*, float*, float*)",
+                  "location": {
+                    "column": 0,
+                    "file": "/tmp/isac-provenance-kz0nzswx/kernel.cpp",
+                    "inlined": false,
+                    "line": 6
+                  },
+                  "mnemonic": "vmulps",
+                  "text": "29:\tc5 fc 59 42 40       \tvmulps 0x40(%rdx),%ymm0,%ymm0",
+                  "vectorized": true
+                },
+                {
+                  "address": "0x2e",
+                  "family": "add",
+                  "function": "kernel(float*, float*, float*)",
+                  "location": {
+                    "column": 0,
+                    "file": "/tmp/isac-provenance-kz0nzswx/kernel.cpp",
+                    "inlined": false,
+                    "line": 6
+                  },
+                  "mnemonic": "vaddps",
+                  "text": "2e:\tc5 fc 58 47 40       \tvaddps 0x40(%rdi),%ymm0,%ymm0",
+                  "vectorized": true
+                },
+                {
+                  "address": "0x3d",
+                  "family": "mul",
+                  "function": "kernel(float*, float*, float*)",
+                  "location": {
+                    "column": 0,
+                    "file": "/tmp/isac-provenance-kz0nzswx/kernel.cpp",
+                    "inlined": false,
+                    "line": 6
+                  },
+                  "mnemonic": "vmulps",
+                  "text": "3d:\tc5 fc 59 42 60       \tvmulps 0x60(%rdx),%ymm0,%ymm0",
+                  "vectorized": true
+                },
+                {
+                  "address": "0x42",
+                  "family": "add",
+                  "function": "kernel(float*, float*, float*)",
+                  "location": {
+                    "column": 0,
+                    "file": "/tmp/isac-provenance-kz0nzswx/kernel.cpp",
+                    "inlined": false,
+                    "line": 6
+                  },
+                  "mnemonic": "vaddps",
+                  "text": "42:\tc5 fc 58 47 60       \tvaddps 0x60(%rdi),%ymm0,%ymm0",
+                  "vectorized": true
+                }
+              ],
+              "reason": "source_ir_machine_agree",
+              "semantic_key": "kernel\u001fint@=0;@<n;++@\u001f\u001fa\u001f+=b[@]*c[@]",
+              "source": {
+                "column_end": 24,
+                "column_start": 5,
+                "line": 6,
+                "path": "kernel.cpp"
+              },
+              "status": "resolved",
+              "vectorized": true
+            },
+            {
+              "destination": "b",
+              "expression_id": "expr_f763ae77a8334a9866c4",
+              "ir_instructions": [
+                {
+                  "family": "mul",
+                  "function": "_Z6kernelPfS_S_",
+                  "location": {
+                    "column": 18,
+                    "file": "kernel.cpp",
+                    "inlined": false,
+                    "line": 10
+                  },
+                  "opcode": "fmul",
+                  "result": "%54",
+                  "text": "%54 = fmul float %53, %53, !dbg !25",
+                  "vector_width": 1
+                },
+                {
+                  "family": "add",
+                  "function": "_Z6kernelPfS_S_",
+                  "location": {
+                    "column": 10,
+                    "file": "kernel.cpp",
+                    "inlined": false,
+                    "line": 10
+                  },
+                  "opcode": "fadd",
+                  "result": "%57",
+                  "text": "%57 = fadd float %56, %54, !dbg !27",
+                  "vector_width": 1
+                }
+              ],
+              "machine_instructions": [
+                {
+                  "address": "0x55",
+                  "family": "mul",
+                  "function": "kernel(float*, float*, float*)",
+                  "location": {
+                    "column": 0,
+                    "file": "/tmp/isac-provenance-kz0nzswx/kernel.cpp",
+                    "inlined": false,
+                    "line": 10
+                  },
+                  "mnemonic": "vmulss",
+                  "text": "55:\tc5 fa 59 c0          \tvmulss %xmm0,%xmm0,%xmm0",
+                  "vectorized": false
+                },
+                {
+                  "address": "0x59",
+                  "family": "add",
+                  "function": "kernel(float*, float*, float*)",
+                  "location": {
+                    "column": 0,
+                    "file": "/tmp/isac-provenance-kz0nzswx/kernel.cpp",
+                    "inlined": false,
+                    "line": 10
+                  },
+                  "mnemonic": "vaddss",
+                  "text": "59:\tc5 fa 58 04 86       \tvaddss (%rsi,%rax,4),%xmm0,%xmm0",
+                  "vectorized": false
+                }
+              ],
+              "reason": "source_ir_machine_agree",
+              "semantic_key": "kernel\u001fint@=0;@<n;++@\u001f\u001fb\u001f+=c[@]*c[@]",
+              "source": {
+                "column_end": 24,
+                "column_start": 5,
+                "line": 10,
+                "path": "kernel.cpp"
+              },
+              "status": "resolved",
+              "vectorized": false
+            }
+          ],
+          "compiler": "Clang",
+          "effects": [
+            {
+              "destination": "a",
+              "domain": "int@=0;@<n;++@",
+              "expression_id": "expr_d11fd65cf2e2c05db528",
+              "function": "kernel",
+              "loop_id": "kernel.cpp:5:3",
+              "operations": [
+                "add",
+                "mul"
+              ],
+              "predicate": "",
+              "predicate_reads": [],
+              "reads": [
+                {
+                  "array": "b",
+                  "offset": 0
+                },
+                {
+                  "array": "c",
+                  "offset": 0
+                }
+              ],
+              "rhs": "b[@]*c[@]",
+              "semantic_key": "kernel\u001fint@=0;@<n;++@\u001f\u001fa\u001f+=b[@]*c[@]",
+              "span": {
+                "column_end": 24,
+                "column_start": 5,
+                "line": 6,
+                "path": "kernel.cpp"
+              },
+              "update_operator": "+="
+            },
+            {
+              "destination": "b",
+              "domain": "int@=0;@<n;++@",
+              "expression_id": "expr_f763ae77a8334a9866c4",
+              "function": "kernel",
+              "loop_id": "kernel.cpp:9:3",
+              "operations": [
+                "add",
+                "mul"
+              ],
+              "predicate": "",
+              "predicate_reads": [],
+              "reads": [
+                {
+                  "array": "c",
+                  "offset": 0
+                }
+              ],
+              "rhs": "c[@]*c[@]",
+              "semantic_key": "kernel\u001fint@=0;@<n;++@\u001f\u001fb\u001f+=c[@]*c[@]",
+              "span": {
+                "column_end": 24,
+                "column_start": 5,
+                "line": 10,
+                "path": "kernel.cpp"
+              },
+              "update_operator": "+="
+            }
+          ],
+          "flags": [
+            "-O3",
+            "-mavx2",
+            "-std=c++17",
+            "-ffp-contract=off",
+            "-gline-tables-only"
+          ],
+          "function": "kernel",
+          "llvm_ir_sha256": "53d2e159b4f918cf394c1ae302ba6d8b65cba940079cb3250642a03bc7b3c57b",
+          "object_sha256": "78e3443f7d7e07cd5c13dd8ea3303fdd5b2b6d402917d6d2a8274a7ce4a4ad99",
+          "scope": "supported flat loops; source -> optimized LLVM IR -> hashed ELF object; no runtime-path or speedup claim",
+          "source_sha256": "001b93056d853d1afd086a0f3d52ff3a3b31517c85ce864ff51d7f87ffb703b1",
+          "status": "completed",
+          "unsupported_loops": []
+        },
+        "kind": "disable_vectorization",
+        "line": 8,
+        "loop_id": "kernel.cpp:8:3",
+        "mutation_id": "disable_vectorization:kernel.cpp:8:3",
+        "reason": "",
+        "scoped_expression_ids": [
+          "expr_f763ae77a8334a9866c4"
+        ],
+        "source_sha256": "001b93056d853d1afd086a0f3d52ff3a3b31517c85ce864ff51d7f87ffb703b1",
+        "status": "confirmed",
+        "target_expression_ids": [
+          "expr_f763ae77a8334a9866c4"
+        ],
+        "transitions": {
+          "expr_f763ae77a8334a9866c4": {
+            "after": {
+              "destination": "b",
+              "expression_id": "expr_f763ae77a8334a9866c4",
+              "ir_instructions": [
+                {
+                  "family": "mul",
+                  "function": "_Z6kernelPfS_S_",
+                  "location": {
+                    "column": 18,
+                    "file": "kernel.cpp",
+                    "inlined": false,
+                    "line": 10
+                  },
+                  "opcode": "fmul",
+                  "result": "%54",
+                  "text": "%54 = fmul float %53, %53, !dbg !25",
+                  "vector_width": 1
+                },
+                {
+                  "family": "add",
+                  "function": "_Z6kernelPfS_S_",
+                  "location": {
+                    "column": 10,
+                    "file": "kernel.cpp",
+                    "inlined": false,
+                    "line": 10
+                  },
+                  "opcode": "fadd",
+                  "result": "%57",
+                  "text": "%57 = fadd float %56, %54, !dbg !27",
+                  "vector_width": 1
+                }
+              ],
+              "machine_instructions": [
+                {
+                  "address": "0x55",
+                  "family": "mul",
+                  "function": "kernel(float*, float*, float*)",
+                  "location": {
+                    "column": 0,
+                    "file": "/tmp/isac-provenance-kz0nzswx/kernel.cpp",
+                    "inlined": false,
+                    "line": 10
+                  },
+                  "mnemonic": "vmulss",
+                  "text": "55:\tc5 fa 59 c0          \tvmulss %xmm0,%xmm0,%xmm0",
+                  "vectorized": false
+                },
+                {
+                  "address": "0x59",
+                  "family": "add",
+                  "function": "kernel(float*, float*, float*)",
+                  "location": {
+                    "column": 0,
+                    "file": "/tmp/isac-provenance-kz0nzswx/kernel.cpp",
+                    "inlined": false,
+                    "line": 10
+                  },
+                  "mnemonic": "vaddss",
+                  "text": "59:\tc5 fa 58 04 86       \tvaddss (%rsi,%rax,4),%xmm0,%xmm0",
+                  "vectorized": false
+                }
+              ],
+              "reason": "source_ir_machine_agree",
+              "semantic_key": "kernel\u001fint@=0;@<n;++@\u001f\u001fb\u001f+=c[@]*c[@]",
+              "source": {
+                "column_end": 24,
+                "column_start": 5,
+                "line": 10,
+                "path": "kernel.cpp"
+              },
+              "status": "resolved",
+              "vectorized": false
+            },
+            "before": {
+              "destination": "b",
+              "expression_id": "expr_f763ae77a8334a9866c4",
+              "ir_instructions": [
+                {
+                  "family": "mul",
+                  "function": "_Z6kernelPfS_S_",
+                  "location": {
+                    "column": 18,
+                    "file": "kernel.cpp",
+                    "inlined": false,
+                    "line": 9
+                  },
+                  "opcode": "fmul",
+                  "result": "%51",
+                  "text": "%51 = fmul <8 x float> %50, %50, !dbg !23",
+                  "vector_width": 8
+                },
+                {
+                  "family": "add",
+                  "function": "_Z6kernelPfS_S_",
+                  "location": {
+                    "column": 10,
+                    "file": "kernel.cpp",
+                    "inlined": false,
+                    "line": 9
+                  },
+                  "opcode": "fadd",
+                  "result": "%54",
+                  "text": "%54 = fadd <8 x float> %53, %51, !dbg !24",
+                  "vector_width": 8
+                },
+                {
+                  "family": "mul",
+                  "function": "_Z6kernelPfS_S_",
+                  "location": {
+                    "column": 18,
+                    "file": "kernel.cpp",
+                    "inlined": false,
+                    "line": 9
+                  },
+                  "opcode": "fmul",
+                  "result": "%58",
+                  "text": "%58 = fmul <8 x float> %57, %57, !dbg !23",
+                  "vector_width": 8
+                },
+                {
+                  "family": "add",
+                  "function": "_Z6kernelPfS_S_",
+                  "location": {
+                    "column": 10,
+                    "file": "kernel.cpp",
+                    "inlined": false,
+                    "line": 9
+                  },
+                  "opcode": "fadd",
+                  "result": "%61",
+                  "text": "%61 = fadd <8 x float> %60, %58, !dbg !24",
+                  "vector_width": 8
+                },
+                {
+                  "family": "mul",
+                  "function": "_Z6kernelPfS_S_",
+                  "location": {
+                    "column": 18,
+                    "file": "kernel.cpp",
+                    "inlined": false,
+                    "line": 9
+                  },
+                  "opcode": "fmul",
+                  "result": "%65",
+                  "text": "%65 = fmul <8 x float> %64, %64, !dbg !23",
+                  "vector_width": 8
+                },
+                {
+                  "family": "add",
+                  "function": "_Z6kernelPfS_S_",
+                  "location": {
+                    "column": 10,
+                    "file": "kernel.cpp",
+                    "inlined": false,
+                    "line": 9
+                  },
+                  "opcode": "fadd",
+                  "result": "%68",
+                  "text": "%68 = fadd <8 x float> %67, %65, !dbg !24",
+                  "vector_width": 8
+                },
+                {
+                  "family": "mul",
+                  "function": "_Z6kernelPfS_S_",
+                  "location": {
+                    "column": 18,
+                    "file": "kernel.cpp",
+                    "inlined": false,
+                    "line": 9
+                  },
+                  "opcode": "fmul",
+                  "result": "%72",
+                  "text": "%72 = fmul <8 x float> %71, %71, !dbg !23",
+                  "vector_width": 8
+                },
+                {
+                  "family": "add",
+                  "function": "_Z6kernelPfS_S_",
+                  "location": {
+                    "column": 10,
+                    "file": "kernel.cpp",
+                    "inlined": false,
+                    "line": 9
+                  },
+                  "opcode": "fadd",
+                  "result": "%75",
+                  "text": "%75 = fadd <8 x float> %74, %72, !dbg !24",
+                  "vector_width": 8
+                }
+              ],
+              "machine_instructions": [
+                {
+                  "address": "0x4b",
+                  "family": "mul",
+                  "function": "kernel(float*, float*, float*)",
+                  "location": {
+                    "column": 0,
+                    "file": "/tmp/isac-provenance-_jhp838m/kernel.cpp",
+                    "inlined": false,
+                    "line": 9
+                  },
+                  "mnemonic": "vmulps",
+                  "text": "4b:\tc5 f4 59 c9          \tvmulps %ymm1,%ymm1,%ymm1",
+                  "vectorized": true
+                },
+                {
+                  "address": "0x4f",
+                  "family": "add",
+                  "function": "kernel(float*, float*, float*)",
+                  "location": {
+                    "column": 0,
+                    "file": "/tmp/isac-provenance-_jhp838m/kernel.cpp",
+                    "inlined": false,
+                    "line": 9
+                  },
+                  "mnemonic": "vaddps",
+                  "text": "4f:\tc5 f4 58 0e          \tvaddps (%rsi),%ymm1,%ymm1",
+                  "vectorized": true
+                },
+                {
+                  "address": "0x5c",
+                  "family": "mul",
+                  "function": "kernel(float*, float*, float*)",
+                  "location": {
+                    "column": 0,
+                    "file": "/tmp/isac-provenance-_jhp838m/kernel.cpp",
+                    "inlined": false,
+                    "line": 9
+                  },
+                  "mnemonic": "vmulps",
+                  "text": "5c:\tc5 f4 59 c9          \tvmulps %ymm1,%ymm1,%ymm1",
+                  "vectorized": true
+                },
+                {
+                  "address": "0x60",
+                  "family": "add",
+                  "function": "kernel(float*, float*, float*)",
+                  "location": {
+                    "column": 0,
+                    "file": "/tmp/isac-provenance-_jhp838m/kernel.cpp",
+                    "inlined": false,
+                    "line": 9
+                  },
+                  "mnemonic": "vaddps",
+                  "text": "60:\tc5 f4 58 4e 20       \tvaddps 0x20(%rsi),%ymm1,%ymm1",
+                  "vectorized": true
+                },
+                {
+                  "address": "0x74",
+                  "family": "mul",
+                  "function": "kernel(float*, float*, float*)",
+                  "location": {
+                    "column": 0,
+                    "file": "/tmp/isac-provenance-_jhp838m/kernel.cpp",
+                    "inlined": false,
+                    "line": 9
+                  },
+                  "mnemonic": "vmulps",
+                  "text": "74:\tc5 fc 59 c0          \tvmulps %ymm0,%ymm0,%ymm0",
+                  "vectorized": true
+                },
+                {
+                  "address": "0x78",
+                  "family": "add",
+                  "function": "kernel(float*, float*, float*)",
+                  "location": {
+                    "column": 0,
+                    "file": "/tmp/isac-provenance-_jhp838m/kernel.cpp",
+                    "inlined": false,
+                    "line": 9
+                  },
+                  "mnemonic": "vaddps",
+                  "text": "78:\tc5 fc 58 46 40       \tvaddps 0x40(%rsi),%ymm0,%ymm0",
+                  "vectorized": true
+                },
+                {
+                  "address": "0x87",
+                  "family": "mul",
+                  "function": "kernel(float*, float*, float*)",
+                  "location": {
+                    "column": 0,
+                    "file": "/tmp/isac-provenance-_jhp838m/kernel.cpp",
+                    "inlined": false,
+                    "line": 9
+                  },
+                  "mnemonic": "vmulps",
+                  "text": "87:\tc5 fc 59 c0          \tvmulps %ymm0,%ymm0,%ymm0",
+                  "vectorized": true
+                },
+                {
+                  "address": "0x8b",
+                  "family": "add",
+                  "function": "kernel(float*, float*, float*)",
+                  "location": {
+                    "column": 0,
+                    "file": "/tmp/isac-provenance-_jhp838m/kernel.cpp",
+                    "inlined": false,
+                    "line": 9
+                  },
+                  "mnemonic": "vaddps",
+                  "text": "8b:\tc5 fc 58 46 60       \tvaddps 0x60(%rsi),%ymm0,%ymm0",
+                  "vectorized": true
+                }
+              ],
+              "reason": "source_ir_machine_agree",
+              "semantic_key": "kernel\u001fint@=0;@<n;++@\u001f\u001fb\u001f+=c[@]*c[@]",
+              "source": {
+                "column_end": 24,
+                "column_start": 5,
+                "line": 9,
+                "path": "kernel.cpp"
+              },
+              "status": "resolved",
+              "vectorized": true
+            },
+            "destination": "b",
+            "transition": "lost"
+          }
+        }
+      }
+    ],
+    "scope": "Deterministic Clang vectorize(disable) controls bound by semantic ExpressionID; no correctness, runtime-path or speedup claim",
+    "status": "completed",
+    "summary": {
+      "confirmed": 2,
+      "generated": 2,
+      "lost_expressions": 2,
+      "not_confirmed": 0,
+      "partial": 0,
+      "unknown": 0
+    }
+  },
+  "summary": {
+    "cases": 24,
+    "certificate_verified_differential_mismatch": 0,
+    "confirmed_simd_loss_mutations": 2,
+    "differential_statuses": {
+      "mismatch": 15,
+      "verified": 9
+    },
+    "matrix_simd_transitions": {
+      "unknown": 38
+    },
+    "resolved_fixed_simd_expressions": 2
+  }
+}

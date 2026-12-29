@@ -10,11 +10,13 @@ services:
       - sh
       - -c
       - >-
-        mkdir -p /spool/inbox /spool/working /spool/results &&
-        chown -R 10001:10001 /spool &&
+        mkdir -p /spool/inbox /spool/working /spool/results /sessions &&
+        chown -R 10001:10001 /spool /sessions &&
+        chmod 0770 /sessions &&
         chmod 0770 /spool /spool/inbox /spool/working /spool/results
     volumes:
       - benchmark-spool:/spool
+      - workbench-sessions:/sessions
     restart: "no"
 
   llama-server:
@@ -31,11 +33,17 @@ services:
       - --ctx-size
       - ${LLAMA_CONTEXT_SIZE:-16384}
       - --parallel
-      - ${LLAMA_PARALLEL:-2}
+      - ${LLAMA_PARALLEL:-1}
+      - --batch-size
+      - ${LLAMA_BATCH_SIZE:-512}
+      - --ubatch-size
+      - ${LLAMA_UBATCH_SIZE:-128}
+      - --flash-attn
+      - "on"
       - --n-gpu-layers
       - ${LLAMA_GPU_LAYERS:-99}
     ports:
-      - "8081:8080"
+      - "127.0.0.1:8081:8080"
     volumes:
       - llama-model-cache:/root/.cache
     restart: unless-stopped
@@ -68,18 +76,21 @@ services:
       LLM_PROVIDER: ${LLM_PROVIDER:-llama_cpp}
       LLM_API_URL: ${LLM_API_URL:-http://llama-server:8080/v1/chat/completions}
       LLM_MODEL: ${LLM_MODEL:-qwen2.5-coder-7b}
+      LLM_API_KEY: ${LLM_API_KEY:-}
+      SESSION_DB_PATH: /sessions/sessions.sqlite3
+      GENERATION_CONTEXT_TOKENS: ${GENERATION_CONTEXT_TOKENS:-16384}
+      GENERATION_MAX_TOKENS: ${GENERATION_MAX_TOKENS:-2000}
+      GENERATION_TIMEOUT_SECONDS: ${GENERATION_TIMEOUT_SECONDS:-600}
+      SESSION_TIME_BUDGET_SECONDS: ${SESSION_TIME_BUDGET_SECONDS:-3600}
       LLM_TIMEOUT: "300"
-      LLM_CANDIDATE_COUNT: ${LLM_CANDIDATE_COUNT:-1}
-      LLM_REPAIR_ATTEMPTS: ${LLM_REPAIR_ATTEMPTS:-0}
       LLM_MIN_SPEEDUP: ${LLM_MIN_SPEEDUP:-1.0}
       LLM_MAX_BENCHMARK_CV: ${LLM_MAX_BENCHMARK_CV:-0.10}
       LLM_MIN_BENCHMARK_SAMPLES: ${LLM_MIN_BENCHMARK_SAMPLES:-15}
-      # Only send complex issues (TIL01, INT01, SOA01, PAR03) to the LLM
-      LLM_ALL_ISSUES: "0"
     ports:
-      - "8000:8000"
+      - "127.0.0.1:8000:8000"
     volumes:
       - benchmark-spool:/spool
+      - workbench-sessions:/sessions
     read_only: true
     tmpfs:
       - /tmp:rw,noexec,nosuid,size=128m
@@ -124,6 +135,7 @@ services:
       - DAC_OVERRIDE
       - SETGID
       - SETUID
+      - KILL
     security_opt:
       - no-new-privileges:true
     pids_limit: 64
@@ -155,4 +167,5 @@ services:
 
 volumes:
   benchmark-spool:
+  workbench-sessions:
   llama-model-cache:

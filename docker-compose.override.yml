@@ -1,0 +1,61 @@
+# Local AutoVecCoder-8B Q4_K_M, prepared from the pinned official checkpoint.
+# Setup and rollback: docs/AUTOVECCODER_SETUP_2026-10-15.md.
+# Cached Qwen weights remain available in llama-model-cache.
+services:
+  llama-server:
+    image: ghcr.io/ggml-org/llama.cpp@sha256:131a7be5d90d6df75f32ffad405d71e354e9bdba806264b6a905339283925b85
+    command:
+      - --model
+      - /models/AutoVecCoder-8B-Q4_K_M.gguf
+      - --alias
+      - autoveccoder-8b-q4
+      - --host
+      - 0.0.0.0
+      - --port
+      - "8080"
+      - --ctx-size
+      - "16384"
+      - --parallel
+      - "1"
+      - --batch-size
+      - "512"
+      - --ubatch-size
+      - "128"
+      - --flash-attn
+      - "on"
+      - --cache-type-k
+      - q8_0
+      - --cache-type-v
+      - q8_0
+      - --n-gpu-layers
+      - auto
+      - --fit
+      - "on"
+      - --fit-ctx
+      - "16384"
+      - --fit-target
+      - "1024"
+      - --reasoning-format
+      - deepseek
+      - --reasoning
+      - "off"
+      - --log-verbosity
+      - "4"
+    volumes:
+      - ./work/models/AutoVecCoder-8B-GGUF:/models:ro
+  web:
+    # Docker Desktop retained an orphaned listener on 8000 after recreation.
+    # Publish the application independently of that stale forwarding socket.
+    ports: !override
+      - "127.0.0.1:8002:8000"
+    volumes:
+      - ./work/tsvc151-20261011:/study:ro
+    environment:
+      TSVC_STUDY_DIR: /study
+      LLM_MODEL: autoveccoder-8b-q4
+      GENERATION_MAX_TOKENS: "6144"
+      GENERATION_SAMPLING_PROFILE: qwen_thinking
+  benchmark-runner:
+    # Source and candidate execute on the same logical CPU, avoiding migration
+    # between cores during short single-thread paired measurements.
+    cpuset: "2"

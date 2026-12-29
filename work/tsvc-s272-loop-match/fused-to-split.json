@@ -1,0 +1,392 @@
+{
+  "source_sha256": "3c3927e564dfef65f8558b4083a7c159ed8341e30350d8538153f5a7051f22e1",
+  "flags": [
+    "-O3",
+    "-march=native",
+    "-std=c++17",
+    "-ffp-contract=off"
+  ],
+  "clang": "Debian clang version 14.0.6",
+  "gcc": "g++ (Debian 12.2.0-14+deb12u1) 12.2.0",
+  "fused_status": {
+    "kernel.cpp:4:1": {
+      "GCC": "vectorized",
+      "Clang": "vectorized"
+    }
+  },
+  "original": "extern float *a, *b, *c, *d, *e, tsvc_observed_scalar;\nfloat s272(int n, void* arg_info) {\nint t = *(int*)arg_info;\nfor (int i = 0; i < n; i++) {\n            if (e[i] >= t) {\n                a[i] += c[i] * d[i];\n                b[i] += c[i] * c[i];\n            }\n        }\ntsvc_observed_scalar = 0.;\nreturn 0.;\n}\n",
+  "rows": [
+    {
+      "distinct_indices": false,
+      "opaque": "",
+      "pairs": [
+        {
+          "old": "for (int i = 0; i < n; i++) {\n    if (e[i] >= t) {\n        a[i] += c[i] * d[i];\n    }\n}",
+          "new": "for (int i = 0; i < n; i++) {\n    if (e[i] >= t) {\n        a[i] += c[i] * d[i];\n    }\n}",
+          "before": {
+            "GCC": "vectorized",
+            "Clang": "vectorized"
+          },
+          "after": {
+            "GCC": "vectorized",
+            "Clang": "vectorized"
+          }
+        },
+        {
+          "old": "for (int i = 0; i < n; i++) {\n    if (e[i] >= t) {\n        b[i] += c[i] * c[i];\n    }\n}",
+          "new": "for (int i = 0; i < n; i++) {\n    if (e[i] >= t) {\n        b[i] += c[i] * c[i];\n    }\n}",
+          "before": {
+            "GCC": "vectorized",
+            "Clang": "vectorized"
+          },
+          "after": {
+            "GCC": "vectorized",
+            "Clang": "vectorized"
+          }
+        }
+      ],
+      "fused_to_edited": {
+        "pairs": [],
+        "diffs": [
+          {
+            "path": "kernel.cpp:4:1",
+            "property_name": "loop_match_unresolved",
+            "original_value": "for (int i = 0; i < n; i++) {\n            if (e[i]",
+            "optimized_value": "",
+            "severity": "error",
+            "explanation": "\u0421\u043e\u043e\u0442\u0432\u0435\u0442\u0441\u0442\u0432\u0438\u0435 \u0446\u0438\u043a\u043b\u0430 \u0443\u0441\u0442\u0430\u043d\u043e\u0432\u0438\u0442\u044c \u043d\u0435 \u0443\u0434\u0430\u043b\u043e\u0441\u044c."
+          }
+        ],
+        "edited_loops": [
+          {
+            "source": "for (int i = 0; i < n; i++) {\n    if (e[i] >= t) {\n        b[i] += c[i] * c[i];\n    }\n}",
+            "status": {
+              "GCC": "vectorized",
+              "Clang": "vectorized"
+            }
+          },
+          {
+            "source": "for (int i = 0; i < n; i++) {\n    if (e[i] >= t) {\n        a[i] += c[i] * d[i];\n    }\n}",
+            "status": {
+              "GCC": "vectorized",
+              "Clang": "vectorized"
+            }
+          }
+        ]
+      },
+      "diagnostics": [],
+      "baseline_check": "56 cases passed",
+      "edited_check": "56 cases passed"
+    },
+    {
+      "distinct_indices": false,
+      "opaque": "a",
+      "pairs": [
+        {
+          "old": "for (int i = 0; i < n; i++) {\n    if (e[i] >= t) {\n        a[i] += c[i] * d[i];\n    }\n}",
+          "new": "for (int i = 0; i < n; i++) {\n    if (e[i] >= t) {\n        a[i] += product(c[i], d[i]);\n    }\n}",
+          "before": {
+            "GCC": "vectorized",
+            "Clang": "vectorized"
+          },
+          "after": {
+            "GCC": "not_vectorized",
+            "Clang": "not_vectorized"
+          }
+        },
+        {
+          "old": "for (int i = 0; i < n; i++) {\n    if (e[i] >= t) {\n        b[i] += c[i] * c[i];\n    }\n}",
+          "new": "for (int i = 0; i < n; i++) {\n    if (e[i] >= t) {\n        b[i] += c[i] * c[i];\n    }\n}",
+          "before": {
+            "GCC": "vectorized",
+            "Clang": "vectorized"
+          },
+          "after": {
+            "GCC": "vectorized",
+            "Clang": "vectorized"
+          }
+        }
+      ],
+      "fused_to_edited": {
+        "pairs": [],
+        "diffs": [
+          {
+            "path": "kernel.cpp:4:1",
+            "property_name": "loop_match_unresolved",
+            "original_value": "for (int i = 0; i < n; i++) {\n            if (e[i]",
+            "optimized_value": "",
+            "severity": "error",
+            "explanation": "\u0421\u043e\u043e\u0442\u0432\u0435\u0442\u0441\u0442\u0432\u0438\u0435 \u0446\u0438\u043a\u043b\u0430 \u0443\u0441\u0442\u0430\u043d\u043e\u0432\u0438\u0442\u044c \u043d\u0435 \u0443\u0434\u0430\u043b\u043e\u0441\u044c."
+          }
+        ],
+        "edited_loops": [
+          {
+            "source": "for (int i = 0; i < n; i++) {\n    if (e[i] >= t) {\n        b[i] += c[i] * c[i];\n    }\n}",
+            "status": {
+              "GCC": "vectorized",
+              "Clang": "vectorized"
+            }
+          },
+          {
+            "source": "for (int i = 0; i < n; i++) {\n    if (e[i] >= t) {\n        a[i] += product(c[i], d[i]);\n    }\n}",
+            "status": {
+              "GCC": "not_vectorized",
+              "Clang": "not_vectorized"
+            }
+          }
+        ]
+      },
+      "diagnostics": [],
+      "baseline_check": "56 cases passed",
+      "edited_check": "56 cases passed"
+    },
+    {
+      "distinct_indices": false,
+      "opaque": "b",
+      "pairs": [
+        {
+          "old": "for (int i = 0; i < n; i++) {\n    if (e[i] >= t) {\n        a[i] += c[i] * d[i];\n    }\n}",
+          "new": "for (int i = 0; i < n; i++) {\n    if (e[i] >= t) {\n        a[i] += c[i] * d[i];\n    }\n}",
+          "before": {
+            "GCC": "vectorized",
+            "Clang": "vectorized"
+          },
+          "after": {
+            "GCC": "vectorized",
+            "Clang": "vectorized"
+          }
+        },
+        {
+          "old": "for (int i = 0; i < n; i++) {\n    if (e[i] >= t) {\n        b[i] += c[i] * c[i];\n    }\n}",
+          "new": "for (int i = 0; i < n; i++) {\n    if (e[i] >= t) {\n        b[i] += product(c[i], c[i]);\n    }\n}",
+          "before": {
+            "GCC": "vectorized",
+            "Clang": "vectorized"
+          },
+          "after": {
+            "GCC": "not_vectorized",
+            "Clang": "not_vectorized"
+          }
+        }
+      ],
+      "fused_to_edited": {
+        "pairs": [],
+        "diffs": [
+          {
+            "path": "kernel.cpp:4:1",
+            "property_name": "loop_match_unresolved",
+            "original_value": "for (int i = 0; i < n; i++) {\n            if (e[i]",
+            "optimized_value": "",
+            "severity": "error",
+            "explanation": "\u0421\u043e\u043e\u0442\u0432\u0435\u0442\u0441\u0442\u0432\u0438\u0435 \u0446\u0438\u043a\u043b\u0430 \u0443\u0441\u0442\u0430\u043d\u043e\u0432\u0438\u0442\u044c \u043d\u0435 \u0443\u0434\u0430\u043b\u043e\u0441\u044c."
+          }
+        ],
+        "edited_loops": [
+          {
+            "source": "for (int i = 0; i < n; i++) {\n    if (e[i] >= t) {\n        b[i] += product(c[i], c[i]);\n    }\n}",
+            "status": {
+              "GCC": "not_vectorized",
+              "Clang": "not_vectorized"
+            }
+          },
+          {
+            "source": "for (int i = 0; i < n; i++) {\n    if (e[i] >= t) {\n        a[i] += c[i] * d[i];\n    }\n}",
+            "status": {
+              "GCC": "vectorized",
+              "Clang": "vectorized"
+            }
+          }
+        ]
+      },
+      "diagnostics": [],
+      "baseline_check": "56 cases passed",
+      "edited_check": "56 cases passed"
+    },
+    {
+      "distinct_indices": true,
+      "opaque": "",
+      "pairs": [
+        {
+          "old": "for (int i = 0; i < n; i++) {\n    if (e[i] >= t) {\n        a[i] += c[i] * d[i];\n    }\n}",
+          "new": "for (int i = 0; i < n; i++) {\n    if (e[i] >= t) {\n        a[i] += c[i] * d[i];\n    }\n}",
+          "before": {
+            "GCC": "vectorized",
+            "Clang": "vectorized"
+          },
+          "after": {
+            "GCC": "vectorized",
+            "Clang": "vectorized"
+          }
+        },
+        {
+          "old": "for (int j = 0; j < n; j++) {\n    if (e[j] >= t) {\n        b[j] += c[j] * c[j];\n    }\n}",
+          "new": "for (int j = 0; j < n; j++) {\n    if (e[j] >= t) {\n        b[j] += c[j] * c[j];\n    }\n}",
+          "before": {
+            "GCC": "vectorized",
+            "Clang": "vectorized"
+          },
+          "after": {
+            "GCC": "vectorized",
+            "Clang": "vectorized"
+          }
+        }
+      ],
+      "fused_to_edited": {
+        "pairs": [],
+        "diffs": [
+          {
+            "path": "kernel.cpp:4:1",
+            "property_name": "loop_match_unresolved",
+            "original_value": "for (int i = 0; i < n; i++) {\n            if (e[i]",
+            "optimized_value": "",
+            "severity": "error",
+            "explanation": "\u0421\u043e\u043e\u0442\u0432\u0435\u0442\u0441\u0442\u0432\u0438\u0435 \u0446\u0438\u043a\u043b\u0430 \u0443\u0441\u0442\u0430\u043d\u043e\u0432\u0438\u0442\u044c \u043d\u0435 \u0443\u0434\u0430\u043b\u043e\u0441\u044c."
+          }
+        ],
+        "edited_loops": [
+          {
+            "source": "for (int j = 0; j < n; j++) {\n    if (e[j] >= t) {\n        b[j] += c[j] * c[j];\n    }\n}",
+            "status": {
+              "GCC": "vectorized",
+              "Clang": "vectorized"
+            }
+          },
+          {
+            "source": "for (int i = 0; i < n; i++) {\n    if (e[i] >= t) {\n        a[i] += c[i] * d[i];\n    }\n}",
+            "status": {
+              "GCC": "vectorized",
+              "Clang": "vectorized"
+            }
+          }
+        ]
+      },
+      "diagnostics": [],
+      "baseline_check": "56 cases passed",
+      "edited_check": "56 cases passed"
+    },
+    {
+      "distinct_indices": true,
+      "opaque": "a",
+      "pairs": [
+        {
+          "old": "for (int i = 0; i < n; i++) {\n    if (e[i] >= t) {\n        a[i] += c[i] * d[i];\n    }\n}",
+          "new": "for (int i = 0; i < n; i++) {\n    if (e[i] >= t) {\n        a[i] += product(c[i], d[i]);\n    }\n}",
+          "before": {
+            "GCC": "vectorized",
+            "Clang": "vectorized"
+          },
+          "after": {
+            "GCC": "not_vectorized",
+            "Clang": "not_vectorized"
+          }
+        },
+        {
+          "old": "for (int j = 0; j < n; j++) {\n    if (e[j] >= t) {\n        b[j] += c[j] * c[j];\n    }\n}",
+          "new": "for (int j = 0; j < n; j++) {\n    if (e[j] >= t) {\n        b[j] += c[j] * c[j];\n    }\n}",
+          "before": {
+            "GCC": "vectorized",
+            "Clang": "vectorized"
+          },
+          "after": {
+            "GCC": "vectorized",
+            "Clang": "vectorized"
+          }
+        }
+      ],
+      "fused_to_edited": {
+        "pairs": [],
+        "diffs": [
+          {
+            "path": "kernel.cpp:4:1",
+            "property_name": "loop_match_unresolved",
+            "original_value": "for (int i = 0; i < n; i++) {\n            if (e[i]",
+            "optimized_value": "",
+            "severity": "error",
+            "explanation": "\u0421\u043e\u043e\u0442\u0432\u0435\u0442\u0441\u0442\u0432\u0438\u0435 \u0446\u0438\u043a\u043b\u0430 \u0443\u0441\u0442\u0430\u043d\u043e\u0432\u0438\u0442\u044c \u043d\u0435 \u0443\u0434\u0430\u043b\u043e\u0441\u044c."
+          }
+        ],
+        "edited_loops": [
+          {
+            "source": "for (int j = 0; j < n; j++) {\n    if (e[j] >= t) {\n        b[j] += c[j] * c[j];\n    }\n}",
+            "status": {
+              "GCC": "vectorized",
+              "Clang": "vectorized"
+            }
+          },
+          {
+            "source": "for (int i = 0; i < n; i++) {\n    if (e[i] >= t) {\n        a[i] += product(c[i], d[i]);\n    }\n}",
+            "status": {
+              "GCC": "not_vectorized",
+              "Clang": "not_vectorized"
+            }
+          }
+        ]
+      },
+      "diagnostics": [],
+      "baseline_check": "56 cases passed",
+      "edited_check": "56 cases passed"
+    },
+    {
+      "distinct_indices": true,
+      "opaque": "b",
+      "pairs": [
+        {
+          "old": "for (int i = 0; i < n; i++) {\n    if (e[i] >= t) {\n        a[i] += c[i] * d[i];\n    }\n}",
+          "new": "for (int i = 0; i < n; i++) {\n    if (e[i] >= t) {\n        a[i] += c[i] * d[i];\n    }\n}",
+          "before": {
+            "GCC": "vectorized",
+            "Clang": "vectorized"
+          },
+          "after": {
+            "GCC": "vectorized",
+            "Clang": "vectorized"
+          }
+        },
+        {
+          "old": "for (int j = 0; j < n; j++) {\n    if (e[j] >= t) {\n        b[j] += c[j] * c[j];\n    }\n}",
+          "new": "for (int j = 0; j < n; j++) {\n    if (e[j] >= t) {\n        b[j] += product(c[j], c[j]);\n    }\n}",
+          "before": {
+            "GCC": "vectorized",
+            "Clang": "vectorized"
+          },
+          "after": {
+            "GCC": "not_vectorized",
+            "Clang": "not_vectorized"
+          }
+        }
+      ],
+      "fused_to_edited": {
+        "pairs": [],
+        "diffs": [
+          {
+            "path": "kernel.cpp:4:1",
+            "property_name": "loop_match_unresolved",
+            "original_value": "for (int i = 0; i < n; i++) {\n            if (e[i]",
+            "optimized_value": "",
+            "severity": "error",
+            "explanation": "\u0421\u043e\u043e\u0442\u0432\u0435\u0442\u0441\u0442\u0432\u0438\u0435 \u0446\u0438\u043a\u043b\u0430 \u0443\u0441\u0442\u0430\u043d\u043e\u0432\u0438\u0442\u044c \u043d\u0435 \u0443\u0434\u0430\u043b\u043e\u0441\u044c."
+          }
+        ],
+        "edited_loops": [
+          {
+            "source": "for (int j = 0; j < n; j++) {\n    if (e[j] >= t) {\n        b[j] += product(c[j], c[j]);\n    }\n}",
+            "status": {
+              "GCC": "not_vectorized",
+              "Clang": "not_vectorized"
+            }
+          },
+          {
+            "source": "for (int i = 0; i < n; i++) {\n    if (e[i] >= t) {\n        a[i] += c[i] * d[i];\n    }\n}",
+            "status": {
+              "GCC": "vectorized",
+              "Clang": "vectorized"
+            }
+          }
+        ]
+      },
+      "diagnostics": [],
+      "baseline_check": "56 cases passed",
+      "edited_check": "56 cases passed"
+    }
+  ]
+}

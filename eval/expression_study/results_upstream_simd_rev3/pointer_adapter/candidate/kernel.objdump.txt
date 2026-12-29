@@ -1,0 +1,154 @@
+
+/app/eval/expression_study/results_upstream_simd_rev3/pointer_adapter/candidate/kernel.o:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+0000000000000000 <s319()>:
+s319():
+/app/eval/expression_study/results_upstream_simd_rev3/pointer_adapter/candidate/kernel.cpp:6
+   0:	55                   	push   %rbp
+   1:	41 57                	push   %r15
+   3:	41 56                	push   %r14
+   5:	41 55                	push   %r13
+   7:	41 54                	push   %r12
+   9:	53                   	push   %rbx
+   a:	48 8b 15 00 00 00 00 	mov    0x0(%rip),%rdx        # 11 <s319()+0x11>
+  11:	48 8b 35 00 00 00 00 	mov    0x0(%rip),%rsi        # 18 <s319()+0x18>
+  18:	48 8b 05 00 00 00 00 	mov    0x0(%rip),%rax        # 1f <s319()+0x1f>
+  1f:	48 8b 3d 00 00 00 00 	mov    0x0(%rip),%rdi        # 26 <s319()+0x26>
+  26:	48 8b 0d 00 00 00 00 	mov    0x0(%rip),%rcx        # 2d <s319()+0x2d>
+/app/eval/expression_study/results_upstream_simd_rev3/pointer_adapter/candidate/kernel.cpp:9
+  2d:	48 8d a8 00 f4 01 00 	lea    0x1f400(%rax),%rbp
+  34:	4c 8d a9 00 f4 01 00 	lea    0x1f400(%rcx),%r13
+  3b:	48 8d 9a 00 f4 01 00 	lea    0x1f400(%rdx),%rbx
+  42:	4c 8d 86 00 f4 01 00 	lea    0x1f400(%rsi),%r8
+  49:	4c 8d bf 00 f4 01 00 	lea    0x1f400(%rdi),%r15
+  50:	4c 39 e8             	cmp    %r13,%rax
+  53:	0f 92 44 24 ff       	setb   -0x1(%rsp)
+  58:	48 39 e9             	cmp    %rbp,%rcx
+  5b:	0f 92 44 24 fe       	setb   -0x2(%rsp)
+  60:	48 39 d8             	cmp    %rbx,%rax
+  63:	41 0f 92 c3          	setb   %r11b
+  67:	48 39 ea             	cmp    %rbp,%rdx
+  6a:	0f 92 44 24 fb       	setb   -0x5(%rsp)
+  6f:	4c 39 c0             	cmp    %r8,%rax
+  72:	41 0f 92 c4          	setb   %r12b
+  76:	48 39 ee             	cmp    %rbp,%rsi
+  79:	0f 92 44 24 fc       	setb   -0x4(%rsp)
+  7e:	4c 39 f8             	cmp    %r15,%rax
+  81:	41 0f 92 c6          	setb   %r14b
+  85:	48 39 ef             	cmp    %rbp,%rdi
+  88:	40 0f 92 c5          	setb   %bpl
+  8c:	48 39 d9             	cmp    %rbx,%rcx
+  8f:	41 0f 92 c2          	setb   %r10b
+  93:	4c 39 ea             	cmp    %r13,%rdx
+  96:	0f 92 44 24 fd       	setb   -0x3(%rsp)
+  9b:	4c 39 c1             	cmp    %r8,%rcx
+  9e:	41 0f 92 c1          	setb   %r9b
+  a2:	4c 39 ee             	cmp    %r13,%rsi
+  a5:	0f 92 44 24 fa       	setb   -0x6(%rsp)
+  aa:	4c 39 f9             	cmp    %r15,%rcx
+  ad:	41 0f 92 c0          	setb   %r8b
+  b1:	4c 39 ef             	cmp    %r13,%rdi
+  b4:	41 0f 92 c7          	setb   %r15b
+  b8:	8a 5c 24 fe          	mov    -0x2(%rsp),%bl
+  bc:	84 5c 24 ff          	test   %bl,-0x1(%rsp)
+  c0:	75 7f                	jne    141 <s319()+0x141>
+  c2:	44 22 5c 24 fb       	and    -0x5(%rsp),%r11b
+  c7:	75 78                	jne    141 <s319()+0x141>
+  c9:	44 22 64 24 fc       	and    -0x4(%rsp),%r12b
+  ce:	75 71                	jne    141 <s319()+0x141>
+  d0:	41 20 ee             	and    %bpl,%r14b
+  d3:	75 6c                	jne    141 <s319()+0x141>
+  d5:	44 22 54 24 fd       	and    -0x3(%rsp),%r10b
+  da:	75 65                	jne    141 <s319()+0x141>
+  dc:	44 22 4c 24 fa       	and    -0x6(%rsp),%r9b
+  e1:	75 5e                	jne    141 <s319()+0x141>
+  e3:	45 20 f8             	and    %r15b,%r8b
+  e6:	75 59                	jne    141 <s319()+0x141>
+  e8:	31 ed                	xor    %ebp,%ebp
+  ea:	66 0f 1f 44 00 00    	nopw   0x0(%rax,%rax,1)
+/app/eval/expression_study/results_upstream_simd_rev3/pointer_adapter/candidate/kernel.cpp:10
+  f0:	c5 fc 10 04 2a       	vmovups (%rdx,%rbp,1),%ymm0
+  f5:	c5 fc 10 4c 2a 20    	vmovups 0x20(%rdx,%rbp,1),%ymm1
+  fb:	c5 fc 58 04 2e       	vaddps (%rsi,%rbp,1),%ymm0,%ymm0
+ 100:	c5 f4 58 4c 2e 20    	vaddps 0x20(%rsi,%rbp,1),%ymm1,%ymm1
+ 106:	c5 fc 11 04 28       	vmovups %ymm0,(%rax,%rbp,1)
+ 10b:	c5 fc 11 4c 28 20    	vmovups %ymm1,0x20(%rax,%rbp,1)
+/app/eval/expression_study/results_upstream_simd_rev3/pointer_adapter/candidate/kernel.cpp:11
+ 111:	c5 fc 10 04 2a       	vmovups (%rdx,%rbp,1),%ymm0
+ 116:	c5 fc 10 4c 2a 20    	vmovups 0x20(%rdx,%rbp,1),%ymm1
+ 11c:	c5 fc 58 04 2f       	vaddps (%rdi,%rbp,1),%ymm0,%ymm0
+ 121:	c5 f4 58 4c 2f 20    	vaddps 0x20(%rdi,%rbp,1),%ymm1,%ymm1
+ 127:	c5 fc 11 04 29       	vmovups %ymm0,(%rcx,%rbp,1)
+ 12c:	c5 fc 11 4c 29 20    	vmovups %ymm1,0x20(%rcx,%rbp,1)
+/app/eval/expression_study/results_upstream_simd_rev3/pointer_adapter/candidate/kernel.cpp:9
+ 132:	48 83 c5 40          	add    $0x40,%rbp
+ 136:	48 81 fd 00 f4 01 00 	cmp    $0x1f400,%rbp
+ 13d:	75 b1                	jne    f0 <s319()+0xf0>
+ 13f:	eb 5e                	jmp    19f <s319()+0x19f>
+ 141:	31 ed                	xor    %ebp,%ebp
+ 143:	66 2e 0f 1f 84 00 00 	cs nopw 0x0(%rax,%rax,1)
+ 14a:	00 00 00 
+ 14d:	0f 1f 00             	nopl   (%rax)
+/app/eval/expression_study/results_upstream_simd_rev3/pointer_adapter/candidate/kernel.cpp:10
+ 150:	c5 fa 10 04 2a       	vmovss (%rdx,%rbp,1),%xmm0
+ 155:	c5 fa 58 04 2e       	vaddss (%rsi,%rbp,1),%xmm0,%xmm0
+ 15a:	c5 fa 11 04 28       	vmovss %xmm0,(%rax,%rbp,1)
+/app/eval/expression_study/results_upstream_simd_rev3/pointer_adapter/candidate/kernel.cpp:11
+ 15f:	c5 fa 10 04 2a       	vmovss (%rdx,%rbp,1),%xmm0
+ 164:	c5 fa 58 04 2f       	vaddss (%rdi,%rbp,1),%xmm0,%xmm0
+ 169:	c5 fa 11 04 29       	vmovss %xmm0,(%rcx,%rbp,1)
+/app/eval/expression_study/results_upstream_simd_rev3/pointer_adapter/candidate/kernel.cpp:10
+ 16e:	c5 fa 10 44 2a 04    	vmovss 0x4(%rdx,%rbp,1),%xmm0
+ 174:	c5 fa 58 44 2e 04    	vaddss 0x4(%rsi,%rbp,1),%xmm0,%xmm0
+ 17a:	c5 fa 11 44 28 04    	vmovss %xmm0,0x4(%rax,%rbp,1)
+/app/eval/expression_study/results_upstream_simd_rev3/pointer_adapter/candidate/kernel.cpp:11
+ 180:	c5 fa 10 44 2a 04    	vmovss 0x4(%rdx,%rbp,1),%xmm0
+ 186:	c5 fa 58 44 2f 04    	vaddss 0x4(%rdi,%rbp,1),%xmm0,%xmm0
+ 18c:	c5 fa 11 44 29 04    	vmovss %xmm0,0x4(%rcx,%rbp,1)
+/app/eval/expression_study/results_upstream_simd_rev3/pointer_adapter/candidate/kernel.cpp:9
+ 192:	48 83 c5 08          	add    $0x8,%rbp
+ 196:	48 81 fd 00 f4 01 00 	cmp    $0x1f400,%rbp
+ 19d:	75 b1                	jne    150 <s319()+0x150>
+ 19f:	c5 f8 57 c0          	vxorps %xmm0,%xmm0,%xmm0
+ 1a3:	ba 04 00 00 00       	mov    $0x4,%edx
+ 1a8:	0f 1f 84 00 00 00 00 	nopl   0x0(%rax,%rax,1)
+ 1af:	00 
+/app/eval/expression_study/results_upstream_simd_rev3/pointer_adapter/candidate/kernel.cpp:14
+ 1b0:	c5 fa 58 44 90 f0    	vaddss -0x10(%rax,%rdx,4),%xmm0,%xmm0
+/app/eval/expression_study/results_upstream_simd_rev3/pointer_adapter/candidate/kernel.cpp:15
+ 1b6:	c5 fa 58 44 91 f0    	vaddss -0x10(%rcx,%rdx,4),%xmm0,%xmm0
+/app/eval/expression_study/results_upstream_simd_rev3/pointer_adapter/candidate/kernel.cpp:14
+ 1bc:	c5 fa 58 44 90 f4    	vaddss -0xc(%rax,%rdx,4),%xmm0,%xmm0
+/app/eval/expression_study/results_upstream_simd_rev3/pointer_adapter/candidate/kernel.cpp:15
+ 1c2:	c5 fa 58 44 91 f4    	vaddss -0xc(%rcx,%rdx,4),%xmm0,%xmm0
+/app/eval/expression_study/results_upstream_simd_rev3/pointer_adapter/candidate/kernel.cpp:14
+ 1c8:	c5 fa 58 44 90 f8    	vaddss -0x8(%rax,%rdx,4),%xmm0,%xmm0
+/app/eval/expression_study/results_upstream_simd_rev3/pointer_adapter/candidate/kernel.cpp:15
+ 1ce:	c5 fa 58 44 91 f8    	vaddss -0x8(%rcx,%rdx,4),%xmm0,%xmm0
+/app/eval/expression_study/results_upstream_simd_rev3/pointer_adapter/candidate/kernel.cpp:14
+ 1d4:	c5 fa 58 44 90 fc    	vaddss -0x4(%rax,%rdx,4),%xmm0,%xmm0
+/app/eval/expression_study/results_upstream_simd_rev3/pointer_adapter/candidate/kernel.cpp:15
+ 1da:	c5 fa 58 44 91 fc    	vaddss -0x4(%rcx,%rdx,4),%xmm0,%xmm0
+/app/eval/expression_study/results_upstream_simd_rev3/pointer_adapter/candidate/kernel.cpp:14
+ 1e0:	c5 fa 58 04 90       	vaddss (%rax,%rdx,4),%xmm0,%xmm0
+/app/eval/expression_study/results_upstream_simd_rev3/pointer_adapter/candidate/kernel.cpp:15
+ 1e5:	c5 fa 58 04 91       	vaddss (%rcx,%rdx,4),%xmm0,%xmm0
+/app/eval/expression_study/results_upstream_simd_rev3/pointer_adapter/candidate/kernel.cpp:13
+ 1ea:	48 83 c2 05          	add    $0x5,%rdx
+ 1ee:	48 81 fa 04 7d 00 00 	cmp    $0x7d04,%rdx
+ 1f5:	75 b9                	jne    1b0 <s319()+0x1b0>
+/app/eval/expression_study/results_upstream_simd_rev3/pointer_adapter/candidate/kernel.cpp:17
+ 1f7:	c5 fa 11 05 00 00 00 	vmovss %xmm0,0x0(%rip)        # 1ff <s319()+0x1ff>
+ 1fe:	00 
+/app/eval/expression_study/results_upstream_simd_rev3/pointer_adapter/candidate/kernel.cpp:18
+ 1ff:	5b                   	pop    %rbx
+ 200:	41 5c                	pop    %r12
+ 202:	41 5d                	pop    %r13
+ 204:	41 5e                	pop    %r14
+ 206:	41 5f                	pop    %r15
+ 208:	5d                   	pop    %rbp
+ 209:	c5 f8 77             	vzeroupper
+ 20c:	c3                   	ret

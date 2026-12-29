@@ -1,0 +1,784 @@
+work/tsvc2-source/src/tsvc.c:57:9: remark: vectorized loop (vectorization width: 16, interleaved count: 4) [-Rpass=loop-vectorize]
+        for (int i = 0; i < LEN_1D; i++) {
+        ^
+work/tsvc2-source/src/tsvc.c:78:9: remark: the cost-model indicates that interleaving is not beneficial [-Rpass-analysis=loop-vectorize]
+        for (int i = 1; i < LEN_1D; i += 2) {
+        ^
+work/tsvc2-source/src/tsvc.c:78:9: remark: vectorized loop (vectorization width: 16, interleaved count: 1) [-Rpass=loop-vectorize]
+work/tsvc2-source/src/tsvc.c:98:9: remark: the cost-model indicates that interleaving is not beneficial [-Rpass-analysis=loop-vectorize]
+        for (int i = 0; i < LEN_1D/2; i++) {
+        ^
+work/tsvc2-source/src/tsvc.c:98:9: remark: vectorized loop (vectorization width: 16, interleaved count: 1) [-Rpass=loop-vectorize]
+work/tsvc2-source/src/tsvc.c:120:9: remark: loop not vectorized: unsafe dependent memory operations in loop. Use #pragma loop distribute(enable) to allow loop distribution to attempt to isolate the offending operations into a separate loop [-Rpass-analysis=loop-vectorize]
+        for (int i = LEN_1D - 2; i >= 0; i--) {
+        ^
+work/tsvc2-source/src/tsvc.c:120:9: remark: loop not vectorized [-Rpass-missed=loop-vectorize]
+work/tsvc2-source/src/tsvc.c:140:9: remark: vectorized loop (vectorization width: 16, interleaved count: 4) [-Rpass=loop-vectorize]
+        for (int i = LEN_1D - 1; i >= 0; i--) {
+        ^
+work/tsvc2-source/src/tsvc.c:162:9: remark: vectorized loop (vectorization width: 16, interleaved count: 4) [-Rpass=loop-vectorize]
+        for (int i = 1; i < LEN_1D; i++) {
+        ^
+work/tsvc2-source/src/tsvc.c:182:9: remark: loop not vectorized: unsafe dependent memory operations in loop. Use #pragma loop distribute(enable) to allow loop distribution to attempt to isolate the offending operations into a separate loop [-Rpass-analysis=loop-vectorize]
+        for (int i = 0; i < LEN_1D; i++) {
+        ^
+work/tsvc2-source/src/tsvc.c:182:9: remark: loop not vectorized [-Rpass-missed=loop-vectorize]
+work/tsvc2-source/src/tsvc.c:206:13: remark: loop not vectorized: unsafe dependent memory operations in loop. Use #pragma loop distribute(enable) to allow loop distribution to attempt to isolate the offending operations into a separate loop [-Rpass-analysis=loop-vectorize]
+            for (int j = 0; j < i; j++) {
+            ^
+work/tsvc2-source/src/tsvc.c:206:13: remark: loop not vectorized [-Rpass-missed=loop-vectorize]
+work/tsvc2-source/src/tsvc.c:230:13: remark: loop not vectorized: unsafe dependent memory operations in loop. Use #pragma loop distribute(enable) to allow loop distribution to attempt to isolate the offending operations into a separate loop [-Rpass-analysis=loop-vectorize]
+            for (int i = j+1; i < LEN_2D; i++) {
+            ^
+work/tsvc2-source/src/tsvc.c:230:13: remark: loop not vectorized [-Rpass-missed=loop-vectorize]
+work/tsvc2-source/src/tsvc.c:252:13: remark: the cost-model indicates that interleaving is not beneficial [-Rpass-analysis=loop-vectorize]
+            for (int j = 0; j < LEN_2D; j++) {
+            ^
+work/tsvc2-source/src/tsvc.c:252:13: remark: vectorized loop (vectorization width: 16, interleaved count: 1) [-Rpass=loop-vectorize]
+work/tsvc2-source/src/tsvc.c:275:31: remark: loop not vectorized: value that could not be identified as reduction is used outside the loop [-Rpass-analysis=loop-vectorize]
+            a[i] = a[i + 1] * a[i];
+                              ^
+work/tsvc2-source/src/tsvc.c:274:9: remark: loop not vectorized: unsafe dependent memory operations in loop. Use #pragma loop distribute(enable) to allow loop distribution to attempt to isolate the offending operations into a separate loop [-Rpass-analysis=loop-vectorize]
+        for (int i = 0; i < LEN_1D - 5; i += 5) {
+        ^
+work/tsvc2-source/src/tsvc.c:274:9: remark: loop not vectorized [-Rpass-missed=loop-vectorize]
+work/tsvc2-source/src/tsvc.c:302:22: remark: loop not vectorized: cannot prove it is safe to reorder floating-point operations; allow reordering by specifying '#pragma clang loop vectorize(enable)' before the loop or by providing the compiler option '-ffast-math'. [-Rpass-analysis=loop-vectorize]
+                a[i] += bb[j][i] * a[i-j-1];
+                     ^
+work/tsvc2-source/src/tsvc.c:301:13: remark: loop not vectorized [-Rpass-missed=loop-vectorize]
+            for (int j = 0; j <= i - 1; j++) {
+            ^
+work/tsvc2-source/src/tsvc.c:325:13: remark: the cost-model indicates that interleaving is not beneficial [-Rpass-analysis=loop-vectorize]
+            for (int j = 1; j < LEN_2D; j++) {
+            ^
+work/tsvc2-source/src/tsvc.c:325:13: remark: vectorized loop (vectorization width: 8, interleaved count: 1) [-Rpass=loop-vectorize]
+work/tsvc2-source/src/tsvc.c:347:13: remark: the cost-model indicates that interleaving is not beneficial [-Rpass-analysis=loop-vectorize]
+            for (int j = 0; j < LEN_2D; j++) {
+            ^
+work/tsvc2-source/src/tsvc.c:347:13: remark: vectorized loop (vectorization width: 16, interleaved count: 1) [-Rpass=loop-vectorize]
+work/tsvc2-source/src/tsvc.c:371:9: remark: vectorized loop (vectorization width: 16, interleaved count: 4) [-Rpass=loop-vectorize]
+        for (int i = 0; i < LEN_1D-1; i++) {
+        ^
+work/tsvc2-source/src/tsvc.c:406:9: remark: loop not vectorized: call instruction cannot be vectorized [-Rpass-analysis=loop-vectorize]
+        dummy(a, b, c, d, e, aa, bb, cc, 0.);
+        ^
+work/tsvc2-source/src/tsvc.c:399:5: remark: loop not vectorized: instruction cannot be vectorized [-Rpass-analysis=loop-vectorize]
+    for (int nl = 0; nl < iterations; nl++) {
+    ^
+work/tsvc2-source/src/tsvc.c:399:5: remark: loop not vectorized [-Rpass-missed=loop-vectorize]
+work/tsvc2-source/src/tsvc.c:402:9: remark: loop not vectorized: could not determine number of loop iterations [-Rpass-analysis=loop-vectorize]
+        for (int i = n1-1; i < LEN_1D; i += n3) {
+        ^
+work/tsvc2-source/src/tsvc.c:402:9: remark: loop not vectorized [-Rpass-missed=loop-vectorize]
+work/tsvc2-source/src/tsvc.c:428:9: remark: loop not vectorized: value that could not be identified as reduction is used outside the loop [-Rpass-analysis=loop-vectorize]
+        for (int i = 0; i < (LEN_1D/2); i++) {
+        ^
+work/tsvc2-source/src/tsvc.c:428:9: remark: loop not vectorized: cannot identify array bounds [-Rpass-analysis=loop-vectorize]
+work/tsvc2-source/src/tsvc.c:428:9: remark: loop not vectorized [-Rpass-missed=loop-vectorize]
+work/tsvc2-source/src/tsvc.c:457:9: remark: vectorized loop (vectorization width: 16, interleaved count: 4) [-Rpass=loop-vectorize]
+        for (int i = 0; i < LEN_1D; i++) {
+        ^
+work/tsvc2-source/src/tsvc.c:487:13: remark: vectorized loop (vectorization width: 16, interleaved count: 4) [-Rpass=loop-vectorize]
+            for (int j = 0; j < LEN_2D; j++) {
+            ^
+work/tsvc2-source/src/tsvc.c:514:28: remark: loop not vectorized: value that could not be identified as reduction is used outside the loop [-Rpass-analysis=loop-vectorize]
+                bb[j][i] = bb[j-1][i] + flat_2d_array[k-1] * cc[j][i];
+                           ^
+work/tsvc2-source/src/tsvc.c:513:13: remark: loop not vectorized [-Rpass-missed=loop-vectorize]
+            for (int j = 1; j < LEN_2D; j++) {
+            ^
+work/tsvc2-source/src/tsvc.c:540:9: remark: vectorized loop (vectorization width: 16, interleaved count: 2) [-Rpass=loop-vectorize]
+        for (int i = 0; i < LEN_1D/2; i++) {
+        ^
+work/tsvc2-source/src/tsvc.c:568:9: remark: the cost-model indicates that interleaving is not beneficial [-Rpass-analysis=loop-vectorize]
+        for (int i = 0; i < LEN_1D/2; i++) {
+        ^
+work/tsvc2-source/src/tsvc.c:568:9: remark: vectorized loop (vectorization width: 16, interleaved count: 1) [-Rpass=loop-vectorize]
+work/tsvc2-source/src/tsvc.c:593:9: remark: vectorized loop (vectorization width: 16, interleaved count: 4) [-Rpass=loop-vectorize]
+        for (int i = 0; i < LEN_1D - 1; i++) {
+        ^
+work/tsvc2-source/src/tsvc.c:617:9: remark: vectorized loop (vectorization width: 16, interleaved count: 4) [-Rpass=loop-vectorize]
+        for (int i= 1; i < LEN_2D; i++) {
+        ^
+work/tsvc2-source/src/tsvc.c:643:13: remark: loop not vectorized: value that could not be identified as reduction is used outside the loop [-Rpass-analysis=loop-vectorize]
+            for (int j = i; j < LEN_2D; j++) {
+            ^
+work/tsvc2-source/src/tsvc.c:643:13: remark: loop not vectorized: unsafe dependent memory operations in loop. Use #pragma loop distribute(enable) to allow loop distribution to attempt to isolate the offending operations into a separate loop [-Rpass-analysis=loop-vectorize]
+work/tsvc2-source/src/tsvc.c:643:13: remark: loop not vectorized [-Rpass-missed=loop-vectorize]
+work/tsvc2-source/src/tsvc.c:659:5: remark: vectorized loop (vectorization width: 16, interleaved count: 4) [-Rpass=loop-vectorize]
+    for (int i = 0; i < LEN_1D-1; i++) {
+    ^
+work/tsvc2-source/src/tsvc.c:659:5: remark: vectorized loop (vectorization width: 16, interleaved count: 4) [-Rpass=loop-vectorize]
+work/tsvc2-source/src/tsvc.c:699:9: remark: vectorized loop (vectorization width: 16, interleaved count: 2) [-Rpass=loop-vectorize]
+        for (int i = 0; i < LEN_1D; i++) {
+        ^
+work/tsvc2-source/src/tsvc.c:723:9: remark: loop not vectorized: value that could not be identified as reduction is used outside the loop [-Rpass-analysis=loop-vectorize]
+        for (int i = 0; i < LEN_1D-1; ++i) {
+        ^
+work/tsvc2-source/src/tsvc.c:723:9: remark: loop not vectorized: could not determine number of loop iterations [-Rpass-analysis=loop-vectorize]
+work/tsvc2-source/src/tsvc.c:723:9: remark: loop not vectorized [-Rpass-missed=loop-vectorize]
+work/tsvc2-source/src/tsvc.c:752:9: remark: loop not vectorized: cannot identify array bounds [-Rpass-analysis=loop-vectorize]
+        for (int i = 0; i < LEN_1D-1; ++i) {
+        ^
+work/tsvc2-source/src/tsvc.c:752:9: remark: loop not vectorized [-Rpass-missed=loop-vectorize]
+work/tsvc2-source/src/tsvc.c:789:9: remark: loop not vectorized: call instruction cannot be vectorized [-Rpass-analysis=loop-vectorize]
+        dummy(a, b, c, d, e, aa, bb, cc, 0.);
+        ^
+work/tsvc2-source/src/tsvc.c:783:5: remark: loop not vectorized: instruction cannot be vectorized [-Rpass-analysis=loop-vectorize]
+    for (int nl = 0; nl < iterations; nl++) {
+    ^
+work/tsvc2-source/src/tsvc.c:783:5: remark: loop not vectorized [-Rpass-missed=loop-vectorize]
+work/tsvc2-source/src/tsvc.c:785:13: remark: vectorized loop (vectorization width: 16, interleaved count: 4) [-Rpass=loop-vectorize]
+            for (int i = 0; i < LEN_1D-1; i++) {
+            ^
+work/tsvc2-source/src/tsvc.c:811:9: remark: vectorized loop (vectorization width: 16, interleaved count: 4) [-Rpass=loop-vectorize]
+        for (int i = 0; i < LEN_1D; i++) {
+        ^
+work/tsvc2-source/src/tsvc.c:840:9: remark: loop not vectorized: call instruction cannot be vectorized [-Rpass-analysis=loop-vectorize]
+        dummy(a, b, c, d, e, aa, bb, cc, 0.);
+        ^
+work/tsvc2-source/src/tsvc.c:836:5: remark: loop not vectorized: instruction cannot be vectorized [-Rpass-analysis=loop-vectorize]
+    for (int nl = 0; nl < iterations; nl++) {
+    ^
+work/tsvc2-source/src/tsvc.c:836:5: remark: loop not vectorized [-Rpass-missed=loop-vectorize]
+work/tsvc2-source/src/tsvc.c:837:9: remark: loop not vectorized: could not determine number of loop iterations [-Rpass-analysis=loop-vectorize]
+        for (int i = n1-1; i < LEN_1D; i += n3) {
+        ^
+work/tsvc2-source/src/tsvc.c:837:9: remark: loop not vectorized [-Rpass-missed=loop-vectorize]
+work/tsvc2-source/src/tsvc.c:859:9: remark: the cost-model indicates that interleaving is not beneficial [-Rpass-analysis=loop-vectorize]
+        for (int i = 0; i < LEN_1D/2; i++) {
+        ^
+work/tsvc2-source/src/tsvc.c:859:9: remark: vectorized loop (vectorization width: 16, interleaved count: 1) [-Rpass=loop-vectorize]
+work/tsvc2-source/src/tsvc.c:887:9: remark: loop not vectorized: call instruction cannot be vectorized [-Rpass-analysis=loop-vectorize]
+        dummy(a, b, c, d, e, aa, bb, cc, 0.);
+        ^
+work/tsvc2-source/src/tsvc.c:883:5: remark: loop not vectorized: instruction cannot be vectorized [-Rpass-analysis=loop-vectorize]
+    for (int nl = 0; nl < 10*iterations; nl++) {
+    ^
+work/tsvc2-source/src/tsvc.c:883:5: remark: loop not vectorized [-Rpass-missed=loop-vectorize]
+work/tsvc2-source/src/tsvc.c:884:9: remark: vectorized loop (vectorization width: 16, interleaved count: 4) [-Rpass=loop-vectorize]
+        for (int i = 0; i < M; i++) {
+        ^
+work/tsvc2-source/src/tsvc.c:909:9: remark: loop not vectorized: could not determine number of loop iterations [-Rpass-analysis=loop-vectorize]
+        for (int i = 0; i < LEN_1D-1; i += inc) {
+        ^
+work/tsvc2-source/src/tsvc.c:909:9: remark: loop not vectorized [-Rpass-missed=loop-vectorize]
+work/tsvc2-source/src/tsvc.c:933:13: remark: vectorized loop (vectorization width: 16, interleaved count: 4) [-Rpass=loop-vectorize]
+            for (int i = 0; i < m; i++) {
+            ^
+work/tsvc2-source/src/tsvc.c:963:20: remark: loop not vectorized: value that could not be identified as reduction is used outside the loop [-Rpass-analysis=loop-vectorize]
+            a[i] = b[i - 1] + c[i] * d[i];
+                   ^
+work/tsvc2-source/src/tsvc.c:962:9: remark: loop not vectorized [-Rpass-missed=loop-vectorize]
+        for (int i = 1; i < LEN_1D-1; i++) {
+        ^
+work/tsvc2-source/src/tsvc.c:986:18: remark: loop not vectorized: value that could not be identified as reduction is used outside the loop [-Rpass-analysis=loop-vectorize]
+            a[i] *= c[i];
+                 ^
+work/tsvc2-source/src/tsvc.c:985:9: remark: loop not vectorized: unsafe dependent memory operations in loop. Use #pragma loop distribute(enable) to allow loop distribution to attempt to isolate the offending operations into a separate loop [-Rpass-analysis=loop-vectorize]
+        for (int i = 0; i < LEN_1D-1; i++) {
+        ^
+work/tsvc2-source/src/tsvc.c:985:9: remark: loop not vectorized [-Rpass-missed=loop-vectorize]
+work/tsvc2-source/src/tsvc.c:1007:20: remark: loop not vectorized: value that could not be identified as reduction is used outside the loop [-Rpass-analysis=loop-vectorize]
+            a[i] = b[i-1]+c[i];
+                   ^
+work/tsvc2-source/src/tsvc.c:1006:9: remark: loop not vectorized: unsafe dependent memory operations in loop. Use #pragma loop distribute(enable) to allow loop distribution to attempt to isolate the offending operations into a separate loop [-Rpass-analysis=loop-vectorize]
+        for (int i = 1; i < LEN_1D-1; i++) {
+        ^
+work/tsvc2-source/src/tsvc.c:1006:9: remark: loop not vectorized [-Rpass-missed=loop-vectorize]
+work/tsvc2-source/src/tsvc.c:1031:20: remark: loop not vectorized: value that could not be identified as reduction is used outside the loop [-Rpass-analysis=loop-vectorize]
+            b[i] = b[i - 1] + a[i] + d[i];
+                   ^
+work/tsvc2-source/src/tsvc.c:1029:9: remark: loop not vectorized [-Rpass-missed=loop-vectorize]
+        for (int i = 1; i < LEN_1D; i++) {
+        ^
+work/tsvc2-source/src/tsvc.c:1049:9: remark: the cost-model indicates that interleaving is not beneficial [-Rpass-analysis=loop-vectorize]
+        for (int i = 4; i < LEN_1D; i++) {
+        ^
+work/tsvc2-source/src/tsvc.c:1049:9: remark: vectorized loop (vectorization width: 4, interleaved count: 1) [-Rpass=loop-vectorize]
+work/tsvc2-source/src/tsvc.c:1073:20: remark: loop not vectorized: value that could not be identified as reduction is used outside the loop [-Rpass-analysis=loop-vectorize]
+            e[i] = e[i - 1] * e[i - 1];
+                   ^
+work/tsvc2-source/src/tsvc.c:1071:9: remark: loop not vectorized [-Rpass-missed=loop-vectorize]
+        for (int i = 1; i < LEN_1D; i++) {
+        ^
+work/tsvc2-source/src/tsvc.c:1096:28: remark: loop not vectorized: value that could not be identified as reduction is used outside the loop [-Rpass-analysis=loop-vectorize]
+                aa[j][i] = aa[j - 1][i] + bb[j][i];
+                           ^
+work/tsvc2-source/src/tsvc.c:1095:13: remark: loop not vectorized [-Rpass-missed=loop-vectorize]
+            for (int j = 1; j < LEN_2D; j++) {
+            ^
+work/tsvc2-source/src/tsvc.c:1120:28: remark: loop not vectorized: value that could not be identified as reduction is used outside the loop [-Rpass-analysis=loop-vectorize]
+                aa[j][i] = aa[j][i-1]*aa[j][i-1]+bb[j][i];
+                           ^
+work/tsvc2-source/src/tsvc.c:1119:13: remark: loop not vectorized [-Rpass-missed=loop-vectorize]
+            for (int i = 1; i <= j; i++) {
+            ^
+work/tsvc2-source/src/tsvc.c:1141:13: remark: the cost-model indicates that interleaving is not beneficial [-Rpass-analysis=loop-vectorize]
+            for (int i = j; i < LEN_2D; i++) {
+            ^
+work/tsvc2-source/src/tsvc.c:1141:13: remark: vectorized loop (vectorization width: 16, interleaved count: 1) [-Rpass=loop-vectorize]
+work/tsvc2-source/src/tsvc.c:1168:13: remark: the cost-model indicates that interleaving is not beneficial [-Rpass-analysis=loop-vectorize]
+            for (int j = 1; j < LEN_2D; j++) {
+            ^
+work/tsvc2-source/src/tsvc.c:1168:13: remark: vectorized loop (vectorization width: 16, interleaved count: 1) [-Rpass=loop-vectorize]
+work/tsvc2-source/src/tsvc.c:1166:28: remark: loop not vectorized: value that could not be identified as reduction is used outside the loop [-Rpass-analysis=loop-vectorize]
+                aa[j][i] = aa[j-1][i] + cc[j][i];
+                           ^
+work/tsvc2-source/src/tsvc.c:1165:13: remark: loop not vectorized [-Rpass-missed=loop-vectorize]
+            for (int j = 1; j < LEN_2D; j++) {
+            ^
+work/tsvc2-source/src/tsvc.c:1193:13: remark: the cost-model indicates that interleaving is not beneficial [-Rpass-analysis=loop-vectorize]
+            for (int j = 1; j < LEN_2D; j++) {
+            ^
+work/tsvc2-source/src/tsvc.c:1193:13: remark: vectorized loop (vectorization width: 16, interleaved count: 1) [-Rpass=loop-vectorize]
+work/tsvc2-source/src/tsvc.c:1191:28: remark: loop not vectorized: value that could not be identified as reduction is used outside the loop [-Rpass-analysis=loop-vectorize]
+                aa[j][i] = aa[j-1][i] + cc[j][i];
+                           ^
+work/tsvc2-source/src/tsvc.c:1190:13: remark: loop not vectorized [-Rpass-missed=loop-vectorize]
+            for (int j = 1; j < LEN_2D; j++) {
+            ^
+work/tsvc2-source/src/tsvc.c:1218:28: remark: loop not vectorized: value that could not be identified as reduction is used outside the loop [-Rpass-analysis=loop-vectorize]
+                aa[j][i] = aa[j-1][i] + bb[j][i] * a[i];
+                           ^
+work/tsvc2-source/src/tsvc.c:1217:13: remark: loop not vectorized [-Rpass-missed=loop-vectorize]
+            for (int j = 1; j < LEN_2D; j++) {
+            ^
+work/tsvc2-source/src/tsvc.c:1240:9: remark: loop not vectorized: unsafe dependent memory operations in loop. Use #pragma loop distribute(enable) to allow loop distribution to attempt to isolate the offending operations into a separate loop [-Rpass-analysis=loop-vectorize]
+        for (int i = 0; i < LEN_1D-1; i++) {
+        ^
+work/tsvc2-source/src/tsvc.c:1240:9: remark: loop not vectorized [-Rpass-missed=loop-vectorize]
+work/tsvc2-source/src/tsvc.c:1268:20: remark: loop not vectorized: value that could not be identified as reduction is used outside the loop [-Rpass-analysis=loop-vectorize]
+            a[i] = a[i - 1] + s1 + s2 + b[i] + c[i] + d[i];
+                   ^
+work/tsvc2-source/src/tsvc.c:1267:9: remark: loop not vectorized [-Rpass-missed=loop-vectorize]
+        for (int i = 1; i < LEN_1D; ++i) {
+        ^
+work/tsvc2-source/src/tsvc.c:1289:9: remark: vectorized loop (vectorization width: 16, interleaved count: 2) [-Rpass=loop-vectorize]
+        for (int i = 0; i < LEN_1D-1; i++) {
+        ^
+work/tsvc2-source/src/tsvc.c:1313:9: remark: loop not vectorized: unsafe dependent memory operations in loop. Use #pragma loop distribute(enable) to allow loop distribution to attempt to isolate the offending operations into a separate loop [-Rpass-analysis=loop-vectorize]
+        for (int i = 0; i < LEN_1D-1; ++i) {
+        ^
+work/tsvc2-source/src/tsvc.c:1313:9: remark: loop not vectorized [-Rpass-missed=loop-vectorize]
+work/tsvc2-source/src/tsvc.c:1335:9: remark: loop not vectorized: unsafe dependent memory operations in loop. Use #pragma loop distribute(enable) to allow loop distribution to attempt to isolate the offending operations into a separate loop [-Rpass-analysis=loop-vectorize]
+        for (int i = 0; i < LEN_1D-1; i++) {
+        ^
+work/tsvc2-source/src/tsvc.c:1335:9: remark: loop not vectorized [-Rpass-missed=loop-vectorize]
+work/tsvc2-source/src/tsvc.c:1356:9: remark: vectorized loop (vectorization width: 16, interleaved count: 2) [-Rpass=loop-vectorize]
+        for (int i = 0; i < LEN_1D-1; i++) {
+        ^
+work/tsvc2-source/src/tsvc.c:1380:9: remark: vectorized loop (vectorization width: 16, interleaved count: 4) [-Rpass=loop-vectorize]
+        for (int i = 0; i < LEN_1D; i++) {
+        ^
+work/tsvc2-source/src/tsvc.c:1402:9: remark: vectorized loop (vectorization width: 16, interleaved count: 2) [-Rpass=loop-vectorize]
+        for (int i = 0; i < LEN_1D; i++) {
+        ^
+work/tsvc2-source/src/tsvc.c:1425:9: remark: loop not vectorized: value that could not be identified as reduction is used outside the loop [-Rpass-analysis=loop-vectorize]
+        for (int i = 0; i < LEN_1D; i++) {
+        ^
+work/tsvc2-source/src/tsvc.c:1425:9: remark: loop not vectorized [-Rpass-missed=loop-vectorize]
+work/tsvc2-source/src/tsvc.c:1447:9: remark: the cost-model indicates that interleaving is not beneficial [-Rpass-analysis=loop-vectorize]
+        for (int i = 0; i < LEN_1D-1; i++){
+        ^
+work/tsvc2-source/src/tsvc.c:1447:9: remark: vectorized loop (vectorization width: 16, interleaved count: 1) [-Rpass=loop-vectorize]
+work/tsvc2-source/src/tsvc.c:1473:9: remark: vectorized loop (vectorization width: 16, interleaved count: 4) [-Rpass=loop-vectorize]
+        for (int i = 0; i < LEN_1D; i++) {
+        ^
+work/tsvc2-source/src/tsvc.c:1498:9: remark: vectorized loop (vectorization width: 16, interleaved count: 2) [-Rpass=loop-vectorize]
+        for (int i = 0; i < LEN_1D; i++) {
+        ^
+work/tsvc2-source/src/tsvc.c:1526:9: remark: vectorized loop (vectorization width: 16, interleaved count: 4) [-Rpass=loop-vectorize]
+        for (int i = 0; i < LEN_1D; i++) {
+        ^
+work/tsvc2-source/src/tsvc.c:1552:9: remark: loop not vectorized: value that could not be identified as reduction is used outside the loop [-Rpass-analysis=loop-vectorize]
+        for (int i = 0; i < LEN_1D; i++) {
+        ^
+work/tsvc2-source/src/tsvc.c:1552:9: remark: loop not vectorized [-Rpass-missed=loop-vectorize]
+work/tsvc2-source/src/tsvc.c:1578:38: remark: loop not vectorized: value that could not be identified as reduction is used outside the loop [-Rpass-analysis=loop-vectorize]
+                a[j] = (real_t)1.0 - a[j - 1];
+                                     ^
+work/tsvc2-source/src/tsvc.c:1577:13: remark: loop not vectorized [-Rpass-missed=loop-vectorize]
+            for (int j = 1; j < LEN_2D; j++) {
+            ^
+work/tsvc2-source/src/tsvc.c:1602:13: remark: the cost-model indicates that interleaving is not beneficial [-Rpass-analysis=loop-vectorize]
+            for (int j = 0; j < LEN_2D; j++) {
+            ^
+work/tsvc2-source/src/tsvc.c:1602:13: remark: vectorized loop (vectorization width: 16, interleaved count: 1) [-Rpass=loop-vectorize]
+work/tsvc2-source/src/tsvc.c:1626:9: remark: loop not vectorized: value that could not be identified as reduction is used outside the loop [-Rpass-analysis=loop-vectorize]
+        for (int i = 0; i < LEN_2D; ++i) {
+        ^
+work/tsvc2-source/src/tsvc.c:1626:9: remark: loop not vectorized [-Rpass-missed=loop-vectorize]
+work/tsvc2-source/src/tsvc.c:1655:24: remark: loop not vectorized: value that could not be identified as reduction is used outside the loop [-Rpass-analysis=loop-vectorize]
+            a[i] = t + c[i-1];
+                       ^
+work/tsvc2-source/src/tsvc.c:1653:9: remark: loop not vectorized [-Rpass-missed=loop-vectorize]
+        for (int i = 1; i < LEN_1D; ++i) {
+        ^
+work/tsvc2-source/src/tsvc.c:1676:9: remark: vectorized loop (vectorization width: 16, interleaved count: 4) [-Rpass=loop-vectorize]
+        for (int i = 0; i < LEN_1D; i++) {
+        ^
+work/tsvc2-source/src/tsvc.c:1703:9: remark: vectorized loop (vectorization width: 16, interleaved count: 2) [-Rpass=loop-vectorize]
+        for (int i = 0; i < LEN_1D; i++) {
+        ^
+work/tsvc2-source/src/tsvc.c:1728:9: remark: the cost-model indicates that interleaving is not beneficial [-Rpass-analysis=loop-vectorize]
+        for (int i = 0; i < LEN_1D; i++) {
+        ^
+work/tsvc2-source/src/tsvc.c:1728:9: remark: vectorized loop (vectorization width: 16, interleaved count: 1) [-Rpass=loop-vectorize]
+work/tsvc2-source/src/tsvc.c:1753:9: remark: the cost-model indicates that interleaving is not beneficial [-Rpass-analysis=loop-vectorize]
+        for (int i = 0; i < LEN_1D; i++) {
+        ^
+work/tsvc2-source/src/tsvc.c:1753:9: remark: vectorized loop (vectorization width: 16, interleaved count: 1) [-Rpass=loop-vectorize]
+work/tsvc2-source/src/tsvc.c:1783:32: remark: loop not vectorized: value that could not be identified as reduction is used outside the loop [-Rpass-analysis=loop-vectorize]
+                    aa[j][i] = aa[j-1][i] + bb[j][i] * cc[j][i];
+                               ^
+work/tsvc2-source/src/tsvc.c:1782:17: remark: loop not vectorized [-Rpass-missed=loop-vectorize]
+                for (int j = 1; j < LEN_2D; j++) {
+                ^
+work/tsvc2-source/src/tsvc.c:1804:13: remark: the cost-model indicates that interleaving is not beneficial [-Rpass-analysis=loop-vectorize]
+            for (int j = 0; j < LEN_2D; j++) {
+            ^
+work/tsvc2-source/src/tsvc.c:1804:13: remark: vectorized loop (vectorization width: 16, interleaved count: 1) [-Rpass=loop-vectorize]
+work/tsvc2-source/src/tsvc.c:1829:9: remark: the cost-model indicates that interleaving is not beneficial [-Rpass-analysis=loop-vectorize]
+        for (int i = 0; i < LEN_1D; i++) {
+        ^
+work/tsvc2-source/src/tsvc.c:1829:9: remark: vectorized loop (vectorization width: 16, interleaved count: 1) [-Rpass=loop-vectorize]
+work/tsvc2-source/src/tsvc.c:1854:9: remark: loop not vectorized: value that could not be identified as reduction is used outside the loop [-Rpass-analysis=loop-vectorize]
+        for (int i = 0; i < LEN_1D-1; i++) {
+        ^
+work/tsvc2-source/src/tsvc.c:1854:9: remark: loop not vectorized: could not determine number of loop iterations [-Rpass-analysis=loop-vectorize]
+work/tsvc2-source/src/tsvc.c:1854:9: remark: loop not vectorized [-Rpass-missed=loop-vectorize]
+work/tsvc2-source/src/tsvc.c:1886:9: remark: the cost-model indicates that interleaving is not beneficial [-Rpass-analysis=loop-vectorize]
+        for (int i = 0; i < LEN_1D; i++) {
+        ^
+work/tsvc2-source/src/tsvc.c:1886:9: remark: vectorized loop (vectorization width: 16, interleaved count: 1) [-Rpass=loop-vectorize]
+work/tsvc2-source/src/tsvc.c:1916:9: remark: the cost-model indicates that interleaving is not beneficial [-Rpass-analysis=loop-vectorize]
+        for (int i = 0; i < LEN_1D; i++) {
+        ^
+work/tsvc2-source/src/tsvc.c:1916:9: remark: vectorized loop (vectorization width: 16, interleaved count: 1) [-Rpass=loop-vectorize]
+work/tsvc2-source/src/tsvc.c:1948:9: remark: vectorized loop (vectorization width: 16, interleaved count: 4) [-Rpass=loop-vectorize]
+        for (int i = 0; i < LEN_1D; i++) {
+        ^
+work/tsvc2-source/src/tsvc.c:1977:9: remark: the cost-model indicates that interleaving is not beneficial [-Rpass-analysis=loop-vectorize]
+        for (int i = 0; i < LEN_1D; i++) {
+        ^
+work/tsvc2-source/src/tsvc.c:1977:9: remark: vectorized loop (vectorization width: 16, interleaved count: 1) [-Rpass=loop-vectorize]
+work/tsvc2-source/src/tsvc.c:1977:9: remark: the cost-model indicates that interleaving is not beneficial [-Rpass-analysis=loop-vectorize]
+work/tsvc2-source/src/tsvc.c:1977:9: remark: vectorized loop (vectorization width: 16, interleaved count: 1) [-Rpass=loop-vectorize]
+work/tsvc2-source/src/tsvc.c:2013:9: remark: vectorized loop (vectorization width: 16, interleaved count: 4) [-Rpass=loop-vectorize]
+        for (int i = 0; i < LEN_1D; i++) {
+        ^
+work/tsvc2-source/src/tsvc.c:2037:9: remark: vectorized loop (vectorization width: 16, interleaved count: 4) [-Rpass=loop-vectorize]
+        for (int i = 0; i < LEN_1D; i++) {
+        ^
+work/tsvc2-source/src/tsvc.c:2063:9: remark: loop not vectorized: unsafe dependent memory operations in loop. Use #pragma loop distribute(enable) to allow loop distribution to attempt to isolate the offending operations into a separate loop [-Rpass-analysis=loop-vectorize]
+        for (int i = 0; i < LEN_1D; i++) {
+        ^
+work/tsvc2-source/src/tsvc.c:2063:9: remark: loop not vectorized [-Rpass-missed=loop-vectorize]
+work/tsvc2-source/src/tsvc.c:2087:9: remark: vectorized loop (vectorization width: 16, interleaved count: 2) [-Rpass=loop-vectorize]
+        for (int i = 0; i < LEN_1D; i++) {
+        ^
+work/tsvc2-source/src/tsvc.c:2113:9: remark: loop not vectorized: value that could not be identified as reduction is used outside the loop [-Rpass-analysis=loop-vectorize]
+        for (int i = 0; i < LEN_1D; i++) {
+        ^
+work/tsvc2-source/src/tsvc.c:2113:9: remark: loop not vectorized [-Rpass-missed=loop-vectorize]
+work/tsvc2-source/src/tsvc.c:2140:9: remark: loop not vectorized: value that could not be identified as reduction is used outside the loop [-Rpass-analysis=loop-vectorize]
+        for (int i = 0; i < LEN_1D; i++) {
+        ^
+work/tsvc2-source/src/tsvc.c:2140:9: remark: loop not vectorized [-Rpass-missed=loop-vectorize]
+work/tsvc2-source/src/tsvc.c:2164:9: remark: loop not vectorized: unsafe dependent memory operations in loop. Use #pragma loop distribute(enable) to allow loop distribution to attempt to isolate the offending operations into a separate loop [-Rpass-analysis=loop-vectorize]
+        for (int i = 0; i < LEN_1D; i++) {
+        ^
+work/tsvc2-source/src/tsvc.c:2164:9: remark: loop not vectorized [-Rpass-missed=loop-vectorize]
+work/tsvc2-source/src/tsvc.c:2187:9: remark: the cost-model indicates that interleaving is not beneficial [-Rpass-analysis=loop-vectorize]
+        for (int i = 0; i < LEN_2D; i++) {
+        ^
+work/tsvc2-source/src/tsvc.c:2187:9: remark: vectorized loop (vectorization width: 16, interleaved count: 1) [-Rpass=loop-vectorize]
+work/tsvc2-source/src/tsvc.c:2210:13: remark: the cost-model indicates that interleaving is not beneficial [-Rpass-analysis=loop-vectorize]
+            for (int j = 0; j < LEN_2D; j++) {
+            ^
+work/tsvc2-source/src/tsvc.c:2210:13: remark: vectorized loop (vectorization width: 16, interleaved count: 1) [-Rpass=loop-vectorize]
+work/tsvc2-source/src/tsvc.c:2235:29: remark: loop not vectorized: value that could not be identified as reduction is used outside the loop [-Rpass-analysis=loop-vectorize]
+                aa[j][i] = (aa[j][i-1] + aa[j-1][i])/1.9;
+                            ^
+work/tsvc2-source/src/tsvc.c:2234:13: remark: loop not vectorized [-Rpass-missed=loop-vectorize]
+            for (int i = 1; i < LEN_2D; i++) {
+            ^
+work/tsvc2-source/src/tsvc.c:2266:17: remark: loop not vectorized: cannot prove it is safe to reorder floating-point operations; allow reordering by specifying '#pragma clang loop vectorize(enable)' before the loop or by providing the compiler option '-ffast-math'. [-Rpass-analysis=loop-vectorize]
+            sum += a[i];
+                ^
+work/tsvc2-source/src/tsvc.c:2265:9: remark: loop not vectorized [-Rpass-missed=loop-vectorize]
+        for (int i = 0; i < LEN_1D; i++) {
+        ^
+work/tsvc2-source/src/tsvc.c:2302:9: remark: loop not vectorized: call instruction cannot be vectorized [-Rpass-analysis=loop-vectorize]
+        dummy(a, b, c, d, e, aa, bb, cc, sum);
+        ^
+work/tsvc2-source/src/tsvc.c:2292:5: remark: loop not vectorized: instruction cannot be vectorized [-Rpass-analysis=loop-vectorize]
+    for (int nl = 0; nl < 2000*iterations; nl++) {
+    ^
+work/tsvc2-source/src/tsvc.c:2292:5: remark: loop not vectorized [-Rpass-missed=loop-vectorize]
+work/tsvc2-source/src/tsvc.c:2324:18: remark: loop not vectorized: cannot prove it is safe to reorder floating-point operations; allow reordering by specifying '#pragma clang loop vectorize(enable)' before the loop or by providing the compiler option '-ffast-math'. [-Rpass-analysis=loop-vectorize]
+            prod *= a[i];
+                 ^
+work/tsvc2-source/src/tsvc.c:2323:9: remark: loop not vectorized [-Rpass-missed=loop-vectorize]
+        for (int i = 0; i < LEN_1D; i++) {
+        ^
+work/tsvc2-source/src/tsvc.c:2347:17: remark: loop not vectorized: cannot prove it is safe to reorder floating-point operations; allow reordering by specifying '#pragma clang loop vectorize(enable)' before the loop or by providing the compiler option '-ffast-math'. [-Rpass-analysis=loop-vectorize]
+            dot += a[i] * b[i];
+                ^
+work/tsvc2-source/src/tsvc.c:2346:9: remark: loop not vectorized [-Rpass-missed=loop-vectorize]
+        for (int i = 0; i < LEN_1D; i++) {
+        ^
+work/tsvc2-source/src/tsvc.c:2370:9: remark: loop not vectorized: value that could not be identified as reduction is used outside the loop [-Rpass-analysis=loop-vectorize]
+        for (int i = 0; i < LEN_1D; i++) {
+        ^
+work/tsvc2-source/src/tsvc.c:2370:9: remark: loop not vectorized [-Rpass-missed=loop-vectorize]
+work/tsvc2-source/src/tsvc.c:2393:5: remark: vectorized loop (vectorization width: 16, interleaved count: 4) [-Rpass=loop-vectorize]
+    for (int i = 0; i < LEN_1D; i++)
+    ^
+work/tsvc2-source/src/tsvc.c:2401:9: remark: loop not vectorized: value that could not be identified as reduction is used outside the loop [-Rpass-analysis=loop-vectorize]
+        for (int i = 0; i < LEN_1D; ++i) {
+        ^
+work/tsvc2-source/src/tsvc.c:2401:9: remark: loop not vectorized [-Rpass-missed=loop-vectorize]
+work/tsvc2-source/src/tsvc.c:2429:9: remark: loop not vectorized: value that could not be identified as reduction is used outside the loop [-Rpass-analysis=loop-vectorize]
+        for (int i = 1; i < LEN_1D; ++i) {
+        ^
+work/tsvc2-source/src/tsvc.c:2429:9: remark: loop not vectorized [-Rpass-missed=loop-vectorize]
+work/tsvc2-source/src/tsvc.c:2457:15: remark: loop not vectorized: cannot prove it is safe to reorder floating-point operations; allow reordering by specifying '#pragma clang loop vectorize(enable)' before the loop or by providing the compiler option '-ffast-math'. [-Rpass-analysis=loop-vectorize]
+            q *= (real_t).99;
+              ^
+work/tsvc2-source/src/tsvc.c:2456:9: remark: loop not vectorized [-Rpass-missed=loop-vectorize]
+        for (int i = 0; i < LEN_1D/2; i++) {
+        ^
+work/tsvc2-source/src/tsvc.c:2487:9: remark: loop not vectorized: value that could not be identified as reduction is used outside the loop [-Rpass-analysis=loop-vectorize]
+        for (int i = 1; i < LEN_1D; i++) {
+        ^
+work/tsvc2-source/src/tsvc.c:2487:9: remark: loop not vectorized [-Rpass-missed=loop-vectorize]
+work/tsvc2-source/src/tsvc.c:2520:17: remark: loop not vectorized: cannot prove it is safe to reorder floating-point operations; allow reordering by specifying '#pragma clang loop vectorize(enable)' before the loop or by providing the compiler option '-ffast-math'. [-Rpass-analysis=loop-vectorize]
+            sum += a[i];
+                ^
+work/tsvc2-source/src/tsvc.c:2518:9: remark: loop not vectorized [-Rpass-missed=loop-vectorize]
+        for (int i = 0; i < LEN_1D; i++) {
+        ^
+work/tsvc2-source/src/tsvc.c:2550:13: remark: loop not vectorized: value that could not be identified as reduction is used outside the loop [-Rpass-analysis=loop-vectorize]
+            for (int j = 0; j < LEN_2D; j++) {
+            ^
+work/tsvc2-source/src/tsvc.c:2550:13: remark: loop not vectorized [-Rpass-missed=loop-vectorize]
+work/tsvc2-source/src/tsvc.c:2582:13: remark: loop not vectorized: value that could not be identified as reduction is used outside the loop [-Rpass-analysis=loop-vectorize]
+            for (int j = 0; j < LEN_2D; j++) {
+            ^
+work/tsvc2-source/src/tsvc.c:2582:13: remark: loop not vectorized [-Rpass-missed=loop-vectorize]
+work/tsvc2-source/src/tsvc.c:2613:17: remark: loop not vectorized: cannot prove it is safe to reorder floating-point operations; allow reordering by specifying '#pragma clang loop vectorize(enable)' before the loop or by providing the compiler option '-ffast-math'. [-Rpass-analysis=loop-vectorize]
+            if (a[i] > (real_t)0.) {
+                ^
+work/tsvc2-source/src/tsvc.c:2612:9: remark: loop not vectorized [-Rpass-missed=loop-vectorize]
+        for (int i = 0; i < LEN_1D; i++) {
+        ^
+work/tsvc2-source/src/tsvc.c:2638:9: remark: loop not vectorized: value that could not be identified as reduction is used outside the loop [-Rpass-analysis=loop-vectorize]
+        for (int i = 0; i < LEN_1D; i++) {
+        ^
+work/tsvc2-source/src/tsvc.c:2638:9: remark: loop not vectorized [-Rpass-missed=loop-vectorize]
+work/tsvc2-source/src/tsvc.c:2663:9: remark: loop not vectorized: value that could not be identified as reduction is used outside the loop [-Rpass-analysis=loop-vectorize]
+        for (int i = 0; i < LEN_1D; i++) {
+        ^
+work/tsvc2-source/src/tsvc.c:2663:9: remark: loop not vectorized [-Rpass-missed=loop-vectorize]
+work/tsvc2-source/src/tsvc.c:2688:21: remark: loop not vectorized: value that could not be identified as reduction is used outside the loop [-Rpass-analysis=loop-vectorize]
+            a[i] += a[i-1] * b[i];
+                    ^
+work/tsvc2-source/src/tsvc.c:2687:9: remark: loop not vectorized [-Rpass-missed=loop-vectorize]
+        for (int i = 1; i < LEN_1D; i++) {
+        ^
+work/tsvc2-source/src/tsvc.c:2710:27: remark: loop not vectorized: value that could not be identified as reduction is used outside the loop [-Rpass-analysis=loop-vectorize]
+            a[i] = a[i] + a[i - 1] * b[i] + a[i - 2] * c[i];
+                          ^
+work/tsvc2-source/src/tsvc.c:2709:9: remark: loop not vectorized [-Rpass-missed=loop-vectorize]
+        for (int i = 2; i < LEN_1D; i++) {
+        ^
+work/tsvc2-source/src/tsvc.c:2732:20: remark: loop not vectorized: value that could not be identified as reduction is used outside the loop [-Rpass-analysis=loop-vectorize]
+            a[i] = b[i-1] + c[i] * d[i];
+                   ^
+work/tsvc2-source/src/tsvc.c:2731:9: remark: loop not vectorized [-Rpass-missed=loop-vectorize]
+        for (int i = 1; i < LEN_1D; i++) {
+        ^
+work/tsvc2-source/src/tsvc.c:2757:9: remark: loop not vectorized: value that could not be identified as reduction is used outside the loop [-Rpass-analysis=loop-vectorize]
+        for (int i = 0; i < LEN_1D; i++) {
+        ^
+work/tsvc2-source/src/tsvc.c:2757:9: remark: loop not vectorized [-Rpass-missed=loop-vectorize]
+work/tsvc2-source/src/tsvc.c:2789:9: remark: loop not vectorized: could not determine number of loop iterations [-Rpass-analysis=loop-vectorize]
+        for (int i = 0; i < LEN_1D; i++) {
+        ^
+work/tsvc2-source/src/tsvc.c:2789:9: remark: loop not vectorized [-Rpass-missed=loop-vectorize]
+work/tsvc2-source/src/tsvc.c:2820:9: remark: loop not vectorized: value that could not be identified as reduction is used outside the loop [-Rpass-analysis=loop-vectorize]
+        for (int i = 0; i < LEN_1D; i++) {
+        ^
+work/tsvc2-source/src/tsvc.c:2820:9: remark: loop not vectorized [-Rpass-missed=loop-vectorize]
+work/tsvc2-source/src/tsvc.c:2848:9: remark: loop not vectorized: value that could not be identified as reduction is used outside the loop [-Rpass-analysis=loop-vectorize]
+        for (int i = 0; i < LEN_1D; i++) {
+        ^
+work/tsvc2-source/src/tsvc.c:2848:9: remark: loop not vectorized [-Rpass-missed=loop-vectorize]
+work/tsvc2-source/src/tsvc.c:2877:13: remark: loop not vectorized: value that could not be identified as reduction is used outside the loop [-Rpass-analysis=loop-vectorize]
+            for (int j = 0; j < LEN_2D; j++) {
+            ^
+work/tsvc2-source/src/tsvc.c:2877:13: remark: loop not vectorized [-Rpass-missed=loop-vectorize]
+work/tsvc2-source/src/tsvc.c:2904:9: remark: the cost-model indicates that interleaving is not beneficial [-Rpass-analysis=loop-vectorize]
+        for (int i = 0; i < LEN_1D; i += 5) {
+        ^
+work/tsvc2-source/src/tsvc.c:2904:9: remark: vectorized loop (vectorization width: 16, interleaved count: 1) [-Rpass=loop-vectorize]
+work/tsvc2-source/src/tsvc.c:2930:9: remark: vectorized loop (vectorization width: 16, interleaved count: 4) [-Rpass=loop-vectorize]
+        for (int i = 0; i < LEN_1D; i++) {
+        ^
+work/tsvc2-source/src/tsvc.c:2958:23: remark: loop not vectorized: cannot prove it is safe to reorder floating-point operations; allow reordering by specifying '#pragma clang loop vectorize(enable)' before the loop or by providing the compiler option '-ffast-math'. [-Rpass-analysis=loop-vectorize]
+            dot = dot + a[i] * b[i] + a[i + 1] * b[i + 1] + a[i + 2]
+                      ^
+work/tsvc2-source/src/tsvc.c:2957:9: remark: loop not vectorized [-Rpass-missed=loop-vectorize]
+        for (int i = 0; i < LEN_1D; i += 5) {
+        ^
+work/tsvc2-source/src/tsvc.c:2985:9: remark: the cost-model indicates that interleaving is not beneficial [-Rpass-analysis=loop-vectorize]
+        for (int i = 0; i < LEN_1D; i += 5) {
+        ^
+work/tsvc2-source/src/tsvc.c:2985:9: remark: vectorized loop (vectorization width: 16, interleaved count: 1) [-Rpass=loop-vectorize]
+work/tsvc2-source/src/tsvc.c:3021:9: remark: vectorized loop (vectorization width: 16, interleaved count: 4) [-Rpass=loop-vectorize]
+        for (int i = 0; i < LEN_1D - 1; i++) {
+        ^
+work/tsvc2-source/src/tsvc.c:3043:9: remark: vectorized loop (vectorization width: 16, interleaved count: 4) [-Rpass=loop-vectorize]
+        for (int i = 0; i < LEN_1D/2; i++) {
+        ^
+work/tsvc2-source/src/tsvc.c:3068:9: remark: vectorized loop (vectorization width: 16, interleaved count: 4) [-Rpass=loop-vectorize]
+        for (int i = 0; i < LEN_1D; i++) {
+        ^
+work/tsvc2-source/src/tsvc.c:3094:9: remark: vectorized loop (vectorization width: 16, interleaved count: 4) [-Rpass=loop-vectorize]
+        for (int i = 0; i < LEN_1D - 1; i++) {
+        ^
+work/tsvc2-source/src/tsvc.c:3121:9: remark: vectorized loop (vectorization width: 16, interleaved count: 4) [-Rpass=loop-vectorize]
+        for (int i = 0; i < LEN_1D - 1; i++) {
+        ^
+work/tsvc2-source/src/tsvc.c:3147:9: remark: vectorized loop (vectorization width: 16, interleaved count: 4) [-Rpass=loop-vectorize]
+        for (int i = 0; i < LEN_1D; i++) {
+        ^
+work/tsvc2-source/src/tsvc.c:3169:9: remark: the cost-model indicates that interleaving is not beneficial [-Rpass-analysis=loop-vectorize]
+        for (int i = 0; i < LEN_1D; i++) {
+        ^
+work/tsvc2-source/src/tsvc.c:3169:9: remark: vectorized loop (vectorization width: 16, interleaved count: 1) [-Rpass=loop-vectorize]
+work/tsvc2-source/src/tsvc.c:3198:13: remark: loop not vectorized: loop contains a switch statement [-Rpass-analysis=loop-vectorize]
+            switch (indx[i]) {
+            ^
+work/tsvc2-source/src/tsvc.c:3197:9: remark: loop not vectorized [-Rpass-missed=loop-vectorize]
+        for (int i = 0; i < LEN_1D; i++) {
+        ^
+work/tsvc2-source/src/tsvc.c:3237:9: remark: vectorized loop (vectorization width: 16, interleaved count: 4) [-Rpass=loop-vectorize]
+        for (int i = 0; i < LEN_1D; i++) {
+        ^
+work/tsvc2-source/src/tsvc.c:3271:20: remark: loop not vectorized: library call cannot be vectorized. Try compiling with -fno-math-errno, -ffast-math, or similar flags [-Rpass-analysis=loop-vectorize]
+            a[i] = sinf(b[i]) + cosf(c[i]);
+                   ^
+work/tsvc2-source/src/tsvc.c:3270:9: remark: loop not vectorized: instruction cannot be vectorized [-Rpass-analysis=loop-vectorize]
+        for (int i = 0; i < LEN_1D; i++) {
+        ^
+work/tsvc2-source/src/tsvc.c:3270:9: remark: loop not vectorized [-Rpass-missed=loop-vectorize]
+work/tsvc2-source/src/tsvc.c:3292:9: remark: vectorized loop (vectorization width: 16, interleaved count: 4) [-Rpass=loop-vectorize]
+        for (int i = 0; i < LEN_1D; i++) {
+        ^
+work/tsvc2-source/src/tsvc.c:3317:15: remark: loop not vectorized: cannot prove it is safe to reorder floating-point operations; allow reordering by specifying '#pragma clang loop vectorize(enable)' before the loop or by providing the compiler option '-ffast-math'. [-Rpass-analysis=loop-vectorize]
+            s += (real_t)2.;
+              ^
+work/tsvc2-source/src/tsvc.c:3316:9: remark: loop not vectorized [-Rpass-missed=loop-vectorize]
+        for (int i = 0; i < LEN_1D; i++) {
+        ^
+work/tsvc2-source/src/tsvc.c:3345:9: remark: vectorized loop (vectorization width: 16, interleaved count: 2) [-Rpass=loop-vectorize]
+        for (int i = 0; i < m; i++) {
+        ^
+work/tsvc2-source/src/tsvc.c:3369:9: remark: loop not vectorized: could not determine number of loop iterations [-Rpass-analysis=loop-vectorize]
+        for (int i = 0; i < LEN_1D; i++) {
+        ^
+work/tsvc2-source/src/tsvc.c:3369:9: remark: loop not vectorized [-Rpass-missed=loop-vectorize]
+work/tsvc2-source/src/tsvc.c:3395:9: remark: loop not vectorized: could not determine number of loop iterations [-Rpass-analysis=loop-vectorize]
+        for (int i = 0; i < LEN_1D; i++) {
+        ^
+work/tsvc2-source/src/tsvc.c:3395:9: remark: loop not vectorized [-Rpass-missed=loop-vectorize]
+work/tsvc2-source/src/tsvc.c:3422:9: remark: the cost-model indicates that interleaving is not beneficial [-Rpass-analysis=loop-vectorize]
+        for (int i = 0; i < LEN_1D; i++) {
+        ^
+work/tsvc2-source/src/tsvc.c:3422:9: remark: vectorized loop (vectorization width: 16, interleaved count: 1) [-Rpass=loop-vectorize]
+work/tsvc2-source/src/tsvc.c:3450:9: remark: the cost-model indicates that interleaving is not beneficial [-Rpass-analysis=loop-vectorize]
+        for (int i = 0; i < LEN_1D; i++) {
+        ^
+work/tsvc2-source/src/tsvc.c:3450:9: remark: vectorized loop (vectorization width: 16, interleaved count: 1) [-Rpass=loop-vectorize]
+work/tsvc2-source/src/tsvc.c:3476:9: remark: the cost-model indicates that interleaving is not beneficial [-Rpass-analysis=loop-vectorize]
+        for (int i = 0; i < LEN_1D; i++) {
+        ^
+work/tsvc2-source/src/tsvc.c:3476:9: remark: vectorized loop (vectorization width: 16, interleaved count: 1) [-Rpass=loop-vectorize]
+work/tsvc2-source/src/tsvc.c:3510:9: remark: loop not vectorized: call instruction cannot be vectorized [-Rpass-analysis=loop-vectorize]
+        dummy(a, b, c, d, e, aa, bb, cc, 0.);
+        ^
+work/tsvc2-source/src/tsvc.c:3504:5: remark: loop not vectorized: instruction cannot be vectorized [-Rpass-analysis=loop-vectorize]
+    for (int nl = 0; nl < iterations; nl++) {
+    ^
+work/tsvc2-source/src/tsvc.c:3504:5: remark: loop not vectorized [-Rpass-missed=loop-vectorize]
+work/tsvc2-source/src/tsvc.c:3505:9: remark: the cost-model indicates that interleaving is not beneficial [-Rpass-analysis=loop-vectorize]
+        for (int i = n1-1; i < LEN_1D; i++) {
+        ^
+work/tsvc2-source/src/tsvc.c:3505:9: remark: vectorized loop (vectorization width: 16, interleaved count: 1) [-Rpass=loop-vectorize]
+work/tsvc2-source/src/tsvc.c:3536:17: remark: loop not vectorized: cannot prove it is safe to reorder floating-point operations; allow reordering by specifying '#pragma clang loop vectorize(enable)' before the loop or by providing the compiler option '-ffast-math'. [-Rpass-analysis=loop-vectorize]
+            sum += a[i] * b[ip[i]];
+                ^
+work/tsvc2-source/src/tsvc.c:3535:9: remark: loop not vectorized [-Rpass-missed=loop-vectorize]
+        for (int i = 0; i < LEN_1D; i++) {
+        ^
+work/tsvc2-source/src/tsvc.c:3569:17: remark: loop not vectorized: cannot prove it is safe to reorder floating-point operations; allow reordering by specifying '#pragma clang loop vectorize(enable)' before the loop or by providing the compiler option '-ffast-math'. [-Rpass-analysis=loop-vectorize]
+            sum += a[off] * aa[j-1][ip[i]];
+                ^
+work/tsvc2-source/src/tsvc.c:3567:9: remark: loop not vectorized [-Rpass-missed=loop-vectorize]
+        for (int i = 0; i < LEN_2D-1; i++) {
+        ^
+work/tsvc2-source/src/tsvc.c:3590:9: remark: the cost-model indicates that interleaving is not beneficial [-Rpass-analysis=loop-vectorize]
+        for (int i = 0; i < LEN_1D; i++) {
+        ^
+work/tsvc2-source/src/tsvc.c:3590:9: remark: vectorized loop (vectorization width: 16, interleaved count: 1) [-Rpass=loop-vectorize]
+work/tsvc2-source/src/tsvc.c:3616:9: remark: vectorized loop (vectorization width: 16, interleaved count: 4) [-Rpass=loop-vectorize]
+        for (int i = 0; i < LEN_1D; i++) {
+        ^
+work/tsvc2-source/src/tsvc.c:3639:18: remark: loop not vectorized: call instruction cannot be vectorized [-Rpass-analysis=loop-vectorize]
+            a[i] = b[i];
+                 ^
+work/tsvc2-source/src/tsvc.c:3637:5: remark: loop not vectorized: instruction cannot be vectorized [-Rpass-analysis=loop-vectorize]
+    for (int nl = 0; nl < iterations*10; nl++) {
+    ^
+work/tsvc2-source/src/tsvc.c:3637:5: remark: loop not vectorized [-Rpass-missed=loop-vectorize]
+work/tsvc2-source/src/tsvc.c:3664:9: remark: the cost-model indicates that interleaving is not beneficial [-Rpass-analysis=loop-vectorize]
+        for (int i = 0; i < LEN_1D; i++) {
+        ^
+work/tsvc2-source/src/tsvc.c:3664:9: remark: vectorized loop (vectorization width: 16, interleaved count: 1) [-Rpass=loop-vectorize]
+work/tsvc2-source/src/tsvc.c:3690:9: remark: the cost-model indicates that interleaving is not beneficial [-Rpass-analysis=loop-vectorize]
+        for (int i = 0; i < LEN_1D; i++) {
+        ^
+work/tsvc2-source/src/tsvc.c:3690:9: remark: vectorized loop (vectorization width: 16, interleaved count: 1) [-Rpass=loop-vectorize]
+work/tsvc2-source/src/tsvc.c:3712:9: remark: vectorized loop (vectorization width: 16, interleaved count: 4) [-Rpass=loop-vectorize]
+        for (int i = 0; i < LEN_1D; i++) {
+        ^
+work/tsvc2-source/src/tsvc.c:3736:9: remark: vectorized loop (vectorization width: 16, interleaved count: 4) [-Rpass=loop-vectorize]
+        for (int i = 0; i < LEN_1D; i++) {
+        ^
+work/tsvc2-source/src/tsvc.c:3758:9: remark: vectorized loop (vectorization width: 16, interleaved count: 4) [-Rpass=loop-vectorize]
+        for (int i = 0; i < LEN_1D; i++) {
+        ^
+work/tsvc2-source/src/tsvc.c:3780:9: remark: vectorized loop (vectorization width: 16, interleaved count: 4) [-Rpass=loop-vectorize]
+        for (int i = 0; i < LEN_1D; i++) {
+        ^
+work/tsvc2-source/src/tsvc.c:3805:9: remark: vectorized loop (vectorization width: 16, interleaved count: 4) [-Rpass=loop-vectorize]
+        for (int i = 0; i < LEN_1D; i++) {
+        ^
+work/tsvc2-source/src/tsvc.c:3827:9: remark: vectorized loop (vectorization width: 16, interleaved count: 4) [-Rpass=loop-vectorize]
+        for (int i = 0; i < LEN_1D; i++) {
+        ^
+work/tsvc2-source/src/tsvc.c:3849:9: remark: vectorized loop (vectorization width: 16, interleaved count: 4) [-Rpass=loop-vectorize]
+        for (int i = 0; i < LEN_1D; i++) {
+        ^
+work/tsvc2-source/src/tsvc.c:3874:17: remark: loop not vectorized: cannot prove it is safe to reorder floating-point operations; allow reordering by specifying '#pragma clang loop vectorize(enable)' before the loop or by providing the compiler option '-ffast-math'. [-Rpass-analysis=loop-vectorize]
+            sum += a[i];
+                ^
+work/tsvc2-source/src/tsvc.c:3873:9: remark: loop not vectorized [-Rpass-missed=loop-vectorize]
+        for (int i = 0; i < LEN_1D; i++) {
+        ^
+work/tsvc2-source/src/tsvc.c:3898:17: remark: loop not vectorized: cannot prove it is safe to reorder floating-point operations; allow reordering by specifying '#pragma clang loop vectorize(enable)' before the loop or by providing the compiler option '-ffast-math'. [-Rpass-analysis=loop-vectorize]
+            dot += a[i] * b[i];
+                ^
+work/tsvc2-source/src/tsvc.c:3897:9: remark: loop not vectorized [-Rpass-missed=loop-vectorize]
+        for (int i = 0; i < LEN_1D; i++) {
+        ^
+work/tsvc2-source/src/tsvc.c:3921:9: remark: the cost-model indicates that interleaving is not beneficial [-Rpass-analysis=loop-vectorize]
+        for (int i = 0; i < LEN_2D; i++) {
+        ^
+work/tsvc2-source/src/tsvc.c:3921:9: remark: vectorized loop (vectorization width: 16, interleaved count: 1) [-Rpass=loop-vectorize]
+work/tsvc2-source/src/tsvc.c:57:9: remark: vectorized loop (vectorization width: 16, interleaved count: 4) [-Rpass=loop-vectorize]
+        for (int i = 0; i < LEN_1D; i++) {
+        ^
+work/tsvc2-source/src/tsvc.c:140:9: remark: vectorized loop (vectorization width: 16, interleaved count: 4) [-Rpass=loop-vectorize]
+        for (int i = LEN_1D - 1; i >= 0; i--) {
+        ^
+work/tsvc2-source/src/tsvc.c:2164:9: remark: loop not vectorized: unsafe dependent memory operations in loop. Use #pragma loop distribute(enable) to allow loop distribution to attempt to isolate the offending operations into a separate loop [-Rpass-analysis=loop-vectorize]
+        for (int i = 0; i < LEN_1D; i++) {
+        ^
+work/tsvc2-source/src/tsvc.c:2164:9: remark: loop not vectorized [-Rpass-missed=loop-vectorize]
+work/tsvc2-source/src/tsvc.c:2266:17: remark: loop not vectorized: cannot prove it is safe to reorder floating-point operations; allow reordering by specifying '#pragma clang loop vectorize(enable)' before the loop or by providing the compiler option '-ffast-math'. [-Rpass-analysis=loop-vectorize]
+            sum += a[i];
+                ^
+work/tsvc2-source/src/tsvc.c:2265:9: remark: loop not vectorized [-Rpass-missed=loop-vectorize]
+        for (int i = 0; i < LEN_1D; i++) {
+        ^
+work/tsvc2-source/src/tsvc.c:2324:18: remark: loop not vectorized: cannot prove it is safe to reorder floating-point operations; allow reordering by specifying '#pragma clang loop vectorize(enable)' before the loop or by providing the compiler option '-ffast-math'. [-Rpass-analysis=loop-vectorize]
+            prod *= a[i];
+                 ^
+work/tsvc2-source/src/tsvc.c:2323:9: remark: loop not vectorized [-Rpass-missed=loop-vectorize]
+        for (int i = 0; i < LEN_1D; i++) {
+        ^
+work/tsvc2-source/src/tsvc.c:2347:17: remark: loop not vectorized: cannot prove it is safe to reorder floating-point operations; allow reordering by specifying '#pragma clang loop vectorize(enable)' before the loop or by providing the compiler option '-ffast-math'. [-Rpass-analysis=loop-vectorize]
+            dot += a[i] * b[i];
+                ^
+work/tsvc2-source/src/tsvc.c:2346:9: remark: loop not vectorized [-Rpass-missed=loop-vectorize]
+        for (int i = 0; i < LEN_1D; i++) {
+        ^
+work/tsvc2-source/src/tsvc.c:2370:9: remark: loop not vectorized: value that could not be identified as reduction is used outside the loop [-Rpass-analysis=loop-vectorize]
+        for (int i = 0; i < LEN_1D; i++) {
+        ^
+work/tsvc2-source/src/tsvc.c:2370:9: remark: loop not vectorized [-Rpass-missed=loop-vectorize]
+work/tsvc2-source/src/tsvc.c:2429:9: remark: loop not vectorized: value that could not be identified as reduction is used outside the loop [-Rpass-analysis=loop-vectorize]
+        for (int i = 1; i < LEN_1D; ++i) {
+        ^
+work/tsvc2-source/src/tsvc.c:2429:9: remark: loop not vectorized [-Rpass-missed=loop-vectorize]
+work/tsvc2-source/src/tsvc.c:2457:15: remark: loop not vectorized: cannot prove it is safe to reorder floating-point operations; allow reordering by specifying '#pragma clang loop vectorize(enable)' before the loop or by providing the compiler option '-ffast-math'. [-Rpass-analysis=loop-vectorize]
+            q *= (real_t).99;
+              ^
+work/tsvc2-source/src/tsvc.c:2456:9: remark: loop not vectorized [-Rpass-missed=loop-vectorize]
+        for (int i = 0; i < LEN_1D/2; i++) {
+        ^
+work/tsvc2-source/src/tsvc.c:2613:17: remark: loop not vectorized: cannot prove it is safe to reorder floating-point operations; allow reordering by specifying '#pragma clang loop vectorize(enable)' before the loop or by providing the compiler option '-ffast-math'. [-Rpass-analysis=loop-vectorize]
+            if (a[i] > (real_t)0.) {
+                ^
+work/tsvc2-source/src/tsvc.c:2612:9: remark: loop not vectorized [-Rpass-missed=loop-vectorize]
+        for (int i = 0; i < LEN_1D; i++) {
+        ^
+work/tsvc2-source/src/tsvc.c:2638:9: remark: loop not vectorized: value that could not be identified as reduction is used outside the loop [-Rpass-analysis=loop-vectorize]
+        for (int i = 0; i < LEN_1D; i++) {
+        ^
+work/tsvc2-source/src/tsvc.c:2638:9: remark: loop not vectorized [-Rpass-missed=loop-vectorize]
+work/tsvc2-source/src/tsvc.c:2663:9: remark: loop not vectorized: value that could not be identified as reduction is used outside the loop [-Rpass-analysis=loop-vectorize]
+        for (int i = 0; i < LEN_1D; i++) {
+        ^
+work/tsvc2-source/src/tsvc.c:2663:9: remark: loop not vectorized [-Rpass-missed=loop-vectorize]
+work/tsvc2-source/src/tsvc.c:2757:9: remark: loop not vectorized: value that could not be identified as reduction is used outside the loop [-Rpass-analysis=loop-vectorize]
+        for (int i = 0; i < LEN_1D; i++) {
+        ^
+work/tsvc2-source/src/tsvc.c:2757:9: remark: loop not vectorized [-Rpass-missed=loop-vectorize]
+work/tsvc2-source/src/tsvc.c:2789:9: remark: loop not vectorized: could not determine number of loop iterations [-Rpass-analysis=loop-vectorize]
+        for (int i = 0; i < LEN_1D; i++) {
+        ^
+work/tsvc2-source/src/tsvc.c:2789:9: remark: loop not vectorized [-Rpass-missed=loop-vectorize]
+work/tsvc2-source/src/tsvc.c:2930:9: remark: vectorized loop (vectorization width: 16, interleaved count: 4) [-Rpass=loop-vectorize]
+        for (int i = 0; i < LEN_1D; i++) {
+        ^
+work/tsvc2-source/src/tsvc.c:3536:17: remark: loop not vectorized: cannot prove it is safe to reorder floating-point operations; allow reordering by specifying '#pragma clang loop vectorize(enable)' before the loop or by providing the compiler option '-ffast-math'. [-Rpass-analysis=loop-vectorize]
+            sum += a[i] * b[ip[i]];
+                ^
+work/tsvc2-source/src/tsvc.c:3535:9: remark: loop not vectorized [-Rpass-missed=loop-vectorize]
+        for (int i = 0; i < LEN_1D; i++) {
+        ^
+work/tsvc2-source/src/tsvc.c:3639:18: remark: loop not vectorized: call instruction cannot be vectorized [-Rpass-analysis=loop-vectorize]
+            a[i] = b[i];
+                 ^
+work/tsvc2-source/src/tsvc.c:3637:5: remark: loop not vectorized: instruction cannot be vectorized [-Rpass-analysis=loop-vectorize]
+    for (int nl = 0; nl < iterations*10; nl++) {
+    ^
+work/tsvc2-source/src/tsvc.c:3637:5: remark: loop not vectorized [-Rpass-missed=loop-vectorize]
+work/tsvc2-source/src/tsvc.c:3874:17: remark: loop not vectorized: cannot prove it is safe to reorder floating-point operations; allow reordering by specifying '#pragma clang loop vectorize(enable)' before the loop or by providing the compiler option '-ffast-math'. [-Rpass-analysis=loop-vectorize]
+            sum += a[i];
+                ^
+work/tsvc2-source/src/tsvc.c:3873:9: remark: loop not vectorized [-Rpass-missed=loop-vectorize]
+        for (int i = 0; i < LEN_1D; i++) {
+        ^
+work/tsvc2-source/src/tsvc.c:3898:17: remark: loop not vectorized: cannot prove it is safe to reorder floating-point operations; allow reordering by specifying '#pragma clang loop vectorize(enable)' before the loop or by providing the compiler option '-ffast-math'. [-Rpass-analysis=loop-vectorize]
+            dot += a[i] * b[i];
+                ^
+work/tsvc2-source/src/tsvc.c:3897:9: remark: loop not vectorized [-Rpass-missed=loop-vectorize]
+        for (int i = 0; i < LEN_1D; i++) {
+        ^
+

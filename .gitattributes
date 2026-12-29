@@ -1,4 +1,5 @@
 * text=auto
+.gitattributes text eol=lf
 *.py text eol=lf
 *.html text eol=lf
 *.md text eol=lf
@@ -6,3 +7,17 @@
 *.yml text eol=lf
 *.yaml text eol=lf
 Dockerfile text eol=lf
+# Commit-pinned upstream bytes and license texts must survive Windows checkouts.
+eval/hpc_corpus/sources/** -text
+eval/hpc_corpus/sources_rev5/** -text
+# Generated metadata is normalized independently of the host platform.
+eval/hpc_corpus/sources/manifest.json text eol=lf
+eval/expression_study/hpc_corpus.json text eol=lf
+eval/expression_study/results_hpc/** text eol=lf
+# Native evidence is byte-bound to source/object/IR hashes; preserve tool output exactly.
+eval/expression_study/results_upstream_simd_rev3/** -text
+# Raw pytest output is hash-bound evidence; keep its intentional trailing spaces.
+eval/expression_study/results_rev3_summary/pytest_*.txt -text whitespace=-trailing-space
+# Rev5 source/IR/object hashes are host-independent only with exact bytes.
+eval/expression_study/results_integer_reduction_rev5/** -text whitespace=-trailing-space
+eval/expression_study/results_rev5_transfer/** -text whitespace=-trailing-space

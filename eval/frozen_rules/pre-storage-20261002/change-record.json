@@ -1,0 +1,19 @@
+{
+  "changed_after_assessment": true,
+  "recorded_at": "2026-10-02T17:34:12.065906+00:00",
+  "reason": "structural storage-duration counterexample; per-iteration and persistent accumulator differ",
+  "counterexample": "work/storage-lifetime-counterexample-20261002.json",
+  "changes": [
+    {
+      "path": "Backend/gramschmidt_ast.py",
+      "old_sha256": "f79e89767f8ec349ba23722d46ac88ac4ca5e1fefbb00480be45169cf2dd66e6",
+      "new_sha256": "0003232c0938e2ac27139b828bb361d9e7f658a8b211fe2925a35df80d2419c5"
+    },
+    {
+      "path": "Backend/checked_projection_region.py",
+      "old_sha256": "22db74e9b57cdbb8d7adf596875de34e3c1b3ae68d0d87f4c0263c8de97ddc06",
+      "new_sha256": "8b613c7c0b7ae7110f8a7792e90816b581ea016b2bf27a3ba48b9dd2f3e96bba"
+    }
+  ],
+  "historical_replay": "Overlay these archived two files on /app/Backend when replaying the previous frozen rules; previous results are retained unchanged."
+}

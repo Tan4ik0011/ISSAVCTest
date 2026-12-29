@@ -1,0 +1,37 @@
+
+/app/eval/expression_study/results_upstream_simd_rev4/aligned_arrays/original/kernel.o:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+0000000000000000 <s319()>:
+s319():
+/app/eval/expression_study/results_upstream_simd_rev4/aligned_arrays/original/kernel.cpp:6
+   0:	c5 f8 57 c0          	vxorps %xmm0,%xmm0,%xmm0
+   4:	31 c0                	xor    %eax,%eax
+   6:	4c 8d 05 00 00 00 00 	lea    0x0(%rip),%r8        # d <s319()+0xd>
+   d:	48 8d 15 00 00 00 00 	lea    0x0(%rip),%rdx        # 14 <s319()+0x14>
+  14:	48 8d 35 00 00 00 00 	lea    0x0(%rip),%rsi        # 1b <s319()+0x1b>
+  1b:	48 8d 3d 00 00 00 00 	lea    0x0(%rip),%rdi        # 22 <s319()+0x22>
+  22:	48 8d 0d 00 00 00 00 	lea    0x0(%rip),%rcx        # 29 <s319()+0x29>
+  29:	0f 1f 80 00 00 00 00 	nopl   0x0(%rax)
+/app/eval/expression_study/results_upstream_simd_rev4/aligned_arrays/original/kernel.cpp:10
+  30:	c4 a1 7a 10 0c 00    	vmovss (%rax,%r8,1),%xmm1
+  36:	c5 f2 58 14 10       	vaddss (%rax,%rdx,1),%xmm1,%xmm2
+  3b:	c5 fa 11 14 30       	vmovss %xmm2,(%rax,%rsi,1)
+/app/eval/expression_study/results_upstream_simd_rev4/aligned_arrays/original/kernel.cpp:11
+  40:	c5 fa 58 c2          	vaddss %xmm2,%xmm0,%xmm0
+/app/eval/expression_study/results_upstream_simd_rev4/aligned_arrays/original/kernel.cpp:12
+  44:	c5 f2 58 0c 38       	vaddss (%rax,%rdi,1),%xmm1,%xmm1
+  49:	c5 fa 11 0c 08       	vmovss %xmm1,(%rax,%rcx,1)
+/app/eval/expression_study/results_upstream_simd_rev4/aligned_arrays/original/kernel.cpp:13
+  4e:	c5 fa 58 c1          	vaddss %xmm1,%xmm0,%xmm0
+/app/eval/expression_study/results_upstream_simd_rev4/aligned_arrays/original/kernel.cpp:9
+  52:	48 83 c0 04          	add    $0x4,%rax
+  56:	48 3d 00 f4 01 00    	cmp    $0x1f400,%rax
+  5c:	75 d2                	jne    30 <s319()+0x30>
+/app/eval/expression_study/results_upstream_simd_rev4/aligned_arrays/original/kernel.cpp:15
+  5e:	c5 fa 11 05 00 00 00 	vmovss %xmm0,0x0(%rip)        # 66 <s319()+0x66>
+  65:	00 
+/app/eval/expression_study/results_upstream_simd_rev4/aligned_arrays/original/kernel.cpp:16
+  66:	c3                   	ret

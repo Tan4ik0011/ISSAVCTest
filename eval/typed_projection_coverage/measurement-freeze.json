@@ -1,0 +1,13 @@
+{
+  "frozen_at": "2026-10-02T17:57:58.873881+00:00",
+  "rule_changed": false,
+  "files": {
+    "eval/measure_typed_projection.py": "56bba498e204595f36163967807542eace6eefd3bc7956b0aa0d028aae27082d",
+    "eval/projection_region_harness.cpp": "03047ec7f65d646982d389df090208c0faef98d1bed2310ef3cc5f67549c08ff",
+    "eval/run_row_study.py": "8906d0d2b06bc53d0c9ce8d49baf0bc1b02661b4367871c9ae9b431b74078a4c",
+    "eval/typed_projection_coverage/measurement-protocol.json": "ee30b87d30c8996045b1418d937c0db805d0e116e6df7792ce735a31f8700c13",
+    "eval/typed_projection_coverage/manifest.json": "45d7f54d680ec990ebe7482e397cb6d13cc87f6a4911d1fb5f87c62012a9137e",
+    "eval/learner_numeric_corpus/rule-freeze.json": "51854e287fefa10033d3745328abc3af7f3eb5dad2213509334e1a9f7c2986f6",
+    "eval/freeze_typed_measurements.py": "93ce816750544a9762ad89b4960d8e435e17307093a4c588a6be373eabe769aa"
+  }
+}

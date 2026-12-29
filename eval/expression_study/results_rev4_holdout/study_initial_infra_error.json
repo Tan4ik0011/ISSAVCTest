@@ -1,0 +1,358 @@
+{
+  "cases": [
+    {
+      "case_id": "miniAero_setupCommunication_independent_integer_reductions",
+      "certificate": {
+        "assumptions": [
+          "Source and candidate bytes are bound by SHA-256.",
+          "Exact FP and no additional FMA/fast-math contract for FP proofs.",
+          "No aliasing restriction is invented; declared restrict is part of the source.",
+          "SIMD evidence is emitted-code evidence, not a runtime-path or speedup claim.",
+          "A certificate with formal_proof=false is bounded evidence, not a mechanized proof."
+        ],
+        "candidate_sha256": "ff2b91421cdb39cb6b4406f42f224c554c80b7bedd083b8dcad59e5b867bb571",
+        "certificate_schema": "isac.fission-certificate.v3",
+        "evidence_records": {
+          "expression_bindings": true,
+          "fission": false,
+          "fp_certificate": true,
+          "simd_evidence": true,
+          "source_schedule": true
+        },
+        "evidence_sha256": "86f9ecbe7de837cb95cf8aa047595a1f374bb1ce118878c14b88cf2da9ff36fa",
+        "expression_bindings": [],
+        "expression_status": "unknown",
+        "formal_proof": false,
+        "fp_certificate": {
+          "decision": "needs_review",
+          "formal_proof": false,
+          "reason": "FP certificate unavailable: Нужна одна самостоятельная функция без глобального состояния и дополнительных объявлений."
+        },
+        "function": "kernel",
+        "policy": "fission_expression_certificate_v3",
+        "proof_rule_id": "bounded.fail-closed.v1",
+        "reason": "recognized_fission_requires_general_fp_proof",
+        "scope": "Bounded source-level fission/FP certificate with optional expression SIMD evidence; native execution and measured speedup are separate",
+        "simd_evidence": {
+          "after_object_sha256": "04a09aeb22b211f70302c4be219ca34d222676b2a56de7b9f6c08957b6416dc9",
+          "before_object_sha256": "0938f6cc67132bfff418bf0072e478b98f9c09066090b172af848e4baf0be44d",
+          "evidence_scope": "Stable ExpressionID SIMD evidence only; fission correctness remains unknown",
+          "reason": "paired_expression_provenance",
+          "scope": "Emitted SIMD only; no runtime-path or speedup claim",
+          "status": "completed",
+          "transitions": {}
+        },
+        "source_schedule": {
+          "candidate_loop_ids": [
+            "candidate.cpp:7:1",
+            "candidate.cpp:10:1"
+          ],
+          "candidate_loop_starts": [
+            79,
+            149
+          ],
+          "candidate_statement_counts": [
+            1,
+            1
+          ],
+          "cloned_prefix_statements": [],
+          "effective_loop_bound": {
+            "build_context_required": false,
+            "build_context_sha256": null,
+            "candidate_evaluations": [
+              {
+                "issues": [
+                  "macro_not_defined"
+                ],
+                "literal_trip_count": null,
+                "macro": "num_procs_",
+                "origins": [],
+                "reliable": false,
+                "replacement": null
+              },
+              {
+                "issues": [
+                  "macro_not_defined"
+                ],
+                "literal_trip_count": null,
+                "macro": "num_procs_",
+                "origins": [],
+                "reliable": false,
+                "replacement": null
+              }
+            ],
+            "candidate_replacement": null,
+            "candidate_replacements": [
+              null,
+              null
+            ],
+            "identical": false,
+            "literal_trip_count": null,
+            "macro": "num_procs_",
+            "original_evaluation": {
+              "issues": [
+                "macro_not_defined"
+              ],
+              "literal_trip_count": null,
+              "macro": "num_procs_",
+              "origins": [],
+              "reliable": false,
+              "replacement": null
+            },
+            "original_replacement": null,
+            "reason": "effective_loop_bound_not_proven"
+          },
+          "groups": [
+            [
+              0
+            ],
+            [
+              1
+            ]
+          ],
+          "loop_header": "for ( int i = 0 ; i < num_procs_ ; ++ i )",
+          "original_loop_id": "original.cpp:7:1",
+          "original_loop_start": 79,
+          "reason": "recognized_fission_requires_general_fp_proof",
+          "recognized": true,
+          "status": "unknown"
+        },
+        "source_sha256": "fb81c105218d0319934961ebd031526b825bbede7f354576212ab34e33a2f71f",
+        "status": "unknown",
+        "supported_grammar": {
+          "domains": "identical normalized loop headers; no changed iteration domain",
+          "excluded": [
+            "volatile zero-store proof",
+            "user-defined conversion in zero-store proof",
+            "changed loop domains or surrounding tokens",
+            "unresolved aliasing and loop-carried scalar recurrence",
+            "general C++ interprocedural equivalence"
+          ],
+          "language": "C++17 subset; complete supported fission only",
+          "statements": "pure nonvolatile arithmetic zero stores, or separately audited pointwise fission with stable Effect IR ExpressionIDs"
+        }
+      },
+      "emitted_simd": {},
+      "ground_truth": {
+        "human_annotation": false,
+        "label": "equivalent",
+        "method": "source_semantics_review_after_selection_before_any_execution",
+        "rationale": "The two scalar accumulators are independent. Each reduction retains its original iteration order and both arrays are read-only, so fission preserves both sums for every defined input, including read-only aliases."
+      },
+      "independent_verification": {
+        "errors": [],
+        "independent_policy": "isac-independent-bounded-replay-v2",
+        "replay_reason": null,
+        "replayed": false,
+        "scope": "Integrity plus constructive replay of four bounded source rules; other semantics and unproved witnesses remain unknown",
+        "status": "unknown",
+        "valid": true
+      },
+      "native": {
+        "comparison": "decimal total sums plus 64-bit checksum of exact int array/scalar state",
+        "records": [
+          {
+            "config": "Clang -O3 exact-FP",
+            "errors": [
+              {
+                "diagnostics": "/usr/bin/ld: cannot open output file /app/eval/expression_study/results_rev4_holdout/miniAero_setupCommunication_independent_integer_reductions/original: Is a directory\nclang: error: linker command failed with exit code 1 (use -v to see invocation)\n",
+                "error": "compilation_failed",
+                "revision": "original"
+              },
+              {
+                "diagnostics": "/usr/bin/ld: cannot open output file /app/eval/expression_study/results_rev4_holdout/miniAero_setupCommunication_independent_integer_reductions/candidate: Is a directory\nclang: error: linker command failed with exit code 1 (use -v to see invocation)\n",
+                "error": "compilation_failed",
+                "revision": "candidate"
+              }
+            ],
+            "status": "infrastructure_error"
+          },
+          {
+            "config": "GCC -O3 exact-FP",
+            "errors": [
+              {
+                "diagnostics": "/usr/bin/ld: cannot open output file /app/eval/expression_study/results_rev4_holdout/miniAero_setupCommunication_independent_integer_reductions/original: Is a directory\ncollect2: error: ld returned 1 exit status\n",
+                "error": "compilation_failed",
+                "revision": "original"
+              },
+              {
+                "diagnostics": "/usr/bin/ld: cannot open output file /app/eval/expression_study/results_rev4_holdout/miniAero_setupCommunication_independent_integer_reductions/candidate: Is a directory\ncollect2: error: ld returned 1 exit status\n",
+                "error": "compilation_failed",
+                "revision": "candidate"
+              }
+            ],
+            "status": "infrastructure_error"
+          },
+          {
+            "config": "ASan",
+            "errors": [
+              {
+                "diagnostics": "/usr/bin/ld: cannot open output file /app/eval/expression_study/results_rev4_holdout/miniAero_setupCommunication_independent_integer_reductions/original: Is a directory\nclang: error: linker command failed with exit code 1 (use -v to see invocation)\n",
+                "error": "compilation_failed",
+                "revision": "original"
+              },
+              {
+                "diagnostics": "/usr/bin/ld: cannot open output file /app/eval/expression_study/results_rev4_holdout/miniAero_setupCommunication_independent_integer_reductions/candidate: Is a directory\nclang: error: linker command failed with exit code 1 (use -v to see invocation)\n",
+                "error": "compilation_failed",
+                "revision": "candidate"
+              }
+            ],
+            "status": "infrastructure_error"
+          },
+          {
+            "config": "UBSan",
+            "errors": [
+              {
+                "diagnostics": "/usr/bin/ld: cannot open output file /app/eval/expression_study/results_rev4_holdout/miniAero_setupCommunication_independent_integer_reductions/original: Is a directory\nclang: error: linker command failed with exit code 1 (use -v to see invocation)\n",
+                "error": "compilation_failed",
+                "revision": "original"
+              },
+              {
+                "diagnostics": "/usr/bin/ld: cannot open output file /app/eval/expression_study/results_rev4_holdout/miniAero_setupCommunication_independent_integer_reductions/candidate: Is a directory\nclang: error: linker command failed with exit code 1 (use -v to see invocation)\n",
+                "error": "compilation_failed",
+                "revision": "candidate"
+              }
+            ],
+            "status": "infrastructure_error"
+          }
+        ],
+        "summary": {
+          "adapter_alias_executions": 0,
+          "adapter_alias_mismatches": 0,
+          "configurations": 4,
+          "infrastructure_errors": 4,
+          "ordinary_executions": 0,
+          "ordinary_mismatches": 0
+        }
+      },
+      "provenance": {
+        "candidate": {
+          "artifacts": {
+            "llvm_ir": "/app/eval/expression_study/results_rev4_holdout/miniAero_setupCommunication_independent_integer_reductions/candidate/kernel.ll",
+            "objdump": "/app/eval/expression_study/results_rev4_holdout/miniAero_setupCommunication_independent_integer_reductions/candidate/kernel.objdump.txt",
+            "object": "/app/eval/expression_study/results_rev4_holdout/miniAero_setupCommunication_independent_integer_reductions/candidate/kernel.o",
+            "source": "/app/eval/expression_study/results_rev4_holdout/miniAero_setupCommunication_independent_integer_reductions/candidate/kernel.cpp"
+          },
+          "attributions": [],
+          "compiler": "Clang",
+          "effects": [],
+          "flags": [
+            "-O3",
+            "-mavx2",
+            "-std=c++17",
+            "-ffp-contract=off",
+            "-gline-tables-only"
+          ],
+          "function": "kernel",
+          "llvm_ir_sha256": "67f33c12452fdf636f31a89a3d669b31562c17e1f8a8b898e8c0d71ab0a5ed23",
+          "object_sha256": "04a09aeb22b211f70302c4be219ca34d222676b2a56de7b9f6c08957b6416dc9",
+          "scope": "supported flat loops; source -> optimized LLVM IR -> hashed ELF object; no runtime-path or speedup claim",
+          "source_sha256": "ff2b91421cdb39cb6b4406f42f224c554c80b7bedd083b8dcad59e5b867bb571",
+          "status": "completed",
+          "unsupported_loops": [
+            {
+              "loop_id": "kernel.cpp:7:1",
+              "reason": "unsupported_loop_shape_or_expression"
+            },
+            {
+              "loop_id": "kernel.cpp:10:1",
+              "reason": "unsupported_loop_shape_or_expression"
+            }
+          ]
+        },
+        "original": {
+          "artifacts": {
+            "llvm_ir": "/app/eval/expression_study/results_rev4_holdout/miniAero_setupCommunication_independent_integer_reductions/original/kernel.ll",
+            "objdump": "/app/eval/expression_study/results_rev4_holdout/miniAero_setupCommunication_independent_integer_reductions/original/kernel.objdump.txt",
+            "object": "/app/eval/expression_study/results_rev4_holdout/miniAero_setupCommunication_independent_integer_reductions/original/kernel.o",
+            "source": "/app/eval/expression_study/results_rev4_holdout/miniAero_setupCommunication_independent_integer_reductions/original/kernel.cpp"
+          },
+          "attributions": [],
+          "compiler": "Clang",
+          "effects": [],
+          "flags": [
+            "-O3",
+            "-mavx2",
+            "-std=c++17",
+            "-ffp-contract=off",
+            "-gline-tables-only"
+          ],
+          "function": "kernel",
+          "llvm_ir_sha256": "b115483f859f0ca93408c83ecf85f1e3318803fde51057e314ced395c4ec016d",
+          "object_sha256": "0938f6cc67132bfff418bf0072e478b98f9c09066090b172af848e4baf0be44d",
+          "scope": "supported flat loops; source -> optimized LLVM IR -> hashed ELF object; no runtime-path or speedup claim",
+          "source_sha256": "fb81c105218d0319934961ebd031526b825bbede7f354576212ab34e33a2f71f",
+          "status": "completed",
+          "unsupported_loops": [
+            {
+              "loop_id": "kernel.cpp:7:1",
+              "reason": "unsupported_loop_shape_or_expression"
+            }
+          ]
+        }
+      },
+      "strict_simd": {},
+      "summary": {
+        "emitted_simd_gain": false,
+        "independent_replayed": false,
+        "independent_status": "unknown",
+        "independently_replayed_verified": false,
+        "native_adapter_alias_mismatches": 0,
+        "native_infrastructure_errors": 4,
+        "native_ordinary_mismatches": 0,
+        "producer_status": "unknown",
+        "strict_simd_gain": false,
+        "verified_and_traced_simd_same_pair": false
+      }
+    }
+  ],
+  "corpus_payload_sha256": "62ca7a26d44fab2f89285dc4aade1687365ee0a4bd74ed160356ef48b864968e",
+  "environment": {
+    "clang": "Debian clang version 14.0.6",
+    "gcc": "g++ (Debian 12.2.0-14+deb12u1) 12.2.0",
+    "network": "none",
+    "objdump": "GNU objdump (GNU Binutils for Debian) 2.40",
+    "platform": "Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.36",
+    "python": "3.11.16"
+  },
+  "freeze_commit": "da684f31d196321b6073b46566903226e6ca51a1",
+  "projects": {
+    "miniAMR": {
+      "commit": "635fef2f83558f09805725428daf366c32428d0c",
+      "eligible_unique_loops": 0,
+      "repository": "https://github.com/Mantevo/miniAMR",
+      "requested_loops": 4,
+      "selected_loops": 0,
+      "shortfall": 4
+    },
+    "miniAero": {
+      "commit": "66f204e8074703c6f791785dfede05368c0b943f",
+      "eligible_unique_loops": 1,
+      "repository": "https://github.com/Mantevo/miniAero",
+      "requested_loops": 4,
+      "selected_loops": 1,
+      "shortfall": 3
+    }
+  },
+  "protocol": "isac-rev4-miniAero-miniAMR-execution-v1",
+  "report_payload_sha256": "753b2b8d5925e56a97bdffd157f86faea1b4927b87ccd92aad641f3a1209478f",
+  "runner_sha256": "9fe3a4b85d0131ed1e59cd35c2e228f7cf12a1a36548c7927785453cfa8aca29",
+  "selection_sha256": "4fb7c560f39882a848e01bcbf3a52a3ee603d47624d1fd3deb3bfb3da6124014",
+  "summary": {
+    "independent_statuses": {
+      "unknown": 1
+    },
+    "independently_replayed_decisive": 0,
+    "independently_replayed_verified": 0,
+    "native_adapter_alias_mismatches": 0,
+    "native_infrastructure_errors": 4,
+    "native_ordinary_mismatches": 0,
+    "producer_statuses": {
+      "unknown": 1
+    },
+    "selected_cases": 1,
+    "speedup_measured": false,
+    "verified_and_traced_simd_pairs": 0
+  },
+  "version": "isac-rev4-unseen-corpus-v1"
+}

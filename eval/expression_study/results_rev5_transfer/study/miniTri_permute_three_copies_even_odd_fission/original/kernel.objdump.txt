@@ -1,0 +1,59 @@
+
+/workspace/eval/expression_study/results_rev5_transfer/study/miniTri_permute_three_copies_even_odd_fission/original/kernel.o:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+0000000000000000 <kernel(int, int*, int*, int*, int*, int*, int*)>:
+kernel(int, int*, int*, int*, int*, int*, int*):
+/workspace/eval/expression_study/results_rev5_transfer/study/miniTri_permute_three_copies_even_odd_fission/original/kernel.cpp:1
+   0:	53                   	push   %rbx
+/workspace/eval/expression_study/results_rev5_transfer/study/miniTri_permute_three_copies_even_odd_fission/original/kernel.cpp:2
+   1:	85 ff                	test   %edi,%edi
+   3:	7e 6f                	jle    74 <kernel(int, int*, int*, int*, int*, int*, int*)+0x74>
+   5:	4c 8b 5c 24 10       	mov    0x10(%rsp),%r11
+   a:	41 89 fa             	mov    %edi,%r10d
+   d:	83 ff 01             	cmp    $0x1,%edi
+  10:	75 04                	jne    16 <kernel(int, int*, int*, int*, int*, int*, int*)+0x16>
+  12:	31 ff                	xor    %edi,%edi
+  14:	eb 43                	jmp    59 <kernel(int, int*, int*, int*, int*, int*, int*)+0x59>
+  16:	44 89 d0             	mov    %r10d,%eax
+  19:	83 e0 fe             	and    $0xfffffffe,%eax
+  1c:	31 ff                	xor    %edi,%edi
+  1e:	66 90                	xchg   %ax,%ax
+/workspace/eval/expression_study/results_rev5_transfer/study/miniTri_permute_three_copies_even_odd_fission/original/kernel.cpp:4
+  20:	8b 1c be             	mov    (%rsi,%rdi,4),%ebx
+  23:	41 89 1c b8          	mov    %ebx,(%r8,%rdi,4)
+/workspace/eval/expression_study/results_rev5_transfer/study/miniTri_permute_three_copies_even_odd_fission/original/kernel.cpp:5
+  27:	8b 1c ba             	mov    (%rdx,%rdi,4),%ebx
+  2a:	41 89 1c b9          	mov    %ebx,(%r9,%rdi,4)
+/workspace/eval/expression_study/results_rev5_transfer/study/miniTri_permute_three_copies_even_odd_fission/original/kernel.cpp:6
+  2e:	8b 1c b9             	mov    (%rcx,%rdi,4),%ebx
+  31:	41 89 1c bb          	mov    %ebx,(%r11,%rdi,4)
+/workspace/eval/expression_study/results_rev5_transfer/study/miniTri_permute_three_copies_even_odd_fission/original/kernel.cpp:4
+  35:	8b 5c be 04          	mov    0x4(%rsi,%rdi,4),%ebx
+  39:	41 89 5c b8 04       	mov    %ebx,0x4(%r8,%rdi,4)
+/workspace/eval/expression_study/results_rev5_transfer/study/miniTri_permute_three_copies_even_odd_fission/original/kernel.cpp:5
+  3e:	8b 5c ba 04          	mov    0x4(%rdx,%rdi,4),%ebx
+  42:	41 89 5c b9 04       	mov    %ebx,0x4(%r9,%rdi,4)
+/workspace/eval/expression_study/results_rev5_transfer/study/miniTri_permute_three_copies_even_odd_fission/original/kernel.cpp:6
+  47:	8b 5c b9 04          	mov    0x4(%rcx,%rdi,4),%ebx
+  4b:	41 89 5c bb 04       	mov    %ebx,0x4(%r11,%rdi,4)
+/workspace/eval/expression_study/results_rev5_transfer/study/miniTri_permute_three_copies_even_odd_fission/original/kernel.cpp:2
+  50:	48 83 c7 02          	add    $0x2,%rdi
+  54:	48 39 f8             	cmp    %rdi,%rax
+  57:	75 c7                	jne    20 <kernel(int, int*, int*, int*, int*, int*, int*)+0x20>
+  59:	41 f6 c2 01          	test   $0x1,%r10b
+  5d:	74 15                	je     74 <kernel(int, int*, int*, int*, int*, int*, int*)+0x74>
+/workspace/eval/expression_study/results_rev5_transfer/study/miniTri_permute_three_copies_even_odd_fission/original/kernel.cpp:4
+  5f:	8b 04 be             	mov    (%rsi,%rdi,4),%eax
+  62:	41 89 04 b8          	mov    %eax,(%r8,%rdi,4)
+/workspace/eval/expression_study/results_rev5_transfer/study/miniTri_permute_three_copies_even_odd_fission/original/kernel.cpp:5
+  66:	8b 04 ba             	mov    (%rdx,%rdi,4),%eax
+  69:	41 89 04 b9          	mov    %eax,(%r9,%rdi,4)
+/workspace/eval/expression_study/results_rev5_transfer/study/miniTri_permute_three_copies_even_odd_fission/original/kernel.cpp:6
+  6d:	8b 04 b9             	mov    (%rcx,%rdi,4),%eax
+  70:	41 89 04 bb          	mov    %eax,(%r11,%rdi,4)
+/workspace/eval/expression_study/results_rev5_transfer/study/miniTri_permute_three_copies_even_odd_fission/original/kernel.cpp:8
+  74:	5b                   	pop    %rbx
+  75:	c3                   	ret

@@ -1,5 +1,16 @@
 # Актуальные тесты и примеры ISSAVCT
 
+Полная проверка 09.10.2026: **1282 passed, 1 skipped** в Linux с GCC/Clang,
+ASan/UBSan; дополнительно 29 проверок на Windows. Пропущен только opt-in live
+LLM eval, реальные запросы Qwen не выполнялись. Подробности и исправления:
+[work/all-tests-20261009/README.md](work/all-tests-20261009/README.md).
+
+После очистки 9 октября 2026 web оставляет статический `/api/analyze` и ручной
+`/api/benchmark`. Старые template/transform/portfolio маршруты удалены;
+их API-тесты заменены `tests/test_workbench_scope.py`. Ниже также описаны
+сохранённые контрольные и исторические эксперименты. План нового продукта:
+[QWEN_CODE_GENERATION_PLAN.md](docs/QWEN_CODE_GENERATION_PLAN.md).
+
 Основные источники истины — каталог `tests/`, корпус `eval/llm/manifest.json` и
 примеры `examples/`.
 

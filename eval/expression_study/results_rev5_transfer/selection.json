@@ -1,0 +1,356 @@
+{
+  "certificate_or_native_executed_by_this_runner": false,
+  "global_loop_byte_deduplication": true,
+  "per_project_cap": 2,
+  "projects": {
+    "BabelStream": {
+      "all_eligible": [
+        {
+          "end_byte": 1966,
+          "end_line": 72,
+          "function": "init_arrays",
+          "header": "for(inti=0;i<array_size;i++)",
+          "loop": "for (int i = 0; i < array_size; i++) {\n    a[i] = initA;\n    b[i] = initB;\n    c[i] = initC;\n  }",
+          "loop_sha256": "4fd29e89a86d3652e1aae1b6b486eca35f813a68fb6771379f5509d8fb8bcad1",
+          "mechanical_groups": [
+            [
+              0,
+              2
+            ],
+            [
+              1
+            ]
+          ],
+          "path": "src/futhark/FutharkStream.cpp",
+          "project": "BabelStream",
+          "selection_rank_sha256": "c5ed1855d555510882c254f13638d9b8ae4946edbdbe35bc46da2f69bd13f7dc",
+          "selection_reason": "eligible",
+          "start_byte": 1870,
+          "start_line": 68,
+          "statements": [
+            "\n    a[i] = initA;",
+            "\n    b[i] = initB;",
+            "\n    c[i] = initC;"
+          ]
+        },
+        {
+          "end_byte": 5193,
+          "end_line": 200,
+          "function": "init_arrays",
+          "header": "for(size_ti=0;i<array_size;i++)",
+          "loop": "for (size_t i = 0; i < array_size; i++) {\n    a[i] = initA;\n    b[i] = initB;\n    c[i] = initC;\n  }",
+          "loop_sha256": "ab37177eb3815a8a22748a78d7b02abfb6468ff6cec49650977faa4916d564dc",
+          "mechanical_groups": [
+            [
+              0,
+              2
+            ],
+            [
+              1
+            ]
+          ],
+          "path": "src/sycl2020-usm/SYCLStream2020.cpp",
+          "project": "BabelStream",
+          "selection_rank_sha256": "e6d0a3be3192561a786f8b9eb04924e708e64cc6d7a1699fb5fb369e41bab52d",
+          "selection_reason": "eligible",
+          "start_byte": 5094,
+          "start_line": 196,
+          "statements": [
+            "\n    a[i] = initA;",
+            "\n    b[i] = initB;",
+            "\n    c[i] = initC;"
+          ]
+        }
+      ],
+      "commit": "e01b4a41c98c09c5dfba486efe09cf2e8cd138b8",
+      "cross_project_duplicate_loops": 0,
+      "eligible_unique_loops": 2,
+      "repository": "https://github.com/UoB-HPC/BabelStream",
+      "requested_loops": 2,
+      "selected_loops": 2,
+      "shortfall": 0,
+      "source_role": "ordered_reserve"
+    },
+    "HeCBench": {
+      "all_eligible": [],
+      "commit": "15fdcde284b70fa965eec1eb587a34e881267a8c",
+      "cross_project_duplicate_loops": 0,
+      "eligible_unique_loops": 0,
+      "repository": "https://github.com/zjin-lcf/HeCBench",
+      "requested_loops": 2,
+      "selected_loops": 0,
+      "shortfall": 2,
+      "source_role": "ordered_reserve"
+    },
+    "TeaLeaf": {
+      "all_eligible": [],
+      "commit": "883b811fbd17888c5071e951776ede1ab8783542",
+      "cross_project_duplicate_loops": 0,
+      "eligible_unique_loops": 0,
+      "repository": "https://github.com/UoB-HPC/TeaLeaf",
+      "requested_loops": 2,
+      "selected_loops": 0,
+      "shortfall": 2,
+      "source_role": "ordered_reserve"
+    },
+    "miniBUDE": {
+      "all_eligible": [],
+      "commit": "2b23c27e80792f48fdf12a3ed232620160979e4c",
+      "cross_project_duplicate_loops": 0,
+      "eligible_unique_loops": 0,
+      "repository": "https://github.com/UoB-HPC/miniBUDE",
+      "requested_loops": 2,
+      "selected_loops": 0,
+      "shortfall": 2,
+      "source_role": "ordered_reserve"
+    },
+    "miniGhost": {
+      "all_eligible": [],
+      "commit": "c2102b521568a74862fa5abb0741fc222",
+      "cross_project_duplicate_loops": 0,
+      "eligible_unique_loops": 0,
+      "repository": "https://github.com/Mantevo/miniGhost",
+      "requested_loops": 2,
+      "selected_loops": 0,
+      "shortfall": 2,
+      "source_role": "ordered_reserve"
+    },
+    "miniMD": {
+      "all_eligible": [
+        {
+          "end_byte": 10206,
+          "end_line": 346,
+          "function": "setup",
+          "header": "for(intiswap=0;iswap<nswap;iswap++)",
+          "loop": "for(int iswap = 0; iswap < nswap; iswap++)\n  {\n    pbc_flags[iswap * 4 + 0] = pbc_any[iswap];\n    pbc_flags[iswap * 4 + 1] = pbc_flagx[iswap];\n    pbc_flags[iswap * 4 + 2] = pbc_flagy[iswap];\n    pbc_flags[iswap * 4 + 3] = pbc_flagz[iswap];\n  }",
+          "loop_sha256": "bcca42f4b35fa28d8f0d2537e687a0e2cc208eee5541f10e0213c8bb8c349f83",
+          "mechanical_groups": [
+            [
+              0,
+              2
+            ],
+            [
+              1,
+              3
+            ]
+          ],
+          "path": "target/comm.cpp",
+          "project": "miniMD",
+          "selection_rank_sha256": "22deb08882f974d0932d7162a81b06274eb4b1bc86ee1c08d29317ef9027ccd7",
+          "selection_reason": "eligible",
+          "start_byte": 9962,
+          "start_line": 340,
+          "statements": [
+            "\n    pbc_flags[iswap * 4 + 0] = pbc_any[iswap];",
+            "\n    pbc_flags[iswap * 4 + 1] = pbc_flagx[iswap];",
+            "\n    pbc_flags[iswap * 4 + 2] = pbc_flagy[iswap];",
+            "\n    pbc_flags[iswap * 4 + 3] = pbc_flagz[iswap];"
+          ]
+        }
+      ],
+      "commit": "2662065eb2b2264a673bda780a23d296f05a2c87",
+      "cross_project_duplicate_loops": 0,
+      "eligible_unique_loops": 1,
+      "repository": "https://github.com/Mantevo/miniMD",
+      "requested_loops": 2,
+      "selected_loops": 1,
+      "shortfall": 1,
+      "source_role": "primary"
+    },
+    "miniSMAC": {
+      "all_eligible": [],
+      "commit": "f90446714226eeef650b78bce06ca4967792e74d",
+      "cross_project_duplicate_loops": 0,
+      "eligible_unique_loops": 0,
+      "repository": "https://github.com/Mantevo/miniSMAC",
+      "requested_loops": 2,
+      "selected_loops": 0,
+      "shortfall": 2,
+      "source_role": "primary"
+    },
+    "miniTri": {
+      "all_eligible": [
+        {
+          "end_byte": 28773,
+          "end_line": 883,
+          "function": "permute",
+          "header": "for(intrownum=0;rownum<m;rownum++)",
+          "loop": "for(int rownum=0; rownum<m; rownum++)\n  {\n    tmpNNZ[rownum] = nnzInRow[rownum];\n    tmpCols[rownum] = cols[rownum];\n    tmpVals[rownum] = vals[rownum];\n  }",
+          "loop_sha256": "5d67f092bb8c4cb0256f11ba3864164f6b7803dc0e2960c7669f86f057cd5727",
+          "mechanical_groups": [
+            [
+              0,
+              2
+            ],
+            [
+              1
+            ]
+          ],
+          "path": "miniTri/linearAlgebra/HPX3/CSRMatrix.cc",
+          "project": "miniTri",
+          "selection_rank_sha256": "0ec028a45f6cd69df4939a66c4bb52e35a436e949e5eac9d08028b56a499f177",
+          "selection_reason": "eligible",
+          "start_byte": 28617,
+          "start_line": 878,
+          "statements": [
+            "\n    tmpNNZ[rownum] = nnzInRow[rownum];",
+            "\n    tmpCols[rownum] = cols[rownum];",
+            "\n    tmpVals[rownum] = vals[rownum];"
+          ]
+        }
+      ],
+      "commit": "9771c71f3d25023fc50bc6e84a905d6d50e81151",
+      "cross_project_duplicate_loops": 0,
+      "eligible_unique_loops": 1,
+      "repository": "https://github.com/Mantevo/miniTri",
+      "requested_loops": 2,
+      "selected_loops": 1,
+      "shortfall": 1,
+      "source_role": "primary"
+    },
+    "miniXyce": {
+      "all_eligible": [],
+      "commit": "ef1acf2645bcafc701d714564517eb4227483a21",
+      "cross_project_duplicate_loops": 0,
+      "eligible_unique_loops": 0,
+      "repository": "https://github.com/Mantevo/miniXyce",
+      "requested_loops": 2,
+      "selected_loops": 0,
+      "shortfall": 2,
+      "source_role": "primary"
+    }
+  },
+  "protocol": "isac-rev5-fresh-source-selection-v1",
+  "runner_sha256": "e61f66c68cd9e3ea06f25d9bc4ab95224fb01c514155a9675ecb617245e9647f",
+  "selected": [
+    {
+      "end_byte": 10206,
+      "end_line": 346,
+      "function": "setup",
+      "header": "for(intiswap=0;iswap<nswap;iswap++)",
+      "loop": "for(int iswap = 0; iswap < nswap; iswap++)\n  {\n    pbc_flags[iswap * 4 + 0] = pbc_any[iswap];\n    pbc_flags[iswap * 4 + 1] = pbc_flagx[iswap];\n    pbc_flags[iswap * 4 + 2] = pbc_flagy[iswap];\n    pbc_flags[iswap * 4 + 3] = pbc_flagz[iswap];\n  }",
+      "loop_sha256": "bcca42f4b35fa28d8f0d2537e687a0e2cc208eee5541f10e0213c8bb8c349f83",
+      "mechanical_groups": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          3
+        ]
+      ],
+      "path": "target/comm.cpp",
+      "project": "miniMD",
+      "selection_rank_sha256": "22deb08882f974d0932d7162a81b06274eb4b1bc86ee1c08d29317ef9027ccd7",
+      "selection_reason": "eligible",
+      "start_byte": 9962,
+      "start_line": 340,
+      "statements": [
+        "\n    pbc_flags[iswap * 4 + 0] = pbc_any[iswap];",
+        "\n    pbc_flags[iswap * 4 + 1] = pbc_flagx[iswap];",
+        "\n    pbc_flags[iswap * 4 + 2] = pbc_flagy[iswap];",
+        "\n    pbc_flags[iswap * 4 + 3] = pbc_flagz[iswap];"
+      ]
+    },
+    {
+      "end_byte": 28773,
+      "end_line": 883,
+      "function": "permute",
+      "header": "for(intrownum=0;rownum<m;rownum++)",
+      "loop": "for(int rownum=0; rownum<m; rownum++)\n  {\n    tmpNNZ[rownum] = nnzInRow[rownum];\n    tmpCols[rownum] = cols[rownum];\n    tmpVals[rownum] = vals[rownum];\n  }",
+      "loop_sha256": "5d67f092bb8c4cb0256f11ba3864164f6b7803dc0e2960c7669f86f057cd5727",
+      "mechanical_groups": [
+        [
+          0,
+          2
+        ],
+        [
+          1
+        ]
+      ],
+      "path": "miniTri/linearAlgebra/HPX3/CSRMatrix.cc",
+      "project": "miniTri",
+      "selection_rank_sha256": "0ec028a45f6cd69df4939a66c4bb52e35a436e949e5eac9d08028b56a499f177",
+      "selection_reason": "eligible",
+      "start_byte": 28617,
+      "start_line": 878,
+      "statements": [
+        "\n    tmpNNZ[rownum] = nnzInRow[rownum];",
+        "\n    tmpCols[rownum] = cols[rownum];",
+        "\n    tmpVals[rownum] = vals[rownum];"
+      ]
+    },
+    {
+      "end_byte": 1966,
+      "end_line": 72,
+      "function": "init_arrays",
+      "header": "for(inti=0;i<array_size;i++)",
+      "loop": "for (int i = 0; i < array_size; i++) {\n    a[i] = initA;\n    b[i] = initB;\n    c[i] = initC;\n  }",
+      "loop_sha256": "4fd29e89a86d3652e1aae1b6b486eca35f813a68fb6771379f5509d8fb8bcad1",
+      "mechanical_groups": [
+        [
+          0,
+          2
+        ],
+        [
+          1
+        ]
+      ],
+      "path": "src/futhark/FutharkStream.cpp",
+      "project": "BabelStream",
+      "selection_rank_sha256": "c5ed1855d555510882c254f13638d9b8ae4946edbdbe35bc46da2f69bd13f7dc",
+      "selection_reason": "eligible",
+      "start_byte": 1870,
+      "start_line": 68,
+      "statements": [
+        "\n    a[i] = initA;",
+        "\n    b[i] = initB;",
+        "\n    c[i] = initC;"
+      ]
+    },
+    {
+      "end_byte": 5193,
+      "end_line": 200,
+      "function": "init_arrays",
+      "header": "for(size_ti=0;i<array_size;i++)",
+      "loop": "for (size_t i = 0; i < array_size; i++) {\n    a[i] = initA;\n    b[i] = initB;\n    c[i] = initC;\n  }",
+      "loop_sha256": "ab37177eb3815a8a22748a78d7b02abfb6468ff6cec49650977faa4916d564dc",
+      "mechanical_groups": [
+        [
+          0,
+          2
+        ],
+        [
+          1
+        ]
+      ],
+      "path": "src/sycl2020-usm/SYCLStream2020.cpp",
+      "project": "BabelStream",
+      "selection_rank_sha256": "e6d0a3be3192561a786f8b9eb04924e708e64cc6d7a1699fb5fb369e41bab52d",
+      "selection_reason": "eligible",
+      "start_byte": 5094,
+      "start_line": 196,
+      "statements": [
+        "\n    a[i] = initA;",
+        "\n    b[i] = initB;",
+        "\n    c[i] = initC;"
+      ]
+    }
+  ],
+  "selection_frozen_before_source_review": true,
+  "selection_payload_sha256": "284e9dfcd5e518078a8239c3a3f80df09045f0707cf1cecf61d7e3d2b66f7202",
+  "selection_seed": "isac-rev5-fresh-integer-fission-transfer-v1",
+  "source_order": [
+    "miniMD",
+    "miniXyce",
+    "miniTri",
+    "miniSMAC",
+    "BabelStream",
+    "miniBUDE",
+    "TeaLeaf",
+    "miniGhost",
+    "HeCBench"
+  ],
+  "target_pairs": 8
+}

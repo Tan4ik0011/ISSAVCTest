@@ -1,0 +1,264 @@
+{
+  "source_sha256": "65da5843203915198426573d9465b8f5a59661cdb47dc9480d62b27bf20c8aa7",
+  "candidate_sha256": "60d87806bac9a95cf85d776e53d24a27c604ef77c5bd63b98045118535b57bbc",
+  "candidate": "work/tsvc2-s1113-split-candidate.c",
+  "experiment": "manual_paper_example_not_checked_template",
+  "runs": [
+    {
+      "compiler": "GCC",
+      "math_mode": "default",
+      "variant": "original",
+      "flags": [
+        "-O3",
+        "-march=native",
+        "-std=c99",
+        "-fopt-info-vec-all"
+      ],
+      "loop_lines": [
+        182
+      ],
+      "remarks": [
+        {
+          "line": 182,
+          "kind": "not_vectorized",
+          "message": "couldn't vectorize loop"
+        }
+      ],
+      "vectorized_lines": []
+    },
+    {
+      "compiler": "GCC",
+      "math_mode": "default",
+      "variant": "candidate",
+      "flags": [
+        "-O3",
+        "-march=native",
+        "-std=c99",
+        "-fopt-info-vec-all"
+      ],
+      "loop_lines": [
+        184,
+        189
+      ],
+      "remarks": [
+        {
+          "line": 189,
+          "kind": "vectorized",
+          "message": "loop vectorized using 64 byte vectors"
+        },
+        {
+          "line": 189,
+          "kind": "vectorized",
+          "message": "loop vectorized using 32 byte vectors"
+        },
+        {
+          "line": 184,
+          "kind": "vectorized",
+          "message": "loop vectorized using 64 byte vectors"
+        }
+      ],
+      "vectorized_lines": [
+        184,
+        189
+      ]
+    },
+    {
+      "compiler": "GCC",
+      "math_mode": "fast_math",
+      "variant": "original",
+      "flags": [
+        "-O3",
+        "-march=native",
+        "-std=c99",
+        "-ffast-math",
+        "-fopt-info-vec-all"
+      ],
+      "loop_lines": [
+        182
+      ],
+      "remarks": [
+        {
+          "line": 182,
+          "kind": "not_vectorized",
+          "message": "couldn't vectorize loop"
+        }
+      ],
+      "vectorized_lines": []
+    },
+    {
+      "compiler": "GCC",
+      "math_mode": "fast_math",
+      "variant": "candidate",
+      "flags": [
+        "-O3",
+        "-march=native",
+        "-std=c99",
+        "-ffast-math",
+        "-fopt-info-vec-all"
+      ],
+      "loop_lines": [
+        184,
+        189
+      ],
+      "remarks": [
+        {
+          "line": 189,
+          "kind": "vectorized",
+          "message": "loop vectorized using 64 byte vectors"
+        },
+        {
+          "line": 189,
+          "kind": "vectorized",
+          "message": "loop vectorized using 32 byte vectors"
+        },
+        {
+          "line": 184,
+          "kind": "vectorized",
+          "message": "loop vectorized using 64 byte vectors"
+        }
+      ],
+      "vectorized_lines": [
+        184,
+        189
+      ]
+    },
+    {
+      "compiler": "Clang",
+      "math_mode": "default",
+      "variant": "original",
+      "flags": [
+        "-O3",
+        "-march=native",
+        "-std=c99",
+        "-Rpass=loop-vectorize",
+        "-Rpass-missed=loop-vectorize",
+        "-Rpass-analysis=loop-vectorize"
+      ],
+      "loop_lines": [
+        182
+      ],
+      "remarks": [
+        {
+          "line": 182,
+          "kind": "not_vectorized",
+          "message": "loop not vectorized: unsafe dependent memory operations in loop. Use #pragma loop distribute(enable) to allow loop distribution to attempt to isolate the offending operations into a separate loop [-Rp"
+        },
+        {
+          "line": 182,
+          "kind": "not_vectorized",
+          "message": "loop not vectorized [-Rpass-missed=loop-vectorize]"
+        }
+      ],
+      "vectorized_lines": []
+    },
+    {
+      "compiler": "Clang",
+      "math_mode": "default",
+      "variant": "candidate",
+      "flags": [
+        "-O3",
+        "-march=native",
+        "-std=c99",
+        "-Rpass=loop-vectorize",
+        "-Rpass-missed=loop-vectorize",
+        "-Rpass-analysis=loop-vectorize"
+      ],
+      "loop_lines": [
+        184,
+        189
+      ],
+      "remarks": [
+        {
+          "line": 189,
+          "kind": "vectorized",
+          "message": "vectorized loop (vectorization width: 16, interleaved count: 4) [-Rpass=loop-vectorize]"
+        },
+        {
+          "line": 184,
+          "kind": "vectorized",
+          "message": "vectorized loop (vectorization width: 16, interleaved count: 4) [-Rpass=loop-vectorize]"
+        }
+      ],
+      "vectorized_lines": [
+        184,
+        189
+      ]
+    },
+    {
+      "compiler": "Clang",
+      "math_mode": "fast_math",
+      "variant": "original",
+      "flags": [
+        "-O3",
+        "-march=native",
+        "-std=c99",
+        "-ffast-math",
+        "-Rpass=loop-vectorize",
+        "-Rpass-missed=loop-vectorize",
+        "-Rpass-analysis=loop-vectorize"
+      ],
+      "loop_lines": [
+        182
+      ],
+      "remarks": [
+        {
+          "line": 182,
+          "kind": "not_vectorized",
+          "message": "loop not vectorized: unsafe dependent memory operations in loop. Use #pragma loop distribute(enable) to allow loop distribution to attempt to isolate the offending operations into a separate loop [-Rp"
+        },
+        {
+          "line": 182,
+          "kind": "not_vectorized",
+          "message": "loop not vectorized [-Rpass-missed=loop-vectorize]"
+        }
+      ],
+      "vectorized_lines": []
+    },
+    {
+      "compiler": "Clang",
+      "math_mode": "fast_math",
+      "variant": "candidate",
+      "flags": [
+        "-O3",
+        "-march=native",
+        "-std=c99",
+        "-ffast-math",
+        "-Rpass=loop-vectorize",
+        "-Rpass-missed=loop-vectorize",
+        "-Rpass-analysis=loop-vectorize"
+      ],
+      "loop_lines": [
+        184,
+        189
+      ],
+      "remarks": [
+        {
+          "line": 189,
+          "kind": "vectorized",
+          "message": "vectorized loop (vectorization width: 16, interleaved count: 4) [-Rpass=loop-vectorize]"
+        },
+        {
+          "line": 184,
+          "kind": "vectorized",
+          "message": "vectorized loop (vectorization width: 16, interleaved count: 4) [-Rpass=loop-vectorize]"
+        }
+      ],
+      "vectorized_lines": [
+        184,
+        189
+      ]
+    }
+  ],
+  "representative_correctness_checks": [
+    {
+      "compiler": "GCC",
+      "passed": true,
+      "result": "s1113 split: 576 exact array comparisons passed"
+    },
+    {
+      "compiler": "Clang",
+      "passed": true,
+      "result": "s1113 split: 576 exact array comparisons passed"
+    }
+  ]
+}

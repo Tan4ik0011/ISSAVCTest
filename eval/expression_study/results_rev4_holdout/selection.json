@@ -1,0 +1,83 @@
+{
+  "certificate_or_native_executed_by_this_runner": false,
+  "projects": {
+    "miniAMR": {
+      "all_eligible": [],
+      "commit": "635fef2f83558f09805725428daf366c32428d0c",
+      "eligible_unique_loops": 0,
+      "repository": "https://github.com/Mantevo/miniAMR",
+      "requested_loops": 4,
+      "selected_loops": 0,
+      "shortfall": 4
+    },
+    "miniAero": {
+      "all_eligible": [
+        {
+          "end_byte": 14583,
+          "end_line": 392,
+          "function": "setupCommunication",
+          "header": "for(inti=0;i<num_procs_;++i)",
+          "loop": "for(int i=0; i<num_procs_; ++i){\n    total_recvCount += recvCount[i];\n    total_sendCount += sendCount[i];\n  }",
+          "loop_sha256": "fce65c546159d1eff1a3d8251587834f1ead30f54c86f586c62fea158d253993",
+          "mechanical_groups": [
+            [
+              0
+            ],
+            [
+              1
+            ]
+          ],
+          "path": "kokkos/Parallel3DMesh.C",
+          "project": "miniAero",
+          "selection_rank_sha256": "23ed5b636b148b2b0422f81fe9c4807d980369f94cb1f3e6454af8eafeee8296",
+          "selection_reason": "eligible",
+          "start_byte": 14473,
+          "start_line": 389,
+          "statements": [
+            "\n    total_recvCount += recvCount[i];",
+            "\n    total_sendCount += sendCount[i];"
+          ]
+        }
+      ],
+      "commit": "66f204e8074703c6f791785dfede05368c0b943f",
+      "eligible_unique_loops": 1,
+      "repository": "https://github.com/Mantevo/miniAero",
+      "requested_loops": 4,
+      "selected_loops": 1,
+      "shortfall": 3
+    }
+  },
+  "protocol": "isac-rev4-miniAero-miniAMR-selection-v1",
+  "runner_sha256": "278de9b8f49273d62dea49f2cf3382646d8b41800b0bbc9723ac1c6e14e702dd",
+  "selected": [
+    {
+      "end_byte": 14583,
+      "end_line": 392,
+      "function": "setupCommunication",
+      "header": "for(inti=0;i<num_procs_;++i)",
+      "loop": "for(int i=0; i<num_procs_; ++i){\n    total_recvCount += recvCount[i];\n    total_sendCount += sendCount[i];\n  }",
+      "loop_sha256": "fce65c546159d1eff1a3d8251587834f1ead30f54c86f586c62fea158d253993",
+      "mechanical_groups": [
+        [
+          0
+        ],
+        [
+          1
+        ]
+      ],
+      "path": "kokkos/Parallel3DMesh.C",
+      "project": "miniAero",
+      "selection_rank_sha256": "23ed5b636b148b2b0422f81fe9c4807d980369f94cb1f3e6454af8eafeee8296",
+      "selection_reason": "eligible",
+      "start_byte": 14473,
+      "start_line": 389,
+      "statements": [
+        "\n    total_recvCount += recvCount[i];",
+        "\n    total_sendCount += sendCount[i];"
+      ]
+    }
+  ],
+  "selection_frozen_before_source_review": true,
+  "selection_payload_sha256": "588188dd781bef6b498b15e01f5b6dfd676894e7857fc9f4b135cfa2fe851f2f",
+  "selection_seed": "isac-rev4-unseen-two-project-holdout-v1"
+}

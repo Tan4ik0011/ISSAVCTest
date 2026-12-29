@@ -1,0 +1,54 @@
+{
+  "version": "expression-fission-corpus-v1",
+  "description": "Synthetic source pairs for deterministic fission/FP certificate evaluation; no manual outcome labels.",
+  "cases": [
+    {
+      "case_id": "restrict_independent_a",
+      "family": "independent_memory",
+      "original": "void kernel(float* __restrict a, float* __restrict b, float* __restrict c, int n) {\n  for (int i = 0; i < n; ++i) {\n    a[i] = a[i] + c[i];\n    b[i] = b[i] * c[i];\n  }\n}\n",
+      "candidate": "void kernel(float* __restrict a, float* __restrict b, float* __restrict c, int n) {\n  for (int j = 0; j < n; ++j) {\n    a[j] = a[j] + c[j];\n  }\n  for (int k = 0; k < n; ++k) {\n    b[k] = b[k] * c[k];\n  }\n}\n"
+    },
+    {
+      "case_id": "restrict_independent_b",
+      "family": "independent_memory",
+      "original": "void kernel(float* __restrict a, float* __restrict b, float* __restrict c, int n) {\n  for (int i = 0; i < n; ++i) {\n    a[i] = c[i] + a[i];\n    b[i] = c[i] * b[i];\n  }\n}\n",
+      "candidate": "void kernel(float* __restrict a, float* __restrict b, float* __restrict c, int n) {\n  for (int j = 0; j < n; ++j) {\n    a[j] = c[j] + a[j];\n  }\n  for (int k = 0; k < n; ++k) {\n    b[k] = c[k] * b[k];\n  }\n}\n"
+    },
+    {
+      "case_id": "restrict_read_after_write",
+      "family": "read_after_write",
+      "original": "void kernel(float* __restrict a, float* __restrict b, float* __restrict c, int n) {\n  for (int i = 0; i < n; ++i) {\n    a[i] = a[i] + b[i];\n    b[i] = a[i] * c[i];\n  }\n}\n",
+      "candidate": "void kernel(float* __restrict a, float* __restrict b, float* __restrict c, int n) {\n  for (int j = 0; j < n; ++j) {\n    a[j] = a[j] + b[j];\n  }\n  for (int k = 0; k < n; ++k) {\n    b[k] = a[k] * c[k];\n  }\n}\n"
+    },
+    {
+      "case_id": "alias_independent",
+      "family": "unproven_alias_independent",
+      "original": "void kernel(float* a, float* b, float* c, int n) {\n  for (int i = 0; i < n; ++i) {\n    a[i] = a[i] + c[i];\n    b[i] = b[i] * c[i];\n  }\n}\n",
+      "candidate": "void kernel(float* a, float* b, float* c, int n) {\n  for (int j = 0; j < n; ++j) {\n    a[j] = a[j] + c[j];\n  }\n  for (int k = 0; k < n; ++k) {\n    b[k] = b[k] * c[k];\n  }\n}\n"
+    },
+    {
+      "case_id": "alias_read_after_write",
+      "family": "unproven_alias_read_after_write",
+      "original": "void kernel(float* a, float* b, float* c, int n) {\n  for (int i = 0; i < n; ++i) {\n    a[i] = a[i] + b[i];\n    b[i] = a[i] * c[i];\n  }\n}\n",
+      "candidate": "void kernel(float* a, float* b, float* c, int n) {\n  for (int j = 0; j < n; ++j) {\n    a[j] = a[j] + b[j];\n  }\n  for (int k = 0; k < n; ++k) {\n    b[k] = a[k] * c[k];\n  }\n}\n"
+    },
+    {
+      "case_id": "reordered_read_after_write",
+      "family": "reordered_dependence",
+      "original": "void kernel(float* __restrict a, float* __restrict b, float* __restrict c, int n) {\n  for (int i = 0; i < n; ++i) {\n    a[i] = a[i] + b[i];\n    b[i] = a[i] * c[i];\n  }\n}\n",
+      "candidate": "void kernel(float* __restrict a, float* __restrict b, float* __restrict c, int n) {\n  for (int k = 0; k < n; ++k) {\n    b[k] = a[k] * c[k];\n  }\n  for (int j = 0; j < n; ++j) {\n    a[j] = a[j] + b[j];\n  }\n}\n"
+    },
+    {
+      "case_id": "changed_iteration_domain",
+      "family": "changed_domain",
+      "original": "void kernel(float* __restrict a, float* __restrict b, float* __restrict c, int n) {\n  for (int i = 0; i < n; ++i) {\n    a[i] = a[i] + c[i];\n    b[i] = b[i] * c[i];\n  }\n}\n",
+      "candidate": "void kernel(float* __restrict a, float* __restrict b, float* __restrict c, int n) {\n  for (int j = 0; j < n; ++j) {\n    a[j] = a[j] + c[j];\n  }\n  for (int k = 0; k < n - 1; ++k) {\n    b[k] = b[k] * c[k];\n  }\n}\n"
+    },
+    {
+      "case_id": "changed_fp_expression",
+      "family": "changed_expression",
+      "original": "void kernel(float* __restrict a, float* __restrict b, float* __restrict c, int n) {\n  for (int i = 0; i < n; ++i) {\n    a[i] = a[i] + c[i];\n    b[i] = b[i] * c[i];\n  }\n}\n",
+      "candidate": "void kernel(float* __restrict a, float* __restrict b, float* __restrict c, int n) {\n  for (int j = 0; j < n; ++j) {\n    a[j] = a[j] + c[j];\n  }\n  for (int k = 0; k < n; ++k) {\n    b[k] = b[k] * a[k];\n  }\n}\n"
+    }
+  ]
+}

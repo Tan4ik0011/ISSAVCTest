@@ -1,0 +1,904 @@
+{
+  "baseline_commit": "6998a9070fa4b59ea84dc076ee5d8be596c3c9d5",
+  "corpora": {
+    "adversarial": {
+      "arms": {
+        "ablation_without_alias_counterexample": {
+          "cases": 28,
+          "decisive_accuracy": 1.0,
+          "decisive_accuracy_wilson95": [
+            0.7008549515804559,
+            1.0
+          ],
+          "decisive_coverage": 0.32142857142857145,
+          "end_to_end_accuracy": 0.32142857142857145,
+          "end_to_end_accuracy_wilson95": [
+            0.1793324692249496,
+            0.5066115681914238
+          ],
+          "false_rejected": 0,
+          "false_verified": 0,
+          "missed_verified": 11,
+          "outcomes": {
+            "rejected": 3,
+            "unknown": 19,
+            "verified": 6
+          }
+        },
+        "ablation_without_expression_identity_evidence": {
+          "cases": 28,
+          "decisive_accuracy": 1.0,
+          "decisive_accuracy_wilson95": [
+            0.7224672001371107,
+            0.9999999999999999
+          ],
+          "decisive_coverage": 0.35714285714285715,
+          "end_to_end_accuracy": 0.35714285714285715,
+          "end_to_end_accuracy_wilson95": [
+            0.2070582950773768,
+            0.5416969348557219
+          ],
+          "false_rejected": 0,
+          "false_verified": 0,
+          "missed_verified": 12,
+          "outcomes": {
+            "rejected": 5,
+            "unknown": 18,
+            "verified": 5
+          }
+        },
+        "ablation_without_scalar_recurrence_rule": {
+          "cases": 28,
+          "decisive_accuracy": 1.0,
+          "decisive_accuracy_wilson95": [
+            0.6755924351161198,
+            1.0
+          ],
+          "decisive_coverage": 0.2857142857142857,
+          "end_to_end_accuracy": 0.2857142857142857,
+          "end_to_end_accuracy_wilson95": [
+            0.1525399605666909,
+            0.47059288433295715
+          ],
+          "false_rejected": 0,
+          "false_verified": 0,
+          "missed_verified": 11,
+          "outcomes": {
+            "rejected": 2,
+            "unknown": 20,
+            "verified": 6
+          }
+        },
+        "ablation_without_zero_store_rule": {
+          "cases": 28,
+          "decisive_accuracy": 1.0,
+          "decisive_accuracy_wilson95": [
+            0.6096657120978346,
+            1.0
+          ],
+          "decisive_coverage": 0.21428571428571427,
+          "end_to_end_accuracy": 0.21428571428571427,
+          "end_to_end_accuracy_wilson95": [
+            0.1021246033289788,
+            0.3953858565372187
+          ],
+          "false_rejected": 0,
+          "false_verified": 0,
+          "missed_verified": 16,
+          "outcomes": {
+            "rejected": 5,
+            "unknown": 22,
+            "verified": 1
+          }
+        },
+        "full_certificate": {
+          "cases": 28,
+          "decisive_accuracy": 1.0,
+          "decisive_accuracy_wilson95": [
+            0.7411670330319684,
+            1.0
+          ],
+          "decisive_coverage": 0.39285714285714285,
+          "end_to_end_accuracy": 0.39285714285714285,
+          "end_to_end_accuracy_wilson95": [
+            0.2356568654157959,
+            0.5759095570340281
+          ],
+          "false_rejected": 0,
+          "false_verified": 0,
+          "missed_verified": 11,
+          "outcomes": {
+            "rejected": 5,
+            "unknown": 17,
+            "verified": 6
+          }
+        },
+        "independent_bounded_replay": {
+          "cases": 28,
+          "decisive_accuracy": 1.0,
+          "decisive_accuracy_wilson95": [
+            0.7224672001371107,
+            0.9999999999999999
+          ],
+          "decisive_coverage": 0.35714285714285715,
+          "end_to_end_accuracy": 0.35714285714285715,
+          "end_to_end_accuracy_wilson95": [
+            0.2070582950773768,
+            0.5416969348557219
+          ],
+          "false_rejected": 0,
+          "false_verified": 0,
+          "missed_verified": 12,
+          "outcomes": {
+            "rejected": 5,
+            "unknown": 18,
+            "verified": 5
+          }
+        },
+        "syntax_only_baseline": {
+          "cases": 28,
+          "decisive_accuracy": 0.6538461538461539,
+          "decisive_accuracy_wilson95": [
+            0.46220571188810816,
+            0.8058776967705947
+          ],
+          "decisive_coverage": 0.9285714285714286,
+          "end_to_end_accuracy": 0.6071428571428571,
+          "end_to_end_accuracy_wilson95": [
+            0.42409044296597176,
+            0.764343134584204
+          ],
+          "false_rejected": 0,
+          "false_verified": 9,
+          "missed_verified": 0,
+          "outcomes": {
+            "unknown": 2,
+            "verified": 26
+          }
+        }
+      },
+      "corpus_sha256": "336b3a6e78fa8523ba00fde60a677f15385e13e61e2436abd766d8603abc0e0e",
+      "correctness": {
+        "cases": 28,
+        "decisive": 11,
+        "decisive_accuracy": 1.0,
+        "decisive_coverage": 0.39285714285714285,
+        "end_to_end_accuracy": 0.39285714285714285,
+        "false_rejected": 0,
+        "false_verified": 0,
+        "labels": {
+          "equivalent": 17,
+          "non_equivalent": 11
+        },
+        "missed_verified": 11,
+        "outcomes": {
+          "rejected": 5,
+          "unknown": 17,
+          "verified": 6
+        }
+      },
+      "family_cluster_bootstrap": {
+        "clusters": 28,
+        "end_to_end_accuracy_percentile95": [
+          0.21428571428571427,
+          0.5714285714285714
+        ],
+        "note": "Family-cluster interval; variants within a family are not independent replicates.",
+        "percentile_method": "central 95%; linear interpolation at 2.5% and 97.5%",
+        "resamples": 2000,
+        "seed": 20261228
+      },
+      "implementation_sha256": "346ff4510ccdb33cc141019acfc7d4c5c5f2681c0231b0f6650e5fc27cefd7f0",
+      "independent_replay": {
+        "invalid_case_ids": [],
+        "replayed": 10,
+        "valid": 28
+      },
+      "independently_replayed_decisive": 10,
+      "native": {
+        "alias_input_executions": 100,
+        "cases": 28,
+        "differential_statuses": {
+          "mismatch": 11,
+          "verified": 17
+        },
+        "duplicate_control_fail_closed": true,
+        "identity_controls_preserved": 4,
+        "infrastructure_errors": 0,
+        "restrict_alias_input_executions": 0,
+        "restrict_pairs": 3,
+        "sanitizer_cases": 28,
+        "sanitizer_infrastructure_errors": 0,
+        "simd_mutations_confirmed": 7,
+        "simd_mutations_generated": 8,
+        "simd_mutations_unknown": 1,
+        "valid_input_executions": 784
+      },
+      "native_implementation_sha256": "ffdf3322167f59c19f0cb98e3a23dab12b9828655ac3d598f166b37b1f13bbe5",
+      "native_report_sha256": "ccd4585ad476acd637b204a1d0f855eea790aa0a1d5cbfabc03437346c378593",
+      "report_sha256": "a45f5d718040cf10ac5b14afa1c559c7342b58b972b32496e3a78d15dd4e5b3d",
+      "split": {
+        "families": {
+          "development": [
+            "alias_direct",
+            "alias_translated",
+            "changed_domain",
+            "identity_add_zero",
+            "identity_mul_at_zero",
+            "identity_sub_zero",
+            "masked_alias_read",
+            "masked_scalar_read",
+            "memory_read_index",
+            "overwritten_alias_read",
+            "restrict_pointwise",
+            "restrict_reverse",
+            "scalar_add",
+            "scalar_float",
+            "scalar_multiply",
+            "scalar_read_index_zero",
+            "volatile_permuted",
+            "volatile_zero",
+            "zero_cast",
+            "zero_parenthesized",
+            "zero_permuted"
+          ],
+          "holdout": [
+            "changed_expression",
+            "identity_div_one",
+            "identity_mul_one",
+            "scalar_complex_delta",
+            "scalar_divide",
+            "zero_affine",
+            "zero_simple"
+          ]
+        },
+        "family_hashes": {
+          "alias_direct": "f047cb35908b3e2b6eb18609a16a33b21fc885c64313aa5e3c680e5a9c5de3f7",
+          "alias_translated": "60aa6f2d5925f63ddd96c2d364711a7701940776bf4a0420179649e7b3da56a7",
+          "changed_domain": "ae3860e41bd7274d73281b297af9c05b7e31bd2fa5fc9242ac71f4055dde5049",
+          "changed_expression": "1ed7e13b88ad9f9d37aab1557f7a82841832fc6fec02961cf1cddfb75dd295e6",
+          "identity_add_zero": "6e7a497d2db6807b7705a74ae92155f7ba28cee497e7a0618bc5fe29954aa834",
+          "identity_div_one": "0e5268a63809571c9588f3ce1250660e1d10a1238536e94697980e0592e6de47",
+          "identity_mul_at_zero": "1ae790ea6bcb8bd7f7591a59585a5f5f28746d9956ffd52624d8fef85ef63eee",
+          "identity_mul_one": "0f81ced06c768d5754a019713de78fb2ba71502f9ff19e0479e81fdcabe3938e",
+          "identity_sub_zero": "d519c8f4ea352ff38ee090916fa70c6c45a1a9c4cbe7fbdc642d808bc56254b5",
+          "masked_alias_read": "9e68c4df585a567623df299e04d0383a4e44d4b10096e83c4029042e4a5f279a",
+          "masked_scalar_read": "3701ae18f2219233e0fd9eb0a48c93f9a94edcb703008a579e34034f3ba33068",
+          "memory_read_index": "6a7a3b0a3052ec10f41f534b2c209e296c82ede22179d3d4e49ac5a785dc3430",
+          "overwritten_alias_read": "d6894c715bb849bd11803dc9c3ee1af8c797a13e1aa3deb500183102082c07b8",
+          "restrict_pointwise": "ba708563c0f76cb55247b1c5540891694997dbfcc33aabda039459dd2b8ec13d",
+          "restrict_reverse": "8b7a98421c6eba3a7856e5e78f4e589a4a364f301f695ee91a9e20e07cbc0e3b",
+          "scalar_add": "246bfa456f9fc083b3e5c999d4b4feb27c39a4748eeeb7a80cc8521bb0f3aa4d",
+          "scalar_complex_delta": "0082db753aa4f4d6bdf0288e50e96b78483625becf5d62be70b8bfc2f210f915",
+          "scalar_divide": "13cb474ba897b3dc12b67befd9bb1a9bde9627d70dadcc4b5fc1728dced668ea",
+          "scalar_float": "dd7686a8873cf5151a0604a4a8f936577a7e0065a129416b9ec052a5eaff2d63",
+          "scalar_multiply": "7eda20dd2dfb928cd68feff29d08661285cc66980cb69f82f6150ef3b08c8f9c",
+          "scalar_read_index_zero": "c0519d711a009b63fd9dfb1c62cf1ae08e03f7e8290b234239898d1dcd47306a",
+          "volatile_permuted": "da4f4c379195ff2408f3caf1e7f7d78d55541bd814793d43d3f6d8a09f5295a3",
+          "volatile_zero": "d2c27661f36de9713006e1989041b438d246a35f9ff8f2c2d497417b44f1e72d",
+          "zero_affine": "2ef49dec35250b00d8a46699f41534254b9c7194d2386fa7697498a33b779834",
+          "zero_cast": "327bd50ca458aa3f026b6a8eb2609ef1663ede7c7e6cbe009ad193344ebc937a",
+          "zero_parenthesized": "e8a000a1f66e7c585f095689afd75af3c8c0c5c7fe0d51431f3c9c630c766613",
+          "zero_permuted": "406fa75ccf7d54900dd7c2e2de97de4c29e06c0451c19c72c871b95cc480867c",
+          "zero_simple": "2b7726f6785a0a2038b2814bd83bfcc7cd6eb457e263fb1a1d8c0fdcb7503c0d"
+        },
+        "group_hashes": {
+          "alias_direct": "f047cb35908b3e2b6eb18609a16a33b21fc885c64313aa5e3c680e5a9c5de3f7",
+          "alias_translated": "60aa6f2d5925f63ddd96c2d364711a7701940776bf4a0420179649e7b3da56a7",
+          "changed_domain": "ae3860e41bd7274d73281b297af9c05b7e31bd2fa5fc9242ac71f4055dde5049",
+          "changed_expression": "1ed7e13b88ad9f9d37aab1557f7a82841832fc6fec02961cf1cddfb75dd295e6",
+          "identity_add_zero": "6e7a497d2db6807b7705a74ae92155f7ba28cee497e7a0618bc5fe29954aa834",
+          "identity_div_one": "0e5268a63809571c9588f3ce1250660e1d10a1238536e94697980e0592e6de47",
+          "identity_mul_at_zero": "1ae790ea6bcb8bd7f7591a59585a5f5f28746d9956ffd52624d8fef85ef63eee",
+          "identity_mul_one": "0f81ced06c768d5754a019713de78fb2ba71502f9ff19e0479e81fdcabe3938e",
+          "identity_sub_zero": "d519c8f4ea352ff38ee090916fa70c6c45a1a9c4cbe7fbdc642d808bc56254b5",
+          "masked_alias_read": "9e68c4df585a567623df299e04d0383a4e44d4b10096e83c4029042e4a5f279a",
+          "masked_scalar_read": "3701ae18f2219233e0fd9eb0a48c93f9a94edcb703008a579e34034f3ba33068",
+          "memory_read_index": "6a7a3b0a3052ec10f41f534b2c209e296c82ede22179d3d4e49ac5a785dc3430",
+          "overwritten_alias_read": "d6894c715bb849bd11803dc9c3ee1af8c797a13e1aa3deb500183102082c07b8",
+          "restrict_pointwise\u0000restrict_reverse": "431e5ad21fdfed5a39a5401621881e9db511eba17d1a208dbab3efffededce36",
+          "scalar_add": "246bfa456f9fc083b3e5c999d4b4feb27c39a4748eeeb7a80cc8521bb0f3aa4d",
+          "scalar_complex_delta": "0082db753aa4f4d6bdf0288e50e96b78483625becf5d62be70b8bfc2f210f915",
+          "scalar_divide": "13cb474ba897b3dc12b67befd9bb1a9bde9627d70dadcc4b5fc1728dced668ea",
+          "scalar_float": "dd7686a8873cf5151a0604a4a8f936577a7e0065a129416b9ec052a5eaff2d63",
+          "scalar_multiply": "7eda20dd2dfb928cd68feff29d08661285cc66980cb69f82f6150ef3b08c8f9c",
+          "scalar_read_index_zero": "c0519d711a009b63fd9dfb1c62cf1ae08e03f7e8290b234239898d1dcd47306a",
+          "volatile_permuted\u0000volatile_zero": "c1e4431fa9667ce6fce33c7aa25e869e4e5b37071b6594e6fc353e63ed378772",
+          "zero_affine": "2ef49dec35250b00d8a46699f41534254b9c7194d2386fa7697498a33b779834",
+          "zero_cast": "327bd50ca458aa3f026b6a8eb2609ef1663ede7c7e6cbe009ad193344ebc937a",
+          "zero_parenthesized": "e8a000a1f66e7c585f095689afd75af3c8c0c5c7fe0d51431f3c9c630c766613",
+          "zero_permuted": "406fa75ccf7d54900dd7c2e2de97de4c29e06c0451c19c72c871b95cc480867c",
+          "zero_simple": "2b7726f6785a0a2038b2814bd83bfcc7cd6eb457e263fb1a1d8c0fdcb7503c0d"
+        },
+        "groups": {
+          "development": [
+            [
+              "alias_direct"
+            ],
+            [
+              "alias_translated"
+            ],
+            [
+              "changed_domain"
+            ],
+            [
+              "identity_add_zero"
+            ],
+            [
+              "identity_mul_at_zero"
+            ],
+            [
+              "identity_sub_zero"
+            ],
+            [
+              "masked_alias_read"
+            ],
+            [
+              "masked_scalar_read"
+            ],
+            [
+              "memory_read_index"
+            ],
+            [
+              "overwritten_alias_read"
+            ],
+            [
+              "restrict_pointwise",
+              "restrict_reverse"
+            ],
+            [
+              "scalar_add"
+            ],
+            [
+              "scalar_float"
+            ],
+            [
+              "scalar_multiply"
+            ],
+            [
+              "scalar_read_index_zero"
+            ],
+            [
+              "volatile_permuted",
+              "volatile_zero"
+            ],
+            [
+              "zero_cast"
+            ],
+            [
+              "zero_parenthesized"
+            ],
+            [
+              "zero_permuted"
+            ]
+          ],
+          "holdout": [
+            [
+              "changed_expression"
+            ],
+            [
+              "identity_div_one"
+            ],
+            [
+              "identity_mul_one"
+            ],
+            [
+              "scalar_complex_delta"
+            ],
+            [
+              "scalar_divide"
+            ],
+            [
+              "zero_affine"
+            ],
+            [
+              "zero_simple"
+            ]
+          ]
+        },
+        "holdout_fraction": 0.25,
+        "seed": "isac-adversarial-v5-frozen",
+        "selection": "lowest SHA-256 within each predeclared construction stratum; certificate verdicts not consulted"
+      },
+      "split_correctness": {
+        "development": {
+          "cases": 21,
+          "decisive_accuracy": 1.0,
+          "end_to_end_accuracy": 0.38095238095238093,
+          "false_verified": 0,
+          "outcomes": {
+            "rejected": 4,
+            "unknown": 13,
+            "verified": 4
+          }
+        },
+        "holdout": {
+          "cases": 7,
+          "decisive_accuracy": 1.0,
+          "end_to_end_accuracy": 0.42857142857142855,
+          "false_verified": 0,
+          "outcomes": {
+            "rejected": 1,
+            "unknown": 4,
+            "verified": 2
+          }
+        }
+      }
+    },
+    "hpc": {
+      "correctness": {
+        "cases": 7,
+        "decisive": 0,
+        "decisive_accuracy": null,
+        "decisive_coverage": 0.0,
+        "end_to_end_accuracy": 0.0,
+        "false_rejected": 0,
+        "false_verified": 0,
+        "labels": {
+          "equivalent": 2,
+          "non_equivalent": 5
+        },
+        "missed_verified": 2,
+        "outcomes": {
+          "unknown": 7
+        }
+      },
+      "independently_replayed_decisive": 0,
+      "native": {
+        "cases": 7,
+        "certificate_verified_differential_mismatch": 0,
+        "confirmed_simd_loss_mutations": 2,
+        "differential_statuses": {
+          "mismatch": 5,
+          "verified": 2
+        },
+        "infrastructure_errors": 0,
+        "matrix_simd_transitions": {},
+        "resolved_fixed_simd_expressions": 2
+      },
+      "report_sha256": "4dc052cb91d21c12d4e0b40effb36ff0584ad445e8f84b6bb228b174b6354e08"
+    },
+    "real": {
+      "blinded_correctness": {
+        "cases": 16,
+        "certificate_outcomes": {
+          "rejected": 1,
+          "unknown": 9,
+          "verified": 6
+        },
+        "decisive_accuracy": 1.0,
+        "decisive_coverage": 0.4375,
+        "end_to_end_accuracy": 0.4375,
+        "false_rejected": 0,
+        "false_verified": 0,
+        "labels": {
+          "equivalent": 6,
+          "non_equivalent": 10
+        },
+        "missed_verified": 0,
+        "verified_rate": 0.375
+      },
+      "correctness": {
+        "cases": 24,
+        "decisive": 11,
+        "decisive_accuracy": 1.0,
+        "decisive_coverage": 0.4583333333333333,
+        "end_to_end_accuracy": 0.4583333333333333,
+        "false_rejected": 0,
+        "false_verified": 0,
+        "labels": {
+          "equivalent": 9,
+          "non_equivalent": 15
+        },
+        "missed_verified": 0,
+        "outcomes": {
+          "rejected": 2,
+          "unknown": 13,
+          "verified": 9
+        }
+      },
+      "independently_replayed_decisive": 0,
+      "native": {
+        "cases": 24,
+        "certificate_verified_differential_mismatch": 0,
+        "confirmed_simd_loss_mutations": 2,
+        "differential_statuses": {
+          "mismatch": 15,
+          "verified": 9
+        },
+        "matrix_simd_transitions": {
+          "unknown": 38
+        },
+        "resolved_fixed_simd_expressions": 2
+      },
+      "producer_decisive_not_independent_replay": 11,
+      "report_sha256": "d8b11cfae8eeb9a397f119e218351432cb07adc0ce767bd25f0f437e035e89e5"
+    }
+  },
+  "external_holdout": {
+    "cases": 5,
+    "cases_detail": [
+      {
+        "case_id": "npb_cg_main_zero_q_z_r_p",
+        "ground_truth": "equivalent",
+        "independent_replay": "unknown",
+        "producer": "unknown",
+        "replayed": false
+      },
+      {
+        "case_id": "npb_cg_conj_grad_initialize",
+        "ground_truth": "equivalent",
+        "independent_replay": "unknown",
+        "producer": "unknown",
+        "replayed": false
+      },
+      {
+        "case_id": "npb_cg_conj_grad_update_reversed",
+        "ground_truth": "non_equivalent",
+        "independent_replay": "unknown",
+        "producer": "unknown",
+        "replayed": false
+      },
+      {
+        "case_id": "npb_cg_main_independent_norms",
+        "ground_truth": "equivalent",
+        "independent_replay": "unknown",
+        "producer": "unknown",
+        "replayed": false
+      },
+      {
+        "case_id": "npb_cg_conj_grad_residual_scalar_chain",
+        "ground_truth": "non_equivalent",
+        "independent_replay": "unknown",
+        "producer": "unknown",
+        "replayed": false
+      }
+    ],
+    "decisive_accuracy": null,
+    "decisive_accuracy_wilson_95": [
+      null,
+      null
+    ],
+    "decisive_coverage": 0.0,
+    "equivalent": 3,
+    "false_rejected": 0,
+    "false_verified": 0,
+    "independent_replay_invalid": 0,
+    "independent_replay_valid": 5,
+    "native_alias_input_executions": 72,
+    "native_alias_input_mismatches": 16,
+    "native_infrastructure_errors": 0,
+    "native_valid_input_executions": 240,
+    "native_valid_input_mismatches": 36,
+    "non_equivalent": 2,
+    "runner_sha256": "c52c92f936c551df3e932f8410ab34b9b8e7223946d1cab0e26886a8c8f1efb9",
+    "speedup_measured": false,
+    "statuses": {
+      "unknown": 5
+    }
+  },
+  "limitations": [
+    "s319 was used to develop the bounded reduction rule and is not external transfer evidence.",
+    "External NPB hold-out has zero decisive coverage; decisive accuracy is undefined.",
+    "Source-semantics labels are single-agent review, not independent human annotation.",
+    "Native checksum differentials are bounded evidence, not general formal proofs.",
+    "Real/HPC generic producer decisions are not counted as independently replayed by the four-rule verifier.",
+    "No speedup or universal vector-path execution claim is made."
+  ],
+  "protocol": "docs/rev3_protocol.md",
+  "protocol_commit": "6c3d73f76ea89e69a63f2c1a39e6343ce4a06abd",
+  "s319": {
+    "effective_bound_regression": {
+      "decisions": {
+        "candidate_changed_bound": {
+          "independent_verification": {
+            "errors": [],
+            "independent_policy": "isac-independent-bounded-replay-v2",
+            "replayed": false,
+            "scope": "Integrity plus constructive replay of four bounded source rules; other semantics and unproved witnesses remain unknown",
+            "status": "unknown",
+            "valid": true
+          },
+          "producer_reason": "effective_loop_bound_not_proven",
+          "producer_status": "unknown"
+        },
+        "same_data_dependent_bound": {
+          "independent_verification": {
+            "errors": [],
+            "independent_policy": "isac-independent-bounded-replay-v2",
+            "replayed": false,
+            "scope": "Integrity plus constructive replay of four bounded source rules; other semantics and unproved witnesses remain unknown",
+            "status": "unknown",
+            "valid": true
+          },
+          "producer_reason": "effective_loop_bound_not_proven",
+          "producer_status": "unknown"
+        }
+      },
+      "input": "five pairwise-disjoint zero arrays except c[0]=1; initially a[0]=0",
+      "native": {
+        "comparison": "decimal returned and observed scalar values, not hashes",
+        "executions": [
+          {
+            "candidate": {
+              "observed": "0",
+              "sum": "0"
+            },
+            "compiler": "clang++",
+            "config": "Clang -O3 exact-FP",
+            "flags": [
+              "-O3",
+              "-mavx2",
+              "-std=c++17",
+              "-ffp-contract=off"
+            ],
+            "original": {
+              "observed": "2",
+              "sum": "2"
+            },
+            "status": "completed"
+          },
+          {
+            "candidate": {
+              "observed": "0",
+              "sum": "0"
+            },
+            "compiler": "g++",
+            "config": "GCC -O3 exact-FP",
+            "flags": [
+              "-O3",
+              "-mavx2",
+              "-std=c++17",
+              "-ffp-contract=off"
+            ],
+            "original": {
+              "observed": "2",
+              "sum": "2"
+            },
+            "status": "completed"
+          }
+        ],
+        "infrastructure_errors": 0,
+        "observed": {
+          "Clang -O3 exact-FP": {
+            "candidate_sum": "0",
+            "original_sum": "2"
+          },
+          "GCC -O3 exact-FP": {
+            "candidate_sum": "0",
+            "original_sum": "2"
+          }
+        },
+        "two_vs_zero_observed": true
+      },
+      "role": "development_regression_not_external_holdout"
+    },
+    "environment": {
+      "clang": "Debian clang version 14.0.6",
+      "gcc": "g++ (Debian 12.2.0-14+deb12u1) 12.2.0",
+      "network": "none",
+      "objdump": "GNU objdump (GNU Binutils for Debian) 2.40",
+      "platform": "Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.36",
+      "python": "3.11.16"
+    },
+    "report_sha256": "ede8edee82f99f1cdf0cfe13e70a711ce6ab07ad19b5575052c803956a2e95f6",
+    "role": "development_example_used_to_design_the_bounded_rule_not_transfer_holdout",
+    "study_script_sha256": "a720ee9368ad4934083a8510bb186e1aa01ef697bab4e89d413cc89405ed1c3f",
+    "summary": {
+      "external_correctness_and_simd_same_pair": true,
+      "native_infrastructure_errors": 0,
+      "native_mismatches": 0,
+      "selected_variant": "pointer_adapter",
+      "speedup_measured": false
+    },
+    "variants": {
+      "aligned_arrays": {
+        "certificate": {
+          "candidate_sha256": "df482a2fd5cbd3c6e12e71f304fa86c8c020d9c5def201f8389db0f64b1a9d43",
+          "proof_rule_id": "bounded.disjoint-coupled-reduction-fission.v1",
+          "source_sha256": "7d133edf07e35895df7799aefb572bb114ce19eeb0e84c32de4b27c873f54821",
+          "status": "verified"
+        },
+        "independent_verification": {
+          "errors": [],
+          "independent_policy": "isac-independent-bounded-replay-v2",
+          "replayed": true,
+          "scope": "Integrity plus constructive replay of four bounded source rules; other semantics and unproved witnesses remain unknown",
+          "status": "verified",
+          "valid": true
+        },
+        "native": {
+          "configurations": 4,
+          "infrastructure_errors": 0,
+          "mismatches": 0,
+          "statuses": {
+            "verified": 4
+          },
+          "valid_input_executions": 12
+        },
+        "summary": {
+          "certificate_status": "verified",
+          "correctness_and_simd_same_pair": true,
+          "fission_induced_emitted_simd_confirmed": false,
+          "gained_destinations": [],
+          "gained_expression_count": 0,
+          "independently_replayed_correctness_verified": true,
+          "native_infrastructure_errors": 0,
+          "native_mismatches": 0,
+          "speedup_measured": false,
+          "strict_gained_destinations": [
+            "a",
+            "b"
+          ],
+          "strict_gained_expression_count": 2,
+          "strict_simd_gain_confirmed": true
+        }
+      },
+      "pointer_adapter": {
+        "certificate": {
+          "candidate_sha256": "b589bd0dc24cce8a0feb12b8a23884f80f6c980635954f358766f2ec8577440f",
+          "proof_rule_id": "bounded.disjoint-coupled-reduction-fission.v1",
+          "source_sha256": "1b022c02d6980e6e5512acba6cb1e8d916b1cf81309e30ba9f2b24cc550b88cd",
+          "status": "verified"
+        },
+        "independent_verification": {
+          "errors": [],
+          "independent_policy": "isac-independent-bounded-replay-v2",
+          "replayed": true,
+          "scope": "Integrity plus constructive replay of four bounded source rules; other semantics and unproved witnesses remain unknown",
+          "status": "verified",
+          "valid": true
+        },
+        "native": {
+          "configurations": 4,
+          "infrastructure_errors": 0,
+          "mismatches": 0,
+          "statuses": {
+            "verified": 4
+          },
+          "valid_input_executions": 12
+        },
+        "summary": {
+          "certificate_status": "verified",
+          "correctness_and_simd_same_pair": true,
+          "fission_induced_emitted_simd_confirmed": true,
+          "gained_destinations": [
+            "a",
+            "b"
+          ],
+          "gained_expression_count": 2,
+          "independently_replayed_correctness_verified": true,
+          "native_infrastructure_errors": 0,
+          "native_mismatches": 0,
+          "speedup_measured": false,
+          "strict_gained_destinations": [],
+          "strict_gained_expression_count": 0,
+          "strict_simd_gain_confirmed": false
+        }
+      }
+    }
+  },
+  "schema": "isac.rev3-consolidated-results.v1",
+  "source_reports": {
+    "adversarial": {
+      "path": "eval/expression_study/results_adversarial_rev3/matrix.json",
+      "sha256": "a314dc9a668abb98a1e2f6de44766bc778f6f097fc0dd83a5a157ccff9673a90"
+    },
+    "adversarial_native": {
+      "path": "eval/expression_study/results_adversarial_rev3/native.json",
+      "sha256": "9ac87212e29461cf9e946f722dc40c189f82655943435b4cc4cdf97e357dc743"
+    },
+    "external_holdout": {
+      "path": "eval/expression_study/results_external_holdout_rev3/study.json",
+      "sha256": "3d836165be3c8d2552ff032c61f17e013e9c0090caa9760b2aa66f1c9eca7afd"
+    },
+    "hpc": {
+      "path": "eval/expression_study/results_hpc_rev3/matrix.json",
+      "sha256": "a0660c310288197987d77be80a90ea896dc2a20f688e2ee363450233dfee6e72"
+    },
+    "hpc_native": {
+      "path": "eval/expression_study/results_hpc_rev3/native.json",
+      "sha256": "5fa92921685d9273248fbb38cb540327a06ab291e0676b600fb23b355a0ab5e6"
+    },
+    "real": {
+      "path": "eval/expression_study/results_real_rev3/matrix.json",
+      "sha256": "8e53985e714b4d579ae63b86a877b115deb3ab1a790cc96098609ddf95318512"
+    },
+    "real_native": {
+      "path": "eval/expression_study/results_real_rev3/native.json",
+      "sha256": "9196aa4b9ff9b4204435cd5e2cd5e1154b2e31164738e6ada6331975f8359f35"
+    },
+    "s319": {
+      "path": "eval/expression_study/results_upstream_simd_rev3/study.json",
+      "sha256": "cb6ac9b2e92d9f646f710f384359754211c0dde5af6b9f2be0a7e44cba6c78df"
+    }
+  },
+  "speedup_measured": false,
+  "summary_payload_sha256": "7f4a877b8bdf675f7b0b2778b1271d1fe87f985ba02fccd7c294fb92dcfc358f",
+  "tool_comparison": {
+    "case": "TSVC_2 s319 pointer_adapter (development example)",
+    "isac": {
+      "execution": "measured",
+      "result": "independently replayed verified; a/b ExpressionIDs; scalar fadd/vaddss before; vector fadd/vaddps after; CFG-bound alias checks and scalar fallback"
+    },
+    "llvm_opt_diff": {
+      "execution": "not_run_tool_unavailable",
+      "official_capability": "Diffs optimization remarks from two YAML records; shows changed optimization remarks, not source-level semantic correctness or hashed ExpressionID-to-ELF provenance.",
+      "source": "https://llvm.org/docs/Remarks.html#opt-diff-py"
+    },
+    "maqao_cqa": {
+      "execution": "not_run_tool_unavailable",
+      "official_capability": "Static binary loop quality and vectorization/performance model; does not establish original-candidate semantic equivalence.",
+      "source": "https://www.maqao.org/documentation/MAQAO.Tutorial.CQA.xphi.v3.pdf"
+    }
+  },
+  "verdict_changes": {
+    "adversarial": [],
+    "hpc": [
+      {
+        "case_id": "minife_fused_waxpby_split_reversed",
+        "current": "unknown",
+        "family": "minife_fused_waxpby",
+        "ground_truth": "non_equivalent",
+        "lost_decisive": true,
+        "previous": "rejected",
+        "reason": "recognized_fission_requires_general_fp_proof"
+      },
+      {
+        "case_id": "hecbench_cross_kernel_output_fission",
+        "current": "unknown",
+        "family": "hecbench_cross_kernel",
+        "ground_truth": "non_equivalent",
+        "lost_decisive": true,
+        "previous": "rejected",
+        "reason": "fission_not_recognized"
+      },
+      {
+        "case_id": "hecbench_cross2_kernel_output_fission",
+        "current": "unknown",
+        "family": "hecbench_cross2_kernel",
+        "ground_truth": "non_equivalent",
+        "lost_decisive": true,
+        "previous": "rejected",
+        "reason": "fission_not_recognized"
+      },
+      {
+        "case_id": "hecbench_cross3_kernel_output_fission",
+        "current": "unknown",
+        "family": "hecbench_cross3_kernel",
+        "ground_truth": "non_equivalent",
+        "lost_decisive": true,
+        "previous": "rejected",
+        "reason": "fission_not_recognized"
+      },
+      {
+        "case_id": "lulesh_calc_elem_node_normals_pfx_then_pfy_pfz",
+        "current": "unknown",
+        "family": "lulesh_calc_elem_node_normals_initialization",
+        "ground_truth": "equivalent",
+        "lost_decisive": true,
+        "previous": "verified",
+        "reason": "recognized_fission_requires_general_fp_proof"
+      },
+      {
+        "case_id": "lulesh_calc_elem_node_normals_pfx_pfy_then_pfz",
+        "current": "unknown",
+        "family": "lulesh_calc_elem_node_normals_initialization",
+        "ground_truth": "equivalent",
+        "lost_decisive": true,
+        "previous": "verified",
+        "reason": "recognized_fission_requires_general_fp_proof"
+      },
+      {
+        "case_id": "hecbench_resize_inner_index_fission",
+        "current": "unknown",
+        "family": "hecbench_resize_inner_indices",
+        "ground_truth": "non_equivalent",
+        "lost_decisive": true,
+        "previous": "rejected",
+        "reason": "fission_not_recognized"
+      }
+    ],
+    "real": []
+  }
+}

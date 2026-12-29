@@ -1,0 +1,149 @@
+........................................................................ [  2%]
+........................................................................ [  4%]
+........................................................................ [  6%]
+........................................................................ [  8%]
+........................................................................ [ 11%]
+........................................................................ [ 13%]
+........................................................................ [ 15%]
+........................................................................ [ 17%]
+........................................................................ [ 19%]
+........................................................................ [ 22%]
+........................................................................ [ 24%]
+........................................................................ [ 26%]
+.........................ssss.ssssssssssssssssssssss.................... [ 28%]
+........................................................................ [ 30%]
+........................................................................ [ 33%]
+.............................................................F.......... [ 35%]
+........................................................................ [ 37%]
+........................................................................ [ 39%]
+........................................................................ [ 41%]
+....................................s................................... [ 44%]
+........................................................................ [ 46%]
+........................................................................ [ 48%]
+........................................................................ [ 50%]
+........................................................................ [ 52%]
+........................................................................ [ 55%]
+........................................................................ [ 57%]
+........................................................................ [ 59%]
+........................................................................ [ 61%]
+........................................................................ [ 63%]
+........................................................................ [ 66%]
+........................................................................ [ 68%]
+........................................................................ [ 70%]
+........................................................................ [ 72%]
+........................................................................ [ 75%]
+........................................................................ [ 77%]
+..............................................F......................... [ 79%]
+........................................................................ [ 81%]
+........................................................................ [ 83%]
+........................................................................ [ 86%]
+........................................................................ [ 88%]
+.....F.................................................................. [ 90%]
+..................................................F..................... [ 92%]
+........................................................................ [ 94%]
+........................................................................ [ 97%]
+........................................................................ [ 99%]
+.......................                                                  [100%]
+=================================== FAILURES ===================================
+___________ test_hpc_split_has_no_family_or_source_revision_leakage ____________
+
+    def test_hpc_split_has_no_family_or_source_revision_leakage():
+        cases = build_corpus(ROOT)["cases"]
+        split = split_corpus(cases)
+        development = {
+            case[revision]
+            for case in split["development"]
+            for revision in ("original", "candidate")
+        }
+        holdout = {
+            case[revision]
+            for case in split["holdout"]
+            for revision in ("original", "candidate")
+        }
+        assert development.isdisjoint(holdout)
+        assert set(split["families"]["development"]).isdisjoint(split["families"]["holdout"])
+        # Both LULESH fission choices share one original and must stay in one partition.
+        lulesh_partitions = {
+            case["case_id"]
+            for case in split["development"] + split["holdout"]
+            if case["case_id"].startswith("lulesh_")
+        }
+        assert len(lulesh_partitions) == 2
+        report = run_matrix(CORPUS)
+        assert all(report["leakage_checks"].values())
+        assert report["ground_truth_evaluation"]["all"]["false_verified"] == 0
+        assert report["ground_truth_evaluation"]["blinded"]["false_verified"] == 0
+        # v3 deliberately declines the old broad verdicts: these loops do not satisfy
+        # the strengthened zero-store, visible-alias or scalar-counterexample premises.
+        assert report["ground_truth_evaluation"]["all"]["certificate_outcomes"] == {
+            "unknown": 7,
+        }
+        assert report["ground_truth_evaluation"]["all"]["end_to_end_accuracy"] == 0.0
+        assert report["ground_truth_evaluation"]["blinded"]["end_to_end_accuracy"] == 0.0
+        for record in report["records"]:
+            certificate = record["certificate"]
+>           assert certificate["source_schedule"]["recognized"] is True
+E           KeyError: 'source_schedule'
+
+tests/test_hpc_corpus.py:196: KeyError
+__ test_actual_primary_controller_resumes_ui_pause_and_yields_after_one_visit __
+
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-0/test_actual_primary_controller0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7c98464b6910>
+
+>   ???
+
+D:\DIPLOM\ISAC\tests\test_search_workflow.py:294: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+work/tsvc151-20261011/run.py:89: in main
+    plan,state=validate_frozen()
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+folder = PosixPath('/tmp/pytest-of-root/pytest-0/test_actual_primary_controller0/study')
+plan_name = 'plan.json', state_name = 'run-state.json'
+
+    def validate_frozen(folder=None, plan_name='plan.json', state_name='run-state.json'):
+        folder = Path(folder or OUT)
+        plan = read(folder / plan_name)
+        state = read(folder / state_name)
+        if implementation_hash() != plan['implementation_sha256']:
+            raise ValueError('Implementation changed; freeze a version boundary before resuming')
+        if state.get('implementation_sha256') != plan['implementation_sha256']:
+>           raise ValueError('Plan and state belong to different implementation boundaries')
+E           ValueError: Plan and state belong to different implementation boundaries
+
+work/tsvc151-20261011/run.py:40: ValueError
+________________________ TestEngine.test_strip_mine_1d _________________________
+
+self = <test_transformer.TestEngine object at 0x7c9859863750>
+engine = <Backend.transformer.engine.ASTTransformerEngine object at 0x7c98476516d0>
+temp_source = PosixPath('/tmp/tmpy89oxosb.cpp')
+
+>   ???
+E   AssertionError: assert False is True
+E    +  where False = TransformResult(success=True, transformed_code='\nvoid copy(double *a, double *b, int n) {\n    for (int ii = 0; ii < ...}\n+}\n', error='', warnings=[], ast_equivalent=False, dfg_equivalent=True, similarity=0.58, runtime_verification=None).ast_equivalent
+
+D:\DIPLOM\ISAC\tests\test_transformer.py:226: AssertionError
+______ test_unstarted_control_reservations_are_released_after_completion _______
+
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-0/test_unstarted_control_reserva0')
+
+>   ???
+E   assert 0 == 3
+
+D:\DIPLOM\ISAC\tests\test_tsvc_experiment_control.py:104: AssertionError
+=============================== warnings summary ===============================
+../usr/local/lib/python3.11/site-packages/starlette/testclient.py:40
+  /usr/local/lib/python3.11/site-packages/starlette/testclient.py:40: DeprecationWarning: The anyio.abc.BlockingPortal alias is deprecated, use anyio.from_thread.BlockingPortal instead.
+    _PortalFactoryType = typing.Callable[[], typing.ContextManager[anyio.abc.BlockingPortal]]
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+SKIPPED [25] D:\DIPLOM\ISAC\tests\test_frontend_pages_v42.py:45: Node.js is required for offline frontend verification
+SKIPPED [1] D:\DIPLOM\ISAC\tests\test_frontend_request_keys.py:13: Node.js is required for the frontend JavaScript regression
+SKIPPED [1] D:\DIPLOM\ISAC\tests\test_llm_live_eval.py:10: live llama-server/vLLM eval is opt-in and excluded from ordinary CI
+FAILED tests/test_hpc_corpus.py::test_hpc_split_has_no_family_or_source_revision_leakage
+FAILED tests/test_search_workflow.py::test_actual_primary_controller_resumes_ui_pause_and_yields_after_one_visit
+FAILED tests/test_transformer.py::TestEngine::test_strip_mine_1d - AssertionE...
+FAILED tests/test_tsvc_experiment_control.py::test_unstarted_control_reservations_are_released_after_completion
+4 failed, 3232 passed, 27 skipped, 1 warning in 1000.31s (0:16:40)

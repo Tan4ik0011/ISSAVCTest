@@ -1,0 +1,4600 @@
+{
+  "schema_version": 1,
+  "source_sha256": "65da5843203915198426573d9465b8f5a59661cdb47dc9480d62b27bf20c8aa7",
+  "source_revision": "badf9adb2974867ac0937718d85a44dec6dec95a",
+  "prelude_sha256": "4402622e9f5887db0805ad4e2099d3ec3bdb000205eab95fd934cb55078404d5",
+  "cases": [
+    {
+      "id": "s000",
+      "source": "eval/tsvc151/sources/s000.cpp",
+      "source_sha256": "13d90ab40120f38271cfdb1eb5790b2d32e111280eb952989e0eb2574eb2821e",
+      "prelude_sha256": "201c42751a89830efc6c7bec954188fd87f76112bab5fd02a01c3dff422b0607",
+      "arg_record_type": null,
+      "legacy_adapter_equivalent": true,
+      "arg_scalar_read_type": null,
+      "line": 47,
+      "original_loop_lines": [
+        57
+      ],
+      "original_status": {
+        "GCC": [
+          "vectorized"
+        ],
+        "Clang": [
+          "vectorized"
+        ]
+      },
+      "compiler_stratum": "compiler_simd_or_mixed",
+      "groups": [
+        "independence_documented",
+        "direct_1d"
+      ],
+      "upstream_comments": "//    linear dependence testing\n//    no dependence - vectorizable",
+      "arg_expression": "NULL",
+      "matrix_index_domain": false,
+      "minimum_n": 40
+    },
+    {
+      "id": "s111",
+      "source": "eval/tsvc151/sources/s111.cpp",
+      "source_sha256": "1c0c61e99c7dd271a6d48fe31dd820dac32fabf769fc70639f003717c98d4022",
+      "prelude_sha256": "201c42751a89830efc6c7bec954188fd87f76112bab5fd02a01c3dff422b0607",
+      "arg_record_type": null,
+      "legacy_adapter_equivalent": true,
+      "arg_scalar_read_type": null,
+      "line": 68,
+      "original_loop_lines": [
+        78
+      ],
+      "original_status": {
+        "GCC": [
+          "vectorized"
+        ],
+        "Clang": [
+          "vectorized"
+        ]
+      },
+      "compiler_stratum": "compiler_simd_or_mixed",
+      "groups": [
+        "independence_documented",
+        "direct_1d"
+      ],
+      "upstream_comments": "//    linear dependence testing\n//    no dependence - vectorizable",
+      "arg_expression": "NULL",
+      "matrix_index_domain": false,
+      "minimum_n": 40
+    },
+    {
+      "id": "s1111",
+      "source": "eval/tsvc151/sources/s1111.cpp",
+      "source_sha256": "71f30ca900793cd112c8228d36fff1adda762bb0185641f7d68a752108f83c05",
+      "prelude_sha256": "201c42751a89830efc6c7bec954188fd87f76112bab5fd02a01c3dff422b0607",
+      "arg_record_type": null,
+      "legacy_adapter_equivalent": true,
+      "arg_scalar_read_type": null,
+      "line": 88,
+      "original_loop_lines": [
+        98
+      ],
+      "original_status": {
+        "GCC": [
+          "vectorized"
+        ],
+        "Clang": [
+          "vectorized"
+        ]
+      },
+      "compiler_stratum": "compiler_simd_or_mixed",
+      "groups": [
+        "independence_documented",
+        "direct_1d"
+      ],
+      "upstream_comments": "//    no dependence - vectorizable\n//    jump in data access",
+      "arg_expression": "NULL",
+      "matrix_index_domain": false,
+      "minimum_n": 40
+    },
+    {
+      "id": "s112",
+      "source": "eval/tsvc151/sources/s112.cpp",
+      "source_sha256": "122774bf431adea6b378e16c848f32a645b6e038b70faaf752560f5fa1dfa091",
+      "prelude_sha256": "201c42751a89830efc6c7bec954188fd87f76112bab5fd02a01c3dff422b0607",
+      "arg_record_type": null,
+      "legacy_adapter_equivalent": true,
+      "arg_scalar_read_type": null,
+      "line": 110,
+      "original_loop_lines": [
+        120
+      ],
+      "original_status": {
+        "GCC": [
+          "vectorized"
+        ],
+        "Clang": [
+          "missed"
+        ]
+      },
+      "compiler_stratum": "compiler_simd_or_mixed",
+      "groups": [
+        "direct_1d"
+      ],
+      "upstream_comments": "//    linear dependence testing\n//    loop reversal",
+      "arg_expression": "NULL",
+      "matrix_index_domain": false,
+      "minimum_n": 40
+    },
+    {
+      "id": "s1112",
+      "source": "eval/tsvc151/sources/s1112.cpp",
+      "source_sha256": "cfd75f06e30c97e1492aef136d435fdb7f41c8a840b079598ceac2ce05be9c13",
+      "prelude_sha256": "201c42751a89830efc6c7bec954188fd87f76112bab5fd02a01c3dff422b0607",
+      "arg_record_type": null,
+      "legacy_adapter_equivalent": true,
+      "arg_scalar_read_type": null,
+      "line": 130,
+      "original_loop_lines": [
+        140
+      ],
+      "original_status": {
+        "GCC": [
+          "vectorized"
+        ],
+        "Clang": [
+          "vectorized"
+        ]
+      },
+      "compiler_stratum": "compiler_simd_or_mixed",
+      "groups": [
+        "direct_1d"
+      ],
+      "upstream_comments": "//    linear dependence testing\n//    loop reversal",
+      "arg_expression": "NULL",
+      "matrix_index_domain": false,
+      "minimum_n": 40
+    },
+    {
+      "id": "s113",
+      "source": "eval/tsvc151/sources/s113.cpp",
+      "source_sha256": "c1c43b5a5b31ea06adf4f524dae199267f72012331c6b81fa1a8514f96eb4b33",
+      "prelude_sha256": "201c42751a89830efc6c7bec954188fd87f76112bab5fd02a01c3dff422b0607",
+      "arg_record_type": null,
+      "legacy_adapter_equivalent": true,
+      "arg_scalar_read_type": null,
+      "line": 152,
+      "original_loop_lines": [
+        162
+      ],
+      "original_status": {
+        "GCC": [
+          "vectorized"
+        ],
+        "Clang": [
+          "vectorized"
+        ]
+      },
+      "compiler_stratum": "compiler_simd_or_mixed",
+      "groups": [
+        "dependency_documented",
+        "direct_1d"
+      ],
+      "upstream_comments": "//    linear dependence testing\n//    a(i)=a(1) but no actual dependence cycle",
+      "arg_expression": "NULL",
+      "matrix_index_domain": false,
+      "minimum_n": 40
+    },
+    {
+      "id": "s1113",
+      "source": "eval/tsvc151/sources/s1113.cpp",
+      "source_sha256": "e65cd7c0f0682e5ad23ece3fd52f1101d05447322f10c35178ef3ecee514a058",
+      "prelude_sha256": "201c42751a89830efc6c7bec954188fd87f76112bab5fd02a01c3dff422b0607",
+      "arg_record_type": null,
+      "legacy_adapter_equivalent": true,
+      "arg_scalar_read_type": null,
+      "line": 172,
+      "original_loop_lines": [
+        182
+      ],
+      "original_status": {
+        "GCC": [
+          "missed"
+        ],
+        "Clang": [
+          "missed"
+        ]
+      },
+      "compiler_stratum": "missed_both",
+      "groups": [
+        "direct_1d"
+      ],
+      "upstream_comments": "//    linear dependence testing\n//    one iteration dependency on a(LEN_1D/2) but still vectorizable",
+      "arg_expression": "NULL",
+      "matrix_index_domain": false,
+      "minimum_n": 40
+    },
+    {
+      "id": "s114",
+      "source": "eval/tsvc151/sources/s114.cpp",
+      "source_sha256": "89006ec69ae435042214fa90b1f0f6db5dfc0be2b4180df85e9a5fe3d1904a22",
+      "prelude_sha256": "201c42751a89830efc6c7bec954188fd87f76112bab5fd02a01c3dff422b0607",
+      "arg_record_type": null,
+      "legacy_adapter_equivalent": true,
+      "arg_scalar_read_type": null,
+      "line": 194,
+      "original_loop_lines": [
+        205,
+        206
+      ],
+      "original_status": {
+        "GCC": [
+          "missed",
+          "missed"
+        ],
+        "Clang": [
+          "unresolved",
+          "missed"
+        ]
+      },
+      "compiler_stratum": "unresolved",
+      "groups": [
+        "matrix_or_flat2d"
+      ],
+      "upstream_comments": "//    linear dependence testing\n//    transpose vectorization\n//    Jump in data access - not vectorizable",
+      "arg_expression": "NULL",
+      "matrix_index_domain": false,
+      "minimum_n": 280
+    },
+    {
+      "id": "s115",
+      "source": "eval/tsvc151/sources/s115.cpp",
+      "source_sha256": "c1a6575a211ddc16c9b067709d923d9ad9a1976d66192d7f618b3e095e85feda",
+      "prelude_sha256": "201c42751a89830efc6c7bec954188fd87f76112bab5fd02a01c3dff422b0607",
+      "arg_record_type": null,
+      "legacy_adapter_equivalent": true,
+      "arg_scalar_read_type": null,
+      "line": 219,
+      "original_loop_lines": [
+        229,
+        230
+      ],
+      "original_status": {
+        "GCC": [
+          "unresolved",
+          "vectorized"
+        ],
+        "Clang": [
+          "unresolved",
+          "missed"
+        ]
+      },
+      "compiler_stratum": "compiler_simd_or_mixed",
+      "groups": [
+        "matrix_or_flat2d"
+      ],
+      "upstream_comments": "//    linear dependence testing\n//    triangular saxpy loop",
+      "arg_expression": "NULL",
+      "matrix_index_domain": false,
+      "minimum_n": 280
+    },
+    {
+      "id": "s1115",
+      "source": "eval/tsvc151/sources/s1115.cpp",
+      "source_sha256": "355434684cde7221998dc32e56ad827ae9fef3aaf4ef50bab2c18aa7b640473a",
+      "prelude_sha256": "201c42751a89830efc6c7bec954188fd87f76112bab5fd02a01c3dff422b0607",
+      "arg_record_type": null,
+      "legacy_adapter_equivalent": true,
+      "arg_scalar_read_type": null,
+      "line": 241,
+      "original_loop_lines": [
+        251,
+        252
+      ],
+      "original_status": {
+        "GCC": [
+          "missed",
+          "missed"
+        ],
+        "Clang": [
+          "unresolved",
+          "vectorized"
+        ]
+      },
+      "compiler_stratum": "compiler_simd_or_mixed",
+      "groups": [
+        "matrix_or_flat2d"
+      ],
+      "upstream_comments": "//    linear dependence testing\n//    triangular saxpy loop",
+      "arg_expression": "NULL",
+      "matrix_index_domain": false,
+      "minimum_n": 280
+    },
+    {
+      "id": "s116",
+      "source": "eval/tsvc151/sources/s116.cpp",
+      "source_sha256": "2dc66bae886512506599545170a4bed1219115d8cdfd57836b0de5f95edfcc28",
+      "prelude_sha256": "201c42751a89830efc6c7bec954188fd87f76112bab5fd02a01c3dff422b0607",
+      "arg_record_type": null,
+      "legacy_adapter_equivalent": true,
+      "arg_scalar_read_type": null,
+      "line": 265,
+      "original_loop_lines": [
+        274
+      ],
+      "original_status": {
+        "GCC": [
+          "missed"
+        ],
+        "Clang": [
+          "missed"
+        ]
+      },
+      "compiler_stratum": "missed_both",
+      "groups": [
+        "direct_1d"
+      ],
+      "upstream_comments": "//    linear dependence testing",
+      "arg_expression": "NULL",
+      "matrix_index_domain": false,
+      "minimum_n": 40
+    },
+    {
+      "id": "s118",
+      "source": "eval/tsvc151/sources/s118.cpp",
+      "source_sha256": "74d1675b686920b79836f73519001cefd032e0ef8a0e6651a7bea6dd317462d9",
+      "prelude_sha256": "201c42751a89830efc6c7bec954188fd87f76112bab5fd02a01c3dff422b0607",
+      "arg_record_type": null,
+      "legacy_adapter_equivalent": true,
+      "arg_scalar_read_type": null,
+      "line": 290,
+      "original_loop_lines": [
+        300,
+        301
+      ],
+      "original_status": {
+        "GCC": [
+          "missed",
+          "missed"
+        ],
+        "Clang": [
+          "unresolved",
+          "missed"
+        ]
+      },
+      "compiler_stratum": "unresolved",
+      "groups": [
+        "matrix_or_flat2d",
+        "reduction"
+      ],
+      "upstream_comments": "//    linear dependence testing\n//    potential dot product recursion",
+      "arg_expression": "NULL",
+      "matrix_index_domain": false,
+      "minimum_n": 280
+    },
+    {
+      "id": "s119",
+      "source": "eval/tsvc151/sources/s119.cpp",
+      "source_sha256": "ef21cd1f3b70ee805913fd3d61fcd704a179c4712d9d931a144b8ba2d9538a19",
+      "prelude_sha256": "201c42751a89830efc6c7bec954188fd87f76112bab5fd02a01c3dff422b0607",
+      "arg_record_type": null,
+      "legacy_adapter_equivalent": true,
+      "arg_scalar_read_type": null,
+      "line": 314,
+      "original_loop_lines": [
+        324,
+        325
+      ],
+      "original_status": {
+        "GCC": [
+          "missed",
+          "vectorized"
+        ],
+        "Clang": [
+          "unresolved",
+          "vectorized"
+        ]
+      },
+      "compiler_stratum": "compiler_simd_or_mixed",
+      "groups": [
+        "matrix_or_flat2d",
+        "independence_documented"
+      ],
+      "upstream_comments": "//    linear dependence testing\n//    no dependence - vectorizable",
+      "arg_expression": "NULL",
+      "matrix_index_domain": false,
+      "minimum_n": 280
+    },
+    {
+      "id": "s1119",
+      "source": "eval/tsvc151/sources/s1119.cpp",
+      "source_sha256": "51bb3b210986e2d2fc94987afa276fe64ad1002c4e51d8f26a04932d73096265",
+      "prelude_sha256": "201c42751a89830efc6c7bec954188fd87f76112bab5fd02a01c3dff422b0607",
+      "arg_record_type": null,
+      "legacy_adapter_equivalent": true,
+      "arg_scalar_read_type": null,
+      "line": 336,
+      "original_loop_lines": [
+        346,
+        347
+      ],
+      "original_status": {
+        "GCC": [
+          "unresolved",
+          "vectorized"
+        ],
+        "Clang": [
+          "unresolved",
+          "vectorized"
+        ]
+      },
+      "compiler_stratum": "compiler_simd_or_mixed",
+      "groups": [
+        "matrix_or_flat2d",
+        "independence_documented"
+      ],
+      "upstream_comments": "//    linear dependence testing\n//    no dependence - vectorizable",
+      "arg_expression": "NULL",
+      "matrix_index_domain": false,
+      "minimum_n": 280
+    },
+    {
+      "id": "s121",
+      "source": "eval/tsvc151/sources/s121.cpp",
+      "source_sha256": "8a3543be21e9affc7cdffbf0851dcad7244368d5b13f4de80f3284f14fd36e46",
+      "prelude_sha256": "201c42751a89830efc6c7bec954188fd87f76112bab5fd02a01c3dff422b0607",
+      "arg_record_type": null,
+      "legacy_adapter_equivalent": true,
+      "arg_scalar_read_type": null,
+      "line": 360,
+      "original_loop_lines": [
+        371
+      ],
+      "original_status": {
+        "GCC": [
+          "vectorized"
+        ],
+        "Clang": [
+          "vectorized"
+        ]
+      },
+      "compiler_stratum": "compiler_simd_or_mixed",
+      "groups": [
+        "direct_1d"
+      ],
+      "upstream_comments": "//    induction variable recognition\n//    loop with possible ambiguity because of scalar store",
+      "arg_expression": "NULL",
+      "matrix_index_domain": false,
+      "minimum_n": 40
+    },
+    {
+      "id": "s122",
+      "source": "eval/tsvc151/sources/s122.cpp",
+      "source_sha256": "06d4d0555b0e66530bff5d8ad7ae8b6910292354aa00ee9d4694dab59eac943d",
+      "prelude_sha256": "43ce380a72912735d75d97e55b7a5af593d864df2e608535528eaf91dd56652f",
+      "arg_record_type": "tsvc_args_s122",
+      "legacy_adapter_equivalent": true,
+      "arg_scalar_read_type": null,
+      "line": 384,
+      "original_loop_lines": [
+        402
+      ],
+      "original_status": {
+        "GCC": [
+          "vectorized"
+        ],
+        "Clang": [
+          "missed"
+        ]
+      },
+      "compiler_stratum": "compiler_simd_or_mixed",
+      "groups": [
+        "runtime_argument",
+        "direct_1d"
+      ],
+      "upstream_comments": "//    induction variable recognition\n//    variable lower and upper bound, and stride\n//    reverse data access and jump in data access",
+      "arg_expression": "&(struct{int a;int b;}){n1, n3}",
+      "matrix_index_domain": false,
+      "minimum_n": 40
+    },
+    {
+      "id": "s123",
+      "source": "eval/tsvc151/sources/s123.cpp",
+      "source_sha256": "b81b836d5637070a03249663a5e193037d1954728f5de7f9893252862b1a3d66",
+      "prelude_sha256": "201c42751a89830efc6c7bec954188fd87f76112bab5fd02a01c3dff422b0607",
+      "arg_record_type": null,
+      "legacy_adapter_equivalent": true,
+      "arg_scalar_read_type": null,
+      "line": 415,
+      "original_loop_lines": [
+        428
+      ],
+      "original_status": {
+        "GCC": [
+          "missed"
+        ],
+        "Clang": [
+          "missed"
+        ]
+      },
+      "compiler_stratum": "missed_both",
+      "groups": [
+        "control_flow",
+        "direct_1d"
+      ],
+      "upstream_comments": "//    induction variable recognition\n//    induction variable under an if\n//    not vectorizable, the condition cannot be speculated",
+      "arg_expression": "NULL",
+      "matrix_index_domain": false,
+      "minimum_n": 40
+    },
+    {
+      "id": "s124",
+      "source": "eval/tsvc151/sources/s124.cpp",
+      "source_sha256": "8473ccaef79335aa1f7f34f16654b7d80f275c25d718d5fb5c8553bbebe59855",
+      "prelude_sha256": "201c42751a89830efc6c7bec954188fd87f76112bab5fd02a01c3dff422b0607",
+      "arg_record_type": null,
+      "legacy_adapter_equivalent": true,
+      "arg_scalar_read_type": null,
+      "line": 445,
+      "original_loop_lines": [
+        457
+      ],
+      "original_status": {
+        "GCC": [
+          "missed"
+        ],
+        "Clang": [
+          "vectorized"
+        ]
+      },
+      "compiler_stratum": "compiler_simd_or_mixed",
+      "groups": [
+        "control_flow",
+        "direct_1d"
+      ],
+      "upstream_comments": "//    induction variable recognition\n//    induction variable under both sides of if (same value)",
+      "arg_expression": "NULL",
+      "matrix_index_domain": false,
+      "minimum_n": 40
+    },
+    {
+      "id": "s125",
+      "source": "eval/tsvc151/sources/s125.cpp",
+      "source_sha256": "bb5fb2e8f99588422029fc0b02896422c33baa7f915dff8b6815e7dee540021a",
+      "prelude_sha256": "201c42751a89830efc6c7bec954188fd87f76112bab5fd02a01c3dff422b0607",
+      "arg_record_type": null,
+      "legacy_adapter_equivalent": true,
+      "arg_scalar_read_type": null,
+      "line": 474,
+      "original_loop_lines": [
+        486,
+        487
+      ],
+      "original_status": {
+        "GCC": [
+          "missed",
+          "vectorized"
+        ],
+        "Clang": [
+          "unresolved",
+          "vectorized"
+        ]
+      },
+      "compiler_stratum": "compiler_simd_or_mixed",
+      "groups": [
+        "matrix_or_flat2d"
+      ],
+      "upstream_comments": "//    induction variable recognition\n//    induction variable in two loops; collapsing possible",
+      "arg_expression": "NULL",
+      "matrix_index_domain": false,
+      "minimum_n": 280
+    },
+    {
+      "id": "s126",
+      "source": "eval/tsvc151/sources/s126.cpp",
+      "source_sha256": "232290b8ee082ae930271f459bc8d6adf284fa18d6fcbfb76af4956df8649634",
+      "prelude_sha256": "201c42751a89830efc6c7bec954188fd87f76112bab5fd02a01c3dff422b0607",
+      "arg_record_type": null,
+      "legacy_adapter_equivalent": true,
+      "arg_scalar_read_type": null,
+      "line": 500,
+      "original_loop_lines": [
+        512,
+        513
+      ],
+      "original_status": {
+        "GCC": [
+          "missed",
+          "missed"
+        ],
+        "Clang": [
+          "unresolved",
+          "missed"
+        ]
+      },
+      "compiler_stratum": "unresolved",
+      "groups": [
+        "matrix_or_flat2d",
+        "dependency_documented"
+      ],
+      "upstream_comments": "//    induction variable recognition\n//    induction variable in two loops; recurrence in inner loop",
+      "arg_expression": "NULL",
+      "matrix_index_domain": false,
+      "minimum_n": 280
+    },
+    {
+      "id": "s127",
+      "source": "eval/tsvc151/sources/s127.cpp",
+      "source_sha256": "a71c2015ad913f807304601abb4ed3f7948107d28cbbf9b2bf702bf442c5a68c",
+      "prelude_sha256": "201c42751a89830efc6c7bec954188fd87f76112bab5fd02a01c3dff422b0607",
+      "arg_record_type": null,
+      "legacy_adapter_equivalent": true,
+      "arg_scalar_read_type": null,
+      "line": 528,
+      "original_loop_lines": [
+        540
+      ],
+      "original_status": {
+        "GCC": [
+          "vectorized"
+        ],
+        "Clang": [
+          "vectorized"
+        ]
+      },
+      "compiler_stratum": "compiler_simd_or_mixed",
+      "groups": [
+        "direct_1d"
+      ],
+      "upstream_comments": "//    induction variable recognition\n//    induction variable with multiple increments",
+      "arg_expression": "NULL",
+      "matrix_index_domain": false,
+      "minimum_n": 40
+    },
+    {
+      "id": "s128",
+      "source": "eval/tsvc151/sources/s128.cpp",
+      "source_sha256": "10510b6184fc7df53ed524a9001068336bf2372fa4aa7bf4e72c3010dc560a75",
+      "prelude_sha256": "201c42751a89830efc6c7bec954188fd87f76112bab5fd02a01c3dff422b0607",
+      "arg_record_type": null,
+      "legacy_adapter_equivalent": true,
+      "arg_scalar_read_type": null,
+      "line": 555,
+      "original_loop_lines": [
+        568
+      ],
+      "original_status": {
+        "GCC": [
+          "vectorized"
+        ],
+        "Clang": [
+          "vectorized"
+        ]
+      },
+      "compiler_stratum": "compiler_simd_or_mixed",
+      "groups": [
+        "dependency_documented",
+        "direct_1d"
+      ],
+      "upstream_comments": "//    induction variables\n//    coupled induction variables\n//    jump in data access",
+      "arg_expression": "NULL",
+      "matrix_index_domain": false,
+      "minimum_n": 40
+    },
+    {
+      "id": "s131",
+      "source": "eval/tsvc151/sources/s131.cpp",
+      "source_sha256": "32ab7e1ad2ce89d475cd703f1ec18dd0cb48c949221dace91f774cdbd970a038",
+      "prelude_sha256": "201c42751a89830efc6c7bec954188fd87f76112bab5fd02a01c3dff422b0607",
+      "arg_record_type": null,
+      "legacy_adapter_equivalent": true,
+      "arg_scalar_read_type": null,
+      "line": 583,
+      "original_loop_lines": [
+        593
+      ],
+      "original_status": {
+        "GCC": [
+          "vectorized"
+        ],
+        "Clang": [
+          "vectorized"
+        ]
+      },
+      "compiler_stratum": "compiler_simd_or_mixed",
+      "groups": [
+        "direct_1d"
+      ],
+      "upstream_comments": "//    global data flow analysis\n//    forward substitution",
+      "arg_expression": "NULL",
+      "matrix_index_domain": false,
+      "minimum_n": 40
+    },
+    {
+      "id": "s132",
+      "source": "eval/tsvc151/sources/s132.cpp",
+      "source_sha256": "011eda68c58f989724819dfb5ee1d9700cbe5a001b07dfa43afd96a153d787e2",
+      "prelude_sha256": "201c42751a89830efc6c7bec954188fd87f76112bab5fd02a01c3dff422b0607",
+      "arg_record_type": null,
+      "legacy_adapter_equivalent": true,
+      "arg_scalar_read_type": null,
+      "line": 605,
+      "original_loop_lines": [
+        617
+      ],
+      "original_status": {
+        "GCC": [
+          "vectorized"
+        ],
+        "Clang": [
+          "vectorized"
+        ]
+      },
+      "compiler_stratum": "compiler_simd_or_mixed",
+      "groups": [
+        "matrix_or_flat2d"
+      ],
+      "upstream_comments": "//    global data flow analysis\n//    loop with multiple dimension ambiguous subscripts",
+      "arg_expression": "NULL",
+      "matrix_index_domain": false,
+      "minimum_n": 280
+    },
+    {
+      "id": "s141",
+      "source": "eval/tsvc151/sources/s141.cpp",
+      "source_sha256": "77615c2b9e7de91f58ca573fc9383d88d19554b89ec31214512ffbd6a8bd575d",
+      "prelude_sha256": "201c42751a89830efc6c7bec954188fd87f76112bab5fd02a01c3dff422b0607",
+      "arg_record_type": null,
+      "legacy_adapter_equivalent": true,
+      "arg_scalar_read_type": null,
+      "line": 629,
+      "original_loop_lines": [
+        641,
+        643
+      ],
+      "original_status": {
+        "GCC": [
+          "missed",
+          "missed"
+        ],
+        "Clang": [
+          "unresolved",
+          "missed"
+        ]
+      },
+      "compiler_stratum": "unresolved",
+      "groups": [
+        "matrix_or_flat2d"
+      ],
+      "upstream_comments": "//    nonlinear dependence testing\n//    walk a row in a symmetric packed array\n//    element a(i,j) for (int j>i) stored in location j*(j-1)/2+i",
+      "arg_expression": "NULL",
+      "matrix_index_domain": false,
+      "minimum_n": 280
+    },
+    {
+      "id": "s151",
+      "source": "eval/tsvc151/sources/s151.cpp",
+      "source_sha256": "7dda1e8353980341f8502dcb792a6fb96249e9b71961a3913d2a94846a13ce92",
+      "prelude_sha256": "201c42751a89830efc6c7bec954188fd87f76112bab5fd02a01c3dff422b0607",
+      "arg_record_type": null,
+      "legacy_adapter_equivalent": true,
+      "arg_scalar_read_type": null,
+      "line": 664,
+      "original_loop_lines": [],
+      "original_status": {
+        "GCC": [],
+        "Clang": []
+      },
+      "compiler_stratum": "no_computation_loop",
+      "groups": [
+        "helper_or_math_call",
+        "direct_1d"
+      ],
+      "upstream_comments": "//    interprocedural data flow analysis\n//    passing parameter information into a subroutine",
+      "arg_expression": "NULL",
+      "matrix_index_domain": false,
+      "minimum_n": 40
+    },
+    {
+      "id": "s152",
+      "source": "eval/tsvc151/sources/s152.cpp",
+      "source_sha256": "ffc281bb735b0beb2cc14752d041f1c634db8e1ea64882093069c6bd727a087d",
+      "prelude_sha256": "201c42751a89830efc6c7bec954188fd87f76112bab5fd02a01c3dff422b0607",
+      "arg_record_type": null,
+      "legacy_adapter_equivalent": true,
+      "arg_scalar_read_type": null,
+      "line": 689,
+      "original_loop_lines": [
+        699
+      ],
+      "original_status": {
+        "GCC": [
+          "vectorized"
+        ],
+        "Clang": [
+          "vectorized"
+        ]
+      },
+      "compiler_stratum": "compiler_simd_or_mixed",
+      "groups": [
+        "helper_or_math_call",
+        "direct_1d"
+      ],
+      "upstream_comments": "//    interprocedural data flow analysis\n//    collecting information from a subroutine",
+      "arg_expression": "NULL",
+      "matrix_index_domain": false,
+      "minimum_n": 40
+    },
+    {
+      "id": "s161",
+      "source": "eval/tsvc151/sources/s161.cpp",
+      "source_sha256": "98a123b68c657effc62dbd82b48468f0603be3aa60c1c956b9deecedb51fd216",
+      "prelude_sha256": "201c42751a89830efc6c7bec954188fd87f76112bab5fd02a01c3dff422b0607",
+      "arg_record_type": null,
+      "legacy_adapter_equivalent": true,
+      "arg_scalar_read_type": null,
+      "line": 712,
+      "original_loop_lines": [
+        723
+      ],
+      "original_status": {
+        "GCC": [
+          "missed"
+        ],
+        "Clang": [
+          "missed"
+        ]
+      },
+      "compiler_stratum": "missed_both",
+      "groups": [
+        "control_flow",
+        "direct_1d"
+      ],
+      "upstream_comments": "//    control flow\n//    tests for recognition of loop independent dependences\n//    between statements in mutually exclusive regions.",
+      "arg_expression": "NULL",
+      "matrix_index_domain": false,
+      "minimum_n": 40
+    },
+    {
+      "id": "s1161",
+      "source": "eval/tsvc151/sources/s1161.cpp",
+      "source_sha256": "30b7dff9dc34b6e2d4cb657206d2c5f70a83a148cad375f2252ecbab118843d5",
+      "prelude_sha256": "201c42751a89830efc6c7bec954188fd87f76112bab5fd02a01c3dff422b0607",
+      "arg_record_type": null,
+      "legacy_adapter_equivalent": true,
+      "arg_scalar_read_type": null,
+      "line": 741,
+      "original_loop_lines": [
+        752
+      ],
+      "original_status": {
+        "GCC": [
+          "missed"
+        ],
+        "Clang": [
+          "missed"
+        ]
+      },
+      "compiler_stratum": "missed_both",
+      "groups": [
+        "control_flow",
+        "direct_1d"
+      ],
+      "upstream_comments": "//    control flow\n//    tests for recognition of loop independent dependences\n//    between statements in mutually exclusive regions.",
+      "arg_expression": "NULL",
+      "matrix_index_domain": false,
+      "minimum_n": 40
+    },
+    {
+      "id": "s162",
+      "source": "eval/tsvc151/sources/s162.cpp",
+      "source_sha256": "b2504d4094c5d9a29da1ac3c3d10b72bf3ae0dc4728e9486be81e40807d4ca25",
+      "prelude_sha256": "201c42751a89830efc6c7bec954188fd87f76112bab5fd02a01c3dff422b0607",
+      "arg_record_type": null,
+      "legacy_adapter_equivalent": true,
+      "arg_scalar_read_type": "int",
+      "line": 773,
+      "original_loop_lines": [
+        785
+      ],
+      "original_status": {
+        "GCC": [
+          "vectorized"
+        ],
+        "Clang": [
+          "vectorized"
+        ]
+      },
+      "compiler_stratum": "compiler_simd_or_mixed",
+      "groups": [
+        "control_flow",
+        "runtime_argument",
+        "direct_1d"
+      ],
+      "upstream_comments": "//    control flow\n//    deriving assertions",
+      "arg_expression": "&n1",
+      "matrix_index_domain": false,
+      "minimum_n": 40
+    },
+    {
+      "id": "s171",
+      "source": "eval/tsvc151/sources/s171.cpp",
+      "source_sha256": "08bc557f082a2fc139c1b2c2e5abc62b33757af28728c21fa9af202b119fe890",
+      "prelude_sha256": "201c42751a89830efc6c7bec954188fd87f76112bab5fd02a01c3dff422b0607",
+      "arg_record_type": null,
+      "legacy_adapter_equivalent": true,
+      "arg_scalar_read_type": "int",
+      "line": 799,
+      "original_loop_lines": [
+        811
+      ],
+      "original_status": {
+        "GCC": [
+          "vectorized"
+        ],
+        "Clang": [
+          "vectorized"
+        ]
+      },
+      "compiler_stratum": "compiler_simd_or_mixed",
+      "groups": [
+        "runtime_argument",
+        "direct_1d"
+      ],
+      "upstream_comments": "//    symbolics\n//    symbolic dependence tests",
+      "arg_expression": "&n1",
+      "matrix_index_domain": false,
+      "minimum_n": 40
+    },
+    {
+      "id": "s172",
+      "source": "eval/tsvc151/sources/s172.cpp",
+      "source_sha256": "e0d6ff672a235a9d73fd1ac26d1ebb2ff7ca874ef341a58280021b3748691c60",
+      "prelude_sha256": "5257b97c1d22a1574f3eb1b237768650b8a30f61fb4dab817b9452297e21f410",
+      "arg_record_type": "tsvc_args_s172",
+      "legacy_adapter_equivalent": true,
+      "arg_scalar_read_type": null,
+      "line": 824,
+      "original_loop_lines": [
+        837
+      ],
+      "original_status": {
+        "GCC": [
+          "vectorized"
+        ],
+        "Clang": [
+          "missed"
+        ]
+      },
+      "compiler_stratum": "compiler_simd_or_mixed",
+      "groups": [
+        "runtime_argument",
+        "direct_1d"
+      ],
+      "upstream_comments": "//    symbolics\n//    vectorizable if n3 .ne. 0",
+      "arg_expression": "&(struct{int a;int b;}){n1, n3}",
+      "matrix_index_domain": false,
+      "minimum_n": 40
+    },
+    {
+      "id": "s173",
+      "source": "eval/tsvc151/sources/s173.cpp",
+      "source_sha256": "c5c3ad5e609b85cbcbb081fec0875c757c239b82240d6fda6635b1bf92e43725",
+      "prelude_sha256": "201c42751a89830efc6c7bec954188fd87f76112bab5fd02a01c3dff422b0607",
+      "arg_record_type": null,
+      "legacy_adapter_equivalent": true,
+      "arg_scalar_read_type": null,
+      "line": 849,
+      "original_loop_lines": [
+        859
+      ],
+      "original_status": {
+        "GCC": [
+          "vectorized"
+        ],
+        "Clang": [
+          "vectorized"
+        ]
+      },
+      "compiler_stratum": "compiler_simd_or_mixed",
+      "groups": [
+        "direct_1d"
+      ],
+      "upstream_comments": "//    symbolics\n//    expression in loop bounds and subscripts",
+      "arg_expression": "NULL",
+      "matrix_index_domain": false,
+      "minimum_n": 40
+    },
+    {
+      "id": "s174",
+      "source": "eval/tsvc151/sources/s174.cpp",
+      "source_sha256": "b8d4c564bd17c69e615ad68d284b1981cc2f6340872015a2a440cd92d01c1238",
+      "prelude_sha256": "201c42751a89830efc6c7bec954188fd87f76112bab5fd02a01c3dff422b0607",
+      "arg_record_type": null,
+      "legacy_adapter_equivalent": true,
+      "arg_scalar_read_type": "int",
+      "line": 872,
+      "original_loop_lines": [
+        884
+      ],
+      "original_status": {
+        "GCC": [
+          "vectorized"
+        ],
+        "Clang": [
+          "vectorized"
+        ]
+      },
+      "compiler_stratum": "compiler_simd_or_mixed",
+      "groups": [
+        "runtime_argument",
+        "direct_1d"
+      ],
+      "upstream_comments": "//    symbolics\n//    loop with subscript that may seem ambiguous",
+      "arg_expression": "&(struct{int a;}){LEN_1D/2}",
+      "matrix_index_domain": false,
+      "minimum_n": 40
+    },
+    {
+      "id": "s175",
+      "source": "eval/tsvc151/sources/s175.cpp",
+      "source_sha256": "4965b95ddcc246227d0b33734544a033180c4fd385e09befdc7dd5d8e45cc688",
+      "prelude_sha256": "201c42751a89830efc6c7bec954188fd87f76112bab5fd02a01c3dff422b0607",
+      "arg_record_type": null,
+      "legacy_adapter_equivalent": true,
+      "arg_scalar_read_type": "int",
+      "line": 897,
+      "original_loop_lines": [
+        909
+      ],
+      "original_status": {
+        "GCC": [
+          "vectorized"
+        ],
+        "Clang": [
+          "missed"
+        ]
+      },
+      "compiler_stratum": "compiler_simd_or_mixed",
+      "groups": [
+        "runtime_argument",
+        "direct_1d"
+      ],
+      "upstream_comments": "//    symbolics\n//    symbolic dependence tests",
+      "arg_expression": "&n1",
+      "matrix_index_domain": false,
+      "minimum_n": 40
+    },
+    {
+      "id": "s176",
+      "source": "eval/tsvc151/sources/s176.cpp",
+      "source_sha256": "3a317a16131ea6486eae292f58423e24f9fb2403077a932fa3b6646d279e8eac",
+      "prelude_sha256": "201c42751a89830efc6c7bec954188fd87f76112bab5fd02a01c3dff422b0607",
+      "arg_record_type": null,
+      "legacy_adapter_equivalent": true,
+      "arg_scalar_read_type": null,
+      "line": 921,
+      "original_loop_lines": [
+        932,
+        933
+      ],
+      "original_status": {
+        "GCC": [
+          "missed",
+          "vectorized"
+        ],
+        "Clang": [
+          "unresolved",
+          "vectorized"
+        ]
+      },
+      "compiler_stratum": "compiler_simd_or_mixed",
+      "groups": [
+        "direct_1d"
+      ],
+      "upstream_comments": "//    symbolics\n//    convolution",
+      "arg_expression": "NULL",
+      "matrix_index_domain": false,
+      "minimum_n": 40
+    },
+    {
+      "id": "s211",
+      "source": "eval/tsvc151/sources/s211.cpp",
+      "source_sha256": "032e04ce78a505eaf3f8bdcdf344d950c1640d467b4908dcd493a24c12ac64b6",
+      "prelude_sha256": "201c42751a89830efc6c7bec954188fd87f76112bab5fd02a01c3dff422b0607",
+      "arg_record_type": null,
+      "legacy_adapter_equivalent": true,
+      "arg_scalar_read_type": null,
+      "line": 952,
+      "original_loop_lines": [
+        962
+      ],
+      "original_status": {
+        "GCC": [
+          "missed"
+        ],
+        "Clang": [
+          "missed"
+        ]
+      },
+      "compiler_stratum": "missed_both",
+      "groups": [
+        "direct_1d"
+      ],
+      "upstream_comments": "//    statement reordering\n//    statement reordering allows vectorization",
+      "arg_expression": "NULL",
+      "matrix_index_domain": false,
+      "minimum_n": 40
+    },
+    {
+      "id": "s212",
+      "source": "eval/tsvc151/sources/s212.cpp",
+      "source_sha256": "548398205dc1301f97a4163c32f57ba995186911f671f0d036dfe99aa393b3c9",
+      "prelude_sha256": "201c42751a89830efc6c7bec954188fd87f76112bab5fd02a01c3dff422b0607",
+      "arg_record_type": null,
+      "legacy_adapter_equivalent": true,
+      "arg_scalar_read_type": null,
+      "line": 975,
+      "original_loop_lines": [
+        985
+      ],
+      "original_status": {
+        "GCC": [
+          "missed"
+        ],
+        "Clang": [
+          "missed"
+        ]
+      },
+      "compiler_stratum": "missed_both",
+      "groups": [
+        "direct_1d"
+      ],
+      "upstream_comments": "//    statement reordering\n//    dependency needing temporary",
+      "arg_expression": "NULL",
+      "matrix_index_domain": false,
+      "minimum_n": 40
+    },
+    {
+      "id": "s1213",
+      "source": "eval/tsvc151/sources/s1213.cpp",
+      "source_sha256": "0961388c0ce01bfc2e6d45b7064ea3174c5147c1534691c00ee35888b05d12fb",
+      "prelude_sha256": "201c42751a89830efc6c7bec954188fd87f76112bab5fd02a01c3dff422b0607",
+      "arg_record_type": null,
+      "legacy_adapter_equivalent": true,
+      "arg_scalar_read_type": null,
+      "line": 996,
+      "original_loop_lines": [
+        1006
+      ],
+      "original_status": {
+        "GCC": [
+          "missed"
+        ],
+        "Clang": [
+          "missed"
+        ]
+      },
+      "compiler_stratum": "missed_both",
+      "groups": [
+        "direct_1d"
+      ],
+      "upstream_comments": "//    statement reordering\n//    dependency needing temporary",
+      "arg_expression": "NULL",
+      "matrix_index_domain": false,
+      "minimum_n": 40
+    },
+    {
+      "id": "s221",
+      "source": "eval/tsvc151/sources/s221.cpp",
+      "source_sha256": "7d26778913a8dd2750e1ebde2dcfc77ebb36631a97d6475b19fc5b5654060bf5",
+      "prelude_sha256": "201c42751a89830efc6c7bec954188fd87f76112bab5fd02a01c3dff422b0607",
+      "arg_record_type": null,
+      "legacy_adapter_equivalent": true,
+      "arg_scalar_read_type": null,
+      "line": 1019,
+      "original_loop_lines": [
+        1029
+      ],
+      "original_status": {
+        "GCC": [
+          "missed"
+        ],
+        "Clang": [
+          "missed"
+        ]
+      },
+      "compiler_stratum": "missed_both",
+      "groups": [
+        "dependency_documented",
+        "direct_1d"
+      ],
+      "upstream_comments": "//    loop distribution\n//    loop that is partially recursive",
+      "arg_expression": "NULL",
+      "matrix_index_domain": false,
+      "minimum_n": 40
+    },
+    {
+      "id": "s1221",
+      "source": "eval/tsvc151/sources/s1221.cpp",
+      "source_sha256": "861074c47cc178800c1a50c74a05e905a336cd0531723c4434b091628be6947b",
+      "prelude_sha256": "201c42751a89830efc6c7bec954188fd87f76112bab5fd02a01c3dff422b0607",
+      "arg_record_type": null,
+      "legacy_adapter_equivalent": true,
+      "arg_scalar_read_type": null,
+      "line": 1040,
+      "original_loop_lines": [
+        1049
+      ],
+      "original_status": {
+        "GCC": [
+          "vectorized"
+        ],
+        "Clang": [
+          "vectorized"
+        ]
+      },
+      "compiler_stratum": "compiler_simd_or_mixed",
+      "groups": [
+        "direct_1d"
+      ],
+      "upstream_comments": "//    run-time symbolic resolution",
+      "arg_expression": "NULL",
+      "matrix_index_domain": false,
+      "minimum_n": 40
+    },
+    {
+      "id": "s222",
+      "source": "eval/tsvc151/sources/s222.cpp",
+      "source_sha256": "770515feb060ecc5734b1c8386cfd7d067ba5d6e6790c0fb731e951a3218e291",
+      "prelude_sha256": "201c42751a89830efc6c7bec954188fd87f76112bab5fd02a01c3dff422b0607",
+      "arg_record_type": null,
+      "legacy_adapter_equivalent": true,
+      "arg_scalar_read_type": null,
+      "line": 1061,
+      "original_loop_lines": [
+        1071
+      ],
+      "original_status": {
+        "GCC": [
+          "missed"
+        ],
+        "Clang": [
+          "missed"
+        ]
+      },
+      "compiler_stratum": "missed_both",
+      "groups": [
+        "dependency_documented",
+        "direct_1d"
+      ],
+      "upstream_comments": "//    loop distribution\n//    partial loop vectorizatio recurrence in middle",
+      "arg_expression": "NULL",
+      "matrix_index_domain": false,
+      "minimum_n": 40
+    },
+    {
+      "id": "s231",
+      "source": "eval/tsvc151/sources/s231.cpp",
+      "source_sha256": "4dfa28393acfb89576c144f911d74858cffdb34c1796fb4eff129b6e4077e481",
+      "prelude_sha256": "201c42751a89830efc6c7bec954188fd87f76112bab5fd02a01c3dff422b0607",
+      "arg_record_type": null,
+      "legacy_adapter_equivalent": true,
+      "arg_scalar_read_type": null,
+      "line": 1085,
+      "original_loop_lines": [
+        1094,
+        1095
+      ],
+      "original_status": {
+        "GCC": [
+          "missed",
+          "vectorized"
+        ],
+        "Clang": [
+          "unresolved",
+          "missed"
+        ]
+      },
+      "compiler_stratum": "compiler_simd_or_mixed",
+      "groups": [
+        "matrix_or_flat2d"
+      ],
+      "upstream_comments": "//    loop interchange\n//    loop with data dependency",
+      "arg_expression": "NULL",
+      "matrix_index_domain": false,
+      "minimum_n": 280
+    },
+    {
+      "id": "s232",
+      "source": "eval/tsvc151/sources/s232.cpp",
+      "source_sha256": "df0e6b91dd770adfdd907d2b1259b9b6b42f47c243c50ef9402e9cb5e691bdf0",
+      "prelude_sha256": "201c42751a89830efc6c7bec954188fd87f76112bab5fd02a01c3dff422b0607",
+      "arg_record_type": null,
+      "legacy_adapter_equivalent": true,
+      "arg_scalar_read_type": null,
+      "line": 1108,
+      "original_loop_lines": [
+        1118,
+        1119
+      ],
+      "original_status": {
+        "GCC": [
+          "missed",
+          "missed"
+        ],
+        "Clang": [
+          "unresolved",
+          "missed"
+        ]
+      },
+      "compiler_stratum": "unresolved",
+      "groups": [
+        "matrix_or_flat2d"
+      ],
+      "upstream_comments": "//    loop interchange\n//    interchanging of triangular loops",
+      "arg_expression": "NULL",
+      "matrix_index_domain": false,
+      "minimum_n": 280
+    },
+    {
+      "id": "s1232",
+      "source": "eval/tsvc151/sources/s1232.cpp",
+      "source_sha256": "156d411fa9737c632d8c1e379d7321c24d0f2ac2486fc007daaacacdb1b53857",
+      "prelude_sha256": "201c42751a89830efc6c7bec954188fd87f76112bab5fd02a01c3dff422b0607",
+      "arg_record_type": null,
+      "legacy_adapter_equivalent": true,
+      "arg_scalar_read_type": null,
+      "line": 1130,
+      "original_loop_lines": [
+        1140,
+        1141
+      ],
+      "original_status": {
+        "GCC": [
+          "missed",
+          "missed"
+        ],
+        "Clang": [
+          "unresolved",
+          "missed"
+        ]
+      },
+      "compiler_stratum": "unresolved",
+      "groups": [
+        "matrix_or_flat2d"
+      ],
+      "upstream_comments": "//    loop interchange\n//    interchanging of triangular loops",
+      "arg_expression": "NULL",
+      "matrix_index_domain": false,
+      "minimum_n": 280
+    },
+    {
+      "id": "s233",
+      "source": "eval/tsvc151/sources/s233.cpp",
+      "source_sha256": "0df10f3452d8417c96f9ac0cca2b02f8c3f8fd363005c9edbe516ce828f45d01",
+      "prelude_sha256": "201c42751a89830efc6c7bec954188fd87f76112bab5fd02a01c3dff422b0607",
+      "arg_record_type": null,
+      "legacy_adapter_equivalent": true,
+      "arg_scalar_read_type": null,
+      "line": 1154,
+      "original_loop_lines": [
+        1164,
+        1165,
+        1168
+      ],
+      "original_status": {
+        "GCC": [
+          "missed",
+          "missed",
+          "missed"
+        ],
+        "Clang": [
+          "unresolved",
+          "missed",
+          "missed"
+        ]
+      },
+      "compiler_stratum": "unresolved",
+      "groups": [
+        "matrix_or_flat2d"
+      ],
+      "upstream_comments": "//    loop interchange\n//    interchanging with one of two inner loops",
+      "arg_expression": "NULL",
+      "matrix_index_domain": false,
+      "minimum_n": 280
+    },
+    {
+      "id": "s2233",
+      "source": "eval/tsvc151/sources/s2233.cpp",
+      "source_sha256": "42f8f0a5ec8f1bfc5f646b1887f0e5d7b56fb16ccafc33dcdc8a2ef7c0da6c8b",
+      "prelude_sha256": "201c42751a89830efc6c7bec954188fd87f76112bab5fd02a01c3dff422b0607",
+      "arg_record_type": null,
+      "legacy_adapter_equivalent": true,
+      "arg_scalar_read_type": null,
+      "line": 1179,
+      "original_loop_lines": [
+        1189,
+        1190,
+        1193
+      ],
+      "original_status": {
+        "GCC": [
+          "missed",
+          "missed",
+          "vectorized"
+        ],
+        "Clang": [
+          "unresolved",
+          "missed",
+          "vectorized"
+        ]
+      },
+      "compiler_stratum": "compiler_simd_or_mixed",
+      "groups": [
+        "matrix_or_flat2d"
+      ],
+      "upstream_comments": "//    loop interchange\n//    interchanging with one of two inner loops",
+      "arg_expression": "NULL",
+      "matrix_index_domain": false,
+      "minimum_n": 280
+    },
+    {
+      "id": "s235",
+      "source": "eval/tsvc151/sources/s235.cpp",
+      "source_sha256": "4ed36e8213a76da4b9ce7e29b66ec0a2b8ee36e1202118ea7fdbd0b5ef1c9add",
+      "prelude_sha256": "201c42751a89830efc6c7bec954188fd87f76112bab5fd02a01c3dff422b0607",
+      "arg_record_type": null,
+      "legacy_adapter_equivalent": true,
+      "arg_scalar_read_type": null,
+      "line": 1205,
+      "original_loop_lines": [
+        1215,
+        1217
+      ],
+      "original_status": {
+        "GCC": [
+          "vectorized",
+          "vectorized"
+        ],
+        "Clang": [
+          "unresolved",
+          "missed"
+        ]
+      },
+      "compiler_stratum": "compiler_simd_or_mixed",
+      "groups": [
+        "matrix_or_flat2d"
+      ],
+      "upstream_comments": "//    loop interchanging\n//    imperfectly nested loops",
+      "arg_expression": "NULL",
+      "matrix_index_domain": false,
+      "minimum_n": 280
+    },
+    {
+      "id": "s241",
+      "source": "eval/tsvc151/sources/s241.cpp",
+      "source_sha256": "39aeed16121954a9dc10ced38f79ca10a0ca4a68751a8522cf8d819f03a16451",
+      "prelude_sha256": "201c42751a89830efc6c7bec954188fd87f76112bab5fd02a01c3dff422b0607",
+      "arg_record_type": null,
+      "legacy_adapter_equivalent": true,
+      "arg_scalar_read_type": null,
+      "line": 1230,
+      "original_loop_lines": [
+        1240
+      ],
+      "original_status": {
+        "GCC": [
+          "missed"
+        ],
+        "Clang": [
+          "missed"
+        ]
+      },
+      "compiler_stratum": "missed_both",
+      "groups": [
+        "direct_1d"
+      ],
+      "upstream_comments": "//    node splitting\n//    preloading necessary to allow vectorization",
+      "arg_expression": "NULL",
+      "matrix_index_domain": false,
+      "minimum_n": 40
+    },
+    {
+      "id": "s242",
+      "source": "eval/tsvc151/sources/s242.cpp",
+      "source_sha256": "a8133da80e247ebf0131abaa0df7264606b24806771fab3f2951f5b4f69602cc",
+      "prelude_sha256": "2a34601a5aca2b06edfe453dde172516bcb19af5253ab30bc23bc68e602c344f",
+      "arg_record_type": "tsvc_args_s242",
+      "legacy_adapter_equivalent": true,
+      "arg_scalar_read_type": null,
+      "line": 1254,
+      "original_loop_lines": [
+        1267
+      ],
+      "original_status": {
+        "GCC": [
+          "missed"
+        ],
+        "Clang": [
+          "missed"
+        ]
+      },
+      "compiler_stratum": "missed_both",
+      "groups": [
+        "runtime_argument",
+        "direct_1d"
+      ],
+      "upstream_comments": "//    node splitting",
+      "arg_expression": "&(struct{real_t a;real_t b;}){s1, s2}",
+      "matrix_index_domain": false,
+      "minimum_n": 40
+    },
+    {
+      "id": "s243",
+      "source": "eval/tsvc151/sources/s243.cpp",
+      "source_sha256": "a515a366acd484bbfc635c7a130ecc12485ac91f6b85e15712b6edc174794165",
+      "prelude_sha256": "201c42751a89830efc6c7bec954188fd87f76112bab5fd02a01c3dff422b0607",
+      "arg_record_type": null,
+      "legacy_adapter_equivalent": true,
+      "arg_scalar_read_type": null,
+      "line": 1279,
+      "original_loop_lines": [
+        1289
+      ],
+      "original_status": {
+        "GCC": [
+          "missed"
+        ],
+        "Clang": [
+          "vectorized"
+        ]
+      },
+      "compiler_stratum": "compiler_simd_or_mixed",
+      "groups": [
+        "dependency_documented",
+        "direct_1d"
+      ],
+      "upstream_comments": "//    node splitting\n//    false dependence cycle breaking",
+      "arg_expression": "NULL",
+      "matrix_index_domain": false,
+      "minimum_n": 40
+    },
+    {
+      "id": "s244",
+      "source": "eval/tsvc151/sources/s244.cpp",
+      "source_sha256": "6a3750f149b07e08f6903f51b5040519c8f406adbbc2f4216e1b9acfc39173a4",
+      "prelude_sha256": "201c42751a89830efc6c7bec954188fd87f76112bab5fd02a01c3dff422b0607",
+      "arg_record_type": null,
+      "legacy_adapter_equivalent": true,
+      "arg_scalar_read_type": null,
+      "line": 1303,
+      "original_loop_lines": [
+        1313
+      ],
+      "original_status": {
+        "GCC": [
+          "missed"
+        ],
+        "Clang": [
+          "missed"
+        ]
+      },
+      "compiler_stratum": "missed_both",
+      "groups": [
+        "dependency_documented",
+        "direct_1d"
+      ],
+      "upstream_comments": "//    node splitting\n//    false dependence cycle breaking",
+      "arg_expression": "NULL",
+      "matrix_index_domain": false,
+      "minimum_n": 40
+    },
+    {
+      "id": "s1244",
+      "source": "eval/tsvc151/sources/s1244.cpp",
+      "source_sha256": "30bbf46bb4bd0645ba4ed9878dd6c2defc78065b52b935456c6304f240751426",
+      "prelude_sha256": "201c42751a89830efc6c7bec954188fd87f76112bab5fd02a01c3dff422b0607",
+      "arg_record_type": null,
+      "legacy_adapter_equivalent": true,
+      "arg_scalar_read_type": null,
+      "line": 1325,
+      "original_loop_lines": [
+        1335
+      ],
+      "original_status": {
+        "GCC": [
+          "missed"
+        ],
+        "Clang": [
+          "missed"
+        ]
+      },
+      "compiler_stratum": "missed_both",
+      "groups": [
+        "direct_1d"
+      ],
+      "upstream_comments": "//    node splitting\n//    cycle with ture and anti dependency",
+      "arg_expression": "NULL",
+      "matrix_index_domain": false,
+      "minimum_n": 40
+    },
+    {
+      "id": "s2244",
+      "source": "eval/tsvc151/sources/s2244.cpp",
+      "source_sha256": "d449d65cb40251be3bf732c42b6fe027e83b35fb2d3d6d3bb4f6cced9b9c45e4",
+      "prelude_sha256": "201c42751a89830efc6c7bec954188fd87f76112bab5fd02a01c3dff422b0607",
+      "arg_record_type": null,
+      "legacy_adapter_equivalent": true,
+      "arg_scalar_read_type": null,
+      "line": 1346,
+      "original_loop_lines": [
+        1356
+      ],
+      "original_status": {
+        "GCC": [
+          "vectorized"
+        ],
+        "Clang": [
+          "vectorized"
+        ]
+      },
+      "compiler_stratum": "compiler_simd_or_mixed",
+      "groups": [
+        "direct_1d"
+      ],
+      "upstream_comments": "//    node splitting\n//    cycle with ture and anti dependency",
+      "arg_expression": "NULL",
+      "matrix_index_domain": false,
+      "minimum_n": 40
+    },
+    {
+      "id": "s251",
+      "source": "eval/tsvc151/sources/s251.cpp",
+      "source_sha256": "d3f252195901465e28a351f1676b88be52a78443b394c72d7d637824ca82e4e2",
+      "prelude_sha256": "201c42751a89830efc6c7bec954188fd87f76112bab5fd02a01c3dff422b0607",
+      "arg_record_type": null,
+      "legacy_adapter_equivalent": true,
+      "arg_scalar_read_type": null,
+      "line": 1369,
+      "original_loop_lines": [
+        1380
+      ],
+      "original_status": {
+        "GCC": [
+          "vectorized"
+        ],
+        "Clang": [
+          "vectorized"
+        ]
+      },
+      "compiler_stratum": "compiler_simd_or_mixed",
+      "groups": [
+        "direct_1d"
+      ],
+      "upstream_comments": "//    scalar and array expansion\n//    scalar expansion",
+      "arg_expression": "NULL",
+      "matrix_index_domain": false,
+      "minimum_n": 40
+    },
+    {
+      "id": "s1251",
+      "source": "eval/tsvc151/sources/s1251.cpp",
+      "source_sha256": "6bfeaeda2584d1931768c6693a9065f124e8a96b32dce0663d5369068a085545",
+      "prelude_sha256": "201c42751a89830efc6c7bec954188fd87f76112bab5fd02a01c3dff422b0607",
+      "arg_record_type": null,
+      "legacy_adapter_equivalent": true,
+      "arg_scalar_read_type": null,
+      "line": 1391,
+      "original_loop_lines": [
+        1402
+      ],
+      "original_status": {
+        "GCC": [
+          "vectorized"
+        ],
+        "Clang": [
+          "vectorized"
+        ]
+      },
+      "compiler_stratum": "compiler_simd_or_mixed",
+      "groups": [
+        "direct_1d"
+      ],
+      "upstream_comments": "//    scalar and array expansion\n//    scalar expansion",
+      "arg_expression": "NULL",
+      "matrix_index_domain": false,
+      "minimum_n": 40
+    },
+    {
+      "id": "s2251",
+      "source": "eval/tsvc151/sources/s2251.cpp",
+      "source_sha256": "85874e51deabce95265b769fc11f0678c60197537f770d528a00f488e5b1bc05",
+      "prelude_sha256": "201c42751a89830efc6c7bec954188fd87f76112bab5fd02a01c3dff422b0607",
+      "arg_record_type": null,
+      "legacy_adapter_equivalent": true,
+      "arg_scalar_read_type": null,
+      "line": 1414,
+      "original_loop_lines": [
+        1425
+      ],
+      "original_status": {
+        "GCC": [
+          "missed"
+        ],
+        "Clang": [
+          "missed"
+        ]
+      },
+      "compiler_stratum": "missed_both",
+      "groups": [
+        "direct_1d"
+      ],
+      "upstream_comments": "//    scalar and array expansion\n//    scalar expansion",
+      "arg_expression": "NULL",
+      "matrix_index_domain": false,
+      "minimum_n": 40
+    },
+    {
+      "id": "s3251",
+      "source": "eval/tsvc151/sources/s3251.cpp",
+      "source_sha256": "e16cf76460da2aeb8cbcdce868f372672f3a9290e30dbb7eceec0f900a45e75e",
+      "prelude_sha256": "201c42751a89830efc6c7bec954188fd87f76112bab5fd02a01c3dff422b0607",
+      "arg_record_type": null,
+      "legacy_adapter_equivalent": true,
+      "arg_scalar_read_type": null,
+      "line": 1437,
+      "original_loop_lines": [
+        1447
+      ],
+      "original_status": {
+        "GCC": [
+          "vectorized"
+        ],
+        "Clang": [
+          "vectorized"
+        ]
+      },
+      "compiler_stratum": "compiler_simd_or_mixed",
+      "groups": [
+        "direct_1d"
+      ],
+      "upstream_comments": "//    scalar and array expansion\n//    scalar expansion",
+      "arg_expression": "NULL",
+      "matrix_index_domain": false,
+      "minimum_n": 40
+    },
+    {
+      "id": "s252",
+      "source": "eval/tsvc151/sources/s252.cpp",
+      "source_sha256": "e55e65373f964f2889ea56bdab769105ddc7aaef819ac8186d8e58f9b6508318",
+      "prelude_sha256": "201c42751a89830efc6c7bec954188fd87f76112bab5fd02a01c3dff422b0607",
+      "arg_record_type": null,
+      "legacy_adapter_equivalent": true,
+      "arg_scalar_read_type": null,
+      "line": 1461,
+      "original_loop_lines": [
+        1473
+      ],
+      "original_status": {
+        "GCC": [
+          "missed"
+        ],
+        "Clang": [
+          "vectorized"
+        ]
+      },
+      "compiler_stratum": "compiler_simd_or_mixed",
+      "groups": [
+        "direct_1d"
+      ],
+      "upstream_comments": "//    scalar and array expansion\n//    loop with ambiguous scalar temporary",
+      "arg_expression": "NULL",
+      "matrix_index_domain": false,
+      "minimum_n": 40
+    },
+    {
+      "id": "s253",
+      "source": "eval/tsvc151/sources/s253.cpp",
+      "source_sha256": "3de8abe2ffd3bb9dc49cdeb0143dedd2a58b428ec4e69e5bb980a53438b07b02",
+      "prelude_sha256": "201c42751a89830efc6c7bec954188fd87f76112bab5fd02a01c3dff422b0607",
+      "arg_record_type": null,
+      "legacy_adapter_equivalent": true,
+      "arg_scalar_read_type": null,
+      "line": 1487,
+      "original_loop_lines": [
+        1498
+      ],
+      "original_status": {
+        "GCC": [
+          "missed"
+        ],
+        "Clang": [
+          "vectorized"
+        ]
+      },
+      "compiler_stratum": "compiler_simd_or_mixed",
+      "groups": [
+        "control_flow",
+        "direct_1d"
+      ],
+      "upstream_comments": "//    scalar and array expansion\n//    scalar expansio assigned under if",
+      "arg_expression": "NULL",
+      "matrix_index_domain": false,
+      "minimum_n": 40
+    },
+    {
+      "id": "s254",
+      "source": "eval/tsvc151/sources/s254.cpp",
+      "source_sha256": "05e6f5868865d8b25d3d20c20e2ea24e1743ba82789b6cb2c0ae0fa529193a4c",
+      "prelude_sha256": "201c42751a89830efc6c7bec954188fd87f76112bab5fd02a01c3dff422b0607",
+      "arg_record_type": null,
+      "legacy_adapter_equivalent": true,
+      "arg_scalar_read_type": null,
+      "line": 1514,
+      "original_loop_lines": [
+        1526
+      ],
+      "original_status": {
+        "GCC": [
+          "missed"
+        ],
+        "Clang": [
+          "vectorized"
+        ]
+      },
+      "compiler_stratum": "compiler_simd_or_mixed",
+      "groups": [
+        "direct_1d"
+      ],
+      "upstream_comments": "//    scalar and array expansion\n//    carry around variable",
+      "arg_expression": "NULL",
+      "matrix_index_domain": false,
+      "minimum_n": 40
+    },
+    {
+      "id": "s255",
+      "source": "eval/tsvc151/sources/s255.cpp",
+      "source_sha256": "fe80273589ce461e466fa8ec49705cb3c717c0ceaf96463aae6b448fa479144c",
+      "prelude_sha256": "201c42751a89830efc6c7bec954188fd87f76112bab5fd02a01c3dff422b0607",
+      "arg_record_type": null,
+      "legacy_adapter_equivalent": true,
+      "arg_scalar_read_type": null,
+      "line": 1539,
+      "original_loop_lines": [
+        1552
+      ],
+      "original_status": {
+        "GCC": [
+          "missed"
+        ],
+        "Clang": [
+          "missed"
+        ]
+      },
+      "compiler_stratum": "missed_both",
+      "groups": [
+        "direct_1d"
+      ],
+      "upstream_comments": "//    scalar and array expansion\n//    carry around variables, 2 levels",
+      "arg_expression": "NULL",
+      "matrix_index_domain": false,
+      "minimum_n": 40
+    },
+    {
+      "id": "s256",
+      "source": "eval/tsvc151/sources/s256.cpp",
+      "source_sha256": "763e191f9f82ad88d26776d3e00220aea71a905bb736e1cd9c45e2870f002162",
+      "prelude_sha256": "201c42751a89830efc6c7bec954188fd87f76112bab5fd02a01c3dff422b0607",
+      "arg_record_type": null,
+      "legacy_adapter_equivalent": true,
+      "arg_scalar_read_type": null,
+      "line": 1566,
+      "original_loop_lines": [
+        1576,
+        1577
+      ],
+      "original_status": {
+        "GCC": [
+          "missed",
+          "missed"
+        ],
+        "Clang": [
+          "unresolved",
+          "missed"
+        ]
+      },
+      "compiler_stratum": "unresolved",
+      "groups": [
+        "matrix_or_flat2d"
+      ],
+      "upstream_comments": "//    scalar and array expansion\n//    array expansion",
+      "arg_expression": "NULL",
+      "matrix_index_domain": false,
+      "minimum_n": 280
+    },
+    {
+      "id": "s257",
+      "source": "eval/tsvc151/sources/s257.cpp",
+      "source_sha256": "b6e2cb921c8740fbc5b432649b2b55b9adc55f00a274da0872ecc879348be5bb",
+      "prelude_sha256": "201c42751a89830efc6c7bec954188fd87f76112bab5fd02a01c3dff422b0607",
+      "arg_record_type": null,
+      "legacy_adapter_equivalent": true,
+      "arg_scalar_read_type": null,
+      "line": 1591,
+      "original_loop_lines": [
+        1601,
+        1602
+      ],
+      "original_status": {
+        "GCC": [
+          "missed",
+          "missed"
+        ],
+        "Clang": [
+          "unresolved",
+          "missed"
+        ]
+      },
+      "compiler_stratum": "unresolved",
+      "groups": [
+        "matrix_or_flat2d"
+      ],
+      "upstream_comments": "//    scalar and array expansion\n//    array expansion",
+      "arg_expression": "NULL",
+      "matrix_index_domain": false,
+      "minimum_n": 280
+    },
+    {
+      "id": "s258",
+      "source": "eval/tsvc151/sources/s258.cpp",
+      "source_sha256": "cf6230c912982da089d1e4583bc46b5dee12b2c78b156706f59484a59041652b",
+      "prelude_sha256": "201c42751a89830efc6c7bec954188fd87f76112bab5fd02a01c3dff422b0607",
+      "arg_record_type": null,
+      "legacy_adapter_equivalent": true,
+      "arg_scalar_read_type": null,
+      "line": 1614,
+      "original_loop_lines": [
+        1626
+      ],
+      "original_status": {
+        "GCC": [
+          "missed"
+        ],
+        "Clang": [
+          "missed"
+        ]
+      },
+      "compiler_stratum": "missed_both",
+      "groups": [
+        "matrix_or_flat2d",
+        "control_flow"
+      ],
+      "upstream_comments": "//    scalar and array expansion\n//    wrap-around scalar under an if",
+      "arg_expression": "NULL",
+      "matrix_index_domain": false,
+      "minimum_n": 280
+    },
+    {
+      "id": "s261",
+      "source": "eval/tsvc151/sources/s261.cpp",
+      "source_sha256": "594cac51f87fde07d3918700abd7c6222b3bb94f8e9b1079560ab4d2c1a7fbc1",
+      "prelude_sha256": "201c42751a89830efc6c7bec954188fd87f76112bab5fd02a01c3dff422b0607",
+      "arg_record_type": null,
+      "legacy_adapter_equivalent": true,
+      "arg_scalar_read_type": null,
+      "line": 1642,
+      "original_loop_lines": [
+        1653
+      ],
+      "original_status": {
+        "GCC": [
+          "missed"
+        ],
+        "Clang": [
+          "missed"
+        ]
+      },
+      "compiler_stratum": "missed_both",
+      "groups": [
+        "direct_1d"
+      ],
+      "upstream_comments": "//    scalar and array expansion\n//    wrap-around scalar under an if",
+      "arg_expression": "NULL",
+      "matrix_index_domain": false,
+      "minimum_n": 40
+    },
+    {
+      "id": "s271",
+      "source": "eval/tsvc151/sources/s271.cpp",
+      "source_sha256": "484c28b5f529e1c18414347b932e92d69519c2fe9b3130d2f175a1d9ef94d2a7",
+      "prelude_sha256": "201c42751a89830efc6c7bec954188fd87f76112bab5fd02a01c3dff422b0607",
+      "arg_record_type": null,
+      "legacy_adapter_equivalent": true,
+      "arg_scalar_read_type": null,
+      "line": 1666,
+      "original_loop_lines": [
+        1676
+      ],
+      "original_status": {
+        "GCC": [
+          "missed"
+        ],
+        "Clang": [
+          "vectorized"
+        ]
+      },
+      "compiler_stratum": "compiler_simd_or_mixed",
+      "groups": [
+        "control_flow",
+        "direct_1d"
+      ],
+      "upstream_comments": "//    control flow\n//    loop with singularity handling",
+      "arg_expression": "NULL",
+      "matrix_index_domain": false,
+      "minimum_n": 40
+    },
+    {
+      "id": "s272",
+      "source": "eval/tsvc151/sources/s272.cpp",
+      "source_sha256": "3c3927e564dfef65f8558b4083a7c159ed8341e30350d8538153f5a7051f22e1",
+      "prelude_sha256": "201c42751a89830efc6c7bec954188fd87f76112bab5fd02a01c3dff422b0607",
+      "arg_record_type": null,
+      "legacy_adapter_equivalent": true,
+      "arg_scalar_read_type": "int",
+      "line": 1691,
+      "original_loop_lines": [
+        1703
+      ],
+      "original_status": {
+        "GCC": [
+          "missed"
+        ],
+        "Clang": [
+          "vectorized"
+        ]
+      },
+      "compiler_stratum": "compiler_simd_or_mixed",
+      "groups": [
+        "control_flow",
+        "runtime_argument",
+        "direct_1d"
+      ],
+      "upstream_comments": "//    control flow\n//    loop with independent conditional",
+      "arg_expression": "&s1",
+      "matrix_index_domain": false,
+      "minimum_n": 40
+    },
+    {
+      "id": "s273",
+      "source": "eval/tsvc151/sources/s273.cpp",
+      "source_sha256": "31cf46de07bcf99b3b3b5ef51b5a36fe27ad2203226ba81f9c2df453c518163e",
+      "prelude_sha256": "201c42751a89830efc6c7bec954188fd87f76112bab5fd02a01c3dff422b0607",
+      "arg_record_type": null,
+      "legacy_adapter_equivalent": true,
+      "arg_scalar_read_type": null,
+      "line": 1718,
+      "original_loop_lines": [
+        1728
+      ],
+      "original_status": {
+        "GCC": [
+          "missed"
+        ],
+        "Clang": [
+          "vectorized"
+        ]
+      },
+      "compiler_stratum": "compiler_simd_or_mixed",
+      "groups": [
+        "control_flow",
+        "direct_1d"
+      ],
+      "upstream_comments": "//    control flow\n//    simple loop with dependent conditional",
+      "arg_expression": "NULL",
+      "matrix_index_domain": false,
+      "minimum_n": 40
+    },
+    {
+      "id": "s274",
+      "source": "eval/tsvc151/sources/s274.cpp",
+      "source_sha256": "44ad43fa9da666ec14d3a660030c1f6b764f57ea95a2afeaa834d93953fe5879",
+      "prelude_sha256": "201c42751a89830efc6c7bec954188fd87f76112bab5fd02a01c3dff422b0607",
+      "arg_record_type": null,
+      "legacy_adapter_equivalent": true,
+      "arg_scalar_read_type": null,
+      "line": 1743,
+      "original_loop_lines": [
+        1753
+      ],
+      "original_status": {
+        "GCC": [
+          "missed"
+        ],
+        "Clang": [
+          "vectorized"
+        ]
+      },
+      "compiler_stratum": "compiler_simd_or_mixed",
+      "groups": [
+        "control_flow",
+        "direct_1d"
+      ],
+      "upstream_comments": "//    control flow\n//    complex loop with dependent conditional",
+      "arg_expression": "NULL",
+      "matrix_index_domain": false,
+      "minimum_n": 40
+    },
+    {
+      "id": "s275",
+      "source": "eval/tsvc151/sources/s275.cpp",
+      "source_sha256": "5c6974945baf802f4e3b88f021cd92ced52eda14f484174e7d9a33ad72409f2f",
+      "prelude_sha256": "201c42751a89830efc6c7bec954188fd87f76112bab5fd02a01c3dff422b0607",
+      "arg_record_type": null,
+      "legacy_adapter_equivalent": true,
+      "arg_scalar_read_type": null,
+      "line": 1770,
+      "original_loop_lines": [
+        1780,
+        1782
+      ],
+      "original_status": {
+        "GCC": [
+          "missed",
+          "missed"
+        ],
+        "Clang": [
+          "unresolved",
+          "missed"
+        ]
+      },
+      "compiler_stratum": "unresolved",
+      "groups": [
+        "matrix_or_flat2d",
+        "control_flow"
+      ],
+      "upstream_comments": "//    control flow\n//    if around inner loop, interchanging needed",
+      "arg_expression": "NULL",
+      "matrix_index_domain": false,
+      "minimum_n": 280
+    },
+    {
+      "id": "s2275",
+      "source": "eval/tsvc151/sources/s2275.cpp",
+      "source_sha256": "664af8808cc22ae69a433aa490cdc3ce16d7164f1655bb42479a9be9728c82dd",
+      "prelude_sha256": "201c42751a89830efc6c7bec954188fd87f76112bab5fd02a01c3dff422b0607",
+      "arg_record_type": null,
+      "legacy_adapter_equivalent": true,
+      "arg_scalar_read_type": null,
+      "line": 1794,
+      "original_loop_lines": [
+        1803,
+        1804
+      ],
+      "original_status": {
+        "GCC": [
+          "vectorized",
+          "vectorized"
+        ],
+        "Clang": [
+          "unresolved",
+          "missed"
+        ]
+      },
+      "compiler_stratum": "compiler_simd_or_mixed",
+      "groups": [
+        "matrix_or_flat2d"
+      ],
+      "upstream_comments": "//    loop distribution is needed to be able to interchange",
+      "arg_expression": "NULL",
+      "matrix_index_domain": false,
+      "minimum_n": 280
+    },
+    {
+      "id": "s276",
+      "source": "eval/tsvc151/sources/s276.cpp",
+      "source_sha256": "bbb373e35c4721d2cf020dbb8c611b9a671e206fcd8342ae4dec7190ed42eefe",
+      "prelude_sha256": "201c42751a89830efc6c7bec954188fd87f76112bab5fd02a01c3dff422b0607",
+      "arg_record_type": null,
+      "legacy_adapter_equivalent": true,
+      "arg_scalar_read_type": null,
+      "line": 1818,
+      "original_loop_lines": [
+        1829
+      ],
+      "original_status": {
+        "GCC": [
+          "missed"
+        ],
+        "Clang": [
+          "vectorized"
+        ]
+      },
+      "compiler_stratum": "compiler_simd_or_mixed",
+      "groups": [
+        "control_flow",
+        "direct_1d"
+      ],
+      "upstream_comments": "//    control flow\n//    if test using loop index",
+      "arg_expression": "NULL",
+      "matrix_index_domain": false,
+      "minimum_n": 40
+    },
+    {
+      "id": "s277",
+      "source": "eval/tsvc151/sources/s277.cpp",
+      "source_sha256": "afe4289fd833a5ffa9b0e74f99a1c20abe3ef42b2e5d520025c27e733ca5f91f",
+      "prelude_sha256": "201c42751a89830efc6c7bec954188fd87f76112bab5fd02a01c3dff422b0607",
+      "arg_record_type": null,
+      "legacy_adapter_equivalent": true,
+      "arg_scalar_read_type": null,
+      "line": 1844,
+      "original_loop_lines": [
+        1854
+      ],
+      "original_status": {
+        "GCC": [
+          "missed"
+        ],
+        "Clang": [
+          "missed"
+        ]
+      },
+      "compiler_stratum": "missed_both",
+      "groups": [
+        "control_flow",
+        "direct_1d"
+      ],
+      "upstream_comments": "//    control flow\n//    test for dependences arising from guard variable computation.",
+      "arg_expression": "NULL",
+      "matrix_index_domain": false,
+      "minimum_n": 40
+    },
+    {
+      "id": "s278",
+      "source": "eval/tsvc151/sources/s278.cpp",
+      "source_sha256": "3bcf5f5c19df23622395a9caeb6d9da733148871956209a48029ff3c3a2fde6e",
+      "prelude_sha256": "201c42751a89830efc6c7bec954188fd87f76112bab5fd02a01c3dff422b0607",
+      "arg_record_type": null,
+      "legacy_adapter_equivalent": true,
+      "arg_scalar_read_type": null,
+      "line": 1876,
+      "original_loop_lines": [
+        1886
+      ],
+      "original_status": {
+        "GCC": [
+          "missed"
+        ],
+        "Clang": [
+          "vectorized"
+        ]
+      },
+      "compiler_stratum": "compiler_simd_or_mixed",
+      "groups": [
+        "control_flow",
+        "direct_1d"
+      ],
+      "upstream_comments": "//    control flow\n//    if/goto to block if-then-else",
+      "arg_expression": "NULL",
+      "matrix_index_domain": false,
+      "minimum_n": 40
+    },
+    {
+      "id": "s279",
+      "source": "eval/tsvc151/sources/s279.cpp",
+      "source_sha256": "189d91e8ff4425a384589a3f173548fa63b3f0037c637f38bb74b2975cc89df2",
+      "prelude_sha256": "201c42751a89830efc6c7bec954188fd87f76112bab5fd02a01c3dff422b0607",
+      "arg_record_type": null,
+      "legacy_adapter_equivalent": true,
+      "arg_scalar_read_type": null,
+      "line": 1906,
+      "original_loop_lines": [
+        1916
+      ],
+      "original_status": {
+        "GCC": [
+          "missed"
+        ],
+        "Clang": [
+          "vectorized"
+        ]
+      },
+      "compiler_stratum": "compiler_simd_or_mixed",
+      "groups": [
+        "control_flow",
+        "direct_1d"
+      ],
+      "upstream_comments": "//    control flow\n//    vector if/gotos",
+      "arg_expression": "NULL",
+      "matrix_index_domain": false,
+      "minimum_n": 40
+    },
+    {
+      "id": "s1279",
+      "source": "eval/tsvc151/sources/s1279.cpp",
+      "source_sha256": "007cfa3db6c0455fcf8467ecd51a453a5d80ffc23cca347bb0f4e8c89d71d0ed",
+      "prelude_sha256": "201c42751a89830efc6c7bec954188fd87f76112bab5fd02a01c3dff422b0607",
+      "arg_record_type": null,
+      "legacy_adapter_equivalent": true,
+      "arg_scalar_read_type": null,
+      "line": 1938,
+      "original_loop_lines": [
+        1948
+      ],
+      "original_status": {
+        "GCC": [
+          "missed"
+        ],
+        "Clang": [
+          "vectorized"
+        ]
+      },
+      "compiler_stratum": "compiler_simd_or_mixed",
+      "groups": [
+        "control_flow",
+        "direct_1d"
+      ],
+      "upstream_comments": "//    control flow\n//    vector if/gotos",
+      "arg_expression": "NULL",
+      "matrix_index_domain": false,
+      "minimum_n": 40
+    },
+    {
+      "id": "s2710",
+      "source": "eval/tsvc151/sources/s2710.cpp",
+      "source_sha256": "da79df7be096aa3c5ea5a9c1fc6d213d5cc925557efbe2f388c35a97ceeaacef",
+      "prelude_sha256": "201c42751a89830efc6c7bec954188fd87f76112bab5fd02a01c3dff422b0607",
+      "arg_record_type": null,
+      "legacy_adapter_equivalent": true,
+      "arg_scalar_read_type": "int",
+      "line": 1965,
+      "original_loop_lines": [
+        1977
+      ],
+      "original_status": {
+        "GCC": [
+          "missed"
+        ],
+        "Clang": [
+          "vectorized"
+        ]
+      },
+      "compiler_stratum": "compiler_simd_or_mixed",
+      "groups": [
+        "control_flow",
+        "runtime_argument",
+        "direct_1d"
+      ],
+      "upstream_comments": "//    control flow\n//    scalar and vector ifs",
+      "arg_expression": "&s1",
+      "matrix_index_domain": false,
+      "minimum_n": 40
+    },
+    {
+      "id": "s2711",
+      "source": "eval/tsvc151/sources/s2711.cpp",
+      "source_sha256": "a2c7ba1aaff711a65a1ab63c0225e364db14ac828839fbf351d9a8c9c2d2a674",
+      "prelude_sha256": "201c42751a89830efc6c7bec954188fd87f76112bab5fd02a01c3dff422b0607",
+      "arg_record_type": null,
+      "legacy_adapter_equivalent": true,
+      "arg_scalar_read_type": null,
+      "line": 2003,
+      "original_loop_lines": [
+        2013
+      ],
+      "original_status": {
+        "GCC": [
+          "missed"
+        ],
+        "Clang": [
+          "vectorized"
+        ]
+      },
+      "compiler_stratum": "compiler_simd_or_mixed",
+      "groups": [
+        "control_flow",
+        "direct_1d"
+      ],
+      "upstream_comments": "//    control flow\n//    semantic if removal",
+      "arg_expression": "NULL",
+      "matrix_index_domain": false,
+      "minimum_n": 40
+    },
+    {
+      "id": "s2712",
+      "source": "eval/tsvc151/sources/s2712.cpp",
+      "source_sha256": "151692ecc927f9ef5d4d4ba5b5c27174000eb613f95996f5c75a7a47403dbc93",
+      "prelude_sha256": "201c42751a89830efc6c7bec954188fd87f76112bab5fd02a01c3dff422b0607",
+      "arg_record_type": null,
+      "legacy_adapter_equivalent": true,
+      "arg_scalar_read_type": null,
+      "line": 2027,
+      "original_loop_lines": [
+        2037
+      ],
+      "original_status": {
+        "GCC": [
+          "missed"
+        ],
+        "Clang": [
+          "vectorized"
+        ]
+      },
+      "compiler_stratum": "compiler_simd_or_mixed",
+      "groups": [
+        "control_flow",
+        "direct_1d"
+      ],
+      "upstream_comments": "//    control flow\n//    if to elemental min",
+      "arg_expression": "NULL",
+      "matrix_index_domain": false,
+      "minimum_n": 40
+    },
+    {
+      "id": "s281",
+      "source": "eval/tsvc151/sources/s281.cpp",
+      "source_sha256": "27e857166780c9f25b8a8188442c31440abc6c5418280342dc11abcb3736b318",
+      "prelude_sha256": "201c42751a89830efc6c7bec954188fd87f76112bab5fd02a01c3dff422b0607",
+      "arg_record_type": null,
+      "legacy_adapter_equivalent": true,
+      "arg_scalar_read_type": null,
+      "line": 2051,
+      "original_loop_lines": [
+        2063
+      ],
+      "original_status": {
+        "GCC": [
+          "missed"
+        ],
+        "Clang": [
+          "missed"
+        ]
+      },
+      "compiler_stratum": "missed_both",
+      "groups": [
+        "direct_1d"
+      ],
+      "upstream_comments": "//    crossing thresholds\n//    index set splitting\n//    reverse data access",
+      "arg_expression": "NULL",
+      "matrix_index_domain": false,
+      "minimum_n": 40
+    },
+    {
+      "id": "s1281",
+      "source": "eval/tsvc151/sources/s1281.cpp",
+      "source_sha256": "e500f273795f3e53f460db3e057906b7f95bcbe603adbca4fb5544acd9e3c93a",
+      "prelude_sha256": "201c42751a89830efc6c7bec954188fd87f76112bab5fd02a01c3dff422b0607",
+      "arg_record_type": null,
+      "legacy_adapter_equivalent": true,
+      "arg_scalar_read_type": null,
+      "line": 2075,
+      "original_loop_lines": [
+        2087
+      ],
+      "original_status": {
+        "GCC": [
+          "vectorized"
+        ],
+        "Clang": [
+          "vectorized"
+        ]
+      },
+      "compiler_stratum": "compiler_simd_or_mixed",
+      "groups": [
+        "direct_1d"
+      ],
+      "upstream_comments": "//    crossing thresholds\n//    index set splitting\n//    reverse data access",
+      "arg_expression": "NULL",
+      "matrix_index_domain": false,
+      "minimum_n": 40
+    },
+    {
+      "id": "s291",
+      "source": "eval/tsvc151/sources/s291.cpp",
+      "source_sha256": "9cc027dd813af448c559f0cdb99251144e0f9f9189c971c80219dce911353065",
+      "prelude_sha256": "201c42751a89830efc6c7bec954188fd87f76112bab5fd02a01c3dff422b0607",
+      "arg_record_type": null,
+      "legacy_adapter_equivalent": true,
+      "arg_scalar_read_type": null,
+      "line": 2101,
+      "original_loop_lines": [
+        2113
+      ],
+      "original_status": {
+        "GCC": [
+          "missed"
+        ],
+        "Clang": [
+          "missed"
+        ]
+      },
+      "compiler_stratum": "missed_both",
+      "groups": [
+        "direct_1d"
+      ],
+      "upstream_comments": "//    loop peeling\n//    wrap around variable, 1 level",
+      "arg_expression": "NULL",
+      "matrix_index_domain": false,
+      "minimum_n": 40
+    },
+    {
+      "id": "s292",
+      "source": "eval/tsvc151/sources/s292.cpp",
+      "source_sha256": "c350068d720bc7cd8ca4f4345423cab11557c115caa67e17fff0bede31518d1a",
+      "prelude_sha256": "201c42751a89830efc6c7bec954188fd87f76112bab5fd02a01c3dff422b0607",
+      "arg_record_type": null,
+      "legacy_adapter_equivalent": true,
+      "arg_scalar_read_type": null,
+      "line": 2126,
+      "original_loop_lines": [
+        2140
+      ],
+      "original_status": {
+        "GCC": [
+          "missed"
+        ],
+        "Clang": [
+          "missed"
+        ]
+      },
+      "compiler_stratum": "missed_both",
+      "groups": [
+        "direct_1d"
+      ],
+      "upstream_comments": "//    loop peeling\n//    wrap around variable, 2 levels\n//    similar to S291",
+      "arg_expression": "NULL",
+      "matrix_index_domain": false,
+      "minimum_n": 40
+    },
+    {
+      "id": "s293",
+      "source": "eval/tsvc151/sources/s293.cpp",
+      "source_sha256": "5400446c91f493cc5aa2a083ce502e50fba021cf227fc829e3dbb1b33507037c",
+      "prelude_sha256": "201c42751a89830efc6c7bec954188fd87f76112bab5fd02a01c3dff422b0607",
+      "arg_record_type": null,
+      "legacy_adapter_equivalent": true,
+      "arg_scalar_read_type": null,
+      "line": 2154,
+      "original_loop_lines": [
+        2164
+      ],
+      "original_status": {
+        "GCC": [
+          "missed"
+        ],
+        "Clang": [
+          "missed"
+        ]
+      },
+      "compiler_stratum": "missed_both",
+      "groups": [
+        "dependency_documented",
+        "direct_1d"
+      ],
+      "upstream_comments": "//    loop peeling\n//    a(i)=a(0) with actual dependence cycle, loop is vectorizable",
+      "arg_expression": "NULL",
+      "matrix_index_domain": false,
+      "minimum_n": 40
+    },
+    {
+      "id": "s2101",
+      "source": "eval/tsvc151/sources/s2101.cpp",
+      "source_sha256": "292d43298c15ff9b489581bebc9fa45b0cf1675e599145485c9229db85e85159",
+      "prelude_sha256": "201c42751a89830efc6c7bec954188fd87f76112bab5fd02a01c3dff422b0607",
+      "arg_record_type": null,
+      "legacy_adapter_equivalent": true,
+      "arg_scalar_read_type": null,
+      "line": 2176,
+      "original_loop_lines": [
+        2187
+      ],
+      "original_status": {
+        "GCC": [
+          "vectorized"
+        ],
+        "Clang": [
+          "missed"
+        ]
+      },
+      "compiler_stratum": "compiler_simd_or_mixed",
+      "groups": [
+        "matrix_or_flat2d"
+      ],
+      "upstream_comments": "//    diagonals\n//    main diagonal calculation\n//    jump in data access",
+      "arg_expression": "NULL",
+      "matrix_index_domain": false,
+      "minimum_n": 280
+    },
+    {
+      "id": "s2102",
+      "source": "eval/tsvc151/sources/s2102.cpp",
+      "source_sha256": "1b526bfc880bddab2e575ef2f9e6002babdb76153105f2e2277f57c9efb1e156",
+      "prelude_sha256": "201c42751a89830efc6c7bec954188fd87f76112bab5fd02a01c3dff422b0607",
+      "arg_record_type": null,
+      "legacy_adapter_equivalent": true,
+      "arg_scalar_read_type": null,
+      "line": 2199,
+      "original_loop_lines": [
+        2209,
+        2210
+      ],
+      "original_status": {
+        "GCC": [
+          "missed",
+          "missed"
+        ],
+        "Clang": [
+          "unresolved",
+          "missed"
+        ]
+      },
+      "compiler_stratum": "unresolved",
+      "groups": [
+        "matrix_or_flat2d"
+      ],
+      "upstream_comments": "//    diagonals\n//    identity matrix, best results vectorize both inner and outer loops",
+      "arg_expression": "NULL",
+      "matrix_index_domain": false,
+      "minimum_n": 280
+    },
+    {
+      "id": "s2111",
+      "source": "eval/tsvc151/sources/s2111.cpp",
+      "source_sha256": "e0b1c23bb61a40ae9cc07f6dd34a101ad785bc95a91ce1cde19c3ce4f8c82b03",
+      "prelude_sha256": "201c42751a89830efc6c7bec954188fd87f76112bab5fd02a01c3dff422b0607",
+      "arg_record_type": null,
+      "legacy_adapter_equivalent": true,
+      "arg_scalar_read_type": null,
+      "line": 2224,
+      "original_loop_lines": [
+        2233,
+        2234
+      ],
+      "original_status": {
+        "GCC": [
+          "missed",
+          "missed"
+        ],
+        "Clang": [
+          "unresolved",
+          "missed"
+        ]
+      },
+      "compiler_stratum": "unresolved",
+      "groups": [
+        "matrix_or_flat2d"
+      ],
+      "upstream_comments": "//    wavefronts, it will make jump in data access",
+      "arg_expression": "NULL",
+      "matrix_index_domain": false,
+      "minimum_n": 280
+    },
+    {
+      "id": "s311",
+      "source": "eval/tsvc151/sources/s311.cpp",
+      "source_sha256": "5e56e754088cf711457edb6535c84a936326bc42c92f8bd44149041f68721de2",
+      "prelude_sha256": "201c42751a89830efc6c7bec954188fd87f76112bab5fd02a01c3dff422b0607",
+      "arg_record_type": null,
+      "legacy_adapter_equivalent": true,
+      "arg_scalar_read_type": null,
+      "line": 2253,
+      "original_loop_lines": [
+        2265
+      ],
+      "original_status": {
+        "GCC": [
+          "vectorized"
+        ],
+        "Clang": [
+          "missed"
+        ]
+      },
+      "compiler_stratum": "compiler_simd_or_mixed",
+      "groups": [
+        "reduction",
+        "direct_1d"
+      ],
+      "upstream_comments": "//    reductions\n//    sum reduction",
+      "arg_expression": "NULL",
+      "matrix_index_domain": false,
+      "minimum_n": 40
+    },
+    {
+      "id": "s31111",
+      "source": "eval/tsvc151/sources/s31111.cpp",
+      "source_sha256": "aea5b1e02a70db1f992db2c211ffb11c823cb517e0df6d1a4c754436ef3b7732",
+      "prelude_sha256": "201c42751a89830efc6c7bec954188fd87f76112bab5fd02a01c3dff422b0607",
+      "arg_record_type": null,
+      "legacy_adapter_equivalent": true,
+      "arg_scalar_read_type": null,
+      "line": 2282,
+      "original_loop_lines": [],
+      "original_status": {
+        "GCC": [],
+        "Clang": []
+      },
+      "compiler_stratum": "no_computation_loop",
+      "groups": [
+        "reduction",
+        "helper_or_math_call",
+        "direct_1d"
+      ],
+      "upstream_comments": "//    reductions\n//    sum reduction",
+      "arg_expression": "NULL",
+      "matrix_index_domain": false,
+      "minimum_n": 40
+    },
+    {
+      "id": "s312",
+      "source": "eval/tsvc151/sources/s312.cpp",
+      "source_sha256": "259a847b883d1c91b236429817cb100112d0576dcb6fc472f23bdd2abb3b7fbf",
+      "prelude_sha256": "201c42751a89830efc6c7bec954188fd87f76112bab5fd02a01c3dff422b0607",
+      "arg_record_type": null,
+      "legacy_adapter_equivalent": true,
+      "arg_scalar_read_type": null,
+      "line": 2311,
+      "original_loop_lines": [
+        2323
+      ],
+      "original_status": {
+        "GCC": [
+          "missed"
+        ],
+        "Clang": [
+          "missed"
+        ]
+      },
+      "compiler_stratum": "missed_both",
+      "groups": [
+        "reduction",
+        "direct_1d"
+      ],
+      "upstream_comments": "//    reductions\n//    product reduction",
+      "arg_expression": "NULL",
+      "matrix_index_domain": false,
+      "minimum_n": 40
+    },
+    {
+      "id": "s313",
+      "source": "eval/tsvc151/sources/s313.cpp",
+      "source_sha256": "8d109d527fc420d83e57af425c303ced4fcc4c3359d2eff7759c860d2e87aa36",
+      "prelude_sha256": "201c42751a89830efc6c7bec954188fd87f76112bab5fd02a01c3dff422b0607",
+      "arg_record_type": null,
+      "legacy_adapter_equivalent": true,
+      "arg_scalar_read_type": null,
+      "line": 2334,
+      "original_loop_lines": [
+        2346
+      ],
+      "original_status": {
+        "GCC": [
+          "vectorized"
+        ],
+        "Clang": [
+          "missed"
+        ]
+      },
+      "compiler_stratum": "compiler_simd_or_mixed",
+      "groups": [
+        "reduction",
+        "direct_1d"
+      ],
+      "upstream_comments": "//    reductions\n//    dot product",
+      "arg_expression": "NULL",
+      "matrix_index_domain": false,
+      "minimum_n": 40
+    },
+    {
+      "id": "s314",
+      "source": "eval/tsvc151/sources/s314.cpp",
+      "source_sha256": "1bf020765e1cb5db024c015abec3eb094fe23cb5b2c316f19de22e5a4fece9ef",
+      "prelude_sha256": "201c42751a89830efc6c7bec954188fd87f76112bab5fd02a01c3dff422b0607",
+      "arg_record_type": null,
+      "legacy_adapter_equivalent": true,
+      "arg_scalar_read_type": null,
+      "line": 2358,
+      "original_loop_lines": [
+        2370
+      ],
+      "original_status": {
+        "GCC": [
+          "missed"
+        ],
+        "Clang": [
+          "missed"
+        ]
+      },
+      "compiler_stratum": "missed_both",
+      "groups": [
+        "control_flow",
+        "reduction",
+        "direct_1d"
+      ],
+      "upstream_comments": "//    reductions\n//    if to max reduction",
+      "arg_expression": "NULL",
+      "matrix_index_domain": false,
+      "minimum_n": 40
+    },
+    {
+      "id": "s315",
+      "source": "eval/tsvc151/sources/s315.cpp",
+      "source_sha256": "ce97779e6b27be5f06363bc71ffb300fe6aa4e0064b366e37d5d971848b32979",
+      "prelude_sha256": "201c42751a89830efc6c7bec954188fd87f76112bab5fd02a01c3dff422b0607",
+      "arg_record_type": null,
+      "legacy_adapter_equivalent": false,
+      "arg_scalar_read_type": null,
+      "line": 2384,
+      "original_loop_lines": [
+        2401
+      ],
+      "original_status": {
+        "GCC": [
+          "missed"
+        ],
+        "Clang": [
+          "missed"
+        ]
+      },
+      "compiler_stratum": "missed_both",
+      "groups": [
+        "control_flow",
+        "reduction",
+        "direct_1d"
+      ],
+      "upstream_comments": "//    reductions\n//    if to max with index reductio 1 dimension",
+      "arg_expression": "NULL",
+      "matrix_index_domain": false,
+      "minimum_n": 40
+    },
+    {
+      "id": "s316",
+      "source": "eval/tsvc151/sources/s316.cpp",
+      "source_sha256": "e97478ea9777abb8996ab9b9894d36c0071b8dab1b93a52ba2f66dde01c703ce",
+      "prelude_sha256": "201c42751a89830efc6c7bec954188fd87f76112bab5fd02a01c3dff422b0607",
+      "arg_record_type": null,
+      "legacy_adapter_equivalent": true,
+      "arg_scalar_read_type": null,
+      "line": 2417,
+      "original_loop_lines": [
+        2429
+      ],
+      "original_status": {
+        "GCC": [
+          "missed"
+        ],
+        "Clang": [
+          "missed"
+        ]
+      },
+      "compiler_stratum": "missed_both",
+      "groups": [
+        "control_flow",
+        "reduction",
+        "direct_1d"
+      ],
+      "upstream_comments": "//    reductions\n//    if to min reduction",
+      "arg_expression": "NULL",
+      "matrix_index_domain": false,
+      "minimum_n": 40
+    },
+    {
+      "id": "s317",
+      "source": "eval/tsvc151/sources/s317.cpp",
+      "source_sha256": "a27abcb64dbfd2cf21eb0070646ca69d854617596abf99cac14d2d4e9c54db90",
+      "prelude_sha256": "201c42751a89830efc6c7bec954188fd87f76112bab5fd02a01c3dff422b0607",
+      "arg_record_type": null,
+      "legacy_adapter_equivalent": true,
+      "arg_scalar_read_type": null,
+      "line": 2442,
+      "original_loop_lines": [
+        2456
+      ],
+      "original_status": {
+        "GCC": [
+          "missed"
+        ],
+        "Clang": [
+          "missed"
+        ]
+      },
+      "compiler_stratum": "missed_both",
+      "groups": [
+        "reduction",
+        "direct_1d"
+      ],
+      "upstream_comments": "//    reductions\n//    product reductio vectorize with\n//    1. scalar expansion of factor, and product reduction\n//    2. closed form solution: q = factor**n",
+      "arg_expression": "NULL",
+      "matrix_index_domain": false,
+      "minimum_n": 40
+    },
+    {
+      "id": "s318",
+      "source": "eval/tsvc151/sources/s318.cpp",
+      "source_sha256": "7c5a96ec491bb50f65bbe5552045e244c3166bbe51ca9dce9ac3ba1364747b8f",
+      "prelude_sha256": "201c42751a89830efc6c7bec954188fd87f76112bab5fd02a01c3dff422b0607",
+      "arg_record_type": null,
+      "legacy_adapter_equivalent": false,
+      "arg_scalar_read_type": "int",
+      "line": 2469,
+      "original_loop_lines": [
+        2487
+      ],
+      "original_status": {
+        "GCC": [
+          "missed"
+        ],
+        "Clang": [
+          "missed"
+        ]
+      },
+      "compiler_stratum": "missed_both",
+      "groups": [
+        "control_flow",
+        "reduction",
+        "helper_or_math_call",
+        "runtime_argument",
+        "direct_1d"
+      ],
+      "upstream_comments": "//    reductions\n//    isamax, max absolute value, increments not equal to 1",
+      "arg_expression": "&n1",
+      "matrix_index_domain": false,
+      "minimum_n": 40
+    },
+    {
+      "id": "s319",
+      "source": "eval/tsvc151/sources/s319.cpp",
+      "source_sha256": "7e7207ee6524bcf28f74b6ff842ebfb77b6da4387df8a285a76550efba0bbfeb",
+      "prelude_sha256": "201c42751a89830efc6c7bec954188fd87f76112bab5fd02a01c3dff422b0607",
+      "arg_record_type": null,
+      "legacy_adapter_equivalent": true,
+      "arg_scalar_read_type": null,
+      "line": 2506,
+      "original_loop_lines": [
+        2518
+      ],
+      "original_status": {
+        "GCC": [
+          "missed"
+        ],
+        "Clang": [
+          "missed"
+        ]
+      },
+      "compiler_stratum": "missed_both",
+      "groups": [
+        "reduction",
+        "dependency_documented",
+        "direct_1d"
+      ],
+      "upstream_comments": "//    reductions\n//    coupled reductions",
+      "arg_expression": "NULL",
+      "matrix_index_domain": false,
+      "minimum_n": 40
+    },
+    {
+      "id": "s3110",
+      "source": "eval/tsvc151/sources/s3110.cpp",
+      "source_sha256": "fbfc6268c24db6c967d6065536dccbe2d6f01d1756dd809391ff710ecfdd3847",
+      "prelude_sha256": "201c42751a89830efc6c7bec954188fd87f76112bab5fd02a01c3dff422b0607",
+      "arg_record_type": null,
+      "legacy_adapter_equivalent": false,
+      "arg_scalar_read_type": null,
+      "line": 2533,
+      "original_loop_lines": [
+        2549,
+        2550
+      ],
+      "original_status": {
+        "GCC": [
+          "missed",
+          "missed"
+        ],
+        "Clang": [
+          "unresolved",
+          "missed"
+        ]
+      },
+      "compiler_stratum": "unresolved",
+      "groups": [
+        "matrix_or_flat2d",
+        "control_flow",
+        "reduction"
+      ],
+      "upstream_comments": "//    reductions\n//    if to max with index reductio 2 dimensions\n//    similar to S315",
+      "arg_expression": "NULL",
+      "matrix_index_domain": false,
+      "minimum_n": 280
+    },
+    {
+      "id": "s13110",
+      "source": "eval/tsvc151/sources/s13110.cpp",
+      "source_sha256": "500232ef31b6d3b12ebd6fd1eb19b855365fd53862c427576c0691b61f2f168f",
+      "prelude_sha256": "201c42751a89830efc6c7bec954188fd87f76112bab5fd02a01c3dff422b0607",
+      "arg_record_type": null,
+      "legacy_adapter_equivalent": false,
+      "arg_scalar_read_type": null,
+      "line": 2566,
+      "original_loop_lines": [
+        2581,
+        2582
+      ],
+      "original_status": {
+        "GCC": [
+          "missed",
+          "missed"
+        ],
+        "Clang": [
+          "unresolved",
+          "missed"
+        ]
+      },
+      "compiler_stratum": "unresolved",
+      "groups": [
+        "matrix_or_flat2d",
+        "control_flow",
+        "reduction"
+      ],
+      "upstream_comments": "//    reductions\n//    if to max with index reductio 2 dimensions",
+      "arg_expression": "NULL",
+      "matrix_index_domain": false,
+      "minimum_n": 280
+    },
+    {
+      "id": "s3111",
+      "source": "eval/tsvc151/sources/s3111.cpp",
+      "source_sha256": "ace0b935b303384fd6ecd4d1958dd818db10ff0b87c0277a9ed932ca5e6b81c9",
+      "prelude_sha256": "201c42751a89830efc6c7bec954188fd87f76112bab5fd02a01c3dff422b0607",
+      "arg_record_type": null,
+      "legacy_adapter_equivalent": true,
+      "arg_scalar_read_type": null,
+      "line": 2600,
+      "original_loop_lines": [
+        2612
+      ],
+      "original_status": {
+        "GCC": [
+          "missed"
+        ],
+        "Clang": [
+          "missed"
+        ]
+      },
+      "compiler_stratum": "missed_both",
+      "groups": [
+        "control_flow",
+        "reduction",
+        "direct_1d"
+      ],
+      "upstream_comments": "//    reductions\n//    conditional sum reduction",
+      "arg_expression": "NULL",
+      "matrix_index_domain": false,
+      "minimum_n": 40
+    },
+    {
+      "id": "s3112",
+      "source": "eval/tsvc151/sources/s3112.cpp",
+      "source_sha256": "4704325e2fcfbd257c275f974a3ae1c88655c39d317b0060ce8735d62a9ca556",
+      "prelude_sha256": "201c42751a89830efc6c7bec954188fd87f76112bab5fd02a01c3dff422b0607",
+      "arg_record_type": null,
+      "legacy_adapter_equivalent": true,
+      "arg_scalar_read_type": null,
+      "line": 2626,
+      "original_loop_lines": [
+        2638
+      ],
+      "original_status": {
+        "GCC": [
+          "missed"
+        ],
+        "Clang": [
+          "missed"
+        ]
+      },
+      "compiler_stratum": "missed_both",
+      "groups": [
+        "reduction",
+        "direct_1d"
+      ],
+      "upstream_comments": "//    reductions\n//    sum reduction saving running sums",
+      "arg_expression": "NULL",
+      "matrix_index_domain": false,
+      "minimum_n": 40
+    },
+    {
+      "id": "s3113",
+      "source": "eval/tsvc151/sources/s3113.cpp",
+      "source_sha256": "b0887fca3076c51cba35512c48fc0ade31d193b855e399e6337e7facbf5711cf",
+      "prelude_sha256": "201c42751a89830efc6c7bec954188fd87f76112bab5fd02a01c3dff422b0607",
+      "arg_record_type": null,
+      "legacy_adapter_equivalent": true,
+      "arg_scalar_read_type": null,
+      "line": 2651,
+      "original_loop_lines": [
+        2663
+      ],
+      "original_status": {
+        "GCC": [
+          "missed"
+        ],
+        "Clang": [
+          "missed"
+        ]
+      },
+      "compiler_stratum": "missed_both",
+      "groups": [
+        "control_flow",
+        "reduction",
+        "helper_or_math_call",
+        "direct_1d"
+      ],
+      "upstream_comments": "//    reductions\n//    maximum of absolute value",
+      "arg_expression": "NULL",
+      "matrix_index_domain": false,
+      "minimum_n": 40
+    },
+    {
+      "id": "s321",
+      "source": "eval/tsvc151/sources/s321.cpp",
+      "source_sha256": "6fd10973a7999533eac90364cb489b88ae602670801c653b244519e6a3825480",
+      "prelude_sha256": "201c42751a89830efc6c7bec954188fd87f76112bab5fd02a01c3dff422b0607",
+      "arg_record_type": null,
+      "legacy_adapter_equivalent": true,
+      "arg_scalar_read_type": null,
+      "line": 2677,
+      "original_loop_lines": [
+        2687
+      ],
+      "original_status": {
+        "GCC": [
+          "missed"
+        ],
+        "Clang": [
+          "missed"
+        ]
+      },
+      "compiler_stratum": "missed_both",
+      "groups": [
+        "dependency_documented",
+        "direct_1d"
+      ],
+      "upstream_comments": "//    recurrences\n//    first order linear recurrence",
+      "arg_expression": "NULL",
+      "matrix_index_domain": false,
+      "minimum_n": 40
+    },
+    {
+      "id": "s322",
+      "source": "eval/tsvc151/sources/s322.cpp",
+      "source_sha256": "2b9e375b7f4d6c0e0433bf0d48e4953c9b0d75377d2af3469c8748bdf607c8a1",
+      "prelude_sha256": "201c42751a89830efc6c7bec954188fd87f76112bab5fd02a01c3dff422b0607",
+      "arg_record_type": null,
+      "legacy_adapter_equivalent": true,
+      "arg_scalar_read_type": null,
+      "line": 2699,
+      "original_loop_lines": [
+        2709
+      ],
+      "original_status": {
+        "GCC": [
+          "missed"
+        ],
+        "Clang": [
+          "missed"
+        ]
+      },
+      "compiler_stratum": "missed_both",
+      "groups": [
+        "dependency_documented",
+        "direct_1d"
+      ],
+      "upstream_comments": "//    recurrences\n//    second order linear recurrence",
+      "arg_expression": "NULL",
+      "matrix_index_domain": false,
+      "minimum_n": 40
+    },
+    {
+      "id": "s323",
+      "source": "eval/tsvc151/sources/s323.cpp",
+      "source_sha256": "17d72e5a94b4825776d69d9864ab53a98e1069f6c4c3a4aeb74e9d2e98361243",
+      "prelude_sha256": "201c42751a89830efc6c7bec954188fd87f76112bab5fd02a01c3dff422b0607",
+      "arg_record_type": null,
+      "legacy_adapter_equivalent": true,
+      "arg_scalar_read_type": null,
+      "line": 2721,
+      "original_loop_lines": [
+        2731
+      ],
+      "original_status": {
+        "GCC": [
+          "missed"
+        ],
+        "Clang": [
+          "missed"
+        ]
+      },
+      "compiler_stratum": "missed_both",
+      "groups": [
+        "dependency_documented",
+        "direct_1d"
+      ],
+      "upstream_comments": "//    recurrences\n//    coupled recurrence",
+      "arg_expression": "NULL",
+      "matrix_index_domain": false,
+      "minimum_n": 40
+    },
+    {
+      "id": "s331",
+      "source": "eval/tsvc151/sources/s331.cpp",
+      "source_sha256": "a27b741bed0de4718369f4f444321b8fd079abbf884a8fbf375f2dd20a447095",
+      "prelude_sha256": "201c42751a89830efc6c7bec954188fd87f76112bab5fd02a01c3dff422b0607",
+      "arg_record_type": null,
+      "legacy_adapter_equivalent": false,
+      "arg_scalar_read_type": null,
+      "line": 2744,
+      "original_loop_lines": [
+        2757
+      ],
+      "original_status": {
+        "GCC": [
+          "vectorized"
+        ],
+        "Clang": [
+          "missed"
+        ]
+      },
+      "compiler_stratum": "compiler_simd_or_mixed",
+      "groups": [
+        "control_flow",
+        "direct_1d"
+      ],
+      "upstream_comments": "//    search loops\n//    if to last-1",
+      "arg_expression": "NULL",
+      "matrix_index_domain": false,
+      "minimum_n": 40
+    },
+    {
+      "id": "s332",
+      "source": "eval/tsvc151/sources/s332.cpp",
+      "source_sha256": "6319124570c8dcd581a178d6f12fa140b53d91cb0f1b3b8be68b6814cb8950cc",
+      "prelude_sha256": "201c42751a89830efc6c7bec954188fd87f76112bab5fd02a01c3dff422b0607",
+      "arg_record_type": null,
+      "legacy_adapter_equivalent": false,
+      "arg_scalar_read_type": "int",
+      "line": 2772,
+      "original_loop_lines": [
+        2789
+      ],
+      "original_status": {
+        "GCC": [
+          "unresolved"
+        ],
+        "Clang": [
+          "missed"
+        ]
+      },
+      "compiler_stratum": "unresolved",
+      "groups": [
+        "control_flow",
+        "runtime_argument",
+        "direct_1d"
+      ],
+      "upstream_comments": "//    search loops\n//    first value greater than threshold",
+      "arg_expression": "&s1",
+      "matrix_index_domain": false,
+      "minimum_n": 40
+    },
+    {
+      "id": "s341",
+      "source": "eval/tsvc151/sources/s341.cpp",
+      "source_sha256": "da3af6b912822ab10754c818d7df5e7fdefcab0a2ca0b30a9566854b745b6a6f",
+      "prelude_sha256": "201c42751a89830efc6c7bec954188fd87f76112bab5fd02a01c3dff422b0607",
+      "arg_record_type": null,
+      "legacy_adapter_equivalent": true,
+      "arg_scalar_read_type": null,
+      "line": 2807,
+      "original_loop_lines": [
+        2820
+      ],
+      "original_status": {
+        "GCC": [
+          "missed"
+        ],
+        "Clang": [
+          "missed"
+        ]
+      },
+      "compiler_stratum": "missed_both",
+      "groups": [
+        "control_flow",
+        "direct_1d"
+      ],
+      "upstream_comments": "//    packing\n//    pack positive values\n//    not vectorizable, value of j in unknown at each iteration",
+      "arg_expression": "NULL",
+      "matrix_index_domain": false,
+      "minimum_n": 40
+    },
+    {
+      "id": "s342",
+      "source": "eval/tsvc151/sources/s342.cpp",
+      "source_sha256": "af365f9958ce394e2f26586cfc4c3fa7b8a5329e397cff7a28c9b9da581f1fe6",
+      "prelude_sha256": "201c42751a89830efc6c7bec954188fd87f76112bab5fd02a01c3dff422b0607",
+      "arg_record_type": null,
+      "legacy_adapter_equivalent": true,
+      "arg_scalar_read_type": null,
+      "line": 2835,
+      "original_loop_lines": [
+        2848
+      ],
+      "original_status": {
+        "GCC": [
+          "missed"
+        ],
+        "Clang": [
+          "missed"
+        ]
+      },
+      "compiler_stratum": "missed_both",
+      "groups": [
+        "control_flow",
+        "direct_1d"
+      ],
+      "upstream_comments": "//    packing\n//    unpacking\n//    not vectorizable, value of j in unknown at each iteration",
+      "arg_expression": "NULL",
+      "matrix_index_domain": false,
+      "minimum_n": 40
+    },
+    {
+      "id": "s343",
+      "source": "eval/tsvc151/sources/s343.cpp",
+      "source_sha256": "47d2686930c143257dbfe5f04d483037e1756e36a260627aa83c47815472a5b5",
+      "prelude_sha256": "201c42751a89830efc6c7bec954188fd87f76112bab5fd02a01c3dff422b0607",
+      "arg_record_type": null,
+      "legacy_adapter_equivalent": true,
+      "arg_scalar_read_type": null,
+      "line": 2863,
+      "original_loop_lines": [
+        2876,
+        2877
+      ],
+      "original_status": {
+        "GCC": [
+          "missed",
+          "missed"
+        ],
+        "Clang": [
+          "unresolved",
+          "missed"
+        ]
+      },
+      "compiler_stratum": "unresolved",
+      "groups": [
+        "matrix_or_flat2d",
+        "control_flow"
+      ],
+      "upstream_comments": "//    packing\n//    pack 2-d array into one dimension\n//    not vectorizable, value of k in unknown at each iteration",
+      "arg_expression": "NULL",
+      "matrix_index_domain": false,
+      "minimum_n": 280
+    },
+    {
+      "id": "s351",
+      "source": "eval/tsvc151/sources/s351.cpp",
+      "source_sha256": "1ab20967d72e8566aa5d72fdd27be13ed087cf235e5b7eca7d4aad49957f8ec7",
+      "prelude_sha256": "201c42751a89830efc6c7bec954188fd87f76112bab5fd02a01c3dff422b0607",
+      "arg_record_type": null,
+      "legacy_adapter_equivalent": true,
+      "arg_scalar_read_type": null,
+      "line": 2893,
+      "original_loop_lines": [
+        2904
+      ],
+      "original_status": {
+        "GCC": [
+          "vectorized"
+        ],
+        "Clang": [
+          "missed"
+        ]
+      },
+      "compiler_stratum": "compiler_simd_or_mixed",
+      "groups": [
+        "direct_1d"
+      ],
+      "upstream_comments": "//    loop rerolling\n//    unrolled saxpy",
+      "arg_expression": "NULL",
+      "matrix_index_domain": false,
+      "minimum_n": 40
+    },
+    {
+      "id": "s1351",
+      "source": "eval/tsvc151/sources/s1351.cpp",
+      "source_sha256": "faec646ab69976a6e18813fafbbce93a1125bbfe43a7a223b6e161f72c6f75c9",
+      "prelude_sha256": "201c42751a89830efc6c7bec954188fd87f76112bab5fd02a01c3dff422b0607",
+      "arg_record_type": null,
+      "legacy_adapter_equivalent": true,
+      "arg_scalar_read_type": null,
+      "line": 2918,
+      "original_loop_lines": [
+        2930
+      ],
+      "original_status": {
+        "GCC": [
+          "vectorized"
+        ],
+        "Clang": [
+          "vectorized"
+        ]
+      },
+      "compiler_stratum": "compiler_simd_or_mixed",
+      "groups": [
+        "direct_1d"
+      ],
+      "upstream_comments": "//    induction pointer recognition",
+      "arg_expression": "NULL",
+      "matrix_index_domain": false,
+      "minimum_n": 40
+    },
+    {
+      "id": "s352",
+      "source": "eval/tsvc151/sources/s352.cpp",
+      "source_sha256": "4f1d91704a583af17ab0edb4e75d930c5e56ab7dec0a7c743b640aa6a3161cbf",
+      "prelude_sha256": "201c42751a89830efc6c7bec954188fd87f76112bab5fd02a01c3dff422b0607",
+      "arg_record_type": null,
+      "legacy_adapter_equivalent": true,
+      "arg_scalar_read_type": null,
+      "line": 2945,
+      "original_loop_lines": [
+        2957
+      ],
+      "original_status": {
+        "GCC": [
+          "vectorized"
+        ],
+        "Clang": [
+          "missed"
+        ]
+      },
+      "compiler_stratum": "compiler_simd_or_mixed",
+      "groups": [
+        "reduction",
+        "direct_1d"
+      ],
+      "upstream_comments": "//    loop rerolling\n//    unrolled dot product",
+      "arg_expression": "NULL",
+      "matrix_index_domain": false,
+      "minimum_n": 40
+    },
+    {
+      "id": "s353",
+      "source": "eval/tsvc151/sources/s353.cpp",
+      "source_sha256": "a415a8f29489b245f09602bebdfcf15dbd5e58419813a07001fd7f684e025ba5",
+      "prelude_sha256": "201c42751a89830efc6c7bec954188fd87f76112bab5fd02a01c3dff422b0607",
+      "arg_record_type": null,
+      "legacy_adapter_equivalent": true,
+      "arg_scalar_read_type": null,
+      "line": 2971,
+      "original_loop_lines": [
+        2985
+      ],
+      "original_status": {
+        "GCC": [
+          "missed"
+        ],
+        "Clang": [
+          "missed"
+        ]
+      },
+      "compiler_stratum": "missed_both",
+      "groups": [
+        "indirect",
+        "runtime_argument",
+        "direct_1d"
+      ],
+      "upstream_comments": "//    loop rerolling\n//    unrolled sparse saxpy\n//    gather is required",
+      "arg_expression": "ip",
+      "matrix_index_domain": false,
+      "minimum_n": 40
+    },
+    {
+      "id": "s421",
+      "source": "eval/tsvc151/sources/s421.cpp",
+      "source_sha256": "b8fc97397d8d259a9e04eed71bfec9d326ebc0ef2c687f9a195372a640bed8a9",
+      "prelude_sha256": "201c42751a89830efc6c7bec954188fd87f76112bab5fd02a01c3dff422b0607",
+      "arg_record_type": null,
+      "legacy_adapter_equivalent": false,
+      "arg_scalar_read_type": null,
+      "line": 3008,
+      "original_loop_lines": [
+        3021
+      ],
+      "original_status": {
+        "GCC": [
+          "vectorized"
+        ],
+        "Clang": [
+          "vectorized"
+        ]
+      },
+      "compiler_stratum": "compiler_simd_or_mixed",
+      "groups": [
+        "matrix_or_flat2d",
+        "pointer_alias"
+      ],
+      "upstream_comments": "//    storage classes and equivalencing\n//    equivalence- no overlap",
+      "arg_expression": "NULL",
+      "matrix_index_domain": false,
+      "minimum_n": 280
+    },
+    {
+      "id": "s1421",
+      "source": "eval/tsvc151/sources/s1421.cpp",
+      "source_sha256": "27a273e025223999f5a37c2fe516376e211098c88953b3cbe80795c4d4c19d98",
+      "prelude_sha256": "201c42751a89830efc6c7bec954188fd87f76112bab5fd02a01c3dff422b0607",
+      "arg_record_type": null,
+      "legacy_adapter_equivalent": false,
+      "arg_scalar_read_type": null,
+      "line": 3031,
+      "original_loop_lines": [
+        3043
+      ],
+      "original_status": {
+        "GCC": [
+          "vectorized"
+        ],
+        "Clang": [
+          "vectorized"
+        ]
+      },
+      "compiler_stratum": "compiler_simd_or_mixed",
+      "groups": [
+        "pointer_alias",
+        "direct_1d"
+      ],
+      "upstream_comments": "//    storage classes and equivalencing\n//    equivalence- no overlap",
+      "arg_expression": "NULL",
+      "matrix_index_domain": false,
+      "minimum_n": 40
+    },
+    {
+      "id": "s422",
+      "source": "eval/tsvc151/sources/s422.cpp",
+      "source_sha256": "5fb81abc441164048039ca8c54a67fc7e4b1937ee0fc54463b75e38c3192ba13",
+      "prelude_sha256": "201c42751a89830efc6c7bec954188fd87f76112bab5fd02a01c3dff422b0607",
+      "arg_record_type": null,
+      "legacy_adapter_equivalent": false,
+      "arg_scalar_read_type": null,
+      "line": 3055,
+      "original_loop_lines": [
+        3068
+      ],
+      "original_status": {
+        "GCC": [
+          "vectorized"
+        ],
+        "Clang": [
+          "vectorized"
+        ]
+      },
+      "compiler_stratum": "compiler_simd_or_mixed",
+      "groups": [
+        "matrix_or_flat2d",
+        "pointer_alias"
+      ],
+      "upstream_comments": "//    storage classes and equivalencing\n//    common and equivalence statement\n//    anti-dependence, threshold of 4",
+      "arg_expression": "NULL",
+      "matrix_index_domain": false,
+      "minimum_n": 280
+    },
+    {
+      "id": "s423",
+      "source": "eval/tsvc151/sources/s423.cpp",
+      "source_sha256": "3e8b820435ec82afca348f62d949e28030d36f0aa36a8ffb593bfb8e10c18897",
+      "prelude_sha256": "201c42751a89830efc6c7bec954188fd87f76112bab5fd02a01c3dff422b0607",
+      "arg_record_type": null,
+      "legacy_adapter_equivalent": false,
+      "arg_scalar_read_type": null,
+      "line": 3080,
+      "original_loop_lines": [
+        3094
+      ],
+      "original_status": {
+        "GCC": [
+          "vectorized"
+        ],
+        "Clang": [
+          "vectorized"
+        ]
+      },
+      "compiler_stratum": "compiler_simd_or_mixed",
+      "groups": [
+        "matrix_or_flat2d",
+        "pointer_alias"
+      ],
+      "upstream_comments": "//    storage classes and equivalencing\n//    common and equivalenced variables - with anti-dependence\n// do this again here",
+      "arg_expression": "NULL",
+      "matrix_index_domain": false,
+      "minimum_n": 280
+    },
+    {
+      "id": "s424",
+      "source": "eval/tsvc151/sources/s424.cpp",
+      "source_sha256": "fefb13e4033699c92697d361b52a6a16741c3fcc17d0f2c89f36e12a321a5f41",
+      "prelude_sha256": "201c42751a89830efc6c7bec954188fd87f76112bab5fd02a01c3dff422b0607",
+      "arg_record_type": null,
+      "legacy_adapter_equivalent": false,
+      "arg_scalar_read_type": null,
+      "line": 3106,
+      "original_loop_lines": [
+        3121
+      ],
+      "original_status": {
+        "GCC": [
+          "vectorized"
+        ],
+        "Clang": [
+          "vectorized"
+        ]
+      },
+      "compiler_stratum": "compiler_simd_or_mixed",
+      "groups": [
+        "matrix_or_flat2d",
+        "pointer_alias"
+      ],
+      "upstream_comments": "//    storage classes and equivalencing\n//    common and equivalenced variables - overlap\n//    vectorizeable in strips of 64 or less\n// do this again here",
+      "arg_expression": "NULL",
+      "matrix_index_domain": false,
+      "minimum_n": 280
+    },
+    {
+      "id": "s431",
+      "source": "eval/tsvc151/sources/s431.cpp",
+      "source_sha256": "6ee62074168db4f31b48a0e8cc80d2155b9fa47d2c7584e79e159d113a862a9f",
+      "prelude_sha256": "201c42751a89830efc6c7bec954188fd87f76112bab5fd02a01c3dff422b0607",
+      "arg_record_type": null,
+      "legacy_adapter_equivalent": true,
+      "arg_scalar_read_type": null,
+      "line": 3133,
+      "original_loop_lines": [
+        3147
+      ],
+      "original_status": {
+        "GCC": [
+          "vectorized"
+        ],
+        "Clang": [
+          "vectorized"
+        ]
+      },
+      "compiler_stratum": "compiler_simd_or_mixed",
+      "groups": [
+        "direct_1d"
+      ],
+      "upstream_comments": "//    parameters\n//    parameter statement",
+      "arg_expression": "NULL",
+      "matrix_index_domain": false,
+      "minimum_n": 40
+    },
+    {
+      "id": "s441",
+      "source": "eval/tsvc151/sources/s441.cpp",
+      "source_sha256": "caac379fba5c6eede209dbec3b60eff47900dd95b33fd671bc543a367ef199fe",
+      "prelude_sha256": "201c42751a89830efc6c7bec954188fd87f76112bab5fd02a01c3dff422b0607",
+      "arg_record_type": null,
+      "legacy_adapter_equivalent": true,
+      "arg_scalar_read_type": null,
+      "line": 3159,
+      "original_loop_lines": [
+        3169
+      ],
+      "original_status": {
+        "GCC": [
+          "missed"
+        ],
+        "Clang": [
+          "vectorized"
+        ]
+      },
+      "compiler_stratum": "compiler_simd_or_mixed",
+      "groups": [
+        "control_flow",
+        "direct_1d"
+      ],
+      "upstream_comments": "//    non-logical if's\n//    arithmetic if",
+      "arg_expression": "NULL",
+      "matrix_index_domain": false,
+      "minimum_n": 40
+    },
+    {
+      "id": "s442",
+      "source": "eval/tsvc151/sources/s442.cpp",
+      "source_sha256": "ef7539d1c3ac7b87c98560e109d7f41b4001b88b92bf3fea5734dd6f5c498a8a",
+      "prelude_sha256": "201c42751a89830efc6c7bec954188fd87f76112bab5fd02a01c3dff422b0607",
+      "arg_record_type": null,
+      "legacy_adapter_equivalent": true,
+      "arg_scalar_read_type": null,
+      "line": 3187,
+      "original_loop_lines": [
+        3197
+      ],
+      "original_status": {
+        "GCC": [
+          "missed"
+        ],
+        "Clang": [
+          "missed"
+        ]
+      },
+      "compiler_stratum": "missed_both",
+      "groups": [
+        "indirect",
+        "control_flow",
+        "direct_1d"
+      ],
+      "upstream_comments": "//    non-logical if's\n//    computed goto",
+      "arg_expression": "NULL",
+      "matrix_index_domain": false,
+      "minimum_n": 40
+    },
+    {
+      "id": "s443",
+      "source": "eval/tsvc151/sources/s443.cpp",
+      "source_sha256": "6ba67e6f3ec8289c02ba4833bc1ca3869112e81bb57e4aee077ef9e603659a9c",
+      "prelude_sha256": "201c42751a89830efc6c7bec954188fd87f76112bab5fd02a01c3dff422b0607",
+      "arg_record_type": null,
+      "legacy_adapter_equivalent": true,
+      "arg_scalar_read_type": null,
+      "line": 3227,
+      "original_loop_lines": [
+        3237
+      ],
+      "original_status": {
+        "GCC": [
+          "missed"
+        ],
+        "Clang": [
+          "vectorized"
+        ]
+      },
+      "compiler_stratum": "compiler_simd_or_mixed",
+      "groups": [
+        "control_flow",
+        "direct_1d"
+      ],
+      "upstream_comments": "//    non-logical if's\n//    arithmetic if",
+      "arg_expression": "NULL",
+      "matrix_index_domain": false,
+      "minimum_n": 40
+    },
+    {
+      "id": "s451",
+      "source": "eval/tsvc151/sources/s451.cpp",
+      "source_sha256": "27dde218200a965d20b9b3f4b978aeaa60822d7ada97af6a3f588bbd62c531a9",
+      "prelude_sha256": "201c42751a89830efc6c7bec954188fd87f76112bab5fd02a01c3dff422b0607",
+      "arg_record_type": null,
+      "legacy_adapter_equivalent": true,
+      "arg_scalar_read_type": null,
+      "line": 3260,
+      "original_loop_lines": [
+        3270
+      ],
+      "original_status": {
+        "GCC": [
+          "missed"
+        ],
+        "Clang": [
+          "missed"
+        ]
+      },
+      "compiler_stratum": "missed_both",
+      "groups": [
+        "helper_or_math_call",
+        "direct_1d"
+      ],
+      "upstream_comments": "//    intrinsic functions\n//    intrinsics",
+      "arg_expression": "NULL",
+      "matrix_index_domain": false,
+      "minimum_n": 40
+    },
+    {
+      "id": "s452",
+      "source": "eval/tsvc151/sources/s452.cpp",
+      "source_sha256": "3a9b9d9946498f3368949e5e2698b3341d3059865a237a9bfb47c475246e8d15",
+      "prelude_sha256": "201c42751a89830efc6c7bec954188fd87f76112bab5fd02a01c3dff422b0607",
+      "arg_record_type": null,
+      "legacy_adapter_equivalent": true,
+      "arg_scalar_read_type": null,
+      "line": 3282,
+      "original_loop_lines": [
+        3292
+      ],
+      "original_status": {
+        "GCC": [
+          "vectorized"
+        ],
+        "Clang": [
+          "vectorized"
+        ]
+      },
+      "compiler_stratum": "compiler_simd_or_mixed",
+      "groups": [
+        "direct_1d"
+      ],
+      "upstream_comments": "//    intrinsic functions\n//    seq function",
+      "arg_expression": "NULL",
+      "matrix_index_domain": false,
+      "minimum_n": 40
+    },
+    {
+      "id": "s453",
+      "source": "eval/tsvc151/sources/s453.cpp",
+      "source_sha256": "6f5c420e8d4f711fa3f73ed865120604e6b864d03da12ec1418f7fd9dfd84a94",
+      "prelude_sha256": "201c42751a89830efc6c7bec954188fd87f76112bab5fd02a01c3dff422b0607",
+      "arg_record_type": null,
+      "legacy_adapter_equivalent": true,
+      "arg_scalar_read_type": null,
+      "line": 3304,
+      "original_loop_lines": [
+        3316
+      ],
+      "original_status": {
+        "GCC": [
+          "missed"
+        ],
+        "Clang": [
+          "missed"
+        ]
+      },
+      "compiler_stratum": "missed_both",
+      "groups": [
+        "direct_1d"
+      ],
+      "upstream_comments": "//    induction varibale recognition",
+      "arg_expression": "NULL",
+      "matrix_index_domain": false,
+      "minimum_n": 40
+    },
+    {
+      "id": "s471",
+      "source": "eval/tsvc151/sources/s471.cpp",
+      "source_sha256": "1d6e18e3990c99f4cf64cccc34faea5d0d5357ee967f32a4fb1043dbf1b95c5d",
+      "prelude_sha256": "201c42751a89830efc6c7bec954188fd87f76112bab5fd02a01c3dff422b0607",
+      "arg_record_type": null,
+      "legacy_adapter_equivalent": true,
+      "arg_scalar_read_type": null,
+      "line": 3335,
+      "original_loop_lines": [
+        3345
+      ],
+      "original_status": {
+        "GCC": [
+          "vectorized"
+        ],
+        "Clang": [
+          "vectorized"
+        ]
+      },
+      "compiler_stratum": "compiler_simd_or_mixed",
+      "groups": [
+        "helper_or_math_call",
+        "direct_1d"
+      ],
+      "upstream_comments": "//    call statements",
+      "arg_expression": "NULL",
+      "matrix_index_domain": false,
+      "minimum_n": 40
+    },
+    {
+      "id": "s481",
+      "source": "eval/tsvc151/sources/s481.cpp",
+      "source_sha256": "3afb7654e62faf105df151c6ab84367552fd78254162fdc81fb189703687897a",
+      "prelude_sha256": "201c42751a89830efc6c7bec954188fd87f76112bab5fd02a01c3dff422b0607",
+      "arg_record_type": null,
+      "legacy_adapter_equivalent": true,
+      "arg_scalar_read_type": null,
+      "line": 3359,
+      "original_loop_lines": [
+        3369
+      ],
+      "original_status": {
+        "GCC": [
+          "unresolved"
+        ],
+        "Clang": [
+          "missed"
+        ]
+      },
+      "compiler_stratum": "unresolved",
+      "groups": [
+        "control_flow",
+        "helper_or_math_call",
+        "direct_1d"
+      ],
+      "upstream_comments": "//    non-local goto's\n//    stop statement",
+      "arg_expression": "NULL",
+      "matrix_index_domain": false,
+      "minimum_n": 40
+    },
+    {
+      "id": "s482",
+      "source": "eval/tsvc151/sources/s482.cpp",
+      "source_sha256": "ef59a53703af57d41ddb5f93f02828e95798e8d3fc4aa7ff365c50843ac93344",
+      "prelude_sha256": "201c42751a89830efc6c7bec954188fd87f76112bab5fd02a01c3dff422b0607",
+      "arg_record_type": null,
+      "legacy_adapter_equivalent": true,
+      "arg_scalar_read_type": null,
+      "line": 3385,
+      "original_loop_lines": [
+        3395
+      ],
+      "original_status": {
+        "GCC": [
+          "unresolved"
+        ],
+        "Clang": [
+          "missed"
+        ]
+      },
+      "compiler_stratum": "unresolved",
+      "groups": [
+        "control_flow",
+        "direct_1d"
+      ],
+      "upstream_comments": "//    non-local goto's\n//    other loop exit with code before exit",
+      "arg_expression": "NULL",
+      "matrix_index_domain": false,
+      "minimum_n": 40
+    },
+    {
+      "id": "s491",
+      "source": "eval/tsvc151/sources/s491.cpp",
+      "source_sha256": "0a143410111743cbfa617d7cf438b189be3701759c468813986d77883cd29384",
+      "prelude_sha256": "201c42751a89830efc6c7bec954188fd87f76112bab5fd02a01c3dff422b0607",
+      "arg_record_type": null,
+      "legacy_adapter_equivalent": true,
+      "arg_scalar_read_type": null,
+      "line": 3409,
+      "original_loop_lines": [
+        3422
+      ],
+      "original_status": {
+        "GCC": [
+          "missed"
+        ],
+        "Clang": [
+          "vectorized"
+        ]
+      },
+      "compiler_stratum": "compiler_simd_or_mixed",
+      "groups": [
+        "indirect",
+        "runtime_argument",
+        "direct_1d"
+      ],
+      "upstream_comments": "//    vector semantics\n//    indirect addressing on lhs, store in sequence\n//    scatter is required",
+      "arg_expression": "ip",
+      "matrix_index_domain": false,
+      "minimum_n": 40
+    },
+    {
+      "id": "s4112",
+      "source": "eval/tsvc151/sources/s4112.cpp",
+      "source_sha256": "18e51280d00a1c36aec18da4b7bf4634b1bc975d65cc03c94d351e069354a7a1",
+      "prelude_sha256": "b87bf41444c66c3f7a63f8c8b90daa3c3ebbd4b8a88c0623449a45f29c71cc4f",
+      "arg_record_type": "tsvc_args_s4112",
+      "legacy_adapter_equivalent": true,
+      "arg_scalar_read_type": null,
+      "line": 3435,
+      "original_loop_lines": [
+        3450
+      ],
+      "original_status": {
+        "GCC": [
+          "vectorized"
+        ],
+        "Clang": [
+          "vectorized"
+        ]
+      },
+      "compiler_stratum": "compiler_simd_or_mixed",
+      "groups": [
+        "indirect",
+        "runtime_argument",
+        "direct_1d"
+      ],
+      "upstream_comments": "//    indirect addressing\n//    sparse saxpy\n//    gather is required",
+      "arg_expression": "&(struct{int*a;real_t b;}){ip, s1}",
+      "matrix_index_domain": false,
+      "minimum_n": 40
+    },
+    {
+      "id": "s4113",
+      "source": "eval/tsvc151/sources/s4113.cpp",
+      "source_sha256": "0c26f247dddf567e4a0d638da3a217ca0795d3d8b68bfddfdb3cad10066ec566",
+      "prelude_sha256": "201c42751a89830efc6c7bec954188fd87f76112bab5fd02a01c3dff422b0607",
+      "arg_record_type": null,
+      "legacy_adapter_equivalent": true,
+      "arg_scalar_read_type": null,
+      "line": 3463,
+      "original_loop_lines": [
+        3476
+      ],
+      "original_status": {
+        "GCC": [
+          "missed"
+        ],
+        "Clang": [
+          "missed"
+        ]
+      },
+      "compiler_stratum": "missed_both",
+      "groups": [
+        "indirect",
+        "runtime_argument",
+        "direct_1d"
+      ],
+      "upstream_comments": "//    indirect addressing\n//    indirect addressing on rhs and lhs\n//    gather and scatter is required",
+      "arg_expression": "ip",
+      "matrix_index_domain": false,
+      "minimum_n": 40
+    },
+    {
+      "id": "s4114",
+      "source": "eval/tsvc151/sources/s4114.cpp",
+      "source_sha256": "2cc1a5c215800b65af4f43dcbe8ace336e9d32ed6fad39be98ec31bfee8879df",
+      "prelude_sha256": "f9b7334a8e153f5efed3aa7e2be43a6056d1b05080e55b4809fc9cffcb0a2599",
+      "arg_record_type": "tsvc_args_s4114",
+      "legacy_adapter_equivalent": true,
+      "arg_scalar_read_type": null,
+      "line": 3489,
+      "original_loop_lines": [
+        3505
+      ],
+      "original_status": {
+        "GCC": [
+          "vectorized"
+        ],
+        "Clang": [
+          "vectorized"
+        ]
+      },
+      "compiler_stratum": "compiler_simd_or_mixed",
+      "groups": [
+        "indirect",
+        "runtime_argument",
+        "direct_1d"
+      ],
+      "upstream_comments": "//    indirect addressing\n//    mix indirect addressing with variable lower and upper bounds\n//    gather is required",
+      "arg_expression": "&(struct{int*a;int b;}){ip, n1}",
+      "matrix_index_domain": false,
+      "minimum_n": 40
+    },
+    {
+      "id": "s4115",
+      "source": "eval/tsvc151/sources/s4115.cpp",
+      "source_sha256": "e289beecf1cf3b30754d119f82734170fe16b8cab63117965d90367ad60d7347",
+      "prelude_sha256": "201c42751a89830efc6c7bec954188fd87f76112bab5fd02a01c3dff422b0607",
+      "arg_record_type": null,
+      "legacy_adapter_equivalent": false,
+      "arg_scalar_read_type": null,
+      "line": 3520,
+      "original_loop_lines": [
+        3535
+      ],
+      "original_status": {
+        "GCC": [
+          "vectorized"
+        ],
+        "Clang": [
+          "missed"
+        ]
+      },
+      "compiler_stratum": "compiler_simd_or_mixed",
+      "groups": [
+        "indirect",
+        "reduction",
+        "runtime_argument",
+        "direct_1d"
+      ],
+      "upstream_comments": "//    indirect addressing\n//    sparse dot product\n//    gather is required",
+      "arg_expression": "ip",
+      "matrix_index_domain": false,
+      "minimum_n": 40
+    },
+    {
+      "id": "s4116",
+      "source": "eval/tsvc151/sources/s4116.cpp",
+      "source_sha256": "1366df9a6cfe73aeff42dbf6c69b504695e0de0e6e038d40a074fe2ec0c2ad61",
+      "prelude_sha256": "8ffbabc2264b4d022b69bdb3616378b62ecf8c84abb574e3480f0e370750f898",
+      "arg_record_type": "tsvc_args_s4116",
+      "legacy_adapter_equivalent": false,
+      "arg_scalar_read_type": null,
+      "line": 3548,
+      "original_loop_lines": [
+        3567
+      ],
+      "original_status": {
+        "GCC": [
+          "vectorized"
+        ],
+        "Clang": [
+          "missed"
+        ]
+      },
+      "compiler_stratum": "compiler_simd_or_mixed",
+      "groups": [
+        "matrix_or_flat2d",
+        "indirect",
+        "runtime_argument"
+      ],
+      "upstream_comments": "//    indirect addressing\n//    more complicated sparse sdot\n//    gather is required",
+      "arg_expression": "&(struct{int * a; int b; int c;}){ip, LEN_2D/2, n1}",
+      "matrix_index_domain": true,
+      "minimum_n": 280
+    },
+    {
+      "id": "s4117",
+      "source": "eval/tsvc151/sources/s4117.cpp",
+      "source_sha256": "39a976f3f8863d3fcbdd4817fb7688aec07a936f34f6b355e91f9afe7b57dac0",
+      "prelude_sha256": "201c42751a89830efc6c7bec954188fd87f76112bab5fd02a01c3dff422b0607",
+      "arg_record_type": null,
+      "legacy_adapter_equivalent": true,
+      "arg_scalar_read_type": null,
+      "line": 3580,
+      "original_loop_lines": [
+        3590
+      ],
+      "original_status": {
+        "GCC": [
+          "vectorized"
+        ],
+        "Clang": [
+          "vectorized"
+        ]
+      },
+      "compiler_stratum": "compiler_simd_or_mixed",
+      "groups": [
+        "direct_1d"
+      ],
+      "upstream_comments": "//    indirect addressing\n//    seq function",
+      "arg_expression": "NULL",
+      "matrix_index_domain": false,
+      "minimum_n": 40
+    },
+    {
+      "id": "s4121",
+      "source": "eval/tsvc151/sources/s4121.cpp",
+      "source_sha256": "a437354eceed143a98ed013b71ff00dbfba10b275f1b6ceb533c1a684267aec9",
+      "prelude_sha256": "201c42751a89830efc6c7bec954188fd87f76112bab5fd02a01c3dff422b0607",
+      "arg_record_type": null,
+      "legacy_adapter_equivalent": true,
+      "arg_scalar_read_type": null,
+      "line": 3606,
+      "original_loop_lines": [
+        3616
+      ],
+      "original_status": {
+        "GCC": [
+          "vectorized"
+        ],
+        "Clang": [
+          "vectorized"
+        ]
+      },
+      "compiler_stratum": "compiler_simd_or_mixed",
+      "groups": [
+        "helper_or_math_call",
+        "direct_1d"
+      ],
+      "upstream_comments": "//    statement functions\n//    elementwise multiplication",
+      "arg_expression": "NULL",
+      "matrix_index_domain": false,
+      "minimum_n": 40
+    },
+    {
+      "id": "va",
+      "source": "eval/tsvc151/sources/va.cpp",
+      "source_sha256": "ecf884c7b18ffb006297381a6612a3920398a34de069d553b956ed04da9729a7",
+      "prelude_sha256": "201c42751a89830efc6c7bec954188fd87f76112bab5fd02a01c3dff422b0607",
+      "arg_record_type": null,
+      "legacy_adapter_equivalent": true,
+      "arg_scalar_read_type": null,
+      "line": 3628,
+      "original_loop_lines": [
+        3638
+      ],
+      "original_status": {
+        "GCC": [
+          "vectorized"
+        ],
+        "Clang": [
+          "unresolved"
+        ]
+      },
+      "compiler_stratum": "compiler_simd_or_mixed",
+      "groups": [
+        "direct_1d"
+      ],
+      "upstream_comments": "//    control loops\n//    vector assignment",
+      "arg_expression": "NULL",
+      "matrix_index_domain": false,
+      "minimum_n": 40
+    },
+    {
+      "id": "vag",
+      "source": "eval/tsvc151/sources/vag.cpp",
+      "source_sha256": "2b19c7a3b9e3f29e49b75328c32ba0bca45c2df66620a59547f3fc159c52457b",
+      "prelude_sha256": "201c42751a89830efc6c7bec954188fd87f76112bab5fd02a01c3dff422b0607",
+      "arg_record_type": null,
+      "legacy_adapter_equivalent": true,
+      "arg_scalar_read_type": null,
+      "line": 3651,
+      "original_loop_lines": [
+        3664
+      ],
+      "original_status": {
+        "GCC": [
+          "vectorized"
+        ],
+        "Clang": [
+          "vectorized"
+        ]
+      },
+      "compiler_stratum": "compiler_simd_or_mixed",
+      "groups": [
+        "indirect",
+        "runtime_argument",
+        "direct_1d"
+      ],
+      "upstream_comments": "//    control loops\n//    vector assignment, gather\n//    gather is required",
+      "arg_expression": "ip",
+      "matrix_index_domain": false,
+      "minimum_n": 40
+    },
+    {
+      "id": "vas",
+      "source": "eval/tsvc151/sources/vas.cpp",
+      "source_sha256": "800fb67ebced73c5026371162c135521d687df2798377a5844fbd93c9ca9a180",
+      "prelude_sha256": "201c42751a89830efc6c7bec954188fd87f76112bab5fd02a01c3dff422b0607",
+      "arg_record_type": null,
+      "legacy_adapter_equivalent": true,
+      "arg_scalar_read_type": null,
+      "line": 3677,
+      "original_loop_lines": [
+        3690
+      ],
+      "original_status": {
+        "GCC": [
+          "missed"
+        ],
+        "Clang": [
+          "missed"
+        ]
+      },
+      "compiler_stratum": "missed_both",
+      "groups": [
+        "indirect",
+        "runtime_argument",
+        "direct_1d"
+      ],
+      "upstream_comments": "//    control loops\n//    vector assignment, scatter\n//    scatter is required",
+      "arg_expression": "ip",
+      "matrix_index_domain": false,
+      "minimum_n": 40
+    },
+    {
+      "id": "vif",
+      "source": "eval/tsvc151/sources/vif.cpp",
+      "source_sha256": "3bad6f6e4fad5ae93c0f5c29d14376123fb327bc6927f2abd4116a33be58c41b",
+      "prelude_sha256": "201c42751a89830efc6c7bec954188fd87f76112bab5fd02a01c3dff422b0607",
+      "arg_record_type": null,
+      "legacy_adapter_equivalent": true,
+      "arg_scalar_read_type": null,
+      "line": 3702,
+      "original_loop_lines": [
+        3712
+      ],
+      "original_status": {
+        "GCC": [
+          "vectorized"
+        ],
+        "Clang": [
+          "vectorized"
+        ]
+      },
+      "compiler_stratum": "compiler_simd_or_mixed",
+      "groups": [
+        "control_flow",
+        "direct_1d"
+      ],
+      "upstream_comments": "//    control loops\n//    vector if",
+      "arg_expression": "NULL",
+      "matrix_index_domain": false,
+      "minimum_n": 40
+    },
+    {
+      "id": "vpv",
+      "source": "eval/tsvc151/sources/vpv.cpp",
+      "source_sha256": "a2e0e0e09be8543f8ff7ded44984d29e4ec93a781d0e5a7bebf2d21543ab3254",
+      "prelude_sha256": "201c42751a89830efc6c7bec954188fd87f76112bab5fd02a01c3dff422b0607",
+      "arg_record_type": null,
+      "legacy_adapter_equivalent": true,
+      "arg_scalar_read_type": null,
+      "line": 3726,
+      "original_loop_lines": [
+        3736
+      ],
+      "original_status": {
+        "GCC": [
+          "vectorized"
+        ],
+        "Clang": [
+          "vectorized"
+        ]
+      },
+      "compiler_stratum": "compiler_simd_or_mixed",
+      "groups": [
+        "direct_1d"
+      ],
+      "upstream_comments": "//    control loops\n//    vector plus vector",
+      "arg_expression": "NULL",
+      "matrix_index_domain": false,
+      "minimum_n": 40
+    },
+    {
+      "id": "vtv",
+      "source": "eval/tsvc151/sources/vtv.cpp",
+      "source_sha256": "09e60e0c8553ecdbdd8ed8ae329c7a58efcc48640d7f83cd2a99b1b071c9f3a0",
+      "prelude_sha256": "201c42751a89830efc6c7bec954188fd87f76112bab5fd02a01c3dff422b0607",
+      "arg_record_type": null,
+      "legacy_adapter_equivalent": true,
+      "arg_scalar_read_type": null,
+      "line": 3748,
+      "original_loop_lines": [
+        3758
+      ],
+      "original_status": {
+        "GCC": [
+          "vectorized"
+        ],
+        "Clang": [
+          "vectorized"
+        ]
+      },
+      "compiler_stratum": "compiler_simd_or_mixed",
+      "groups": [
+        "direct_1d"
+      ],
+      "upstream_comments": "//    control loops\n//    vector times vector",
+      "arg_expression": "NULL",
+      "matrix_index_domain": false,
+      "minimum_n": 40
+    },
+    {
+      "id": "vpvtv",
+      "source": "eval/tsvc151/sources/vpvtv.cpp",
+      "source_sha256": "3abacebb2197b7afb521ed20637b17811de0ea7022826d95f40903347e0957ec",
+      "prelude_sha256": "201c42751a89830efc6c7bec954188fd87f76112bab5fd02a01c3dff422b0607",
+      "arg_record_type": null,
+      "legacy_adapter_equivalent": true,
+      "arg_scalar_read_type": null,
+      "line": 3770,
+      "original_loop_lines": [
+        3780
+      ],
+      "original_status": {
+        "GCC": [
+          "vectorized"
+        ],
+        "Clang": [
+          "vectorized"
+        ]
+      },
+      "compiler_stratum": "compiler_simd_or_mixed",
+      "groups": [
+        "direct_1d"
+      ],
+      "upstream_comments": "//    control loops\n//    vector plus vector times vector",
+      "arg_expression": "NULL",
+      "matrix_index_domain": false,
+      "minimum_n": 40
+    },
+    {
+      "id": "vpvts",
+      "source": "eval/tsvc151/sources/vpvts.cpp",
+      "source_sha256": "3b181876772ef225ba84c17afbb18fd53d591476dac4332d093e06209c51a604",
+      "prelude_sha256": "201c42751a89830efc6c7bec954188fd87f76112bab5fd02a01c3dff422b0607",
+      "arg_record_type": null,
+      "legacy_adapter_equivalent": true,
+      "arg_scalar_read_type": "int",
+      "line": 3793,
+      "original_loop_lines": [
+        3805
+      ],
+      "original_status": {
+        "GCC": [
+          "vectorized"
+        ],
+        "Clang": [
+          "vectorized"
+        ]
+      },
+      "compiler_stratum": "compiler_simd_or_mixed",
+      "groups": [
+        "runtime_argument",
+        "direct_1d"
+      ],
+      "upstream_comments": "//    control loops\n//    vector plus vector times scalar",
+      "arg_expression": "&s1",
+      "matrix_index_domain": false,
+      "minimum_n": 40
+    },
+    {
+      "id": "vpvpv",
+      "source": "eval/tsvc151/sources/vpvpv.cpp",
+      "source_sha256": "50cbbc5090d52a4b31e8c71db6c72fece084a5ff6ada02feaf5c6f9c082e480b",
+      "prelude_sha256": "201c42751a89830efc6c7bec954188fd87f76112bab5fd02a01c3dff422b0607",
+      "arg_record_type": null,
+      "legacy_adapter_equivalent": true,
+      "arg_scalar_read_type": null,
+      "line": 3817,
+      "original_loop_lines": [
+        3827
+      ],
+      "original_status": {
+        "GCC": [
+          "vectorized"
+        ],
+        "Clang": [
+          "vectorized"
+        ]
+      },
+      "compiler_stratum": "compiler_simd_or_mixed",
+      "groups": [
+        "direct_1d"
+      ],
+      "upstream_comments": "//    control loops\n//    vector plus vector plus vector",
+      "arg_expression": "NULL",
+      "matrix_index_domain": false,
+      "minimum_n": 40
+    },
+    {
+      "id": "vtvtv",
+      "source": "eval/tsvc151/sources/vtvtv.cpp",
+      "source_sha256": "059b99730162c7097b4a85b3ab0e2d4507680c2b55d75b827c3d22e852f4b86e",
+      "prelude_sha256": "201c42751a89830efc6c7bec954188fd87f76112bab5fd02a01c3dff422b0607",
+      "arg_record_type": null,
+      "legacy_adapter_equivalent": true,
+      "arg_scalar_read_type": null,
+      "line": 3839,
+      "original_loop_lines": [
+        3849
+      ],
+      "original_status": {
+        "GCC": [
+          "vectorized"
+        ],
+        "Clang": [
+          "vectorized"
+        ]
+      },
+      "compiler_stratum": "compiler_simd_or_mixed",
+      "groups": [
+        "direct_1d"
+      ],
+      "upstream_comments": "//    control loops\n//    vector times vector times vector",
+      "arg_expression": "NULL",
+      "matrix_index_domain": false,
+      "minimum_n": 40
+    },
+    {
+      "id": "vsumr",
+      "source": "eval/tsvc151/sources/vsumr.cpp",
+      "source_sha256": "e05f3a6ce19e067ebe042856d3d6373b10168af104b84e1b8ef7c1fe31e86126",
+      "prelude_sha256": "201c42751a89830efc6c7bec954188fd87f76112bab5fd02a01c3dff422b0607",
+      "arg_record_type": null,
+      "legacy_adapter_equivalent": true,
+      "arg_scalar_read_type": null,
+      "line": 3861,
+      "original_loop_lines": [
+        3873
+      ],
+      "original_status": {
+        "GCC": [
+          "vectorized"
+        ],
+        "Clang": [
+          "missed"
+        ]
+      },
+      "compiler_stratum": "compiler_simd_or_mixed",
+      "groups": [
+        "reduction",
+        "direct_1d"
+      ],
+      "upstream_comments": "//    control loops\n//    vector sum reduction",
+      "arg_expression": "NULL",
+      "matrix_index_domain": false,
+      "minimum_n": 40
+    },
+    {
+      "id": "vdotr",
+      "source": "eval/tsvc151/sources/vdotr.cpp",
+      "source_sha256": "9527070f28b76a04e94770b8d1dc491d36be3d9d327ecbedeb3b4cb76483ae56",
+      "prelude_sha256": "201c42751a89830efc6c7bec954188fd87f76112bab5fd02a01c3dff422b0607",
+      "arg_record_type": null,
+      "legacy_adapter_equivalent": true,
+      "arg_scalar_read_type": null,
+      "line": 3885,
+      "original_loop_lines": [
+        3897
+      ],
+      "original_status": {
+        "GCC": [
+          "vectorized"
+        ],
+        "Clang": [
+          "missed"
+        ]
+      },
+      "compiler_stratum": "compiler_simd_or_mixed",
+      "groups": [
+        "reduction",
+        "direct_1d"
+      ],
+      "upstream_comments": "//    control loops\n//    vector dot product reduction",
+      "arg_expression": "NULL",
+      "matrix_index_domain": false,
+      "minimum_n": 40
+    },
+    {
+      "id": "vbor",
+      "source": "eval/tsvc151/sources/vbor.cpp",
+      "source_sha256": "138d4bcbccf79d3518e8d3c201b40f60a3dc2416d2e738f4a152a07459dc0238",
+      "prelude_sha256": "201c42751a89830efc6c7bec954188fd87f76112bab5fd02a01c3dff422b0607",
+      "arg_record_type": null,
+      "legacy_adapter_equivalent": true,
+      "arg_scalar_read_type": null,
+      "line": 3909,
+      "original_loop_lines": [
+        3921
+      ],
+      "original_status": {
+        "GCC": [
+          "vectorized"
+        ],
+        "Clang": [
+          "vectorized"
+        ]
+      },
+      "compiler_stratum": "compiler_simd_or_mixed",
+      "groups": [
+        "matrix_or_flat2d"
+      ],
+      "upstream_comments": "//    control loops\n//    basic operations rates, isolate arithmetic from memory traffic\n//    all combinations of three, 59 flops for 6 loads and 1 store.",
+      "arg_expression": "NULL",
+      "matrix_index_domain": false,
+      "minimum_n": 280
+    }
+  ],
+  "summary": {
+    "functions": 151,
+    "strata": {
+      "compiler_simd_or_mixed": 87,
+      "missed_both": 44,
+      "unresolved": 18,
+      "no_computation_loop": 2
+    },
+    "groups": {
+      "independence_documented": 5,
+      "direct_1d": 118,
+      "dependency_documented": 12,
+      "matrix_or_flat2d": 33,
+      "reduction": 20,
+      "runtime_argument": 21,
+      "control_flow": 39,
+      "helper_or_math_call": 9,
+      "indirect": 10,
+      "pointer_alias": 5
+    }
+  },
+  "adapter": "One driver repetition; unchanged computation and prefix statements in original order; runtime positive multiple-of-40 n <= 32000; fixed original matrix extent 256; explicit C-to-C++ void* conversion; immutable original helpers; compare all arrays, dummy scalar and original non-checksum return; checksum observation implied by equality of all arrays; intercept process termination as an observable event.",
+  "limitations": "Adapted codelets, not upstream timing driver. Original compiler screening and adapted object evidence are separate. Groups overlap and comments are author labels, not proven dependence facts."
+}

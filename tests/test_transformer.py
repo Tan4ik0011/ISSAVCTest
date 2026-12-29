@@ -49,6 +49,7 @@ class TestStripMine:
             "for (int i = 0; i < N; i++) { a[i] = b[i] * c; }",
             "i", "0", "N", 1, body, factor=64, has_braces=True,
         )
+        assert result.startswith("for (int ii = 0; ii < N; ii += 64) {")
         assert "int ii = 0" in result or "ii = 0" in result
         assert "ii < N" in result
         assert "ii += 64" in result
@@ -61,7 +62,16 @@ class TestStripMine:
             "for (int i = 0; i < N; i++) a[i] = 0;",
             "i", "0", "N", 1, body, factor=32, has_braces=False,
         )
+        assert result.startswith("for (int ii = 0; ii < N; ii += 32)")
+        assert result.rstrip().endswith("a[i] = 0;")
         assert "ii += 32" in result
+
+    def test_strip_mine_preserves_nonzero_lower_bound(self):
+        result = apply_strip_mine(
+            "for (int i = begin; i < end; ++i) { a[i] = 0; }",
+            "i", "begin", "end", 1, "a[i] = 0;", factor=16,
+        )
+        assert result.startswith("for (int ii = begin; ii < end; ii += 16)")
 
     def test_strip_mine_custom_outer_var(self):
         body = "a[i] = 0;"
@@ -211,7 +221,22 @@ class TestEngine:
         )
         assert result.success or not result.error
         if result.has_changes:
+            assert "for (int ii = 0; ii < n; ii += 64)" in result.transformed_code
             assert "ii += 64" in result.transformed_code
+            assert result.ast_equivalent is True
+            assert result.dfg_equivalent is True
+
+    def test_static_verification_rejects_syntax_errors(self, engine, temp_source):
+        malformed = _SIMPLE_1D.replace(
+            "for (int i = 0; i < n; i++)",
+            "int ii = 0; ii < n; ii += 64",
+        )
+        ast_ok, dfg_ok, similarity = engine._verify_rewrite(
+            temp_source, _SIMPLE_1D, malformed,
+        )
+        assert ast_ok is False
+        assert dfg_ok is False
+        assert similarity == 0.0
 
     def test_interchange_2d(self, engine):
         with tempfile.NamedTemporaryFile(

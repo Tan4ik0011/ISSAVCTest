@@ -1,0 +1,169 @@
+
+/workspace/eval/expression_study/results_rev5_transfer/study/BabelStream_SYCL2020_double_init_arrays_even_odd_fission/original/kernel.o:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+0000000000000000 <kernel(unsigned long, double*, double*, double*, double, double, double)>:
+kernel(unsigned long, double*, double*, double*, double, double, double):
+/workspace/eval/expression_study/results_rev5_transfer/study/BabelStream_SYCL2020_double_init_arrays_even_odd_fission/original/kernel.cpp:3
+   0:	55                   	push   %rbp
+   1:	41 57                	push   %r15
+   3:	41 56                	push   %r14
+   5:	41 54                	push   %r12
+   7:	53                   	push   %rbx
+/workspace/eval/expression_study/results_rev5_transfer/study/BabelStream_SYCL2020_double_init_arrays_even_odd_fission/original/kernel.cpp:4
+   8:	48 85 ff             	test   %rdi,%rdi
+   b:	0f 84 12 02 00 00    	je     223 <kernel(unsigned long, double*, double*, double*, double, double, double)+0x223>
+  11:	48 83 ff 10          	cmp    $0x10,%rdi
+  15:	73 6e                	jae    85 <kernel(unsigned long, double*, double*, double*, double, double, double)+0x85>
+  17:	45 31 c0             	xor    %r8d,%r8d
+  1a:	4c 89 c0             	mov    %r8,%rax
+  1d:	48 f7 d0             	not    %rax
+  20:	40 f6 c7 01          	test   $0x1,%dil
+  24:	74 16                	je     3c <kernel(unsigned long, double*, double*, double*, double, double, double)+0x3c>
+/workspace/eval/expression_study/results_rev5_transfer/study/BabelStream_SYCL2020_double_init_arrays_even_odd_fission/original/kernel.cpp:5
+  26:	c4 a1 7b 11 04 c6    	vmovsd %xmm0,(%rsi,%r8,8)
+/workspace/eval/expression_study/results_rev5_transfer/study/BabelStream_SYCL2020_double_init_arrays_even_odd_fission/original/kernel.cpp:6
+  2c:	c4 a1 7b 11 0c c2    	vmovsd %xmm1,(%rdx,%r8,8)
+/workspace/eval/expression_study/results_rev5_transfer/study/BabelStream_SYCL2020_double_init_arrays_even_odd_fission/original/kernel.cpp:7
+  32:	c4 a1 7b 11 14 c1    	vmovsd %xmm2,(%rcx,%r8,8)
+/workspace/eval/expression_study/results_rev5_transfer/study/BabelStream_SYCL2020_double_init_arrays_even_odd_fission/original/kernel.cpp:4
+  38:	49 83 c8 01          	or     $0x1,%r8
+  3c:	48 01 f8             	add    %rdi,%rax
+  3f:	0f 84 de 01 00 00    	je     223 <kernel(unsigned long, double*, double*, double*, double, double, double)+0x223>
+  45:	66 2e 0f 1f 84 00 00 	cs nopw 0x0(%rax,%rax,1)
+  4c:	00 00 00 
+  4f:	90                   	nop
+/workspace/eval/expression_study/results_rev5_transfer/study/BabelStream_SYCL2020_double_init_arrays_even_odd_fission/original/kernel.cpp:5
+  50:	c4 a1 7b 11 04 c6    	vmovsd %xmm0,(%rsi,%r8,8)
+/workspace/eval/expression_study/results_rev5_transfer/study/BabelStream_SYCL2020_double_init_arrays_even_odd_fission/original/kernel.cpp:6
+  56:	c4 a1 7b 11 0c c2    	vmovsd %xmm1,(%rdx,%r8,8)
+/workspace/eval/expression_study/results_rev5_transfer/study/BabelStream_SYCL2020_double_init_arrays_even_odd_fission/original/kernel.cpp:7
+  5c:	c4 a1 7b 11 14 c1    	vmovsd %xmm2,(%rcx,%r8,8)
+/workspace/eval/expression_study/results_rev5_transfer/study/BabelStream_SYCL2020_double_init_arrays_even_odd_fission/original/kernel.cpp:5
+  62:	c4 a1 7b 11 44 c6 08 	vmovsd %xmm0,0x8(%rsi,%r8,8)
+/workspace/eval/expression_study/results_rev5_transfer/study/BabelStream_SYCL2020_double_init_arrays_even_odd_fission/original/kernel.cpp:6
+  69:	c4 a1 7b 11 4c c2 08 	vmovsd %xmm1,0x8(%rdx,%r8,8)
+/workspace/eval/expression_study/results_rev5_transfer/study/BabelStream_SYCL2020_double_init_arrays_even_odd_fission/original/kernel.cpp:7
+  70:	c4 a1 7b 11 54 c1 08 	vmovsd %xmm2,0x8(%rcx,%r8,8)
+/workspace/eval/expression_study/results_rev5_transfer/study/BabelStream_SYCL2020_double_init_arrays_even_odd_fission/original/kernel.cpp:4
+  77:	49 83 c0 02          	add    $0x2,%r8
+  7b:	4c 39 c7             	cmp    %r8,%rdi
+  7e:	75 d0                	jne    50 <kernel(unsigned long, double*, double*, double*, double, double, double)+0x50>
+  80:	e9 9e 01 00 00       	jmp    223 <kernel(unsigned long, double*, double*, double*, double, double, double)+0x223>
+  85:	48 8d 04 fa          	lea    (%rdx,%rdi,8),%rax
+  89:	48 39 f0             	cmp    %rsi,%rax
+  8c:	41 0f 97 c6          	seta   %r14b
+  90:	48 8d 2c fe          	lea    (%rsi,%rdi,8),%rbp
+  94:	48 39 d5             	cmp    %rdx,%rbp
+  97:	41 0f 97 c7          	seta   %r15b
+  9b:	48 8d 1c f9          	lea    (%rcx,%rdi,8),%rbx
+  9f:	48 39 f3             	cmp    %rsi,%rbx
+  a2:	41 0f 97 c4          	seta   %r12b
+  a6:	48 39 cd             	cmp    %rcx,%rbp
+  a9:	41 0f 97 c2          	seta   %r10b
+  ad:	48 39 d3             	cmp    %rdx,%rbx
+  b0:	41 0f 97 c1          	seta   %r9b
+  b4:	48 39 c8             	cmp    %rcx,%rax
+  b7:	41 0f 97 c3          	seta   %r11b
+  bb:	45 31 c0             	xor    %r8d,%r8d
+  be:	45 84 fe             	test   %r15b,%r14b
+  c1:	0f 85 53 ff ff ff    	jne    1a <kernel(unsigned long, double*, double*, double*, double, double, double)+0x1a>
+  c7:	45 20 d4             	and    %r10b,%r12b
+  ca:	0f 85 4a ff ff ff    	jne    1a <kernel(unsigned long, double*, double*, double*, double, double, double)+0x1a>
+  d0:	45 20 d9             	and    %r11b,%r9b
+  d3:	0f 85 41 ff ff ff    	jne    1a <kernel(unsigned long, double*, double*, double*, double, double, double)+0x1a>
+  d9:	49 89 f8             	mov    %rdi,%r8
+  dc:	49 83 e0 f0          	and    $0xfffffffffffffff0,%r8
+  e0:	c4 e2 7d 19 e8       	vbroadcastsd %xmm0,%ymm5
+  e5:	c4 e2 7d 19 e1       	vbroadcastsd %xmm1,%ymm4
+  ea:	c4 e2 7d 19 da       	vbroadcastsd %xmm2,%ymm3
+  ef:	49 8d 40 f0          	lea    -0x10(%r8),%rax
+  f3:	49 89 c1             	mov    %rax,%r9
+  f6:	49 c1 e9 04          	shr    $0x4,%r9
+  fa:	49 83 c1 01          	add    $0x1,%r9
+  fe:	48 85 c0             	test   %rax,%rax
+ 101:	0f 84 28 01 00 00    	je     22f <kernel(unsigned long, double*, double*, double*, double, double, double)+0x22f>
+ 107:	4d 89 ca             	mov    %r9,%r10
+ 10a:	49 83 e2 fe          	and    $0xfffffffffffffffe,%r10
+ 10e:	31 c0                	xor    %eax,%eax
+/workspace/eval/expression_study/results_rev5_transfer/study/BabelStream_SYCL2020_double_init_arrays_even_odd_fission/original/kernel.cpp:5
+ 110:	c5 fc 11 2c c6       	vmovups %ymm5,(%rsi,%rax,8)
+ 115:	c5 fc 11 6c c6 20    	vmovups %ymm5,0x20(%rsi,%rax,8)
+ 11b:	c5 fc 11 6c c6 40    	vmovups %ymm5,0x40(%rsi,%rax,8)
+ 121:	c5 fc 11 6c c6 60    	vmovups %ymm5,0x60(%rsi,%rax,8)
+/workspace/eval/expression_study/results_rev5_transfer/study/BabelStream_SYCL2020_double_init_arrays_even_odd_fission/original/kernel.cpp:6
+ 127:	c5 fc 11 24 c2       	vmovups %ymm4,(%rdx,%rax,8)
+ 12c:	c5 fc 11 64 c2 20    	vmovups %ymm4,0x20(%rdx,%rax,8)
+ 132:	c5 fc 11 64 c2 40    	vmovups %ymm4,0x40(%rdx,%rax,8)
+ 138:	c5 fc 11 64 c2 60    	vmovups %ymm4,0x60(%rdx,%rax,8)
+/workspace/eval/expression_study/results_rev5_transfer/study/BabelStream_SYCL2020_double_init_arrays_even_odd_fission/original/kernel.cpp:7
+ 13e:	c5 fc 11 1c c1       	vmovups %ymm3,(%rcx,%rax,8)
+ 143:	c5 fc 11 5c c1 20    	vmovups %ymm3,0x20(%rcx,%rax,8)
+ 149:	c5 fc 11 5c c1 40    	vmovups %ymm3,0x40(%rcx,%rax,8)
+ 14f:	c5 fc 11 5c c1 60    	vmovups %ymm3,0x60(%rcx,%rax,8)
+/workspace/eval/expression_study/results_rev5_transfer/study/BabelStream_SYCL2020_double_init_arrays_even_odd_fission/original/kernel.cpp:5
+ 155:	c5 fc 11 ac c6 80 00 	vmovups %ymm5,0x80(%rsi,%rax,8)
+ 15c:	00 00 
+ 15e:	c5 fc 11 ac c6 a0 00 	vmovups %ymm5,0xa0(%rsi,%rax,8)
+ 165:	00 00 
+ 167:	c5 fc 11 ac c6 c0 00 	vmovups %ymm5,0xc0(%rsi,%rax,8)
+ 16e:	00 00 
+ 170:	c5 fc 11 ac c6 e0 00 	vmovups %ymm5,0xe0(%rsi,%rax,8)
+ 177:	00 00 
+/workspace/eval/expression_study/results_rev5_transfer/study/BabelStream_SYCL2020_double_init_arrays_even_odd_fission/original/kernel.cpp:6
+ 179:	c5 fc 11 a4 c2 80 00 	vmovups %ymm4,0x80(%rdx,%rax,8)
+ 180:	00 00 
+ 182:	c5 fc 11 a4 c2 a0 00 	vmovups %ymm4,0xa0(%rdx,%rax,8)
+ 189:	00 00 
+ 18b:	c5 fc 11 a4 c2 c0 00 	vmovups %ymm4,0xc0(%rdx,%rax,8)
+ 192:	00 00 
+ 194:	c5 fc 11 a4 c2 e0 00 	vmovups %ymm4,0xe0(%rdx,%rax,8)
+ 19b:	00 00 
+/workspace/eval/expression_study/results_rev5_transfer/study/BabelStream_SYCL2020_double_init_arrays_even_odd_fission/original/kernel.cpp:7
+ 19d:	c5 fc 11 9c c1 80 00 	vmovups %ymm3,0x80(%rcx,%rax,8)
+ 1a4:	00 00 
+ 1a6:	c5 fc 11 9c c1 a0 00 	vmovups %ymm3,0xa0(%rcx,%rax,8)
+ 1ad:	00 00 
+ 1af:	c5 fc 11 9c c1 c0 00 	vmovups %ymm3,0xc0(%rcx,%rax,8)
+ 1b6:	00 00 
+ 1b8:	c5 fc 11 9c c1 e0 00 	vmovups %ymm3,0xe0(%rcx,%rax,8)
+ 1bf:	00 00 
+/workspace/eval/expression_study/results_rev5_transfer/study/BabelStream_SYCL2020_double_init_arrays_even_odd_fission/original/kernel.cpp:4
+ 1c1:	48 83 c0 20          	add    $0x20,%rax
+ 1c5:	49 83 c2 fe          	add    $0xfffffffffffffffe,%r10
+ 1c9:	0f 85 41 ff ff ff    	jne    110 <kernel(unsigned long, double*, double*, double*, double, double, double)+0x110>
+ 1cf:	41 f6 c1 01          	test   $0x1,%r9b
+ 1d3:	74 45                	je     21a <kernel(unsigned long, double*, double*, double*, double, double, double)+0x21a>
+/workspace/eval/expression_study/results_rev5_transfer/study/BabelStream_SYCL2020_double_init_arrays_even_odd_fission/original/kernel.cpp:5
+ 1d5:	c5 fc 11 2c c6       	vmovups %ymm5,(%rsi,%rax,8)
+ 1da:	c5 fc 11 6c c6 20    	vmovups %ymm5,0x20(%rsi,%rax,8)
+ 1e0:	c5 fc 11 6c c6 40    	vmovups %ymm5,0x40(%rsi,%rax,8)
+ 1e6:	c5 fc 11 6c c6 60    	vmovups %ymm5,0x60(%rsi,%rax,8)
+/workspace/eval/expression_study/results_rev5_transfer/study/BabelStream_SYCL2020_double_init_arrays_even_odd_fission/original/kernel.cpp:6
+ 1ec:	c5 fc 11 24 c2       	vmovups %ymm4,(%rdx,%rax,8)
+ 1f1:	c5 fc 11 64 c2 20    	vmovups %ymm4,0x20(%rdx,%rax,8)
+ 1f7:	c5 fc 11 64 c2 40    	vmovups %ymm4,0x40(%rdx,%rax,8)
+ 1fd:	c5 fc 11 64 c2 60    	vmovups %ymm4,0x60(%rdx,%rax,8)
+/workspace/eval/expression_study/results_rev5_transfer/study/BabelStream_SYCL2020_double_init_arrays_even_odd_fission/original/kernel.cpp:7
+ 203:	c5 fc 11 1c c1       	vmovups %ymm3,(%rcx,%rax,8)
+ 208:	c5 fc 11 5c c1 20    	vmovups %ymm3,0x20(%rcx,%rax,8)
+ 20e:	c5 fc 11 5c c1 40    	vmovups %ymm3,0x40(%rcx,%rax,8)
+ 214:	c5 fc 11 5c c1 60    	vmovups %ymm3,0x60(%rcx,%rax,8)
+/workspace/eval/expression_study/results_rev5_transfer/study/BabelStream_SYCL2020_double_init_arrays_even_odd_fission/original/kernel.cpp:4
+ 21a:	49 39 f8             	cmp    %rdi,%r8
+ 21d:	0f 85 f7 fd ff ff    	jne    1a <kernel(unsigned long, double*, double*, double*, double, double, double)+0x1a>
+/workspace/eval/expression_study/results_rev5_transfer/study/BabelStream_SYCL2020_double_init_arrays_even_odd_fission/original/kernel.cpp:9
+ 223:	5b                   	pop    %rbx
+ 224:	41 5c                	pop    %r12
+ 226:	41 5e                	pop    %r14
+ 228:	41 5f                	pop    %r15
+ 22a:	5d                   	pop    %rbp
+ 22b:	c5 f8 77             	vzeroupper
+ 22e:	c3                   	ret
+ 22f:	31 c0                	xor    %eax,%eax
+/workspace/eval/expression_study/results_rev5_transfer/study/BabelStream_SYCL2020_double_init_arrays_even_odd_fission/original/kernel.cpp:4
+ 231:	41 f6 c1 01          	test   $0x1,%r9b
+ 235:	75 9e                	jne    1d5 <kernel(unsigned long, double*, double*, double*, double, double, double)+0x1d5>
+ 237:	eb e1                	jmp    21a <kernel(unsigned long, double*, double*, double*, double, double, double)+0x21a>

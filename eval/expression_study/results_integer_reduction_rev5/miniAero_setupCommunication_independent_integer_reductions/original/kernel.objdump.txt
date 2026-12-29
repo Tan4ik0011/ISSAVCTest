@@ -1,0 +1,93 @@
+
+/workspace/eval/expression_study/results_integer_reduction_rev5/miniAero_setupCommunication_independent_integer_reductions/original/kernel.o:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+0000000000000000 <kernel(int*)>:
+kernel(int*):
+/workspace/eval/expression_study/results_integer_reduction_rev5/miniAero_setupCommunication_independent_integer_reductions/original/kernel.cpp:4
+   0:	44 8b 05 00 00 00 00 	mov    0x0(%rip),%r8d        # 7 <kernel(int*)+0x7>
+/workspace/eval/expression_study/results_integer_reduction_rev5/miniAero_setupCommunication_independent_integer_reductions/original/kernel.cpp:7
+   7:	45 85 c0             	test   %r8d,%r8d
+   a:	7e 1f                	jle    2b <kernel(int*)+0x2b>
+   c:	4c 8b 0d 00 00 00 00 	mov    0x0(%rip),%r9        # 13 <kernel(int*)+0x13>
+  13:	48 8b 15 00 00 00 00 	mov    0x0(%rip),%rdx        # 1a <kernel(int*)+0x1a>
+  1a:	41 83 f8 20          	cmp    $0x20,%r8d
+  1e:	73 14                	jae    34 <kernel(int*)+0x34>
+  20:	31 f6                	xor    %esi,%esi
+  22:	31 c9                	xor    %ecx,%ecx
+  24:	31 c0                	xor    %eax,%eax
+  26:	e9 e5 00 00 00       	jmp    110 <kernel(int*)+0x110>
+  2b:	31 c0                	xor    %eax,%eax
+  2d:	31 c9                	xor    %ecx,%ecx
+  2f:	e9 ec 00 00 00       	jmp    120 <kernel(int*)+0x120>
+  34:	44 89 c6             	mov    %r8d,%esi
+  37:	83 e6 e0             	and    $0xffffffe0,%esi
+  3a:	4a 8d 04 85 00 00 00 	lea    0x0(,%r8,4),%rax
+  41:	00 
+  42:	48 83 e0 80          	and    $0xffffffffffffff80,%rax
+  46:	c5 f9 ef c0          	vpxor  %xmm0,%xmm0,%xmm0
+  4a:	31 c9                	xor    %ecx,%ecx
+  4c:	c5 f1 ef c9          	vpxor  %xmm1,%xmm1,%xmm1
+  50:	c5 e9 ef d2          	vpxor  %xmm2,%xmm2,%xmm2
+  54:	c5 e1 ef db          	vpxor  %xmm3,%xmm3,%xmm3
+  58:	c5 d9 ef e4          	vpxor  %xmm4,%xmm4,%xmm4
+  5c:	c5 d1 ef ed          	vpxor  %xmm5,%xmm5,%xmm5
+  60:	c5 c9 ef f6          	vpxor  %xmm6,%xmm6,%xmm6
+  64:	c5 c1 ef ff          	vpxor  %xmm7,%xmm7,%xmm7
+  68:	0f 1f 84 00 00 00 00 	nopl   0x0(%rax,%rax,1)
+  6f:	00 
+/workspace/eval/expression_study/results_integer_reduction_rev5/miniAero_setupCommunication_independent_integer_reductions/original/kernel.cpp:8
+  70:	c4 c1 5d fe 24 09    	vpaddd (%r9,%rcx,1),%ymm4,%ymm4
+  76:	c4 c1 55 fe 6c 09 20 	vpaddd 0x20(%r9,%rcx,1),%ymm5,%ymm5
+  7d:	c4 c1 4d fe 74 09 40 	vpaddd 0x40(%r9,%rcx,1),%ymm6,%ymm6
+  84:	c4 c1 45 fe 7c 09 60 	vpaddd 0x60(%r9,%rcx,1),%ymm7,%ymm7
+/workspace/eval/expression_study/results_integer_reduction_rev5/miniAero_setupCommunication_independent_integer_reductions/original/kernel.cpp:9
+  8b:	c5 fd fe 04 0a       	vpaddd (%rdx,%rcx,1),%ymm0,%ymm0
+  90:	c5 f5 fe 4c 0a 20    	vpaddd 0x20(%rdx,%rcx,1),%ymm1,%ymm1
+  96:	c5 ed fe 54 0a 40    	vpaddd 0x40(%rdx,%rcx,1),%ymm2,%ymm2
+  9c:	c5 e5 fe 5c 0a 60    	vpaddd 0x60(%rdx,%rcx,1),%ymm3,%ymm3
+/workspace/eval/expression_study/results_integer_reduction_rev5/miniAero_setupCommunication_independent_integer_reductions/original/kernel.cpp:7
+  a2:	48 83 e9 80          	sub    $0xffffffffffffff80,%rcx
+  a6:	48 39 c8             	cmp    %rcx,%rax
+  a9:	75 c5                	jne    70 <kernel(int*)+0x70>
+  ab:	c5 d5 fe e4          	vpaddd %ymm4,%ymm5,%ymm4
+  af:	c5 cd fe e4          	vpaddd %ymm4,%ymm6,%ymm4
+  b3:	c5 c5 fe e4          	vpaddd %ymm4,%ymm7,%ymm4
+  b7:	c4 e3 7d 39 e5 01    	vextracti128 $0x1,%ymm4,%xmm5
+  bd:	c5 d9 fe e5          	vpaddd %xmm5,%xmm4,%xmm4
+  c1:	c5 f9 70 ec ee       	vpshufd $0xee,%xmm4,%xmm5
+  c6:	c5 d9 fe e5          	vpaddd %xmm5,%xmm4,%xmm4
+  ca:	c5 f9 70 ec 55       	vpshufd $0x55,%xmm4,%xmm5
+  cf:	c5 d9 fe e5          	vpaddd %xmm5,%xmm4,%xmm4
+  d3:	c5 f9 7e e0          	vmovd  %xmm4,%eax
+  d7:	c5 f5 fe c0          	vpaddd %ymm0,%ymm1,%ymm0
+  db:	c5 ed fe c0          	vpaddd %ymm0,%ymm2,%ymm0
+  df:	c5 e5 fe c0          	vpaddd %ymm0,%ymm3,%ymm0
+  e3:	c4 e3 7d 39 c1 01    	vextracti128 $0x1,%ymm0,%xmm1
+  e9:	c5 f9 fe c1          	vpaddd %xmm1,%xmm0,%xmm0
+  ed:	c5 f9 70 c8 ee       	vpshufd $0xee,%xmm0,%xmm1
+  f2:	c5 f9 fe c1          	vpaddd %xmm1,%xmm0,%xmm0
+  f6:	c5 f9 70 c8 55       	vpshufd $0x55,%xmm0,%xmm1
+  fb:	c5 f9 fe c1          	vpaddd %xmm1,%xmm0,%xmm0
+  ff:	c5 f9 7e c1          	vmovd  %xmm0,%ecx
+ 103:	4c 39 c6             	cmp    %r8,%rsi
+ 106:	74 18                	je     120 <kernel(int*)+0x120>
+ 108:	0f 1f 84 00 00 00 00 	nopl   0x0(%rax,%rax,1)
+ 10f:	00 
+/workspace/eval/expression_study/results_integer_reduction_rev5/miniAero_setupCommunication_independent_integer_reductions/original/kernel.cpp:8
+ 110:	41 03 04 b1          	add    (%r9,%rsi,4),%eax
+/workspace/eval/expression_study/results_integer_reduction_rev5/miniAero_setupCommunication_independent_integer_reductions/original/kernel.cpp:9
+ 114:	03 0c b2             	add    (%rdx,%rsi,4),%ecx
+/workspace/eval/expression_study/results_integer_reduction_rev5/miniAero_setupCommunication_independent_integer_reductions/original/kernel.cpp:7
+ 117:	48 83 c6 01          	add    $0x1,%rsi
+ 11b:	49 39 f0             	cmp    %rsi,%r8
+ 11e:	75 f0                	jne    110 <kernel(int*)+0x110>
+/workspace/eval/expression_study/results_integer_reduction_rev5/miniAero_setupCommunication_independent_integer_reductions/original/kernel.cpp:11
+ 120:	89 07                	mov    %eax,(%rdi)
+/workspace/eval/expression_study/results_integer_reduction_rev5/miniAero_setupCommunication_independent_integer_reductions/original/kernel.cpp:12
+ 122:	89 4f 04             	mov    %ecx,0x4(%rdi)
+/workspace/eval/expression_study/results_integer_reduction_rev5/miniAero_setupCommunication_independent_integer_reductions/original/kernel.cpp:13
+ 125:	c5 f8 77             	vzeroupper
+ 128:	c3                   	ret

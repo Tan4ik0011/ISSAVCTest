@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ISSAVCT — план для цикла с чтением фиксированного элемента</title>
+  <style>
+    :root { color-scheme: light; --ink:#182535; --muted:#536578; --blue:#165b8d; --line:#d7e1e9; --paper:#fff; --wash:#f2f6f8; --ok:#17664e; --warn:#885b0c; }
+    * { box-sizing: border-box; }
+    body { margin:0; background:var(--wash); color:var(--ink); font:16px/1.58 system-ui,-apple-system,"Segoe UI",sans-serif; }
+    main { max-width:1100px; margin:auto; padding:32px 24px 72px; }
+    header { padding:34px 36px; color:white; background:#123851; border-radius:18px; }
+    h1 { font-size:clamp(1.7rem,3vw,2.65rem); line-height:1.15; margin:8px 0 14px; max-width:850px; }
+    h2 { font-size:1.5rem; margin:0 0 14px; }
+    h3 { font-size:1.08rem; margin:0 0 8px; }
+    p { margin:8px 0 14px; }
+    .eyebrow { text-transform:uppercase; letter-spacing:.12em; font-weight:700; font-size:.75rem; opacity:.8; }
+    .lead { max-width:820px; font-size:1.1rem; }
+    .tag { display:inline-block; border:1px solid #a9cbdd; color:#e6f5ff; padding:4px 10px; border-radius:999px; font-size:.85rem; margin:4px 7px 0 0; }
+    nav, section { background:var(--paper); border:1px solid var(--line); border-radius:16px; padding:24px 28px; margin-top:18px; }
+    nav a, a { color:var(--blue); }
+    nav ol { columns:2; padding-left:22px; margin-bottom:0; }
+    li { margin:5px 0; }
+    .grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; }
+    .card { padding:18px; background:#f8fafb; border:1px solid var(--line); border-radius:12px; }
+    .flow { display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin:17px 0 4px; }
+    .flow span { padding:8px 11px; border:1px solid var(--line); border-radius:8px; background:#f8fafb; font-size:.92rem; }
+    .flow b { color:var(--blue); }
+    pre { overflow:auto; background:#142c3b; color:#e8f4fa; padding:18px; border-radius:11px; font-size:.87rem; line-height:1.5; }
+    code { font-family:ui-monospace,SFMono-Regular,Consolas,monospace; }
+    p code, li code, td code { background:#eef3f5; padding:1px 4px; border-radius:4px; font-size:.88em; }
+    table { border-collapse:collapse; width:100%; font-size:.94rem; }
+    th, td { border-bottom:1px solid var(--line); text-align:left; vertical-align:top; padding:11px 10px; }
+    th { background:#f6f9fa; }
+    .scroll { overflow-x:auto; }
+    .note { border-left:4px solid var(--blue); background:#eef6fa; padding:10px 16px; border-radius:0 8px 8px 0; }
+    .warn { border-left-color:#bd8626; background:#fff8e9; }
+    .ok { color:var(--ok); font-weight:700; }
+    .small { color:var(--muted); font-size:.91rem; }
+    @media (max-width:720px) { main { padding:14px 12px 40px; } header,section,nav { padding:20px; } .grid { grid-template-columns:1fr; } nav ol { columns:1; } }
+    @media print { body { background:white; } main { max-width:none; padding:0; } header { border-radius:0; } section,nav { break-inside:avoid; } }
+  </style>
+</head>
+<body>
+<main>
+  <header>
+    <div class="eyebrow">ISSAVCT · план реализации · 30 сентября 2026</div>
+    <h1>Один класс циклов: чтение фиксированного элемента записываемого массива</h1>
+    <p class="lead">HTML-экран принимает исходник, сервис обнаруживает узкий паттерн, строит разделённый цикл, проверяет результат и показывает, появилась ли SIMD-векторизация и ускорилась ли программа.</p>
+    <span class="tag">Один проверяемый шаблон</span><span class="tag">Без LLM для выбора</span><span class="tag">Исходник остаётся доступен</span>
+  </header>
+
+  <nav aria-label="Содержание">
+    <strong>Содержание</strong>
+    <ol>
+      <li><a href="#result">Что должно получиться</a></li>
+      <li><a href="#scope">Граница первого выпуска</a></li>
+      <li><a href="#algorithm">Абстрактный алгоритм</a></li>
+      <li><a href="#architecture">Интеграция в ISSAVCT</a></li>
+      <li><a href="#ui">Путь пользователя в HTML</a></li>
+      <li><a href="#stages">Этапы разработки</a></li>
+      <li><a href="#verification">Проверка и эксперимент</a></li>
+      <li><a href="#acceptance">Критерии готовности</a></li>
+    </ol>
+  </nav>
+
+  <section id="result">
+    <h2>1. Проверяемый результат</h2>
+    <p class="note"><strong>Состояние реализации:</strong> детектор, детерминированный генератор, строгая проверка runner-ом, API, общие вкладки кода и изменений и сравнение GCC/Clang/Polly работают на самостоятельных C++17-примерах. Эксперимент на исходном C99-корпусе TSVC 2 остаётся отдельным этапом; текущие standalone-примеры GCC уже векторизует.</p>
+    <div class="flow" aria-label="Поток обработки"><span>Исходник в HTML</span><b>→</b><span>AST и условия</span><b>→</b><span>План</span><b>→</b><span>Новый исходник</span><b>→</b><span>GCC / Clang / Polly</span><b>→</b><span>Корректность, SIMD, время</span></div>
+    <p>Сервис сообщает три независимых факта: <strong>результаты совпали</strong>, <strong>целевые циклы получили векторный код</strong>, <strong>время уменьшилось</strong>. Успех на предыдущем шаге не подменяет следующий.</p>
+    <p class="note">В первый выпуск входит преобразование исходного C/C++-цикла перед компиляцией. SIMD-инструкции создаёт компилятор. Заявление «лучше Polly» допустимо только после отдельного прогона исходника с Polly в той же экспериментальной среде.</p>
+  </section>
+
+  <section id="scope">
+    <h2>2. Граница первого выпуска</h2>
+    <div class="grid">
+      <div class="card"><h3>Поддерживаемая форма</h3><p>Самостоятельная функция C++17, один цикл <code>for (int i = 0; i &lt; n; ++i)</code> с одной записью <code>a[i]</code>. Правая часть: <code>a[n/2] + b[i]</code>, <code>a[целая_константа] + b[i]</code> или <code>a[целая_константа]</code>. Значение индекса и границы проверяются в сгенерированном коде.</p></div>
+      <div class="card"><h3>Безопасность памяти</h3><p>Нужно доказать, что другие чтения не меняются из-за записи <code>a[i]</code>. Для указателей с возможным перекрытием требуется проверка диапазонов и скалярный запасной путь; при невозможности построить такую проверку сервис отказывает.</p></div>
+      <div class="card"><h3>Что пока не принимаем</h3><p>Индекс как отдельный параметр <code>k</code>, произвольные выражения, несколько записей в <code>a</code>, неизвестные вызовы, <code>volatile</code>, атомарные операции, ветвления с побочными эффектами, неединичный шаг, неизвестные границы и макросы.</p></div>
+      <div class="card"><h3>Мост к TSVC 2</h3><p>Текущий строгий каталог работает с самостоятельным C++17 без препроцессора; <code>s1113</code> и <code>s293</code> — C99 с макросами. Сначала проверить алгоритм на самостоятельных эквивалентных ядрах, затем добавить C99-адаптер или расширить парсер, сохранив исходные файлы корпуса и их хеши.</p></div>
+    </div>
+    <p class="small">Для <code>n = 0</code> кандидат не должен читать <code>a[k]</code>; допустим ранний выход или исходный скалярный путь. Для <code>n = 1</code>, <code>k = 0</code> и <code>k = n − 1</code> нужны отдельные проверки.</p>
+  </section>
+
+  <section id="algorithm">
+    <h2>3. Алгоритм «разделить в точке записи»</h2>
+    <div class="grid">
+      <div><h3>Исходная схема</h3><pre><code>for (int i = 0; i &lt; n; ++i)
+    a[i] = a[k] + b[i];</code></pre></div>
+      <div><h3>Схема кандидата</h3><pre><code>if (n &gt; 0) {
+    auto before = a[k];
+    for (int i = 0; i &lt; k; ++i)
+        a[i] = before + b[i];
+    a[k] = before + b[k];
+    auto after = a[k];
+    for (int i = k + 1; i &lt; n; ++i)
+        a[i] = after + b[i];
+}</code></pre></div>
+    </div>
+    <p>До итерации <code>k</code> все чтения <code>a[k]</code> видят старое значение; после неё — новое. Генератор сохраняет оба состояния, не переставляя вычисления внутри каждой итерации. Для общего чистого выражения вместо <code>a[k] + b[i]</code> он создаёт тот же AST с заменой только чтения <code>a[k]</code> на <code>before</code> или <code>after</code>.</p>
+    <p class="note warn">Это преобразование допустимо лишь при доказанных условиях. Динамическая проверка результата усиливает уверенность, но не заменяет проверку зависимостей и aliasing для всех входов.</p>
+  </section>
+
+  <section id="architecture">
+    <h2>4. Куда встроить в существующий проект</h2>
+    <div class="scroll"><table>
+      <thead><tr><th>Компонент</th><th>Работа</th><th>Файл / контракт</th></tr></thead>
+      <tbody>
+        <tr><td>AST-детектор</td><td>Найти точный цикл, чтение <code>a[k]</code>, запись <code>a[i]</code>, границы и препятствия. Выдавать явный код отказа.</td><td><code>Backend/checked_fixed_element.py</code> — новый модуль; использовать libclang</td></tr>
+        <tr><td>План</td><td>Добавить <code>split_fixed_element.v1</code>, хеш исходника, байтовые смещения цикла и чтения, проверяемое <code>k</code>. Без произвольного кода от модели.</td><td><code>Backend/checked_transformations.py</code></td></tr>
+        <tr><td>Генератор</td><td>Повторно разобрать исходник, проверить условия, заменить ровно один AST-узел и разобрать результат.</td><td><code>Backend/checked_fixed_element.py</code> + каталог</td></tr>
+        <tr><td>API</td><td>Сделать детерминированный маршрут <code>POST /api/fixed-element</code>: выбор цикла по смещению, запуск строгой проверки, результат со статусами. LLM не обязателен.</td><td><code>Backend/app.py</code>; переиспользовать <code>CandidateVerifier</code></td></tr>
+        <tr><td>Runner</td><td>Повторно применить план к исходнику и сравнить кандидата побайтово; затем компиляция, сравнение результатов, отчёты и замеры.</td><td><code>Backend/runner.py</code> и существующий изолированный runner</td></tr>
+        <tr><td>Интерфейс</td><td>Показать отдельную карточку этого шаблона, причины допуска/отказа, diff и три независимых результата.</td><td><code>index.html</code></td></tr>
+      </tbody>
+    </table></div>
+    <p class="small">Предлагаемый маршрут новый: существующий <code>/api/checked-transform</code> требует включённую LLM и выбирает среди других шаблонов. После готовности детерминированный шаблон можно также включить в его каталог.</p>
+  </section>
+
+  <section id="ui">
+    <h2>5. Путь пользователя через HTML</h2>
+    <ol>
+      <li>Вставить код в существующий редактор или загрузить файл. Нажать <strong>«Запустить анализ»</strong>.</li>
+      <li>Карточка <strong>«Фиксированный элемент»</strong> показывает найденный цикл, <code>a</code>, <code>k</code>, диапазон и доказанные условия; при отказе — конкретную причину.</li>
+      <li>Нажать <strong>«Построить и проверить»</strong>. Пока runner занят, показывать этап: разбор → компиляция → сравнение → SIMD → время.</li>
+      <li>Показать исходник и кандидат рядом или как diff. Отдельно вывести GCC, Clang и Polly с версиями, флагами, статусами векторизации и временем.</li>
+      <li>Кнопка <strong>«Скачать кандидат»</strong> доступна для проверенного кода. Даже если ускорения нет, выводить результат как <em>«корректен, но выигрыша нет»</em>, а не как успех оптимизации.</li>
+    </ol>
+    <p>Форма ответа API: <code>status</code>, <code>reason_code</code>, <code>source_hash</code>, <code>plan</code>, <code>candidate_code</code>, <code>diff</code>, <code>correctness</code>, <code>vectorization</code>, <code>performance</code>, <code>toolchain</code>. Кандидат выдаётся только после строгой проверки; результаты Polly могут иметь статус <code>not_run</code>.</p>
+  </section>
+
+  <section id="stages">
+    <h2>6. Порядок реализации</h2>
+    <div class="scroll"><table>
+      <thead><tr><th>Шаг</th><th>Конкретный результат</th><th>Проверка шага</th></tr></thead>
+      <tbody>
+        <tr><td>0. Зафиксировать базу</td><td>Один standalone C++17-пример по форме <code>s1113</code>, один по <code>s293</code>; сохранены версии, флаги, ISA и исходные сообщения компиляторов.</td><td>Повторный прогон даёт тот же статус исходного целевого цикла.</td></tr>
+        <tr><td>1. Детектор</td><td>AST-план только для поддерживаемой формы; таблица причин отказа.</td><td>Принимает положительные случаи, отклоняет вызовы, побочные записи, неизвестное <code>k</code> и возможное перекрытие без защиты.</td></tr>
+        <tr><td>2. Преобразователь</td><td>Детерминированная правка одного цикла с повторным анализом; результат зависит только от исходника и плана.</td><td>Одинаковые входы дают одинаковый код; устаревший хеш и неверное смещение отклоняются.</td></tr>
+        <tr><td>3. Runner и API</td><td>План перепроверяется в runner-е; доступны раздельные корректность, SIMD и время.</td><td>Подмена кандидата, расхождение выходов и ошибка компиляции блокируют выдачу проверенного кода.</td></tr>
+        <tr><td>4. HTML</td><td>Карточка шаблона, запуск, ход проверки, diff и таблица трёх результатов.</td><td>Сквозной путь из браузера на <code>s1113</code>-подобном примере и понятный отказ на неподдерживаемом.</td></tr>
+        <tr><td>5. Исследование</td><td>Прогон TSVC 2, независимых вариаций и Polly; парные измерения времени.</td><td>Сохранены все случаи, включая замедления и те, что Polly уже решил.</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <section id="verification">
+    <h2>7. Проверка и эксперимент</h2>
+    <div class="grid">
+      <div class="card"><h3>Семантика</h3><p>Проверить <code>n = 0, 1, 2</code>, <code>k = 0, n/2, n−1</code>, длины вокруг SIMD-ширины, разные значения и особые значения <code>float</code>. Сравнивать выходы побитово там, где политика требует точного совпадения. Для указателей проверить непересекающийся путь и запасной путь при перекрытии.</p></div>
+      <div class="card"><h3>Векторизация</h3><p>Собирать диагностику именно для двух новых целевых циклов; проверять наличие векторных инструкций или подтверждённый compiler remark. Не считать векторизацию другого цикла в функции успехом.</p></div>
+      <div class="card"><h3>Производительность</h3><p>Сравнивать полное время исходной и преобразованной функции при равных флагах и ISA. Использовать парные повторные измерения и несколько размеров, показывать разброс. Публиковать замедления.</p></div>
+      <div class="card"><h3>Базовые варианты</h3><p>Исходник: GCC <code>-O3</code>, Clang <code>-O3</code>, Clang с Polly. Для преобразованного кода — те же конфигурации. Если Polly недоступен или не собирается, показать <code>not_run</code> и не заявлять превосходство над ним.</p></div>
+    </div>
+    <p>Существующий ручной опыт <code>s1113</code> дал сообщения о векторизации GCC и Clang после разделения и 576 точных сравнений для каждого компилятора. Он <strong>не измерял ускорение</strong> и <strong>не является автоматическим шаблоном</strong>. <code>s1113</code> уже использован в работе VecTrans, поэтому его роль — проверка реализации; обобщение нужно оценивать на других формах и данных.</p>
+    <p class="small">Исходные материалы: <a href="../eval/tsvc2/s1113_split_probe.py">ручной опыт s1113</a>, <a href="../eval/tsvc2/s1113_split_probe_20260928.json">результат</a>, <a href="../eval/tsvc2/ISSUE_RANKINGS_V3.md">рейтинг случаев</a>, <a href="../eval/tsvc2/evaluation_cohort_v2.csv">выборка TSVC 2</a>.</p>
+  </section>
+
+  <section id="acceptance">
+    <h2>8. Когда считать работу завершённой</h2>
+    <ol>
+      <li>Из HTML можно пройти весь путь для поддержанного примера без ручной подмены исходника или результата.</li>
+      <li>Для каждого принятого плана сохранены точный узел, исходный хеш, условия допуска и причина любого отказа.</li>
+      <li>Runner отвергает неподтверждённые или некорректные кандидаты; граничные случаи и отрицательные примеры проверены.</li>
+      <li>Показаны отдельно корректность, векторизация и ускорение для одинаковых условий сборки.</li>
+      <li>По Polly есть воспроизводимый результат или явный статус <code>not_run</code>; исследовательский вывод не шире полученных данных.</li>
+    </ol>
+    <p class="ok">Первый практический шаг: сделать детерминированный AST-детектор и генератор на standalone C++17-ядре. HTML подключается после появления проверяемого результата API.</p>
+  </section>
+</main>
+</body>
+</html>

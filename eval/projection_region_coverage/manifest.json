@@ -1,0 +1,136 @@
+{
+  "frozen_at": "2026-10-02T15:34:57.799072+00:00",
+  "rule_freeze_sha256": "c46a308c09e4dbf01cd5d1628237f825b2784a216fbca6e54cea2ed1c5b50653",
+  "protocol_sha256": "c72ff7d705572cab4803a8a66a80a4b0bd265f21cab185b1285f84558962ff18",
+  "records": [
+    {
+      "id": "bare",
+      "path": "eval/projection_region_coverage/bare.c",
+      "sha256": "0cd1dd1bcba01ee05aa5b97ff82e646912f794d6edf2f61921cda65d7d249231",
+      "category": "own_development_implementation",
+      "origin": "own full projection implementation used during development",
+      "expected_new_region": true,
+      "held_out": false
+    },
+    {
+      "id": "context",
+      "path": "eval/projection_region_coverage/context.c",
+      "sha256": "2e3b0146c713890b37a2135954681264503c0ade7f978a5bb6c40aa688fd0345",
+      "category": "artificial_variation",
+      "origin": "bare implementation with before/after code, pointer views, local bounds, coefficient live-out",
+      "expected_new_region": true,
+      "held_out": false
+    },
+    {
+      "id": "address",
+      "path": "eval/projection_region_coverage/address.c",
+      "sha256": "02a3c25b7b10d765fe6107f1c97cbbf6e368b2827d49fa00964a9561d85d29bf",
+      "category": "artificial_variation",
+      "origin": "same implementation with address-of pointer view",
+      "expected_new_region": true,
+      "held_out": false
+    },
+    {
+      "id": "strided",
+      "path": "eval/projection_region_coverage/strided.c",
+      "sha256": "f61b6d89abb02ea7019a67103e5306c93022fa753fec37b42fa58b19b8dbf324",
+      "category": "manual_adaptation",
+      "origin": "same projection implementation adapted to a strided vector",
+      "expected_new_region": true,
+      "held_out": false
+    },
+    {
+      "id": "independent_local",
+      "path": "eval/projection_region_coverage/independent_local.c",
+      "sha256": "ceba36d34b778f76e1cda53472381a950502ef04c09361949c04b1b2758523c4",
+      "category": "independent_synthetic",
+      "origin": "own full implementation after rule freeze; same author, not externally authored or blinded",
+      "expected_new_region": true,
+      "held_out": true
+    },
+    {
+      "id": "independent_liveout",
+      "path": "eval/projection_region_coverage/independent_liveout.c",
+      "sha256": "d7f3247265f0079587e3f78dcf4541855b489824641d26673344c4f64bc6bcc1",
+      "category": "independent_synthetic",
+      "origin": "own full implementation after rule freeze; same author, not externally authored or blinded",
+      "expected_new_region": true,
+      "held_out": true
+    },
+    {
+      "id": "reject_condition",
+      "path": "eval/projection_region_coverage/reject_condition.c",
+      "sha256": "180cc1ea85ddb891b6e92a71c16c8bc1780f69ff0919c1ca07d32cbf8b16fa10",
+      "category": "negative_mutation",
+      "origin": "artificial negative from the development implementation",
+      "expected_new_region": false,
+      "held_out": false
+    },
+    {
+      "id": "reject_call",
+      "path": "eval/projection_region_coverage/reject_call.c",
+      "sha256": "06492dbadedcd721f59c0734d4df482bf736496b0713939aeec48c6feaf09446",
+      "category": "negative_mutation",
+      "origin": "artificial negative from the development implementation",
+      "expected_new_region": false,
+      "held_out": false
+    },
+    {
+      "id": "reject_exit",
+      "path": "eval/projection_region_coverage/reject_exit.c",
+      "sha256": "c0f55a7e2f011ee87c82f7f7bc60ddb86f93ba7e42eae58ed9287a1e62d08e19",
+      "category": "negative_mutation",
+      "origin": "artificial negative from the development implementation",
+      "expected_new_region": false,
+      "held_out": false
+    },
+    {
+      "id": "reject_rebound",
+      "path": "eval/projection_region_coverage/reject_rebound.c",
+      "sha256": "069b67a94eca511300030a0038710b6069cf7267c8c9507a103a82015aa473ad",
+      "category": "negative_mutation",
+      "origin": "artificial negative from the development implementation",
+      "expected_new_region": false,
+      "held_out": false
+    },
+    {
+      "id": "reject_bound_mutation",
+      "path": "eval/projection_region_coverage/reject_bound_mutation.c",
+      "sha256": "45b522923f21b7af11df591bcaa354084dfc3aa02030b76fd245a659a30a7349",
+      "category": "negative_mutation",
+      "origin": "artificial negative from the development implementation",
+      "expected_new_region": false,
+      "held_out": false
+    },
+    {
+      "id": "reject_context_dependency",
+      "path": "eval/projection_region_coverage/reject_context_dependency.c",
+      "sha256": "3361c64e77385c11672d9b516aea459b93604c50741906c93bed8b852f78fedf",
+      "category": "negative_mutation",
+      "origin": "artificial negative from the development implementation",
+      "expected_new_region": false,
+      "held_out": false
+    },
+    {
+      "id": "polybench_original",
+      "path": "eval/real_row_corpus/upstream/polybench/linear-algebra/solvers/gramschmidt/gramschmidt.c",
+      "sha256": "a693f97c1a9d3cf1de8568919772e281075590f1ab703b4a79a3658ce9a41184",
+      "category": "real_original",
+      "origin": "PolyBench/C 4.2.1 beta10, unchanged full MGS; preserved existing route",
+      "expected_new_region": false,
+      "expected_legacy": true,
+      "held_out": false
+    },
+    {
+      "id": "trilinos_original",
+      "path": "eval/gramschmidt_coverage/trilinos_original.hpp",
+      "sha256": "2c00d4fcf8e63d7f6333fe54d9e433fbe85f7a4e1b98c63b6e9581ad40da8ddc",
+      "category": "real_original",
+      "origin": "Trilinos 17.0.0, unchanged C++ multivector MGS outside new C99 region class",
+      "expected_new_region": false,
+      "expected_legacy": false,
+      "held_out": true
+    }
+  ],
+  "rule_changes_after_assessment": []
+}

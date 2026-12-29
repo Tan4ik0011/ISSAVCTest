@@ -1,0 +1,55 @@
+
+/app/eval/expression_study/results_upstream_simd_rev3/aligned_arrays/candidate/kernel.o:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+0000000000000000 <s319()>:
+s319():
+/app/eval/expression_study/results_upstream_simd_rev3/aligned_arrays/candidate/kernel.cpp:6
+   0:	31 d2                	xor    %edx,%edx
+   2:	4c 8d 05 00 00 00 00 	lea    0x0(%rip),%r8        # 9 <s319()+0x9>
+   9:	48 8d 3d 00 00 00 00 	lea    0x0(%rip),%rdi        # 10 <s319()+0x10>
+  10:	48 8d 05 00 00 00 00 	lea    0x0(%rip),%rax        # 17 <s319()+0x17>
+  17:	48 8d 35 00 00 00 00 	lea    0x0(%rip),%rsi        # 1e <s319()+0x1e>
+  1e:	48 8d 0d 00 00 00 00 	lea    0x0(%rip),%rcx        # 25 <s319()+0x25>
+  25:	66 2e 0f 1f 84 00 00 	cs nopw 0x0(%rax,%rax,1)
+  2c:	00 00 00 
+  2f:	90                   	nop
+/app/eval/expression_study/results_upstream_simd_rev3/aligned_arrays/candidate/kernel.cpp:10
+  30:	c4 a1 7c 28 04 02    	vmovaps (%rdx,%r8,1),%ymm0
+  36:	c4 a1 7c 28 4c 02 20 	vmovaps 0x20(%rdx,%r8,1),%ymm1
+  3d:	c5 fc 58 14 3a       	vaddps (%rdx,%rdi,1),%ymm0,%ymm2
+  42:	c5 f4 58 5c 3a 20    	vaddps 0x20(%rdx,%rdi,1),%ymm1,%ymm3
+  48:	c5 fc 29 14 02       	vmovaps %ymm2,(%rdx,%rax,1)
+  4d:	c5 fc 29 5c 02 20    	vmovaps %ymm3,0x20(%rdx,%rax,1)
+/app/eval/expression_study/results_upstream_simd_rev3/aligned_arrays/candidate/kernel.cpp:11
+  53:	c5 fc 58 04 32       	vaddps (%rdx,%rsi,1),%ymm0,%ymm0
+  58:	c5 f4 58 4c 32 20    	vaddps 0x20(%rdx,%rsi,1),%ymm1,%ymm1
+  5e:	c5 fc 29 04 0a       	vmovaps %ymm0,(%rdx,%rcx,1)
+  63:	c5 fc 29 4c 0a 20    	vmovaps %ymm1,0x20(%rdx,%rcx,1)
+/app/eval/expression_study/results_upstream_simd_rev3/aligned_arrays/candidate/kernel.cpp:9
+  69:	48 83 c2 40          	add    $0x40,%rdx
+  6d:	48 81 fa 00 f4 01 00 	cmp    $0x1f400,%rdx
+  74:	75 ba                	jne    30 <s319()+0x30>
+  76:	c5 f8 57 c0          	vxorps %xmm0,%xmm0,%xmm0
+  7a:	ba 01 00 00 00       	mov    $0x1,%edx
+  7f:	90                   	nop
+/app/eval/expression_study/results_upstream_simd_rev3/aligned_arrays/candidate/kernel.cpp:14
+  80:	c5 fa 58 44 90 fc    	vaddss -0x4(%rax,%rdx,4),%xmm0,%xmm0
+/app/eval/expression_study/results_upstream_simd_rev3/aligned_arrays/candidate/kernel.cpp:15
+  86:	c5 fa 58 44 91 fc    	vaddss -0x4(%rcx,%rdx,4),%xmm0,%xmm0
+/app/eval/expression_study/results_upstream_simd_rev3/aligned_arrays/candidate/kernel.cpp:14
+  8c:	c5 fa 58 04 90       	vaddss (%rax,%rdx,4),%xmm0,%xmm0
+/app/eval/expression_study/results_upstream_simd_rev3/aligned_arrays/candidate/kernel.cpp:15
+  91:	c5 fa 58 04 91       	vaddss (%rcx,%rdx,4),%xmm0,%xmm0
+/app/eval/expression_study/results_upstream_simd_rev3/aligned_arrays/candidate/kernel.cpp:13
+  96:	48 83 c2 02          	add    $0x2,%rdx
+  9a:	48 81 fa 01 7d 00 00 	cmp    $0x7d01,%rdx
+  a1:	75 dd                	jne    80 <s319()+0x80>
+/app/eval/expression_study/results_upstream_simd_rev3/aligned_arrays/candidate/kernel.cpp:17
+  a3:	c5 fa 11 05 00 00 00 	vmovss %xmm0,0x0(%rip)        # ab <s319()+0xab>
+  aa:	00 
+/app/eval/expression_study/results_upstream_simd_rev3/aligned_arrays/candidate/kernel.cpp:18
+  ab:	c5 f8 77             	vzeroupper
+  ae:	c3                   	ret

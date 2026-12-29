@@ -1,17 +1,23 @@
+import os
+import shutil
+import subprocess
+from unittest.mock import Mock
+
 import pytest
 
 import Backend.benchmarker as benchmarker_module
 from Backend.benchmarker import (
     BenchmarkEngine,
     BenchmarkPolicyError,
-    validate_benchmark_source,
+    BenchmarkStageError,
+    CompilerConfig,
     _parse_kernel_sig,
+    validate_benchmark_source,
 )
 from Backend.vector_verification_matrix import (
     FloatingPointPolicy,
     default_vector_verification_matrix,
 )
-
 
 VALID_KERNEL = """
 void process(double* source, double* dest, int width, int height) {
@@ -20,6 +26,80 @@ void process(double* source, double* dest, int width, int height) {
     }
 }
 """
+
+
+@pytest.mark.parametrize(
+    ("phase", "measure_performance", "stage"),
+    [
+        ("compile", True, "compile"),
+        ("translation_unit", False, "compile"),
+        ("execute", True, "execute"),
+        ("execute", False, "sanitizer"),
+    ],
+)
+def test_native_timeouts_retain_the_failed_stage(
+    monkeypatch, phase, measure_performance, stage
+) -> None:
+    engine = BenchmarkEngine()
+    timed_out = Mock(returncode=-1, pid=12345)
+    timed_out.communicate.side_effect = [
+        subprocess.TimeoutExpired("mock process", 20),
+        ("", ""),
+    ]
+    compiled = Mock(returncode=0)
+    compiled.communicate.return_value = ("", "")
+    processes = iter([compiled, timed_out] if phase == "execute" else [timed_out])
+    monkeypatch.setattr(
+        benchmarker_module.subprocess, "Popen", lambda *_args, **_kwargs: next(processes)
+    )
+    kill_group = Mock()
+    monkeypatch.setattr(benchmarker_module.os, "killpg", kill_group, raising=False)
+    config = CompilerConfig("mock GCC", "g++", ("-O3",))
+
+    with pytest.raises(BenchmarkStageError) as caught:
+        engine._compile_and_run(
+            "int main() { return 0; }", config, "g++",
+            run_arguments=[["40", "0"]], run_case_ids=["timeout_case"],
+            measure_performance=measure_performance,
+            translation_units=[{"code": "int value;", "flags": ()}]
+            if phase == "translation_unit" else None,
+        )
+
+    assert caught.value.stage == stage
+    assert "timeout" in str(caught.value)
+    if phase == "execute":
+        assert caught.value.details["case_id"] == "timeout_case"
+        assert caught.value.details["arguments"] == ["40", "0"]
+        assert caught.value.details["config"] == config.name
+    if os.name == "posix":
+        kill_group.assert_called_once()
+    else:
+        timed_out.kill.assert_called_once()
+    assert timed_out.communicate.call_count == 2
+
+
+@pytest.mark.parametrize("phase", ["compile", "execute"])
+def test_existing_native_stage_errors_are_preserved(monkeypatch, phase) -> None:
+    engine = BenchmarkEngine()
+    failure = BenchmarkStageError(
+        "infrastructure", "runner unavailable", details={"cause": "test"}
+    )
+    calls = 0
+
+    def run_process(*args, **_kwargs):
+        nonlocal calls
+        calls += 1
+        if phase == "compile" or calls == 2:
+            raise failure
+        return subprocess.CompletedProcess(args[0], 0, stdout="", stderr="")
+
+    monkeypatch.setattr(engine, "_run_process", run_process)
+    with pytest.raises(BenchmarkStageError) as caught:
+        engine._compile_and_run(
+            "int main() { return 0; }", CompilerConfig("mock GCC", "g++", ()), "g++",
+            run_arguments=[["40"]], run_case_ids=["case"], measure_performance=False,
+        )
+    assert caught.value is failure
 
 
 def test_valid_kernel_passes_policy() -> None:
@@ -149,7 +229,7 @@ void daxpy(double* a, double* b, double factor, int n) {
 
     assert "baseline::daxpy(a_ref.data() + verification_offset," in wrapper
     assert "candidate::daxpy(a_opt.data() + verification_offset," in wrapper
-    assert wrapper.count(", 1.5, C_N);") == 2
+    assert wrapper.count(", (argc > 5 ? std::strtod(argv[5], nullptr) : 1.5), C_N);") == 2
     assert "a_baseline" in wrapper and "a_candidate" in wrapper
     assert "baseline::daxpy(a_baseline.data(), b_baseline.data(), 1.5, 10240)" in wrapper
     assert "candidate::daxpy(a_candidate.data(), b_candidate.data(), 1.5, 10240)" in wrapper
@@ -203,6 +283,53 @@ def test_p4_boundary_matrix_contains_required_and_adversarial_cases() -> None:
     assert ["33", "35", "3"] in cases  # aliasing
     assert ["33", "35", "4"] in cases  # forward partial overlap
     assert ["33", "35", "5"] in cases  # backward partial overlap
+
+
+def test_mixed_pointer_kernel_still_checks_compatible_alias_pair() -> None:
+    source = """
+void update(float* out, const float* in, int* count, int n) {
+    for (int i = 0; i < n; ++i) {
+        out[i] = in[i] > 0.0f ? in[i] : -in[i];
+        count[i] += 1;
+    }
+}
+"""
+    sig = _parse_kernel_sig(source)
+    assert sig is not None
+    engine = BenchmarkEngine()
+    assert ["33", "5"] in engine._verification_arguments(sig)
+    assert engine._default_case_id(sig, ["33", "5"]) == "size_33_alias_backward"
+    wrapper = engine._generate_wrapper(source, source, sig)
+    assert "verification_alias_backward ? out_ref.data() + verification_offset - verification_distance" in wrapper
+    assert "count_ref.data() + verification_offset" in wrapper
+    assert "verification_alias_backward ? out_opt.data() + verification_offset - verification_distance" in wrapper
+
+
+@pytest.mark.skipif(
+    os.name != "posix" or not shutil.which("g++") or not shutil.which("clang++"),
+    reason="requires the Linux GCC/Clang benchmark toolchain",
+)
+def test_unsafe_quick_example_rejects_simd_on_backward_overlap() -> None:
+    source = """
+void unsafe(float* out, const float* in, int* count, int n) {
+    for (int i = 0; i < n; ++i) {
+        if (in[i] > 0.0f) { out[i] = in[i]; count[i] += 1; }
+        else out[i] = -in[i];
+    }
+}
+"""
+    candidate = source.replace(
+        "    for (int i", "    #pragma omp simd\n    for (int i", 1
+    )
+    result = BenchmarkEngine().run(source, candidate)
+
+    assert result["success"] is True
+    assert result["validation_passed"] is False
+    gcc = next(item for item in result["results"] if item["config"] == "GCC -O3")
+    assert any(
+        not case["valid"] and "alias_backward" in case["case_id"]
+        for case in gcc["cases"]
+    )
 
 
 def test_k_is_treated_as_the_primary_problem_size_not_an_extra_parameter() -> None:
@@ -366,7 +493,7 @@ void update_particles(Particle* particles, int n, float dt) {
     assert "std::vector<baseline::Particle> particles_ref" in wrapper
     assert "std::vector<candidate::Particle> particles_opt" in wrapper
     for field in ("x", "y", "vx", "vy"):
-        assert f"_a_particles[_i + verification_offset].{field}" in wrapper
+        assert f"_a_particles[_i].{field}" in wrapper
         assert f"particles_baseline[_i].{field}" in wrapper
 
 
@@ -383,7 +510,7 @@ void gather(float* __restrict out, const float* __restrict in, int n) {
     assert "in_ref(storage_size * 2U)" in wrapper
     assert "in_candidate(bench_size * 2U)" in wrapper
     assert "_i < storage_size * 2U" in wrapper
-    assert "_i < size * 2U" in wrapper
+    assert wrapper.count("_i < storage_size * 2U") >= 2  # Initialization and full backing-storage comparison.
 
 
 def test_sanitizer_failure_stops_before_performance_benchmark(monkeypatch) -> None:
@@ -434,6 +561,33 @@ def test_benchmark_runs_only_after_both_sanitizer_configs(monkeypatch) -> None:
     assert result["validation_passed"] is True
     assert calls[:2] == [("g++ ASan", False), ("g++ UBSan", False)]
     assert all(measure for _, measure in calls[2:])
+
+
+def test_correctness_only_run_never_measures_performance(monkeypatch) -> None:
+    engine = BenchmarkEngine()
+    calls: list[tuple[str, bool]] = []
+    monkeypatch.setattr(benchmarker_module, "_libclang_diagnostics", lambda code: [])
+    monkeypatch.setattr(benchmarker_module.shutil, "which", lambda name: f"/usr/bin/{name}")
+
+    def fake_compile(_code, config, _compiler, **kwargs):
+        measure = kwargs.get("measure_performance", True)
+        calls.append((config.name, measure))
+        return {
+            "config": config.name,
+            "valid": True,
+            "speedup": 1.2 if measure else None,
+            "mismatches": 0,
+            "max_abs_diff": 0.0,
+            "cases": [],
+        }
+
+    monkeypatch.setattr(engine, "_compile_and_run", fake_compile)
+    result = engine.run(VALID_KERNEL, VALID_KERNEL, measure_performance=False)
+
+    assert result["validation_passed"] is True
+    assert calls
+    assert all(not measure for _name, measure in calls)
+    assert all(item["speedup"] is None for item in result["results"])
 
 
 def test_asan_build_is_non_pie_for_docker_desktop_compatibility() -> None:

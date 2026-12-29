@@ -1,0 +1,624 @@
+{
+  "version": "expression-fission-corpus-v3",
+  "description": "Seven fission pairs from unmodified upstream LULESH, miniFE and HeCBench functions, with commit-pinned snapshots and alias-aware labels.",
+  "ground_truth_contract": "Exact output equality for all defined inputs, including permitted aliasing. Native differential evidence is bounded and does not replace source labels.",
+  "labeling": {
+    "reviewers": 1,
+    "human_annotation": false,
+    "new_cases": "All labels authored before running the v3 certificate/native matrix.",
+    "blinded_cases": 7
+  },
+  "cases": [
+    {
+      "case_id": "lulesh_calc_elem_node_normals_pfx_then_pfy_pfz",
+      "family": "lulesh_calc_elem_node_normals_initialization",
+      "original": "static inline\nvoid CalcElemNodeNormals(Real_t pfx[8],\n                         Real_t pfy[8],\n                         Real_t pfz[8],\n                         const Real_t x[8],\n                         const Real_t y[8],\n                         const Real_t z[8])\n{\n   for (Index_t i = 0 ; i < 8 ; ++i) {\n      pfx[i] = Real_t(0.0);\n      pfy[i] = Real_t(0.0);\n      pfz[i] = Real_t(0.0);\n   }\n   /* evaluate face one: nodes 0, 1, 2, 3 */\n   SumElemFaceNormal(&pfx[0], &pfy[0], &pfz[0],\n                  &pfx[1], &pfy[1], &pfz[1],\n                  &pfx[2], &pfy[2], &pfz[2],\n                  &pfx[3], &pfy[3], &pfz[3],\n                  x[0], y[0], z[0], x[1], y[1], z[1],\n                  x[2], y[2], z[2], x[3], y[3], z[3]);\n   /* evaluate face two: nodes 0, 4, 5, 1 */\n   SumElemFaceNormal(&pfx[0], &pfy[0], &pfz[0],\n                  &pfx[4], &pfy[4], &pfz[4],\n                  &pfx[5], &pfy[5], &pfz[5],\n                  &pfx[1], &pfy[1], &pfz[1],\n                  x[0], y[0], z[0], x[4], y[4], z[4],\n                  x[5], y[5], z[5], x[1], y[1], z[1]);\n   /* evaluate face three: nodes 1, 5, 6, 2 */\n   SumElemFaceNormal(&pfx[1], &pfy[1], &pfz[1],\n                  &pfx[5], &pfy[5], &pfz[5],\n                  &pfx[6], &pfy[6], &pfz[6],\n                  &pfx[2], &pfy[2], &pfz[2],\n                  x[1], y[1], z[1], x[5], y[5], z[5],\n                  x[6], y[6], z[6], x[2], y[2], z[2]);\n   /* evaluate face four: nodes 2, 6, 7, 3 */\n   SumElemFaceNormal(&pfx[2], &pfy[2], &pfz[2],\n                  &pfx[6], &pfy[6], &pfz[6],\n                  &pfx[7], &pfy[7], &pfz[7],\n                  &pfx[3], &pfy[3], &pfz[3],\n                  x[2], y[2], z[2], x[6], y[6], z[6],\n                  x[7], y[7], z[7], x[3], y[3], z[3]);\n   /* evaluate face five: nodes 3, 7, 4, 0 */\n   SumElemFaceNormal(&pfx[3], &pfy[3], &pfz[3],\n                  &pfx[7], &pfy[7], &pfz[7],\n                  &pfx[4], &pfy[4], &pfz[4],\n                  &pfx[0], &pfy[0], &pfz[0],\n                  x[3], y[3], z[3], x[7], y[7], z[7],\n                  x[4], y[4], z[4], x[0], y[0], z[0]);\n   /* evaluate face six: nodes 4, 7, 6, 5 */\n   SumElemFaceNormal(&pfx[4], &pfy[4], &pfz[4],\n                  &pfx[7], &pfy[7], &pfz[7],\n                  &pfx[6], &pfy[6], &pfz[6],\n                  &pfx[5], &pfy[5], &pfz[5],\n                  x[4], y[4], z[4], x[7], y[7], z[7],\n                  x[6], y[6], z[6], x[5], y[5], z[5]);\n}",
+      "candidate": "static inline\nvoid CalcElemNodeNormals(Real_t pfx[8],\n                         Real_t pfy[8],\n                         Real_t pfz[8],\n                         const Real_t x[8],\n                         const Real_t y[8],\n                         const Real_t z[8])\n{\n   for (Index_t i = 0 ; i < 8 ; ++i) {\n  pfx[i] = Real_t(0.0);\n}\nfor (Index_t i = 0 ; i < 8 ; ++i) {\n  pfy[i] = Real_t(0.0);\n  pfz[i] = Real_t(0.0);\n}\n   /* evaluate face one: nodes 0, 1, 2, 3 */\n   SumElemFaceNormal(&pfx[0], &pfy[0], &pfz[0],\n                  &pfx[1], &pfy[1], &pfz[1],\n                  &pfx[2], &pfy[2], &pfz[2],\n                  &pfx[3], &pfy[3], &pfz[3],\n                  x[0], y[0], z[0], x[1], y[1], z[1],\n                  x[2], y[2], z[2], x[3], y[3], z[3]);\n   /* evaluate face two: nodes 0, 4, 5, 1 */\n   SumElemFaceNormal(&pfx[0], &pfy[0], &pfz[0],\n                  &pfx[4], &pfy[4], &pfz[4],\n                  &pfx[5], &pfy[5], &pfz[5],\n                  &pfx[1], &pfy[1], &pfz[1],\n                  x[0], y[0], z[0], x[4], y[4], z[4],\n                  x[5], y[5], z[5], x[1], y[1], z[1]);\n   /* evaluate face three: nodes 1, 5, 6, 2 */\n   SumElemFaceNormal(&pfx[1], &pfy[1], &pfz[1],\n                  &pfx[5], &pfy[5], &pfz[5],\n                  &pfx[6], &pfy[6], &pfz[6],\n                  &pfx[2], &pfy[2], &pfz[2],\n                  x[1], y[1], z[1], x[5], y[5], z[5],\n                  x[6], y[6], z[6], x[2], y[2], z[2]);\n   /* evaluate face four: nodes 2, 6, 7, 3 */\n   SumElemFaceNormal(&pfx[2], &pfy[2], &pfz[2],\n                  &pfx[6], &pfy[6], &pfz[6],\n                  &pfx[7], &pfy[7], &pfz[7],\n                  &pfx[3], &pfy[3], &pfz[3],\n                  x[2], y[2], z[2], x[6], y[6], z[6],\n                  x[7], y[7], z[7], x[3], y[3], z[3]);\n   /* evaluate face five: nodes 3, 7, 4, 0 */\n   SumElemFaceNormal(&pfx[3], &pfy[3], &pfz[3],\n                  &pfx[7], &pfy[7], &pfz[7],\n                  &pfx[4], &pfy[4], &pfz[4],\n                  &pfx[0], &pfy[0], &pfz[0],\n                  x[3], y[3], z[3], x[7], y[7], z[7],\n                  x[4], y[4], z[4], x[0], y[0], z[0]);\n   /* evaluate face six: nodes 4, 7, 6, 5 */\n   SumElemFaceNormal(&pfx[4], &pfy[4], &pfz[4],\n                  &pfx[7], &pfy[7], &pfz[7],\n                  &pfx[6], &pfy[6], &pfz[6],\n                  &pfx[5], &pfy[5], &pfz[5],\n                  x[4], y[4], z[4], x[7], y[7], z[7],\n                  x[6], y[6], z[6], x[5], y[5], z[5]);\n}",
+      "ground_truth": {
+        "label": "equivalent",
+        "rationale": "The distributed loop only zeroes pfx/pfy/pfz and performs no reads. After all split passes, the complete array state before the unchanged six face updates is identical, including under pointer aliasing.",
+        "method": "source_semantics_review_before_v3_certificate",
+        "reviewer": "single_agent_source_review_not_human",
+        "blinded": true
+      },
+      "provenance": {
+        "benchmark": "LULESH",
+        "repository": "https://github.com/LLNL/LULESH",
+        "commit": "3e01c40b3281aadb7f996525cdd4a3354f6d3801",
+        "license": "BSD-3-Clause with additional LLNL/DOE notices in lulesh.cc",
+        "sources": [
+          {
+            "bytes": 91247,
+            "commit": "3e01c40b3281aadb7f996525cdd4a3354f6d3801",
+            "license": "BSD-3-Clause with additional LLNL/DOE notices in lulesh.cc",
+            "path": "eval/hpc_corpus/sources/LULESH/3e01c40b3281aadb7f996525cdd4a3354f6d3801/lulesh.cc",
+            "project": "LULESH",
+            "raw_url": "https://github.com/LLNL/LULESH/raw/3e01c40b3281aadb7f996525cdd4a3354f6d3801/lulesh.cc",
+            "repository": "https://github.com/LLNL/LULESH",
+            "sha256": "dc606a45173169811bd465b0191a07fe97bddb464ea8281c7b0d279623f12bd4",
+            "upstream_path": "lulesh.cc",
+            "license_path": "eval/hpc_corpus/sources/LULESH/3e01c40b3281aadb7f996525cdd4a3354f6d3801/lulesh.cc",
+            "license_notice_lines": [
+              1,
+              146
+            ],
+            "function": "CalcElemNodeNormals",
+            "start_byte": 15846,
+            "end_byte": 18269,
+            "start_line": 419,
+            "end_line": 474,
+            "extraction_sha256": "c00ebd54d4abb485968a82ee592da49cee19f732c2b6f069636a6a476fac1dcb"
+          },
+          {
+            "bytes": 91247,
+            "commit": "3e01c40b3281aadb7f996525cdd4a3354f6d3801",
+            "license": "BSD-3-Clause with additional LLNL/DOE notices in lulesh.cc",
+            "path": "eval/hpc_corpus/sources/LULESH/3e01c40b3281aadb7f996525cdd4a3354f6d3801/lulesh.cc",
+            "project": "LULESH",
+            "raw_url": "https://github.com/LLNL/LULESH/raw/3e01c40b3281aadb7f996525cdd4a3354f6d3801/lulesh.cc",
+            "repository": "https://github.com/LLNL/LULESH",
+            "sha256": "dc606a45173169811bd465b0191a07fe97bddb464ea8281c7b0d279623f12bd4",
+            "upstream_path": "lulesh.cc",
+            "license_path": "eval/hpc_corpus/sources/LULESH/3e01c40b3281aadb7f996525cdd4a3354f6d3801/lulesh.cc",
+            "license_notice_lines": [
+              1,
+              146
+            ],
+            "function": "SumElemFaceNormal",
+            "start_byte": 14328,
+            "end_byte": 15798,
+            "start_line": 381,
+            "end_line": 415,
+            "extraction_sha256": "9f7247871c78812a5cc1d68fa537e270a8fd90aaf48daf0d7143d7d988e77ccf",
+            "role": "byte_exact_compile_helper"
+          }
+        ],
+        "adaptation": "Only the first initialization loop is distributed; all six face calls and the original function bytes are otherwise retained. Real_t/Index_t and SumElemFaceNormal are explicit shared compile context.",
+        "transformation": {
+          "kind": "mechanical_loop_fission",
+          "loop_header": "for (Index_t i = 0 ; i < 8 ; ++i) {",
+          "groups": [
+            [
+              0
+            ],
+            [
+              1,
+              2
+            ]
+          ],
+          "cloned_pure_prefix_statements": [],
+          "candidate_loop_count": 2,
+          "fp_expressions_changed": false,
+          "iteration_domains_changed": false,
+          "restrict_added": false
+        },
+        "compile_prelude": "using Real_t = double;\nusing Index_t = int;\n",
+        "compile_helpers": "static inline\nvoid SumElemFaceNormal(Real_t *normalX0, Real_t *normalY0, Real_t *normalZ0,\n                       Real_t *normalX1, Real_t *normalY1, Real_t *normalZ1,\n                       Real_t *normalX2, Real_t *normalY2, Real_t *normalZ2,\n                       Real_t *normalX3, Real_t *normalY3, Real_t *normalZ3,\n                       const Real_t x0, const Real_t y0, const Real_t z0,\n                       const Real_t x1, const Real_t y1, const Real_t z1,\n                       const Real_t x2, const Real_t y2, const Real_t z2,\n                       const Real_t x3, const Real_t y3, const Real_t z3)\n{\n   Real_t bisectX0 = Real_t(0.5) * (x3 + x2 - x1 - x0);\n   Real_t bisectY0 = Real_t(0.5) * (y3 + y2 - y1 - y0);\n   Real_t bisectZ0 = Real_t(0.5) * (z3 + z2 - z1 - z0);\n   Real_t bisectX1 = Real_t(0.5) * (x2 + x1 - x3 - x0);\n   Real_t bisectY1 = Real_t(0.5) * (y2 + y1 - y3 - y0);\n   Real_t bisectZ1 = Real_t(0.5) * (z2 + z1 - z3 - z0);\n   Real_t areaX = Real_t(0.25) * (bisectY0 * bisectZ1 - bisectZ0 * bisectY1);\n   Real_t areaY = Real_t(0.25) * (bisectZ0 * bisectX1 - bisectX0 * bisectZ1);\n   Real_t areaZ = Real_t(0.25) * (bisectX0 * bisectY1 - bisectY0 * bisectX1);\n\n   *normalX0 += areaX;\n   *normalX1 += areaX;\n   *normalX2 += areaX;\n   *normalX3 += areaX;\n\n   *normalY0 += areaY;\n   *normalY1 += areaY;\n   *normalY2 += areaY;\n   *normalY3 += areaY;\n\n   *normalZ0 += areaZ;\n   *normalZ1 += areaZ;\n   *normalZ2 += areaZ;\n   *normalZ3 += areaZ;\n}",
+        "compile_namespace": "",
+        "native_adapter": "\nvoid kernel(double* a0, double* a1, double* a2, double* a3, double* a4, double* a5, int n) {\n  (void)n;\n  CalcElemNodeNormals(a0, a1, a2, a3, a4, a5);\n}\n",
+        "native_function": "kernel",
+        "analysis_function": "CalcElemNodeNormals",
+        "input_contract": "Ordinary pointers may alias unless restrict is present in the upstream function. Exact bitwise outputs are compared for all six logical arrays.",
+        "alias_profiles": [],
+        "size_multiplier": 1,
+        "minimum_logical_size": 8
+      }
+    },
+    {
+      "case_id": "lulesh_calc_elem_node_normals_pfx_pfy_then_pfz",
+      "family": "lulesh_calc_elem_node_normals_initialization",
+      "original": "static inline\nvoid CalcElemNodeNormals(Real_t pfx[8],\n                         Real_t pfy[8],\n                         Real_t pfz[8],\n                         const Real_t x[8],\n                         const Real_t y[8],\n                         const Real_t z[8])\n{\n   for (Index_t i = 0 ; i < 8 ; ++i) {\n      pfx[i] = Real_t(0.0);\n      pfy[i] = Real_t(0.0);\n      pfz[i] = Real_t(0.0);\n   }\n   /* evaluate face one: nodes 0, 1, 2, 3 */\n   SumElemFaceNormal(&pfx[0], &pfy[0], &pfz[0],\n                  &pfx[1], &pfy[1], &pfz[1],\n                  &pfx[2], &pfy[2], &pfz[2],\n                  &pfx[3], &pfy[3], &pfz[3],\n                  x[0], y[0], z[0], x[1], y[1], z[1],\n                  x[2], y[2], z[2], x[3], y[3], z[3]);\n   /* evaluate face two: nodes 0, 4, 5, 1 */\n   SumElemFaceNormal(&pfx[0], &pfy[0], &pfz[0],\n                  &pfx[4], &pfy[4], &pfz[4],\n                  &pfx[5], &pfy[5], &pfz[5],\n                  &pfx[1], &pfy[1], &pfz[1],\n                  x[0], y[0], z[0], x[4], y[4], z[4],\n                  x[5], y[5], z[5], x[1], y[1], z[1]);\n   /* evaluate face three: nodes 1, 5, 6, 2 */\n   SumElemFaceNormal(&pfx[1], &pfy[1], &pfz[1],\n                  &pfx[5], &pfy[5], &pfz[5],\n                  &pfx[6], &pfy[6], &pfz[6],\n                  &pfx[2], &pfy[2], &pfz[2],\n                  x[1], y[1], z[1], x[5], y[5], z[5],\n                  x[6], y[6], z[6], x[2], y[2], z[2]);\n   /* evaluate face four: nodes 2, 6, 7, 3 */\n   SumElemFaceNormal(&pfx[2], &pfy[2], &pfz[2],\n                  &pfx[6], &pfy[6], &pfz[6],\n                  &pfx[7], &pfy[7], &pfz[7],\n                  &pfx[3], &pfy[3], &pfz[3],\n                  x[2], y[2], z[2], x[6], y[6], z[6],\n                  x[7], y[7], z[7], x[3], y[3], z[3]);\n   /* evaluate face five: nodes 3, 7, 4, 0 */\n   SumElemFaceNormal(&pfx[3], &pfy[3], &pfz[3],\n                  &pfx[7], &pfy[7], &pfz[7],\n                  &pfx[4], &pfy[4], &pfz[4],\n                  &pfx[0], &pfy[0], &pfz[0],\n                  x[3], y[3], z[3], x[7], y[7], z[7],\n                  x[4], y[4], z[4], x[0], y[0], z[0]);\n   /* evaluate face six: nodes 4, 7, 6, 5 */\n   SumElemFaceNormal(&pfx[4], &pfy[4], &pfz[4],\n                  &pfx[7], &pfy[7], &pfz[7],\n                  &pfx[6], &pfy[6], &pfz[6],\n                  &pfx[5], &pfy[5], &pfz[5],\n                  x[4], y[4], z[4], x[7], y[7], z[7],\n                  x[6], y[6], z[6], x[5], y[5], z[5]);\n}",
+      "candidate": "static inline\nvoid CalcElemNodeNormals(Real_t pfx[8],\n                         Real_t pfy[8],\n                         Real_t pfz[8],\n                         const Real_t x[8],\n                         const Real_t y[8],\n                         const Real_t z[8])\n{\n   for (Index_t i = 0 ; i < 8 ; ++i) {\n  pfx[i] = Real_t(0.0);\n  pfy[i] = Real_t(0.0);\n}\nfor (Index_t i = 0 ; i < 8 ; ++i) {\n  pfz[i] = Real_t(0.0);\n}\n   /* evaluate face one: nodes 0, 1, 2, 3 */\n   SumElemFaceNormal(&pfx[0], &pfy[0], &pfz[0],\n                  &pfx[1], &pfy[1], &pfz[1],\n                  &pfx[2], &pfy[2], &pfz[2],\n                  &pfx[3], &pfy[3], &pfz[3],\n                  x[0], y[0], z[0], x[1], y[1], z[1],\n                  x[2], y[2], z[2], x[3], y[3], z[3]);\n   /* evaluate face two: nodes 0, 4, 5, 1 */\n   SumElemFaceNormal(&pfx[0], &pfy[0], &pfz[0],\n                  &pfx[4], &pfy[4], &pfz[4],\n                  &pfx[5], &pfy[5], &pfz[5],\n                  &pfx[1], &pfy[1], &pfz[1],\n                  x[0], y[0], z[0], x[4], y[4], z[4],\n                  x[5], y[5], z[5], x[1], y[1], z[1]);\n   /* evaluate face three: nodes 1, 5, 6, 2 */\n   SumElemFaceNormal(&pfx[1], &pfy[1], &pfz[1],\n                  &pfx[5], &pfy[5], &pfz[5],\n                  &pfx[6], &pfy[6], &pfz[6],\n                  &pfx[2], &pfy[2], &pfz[2],\n                  x[1], y[1], z[1], x[5], y[5], z[5],\n                  x[6], y[6], z[6], x[2], y[2], z[2]);\n   /* evaluate face four: nodes 2, 6, 7, 3 */\n   SumElemFaceNormal(&pfx[2], &pfy[2], &pfz[2],\n                  &pfx[6], &pfy[6], &pfz[6],\n                  &pfx[7], &pfy[7], &pfz[7],\n                  &pfx[3], &pfy[3], &pfz[3],\n                  x[2], y[2], z[2], x[6], y[6], z[6],\n                  x[7], y[7], z[7], x[3], y[3], z[3]);\n   /* evaluate face five: nodes 3, 7, 4, 0 */\n   SumElemFaceNormal(&pfx[3], &pfy[3], &pfz[3],\n                  &pfx[7], &pfy[7], &pfz[7],\n                  &pfx[4], &pfy[4], &pfz[4],\n                  &pfx[0], &pfy[0], &pfz[0],\n                  x[3], y[3], z[3], x[7], y[7], z[7],\n                  x[4], y[4], z[4], x[0], y[0], z[0]);\n   /* evaluate face six: nodes 4, 7, 6, 5 */\n   SumElemFaceNormal(&pfx[4], &pfy[4], &pfz[4],\n                  &pfx[7], &pfy[7], &pfz[7],\n                  &pfx[6], &pfy[6], &pfz[6],\n                  &pfx[5], &pfy[5], &pfz[5],\n                  x[4], y[4], z[4], x[7], y[7], z[7],\n                  x[6], y[6], z[6], x[5], y[5], z[5]);\n}",
+      "ground_truth": {
+        "label": "equivalent",
+        "rationale": "The distributed loop only zeroes pfx/pfy/pfz and performs no reads. After all split passes, the complete array state before the unchanged six face updates is identical, including under pointer aliasing.",
+        "method": "source_semantics_review_before_v3_certificate",
+        "reviewer": "single_agent_source_review_not_human",
+        "blinded": true
+      },
+      "provenance": {
+        "benchmark": "LULESH",
+        "repository": "https://github.com/LLNL/LULESH",
+        "commit": "3e01c40b3281aadb7f996525cdd4a3354f6d3801",
+        "license": "BSD-3-Clause with additional LLNL/DOE notices in lulesh.cc",
+        "sources": [
+          {
+            "bytes": 91247,
+            "commit": "3e01c40b3281aadb7f996525cdd4a3354f6d3801",
+            "license": "BSD-3-Clause with additional LLNL/DOE notices in lulesh.cc",
+            "path": "eval/hpc_corpus/sources/LULESH/3e01c40b3281aadb7f996525cdd4a3354f6d3801/lulesh.cc",
+            "project": "LULESH",
+            "raw_url": "https://github.com/LLNL/LULESH/raw/3e01c40b3281aadb7f996525cdd4a3354f6d3801/lulesh.cc",
+            "repository": "https://github.com/LLNL/LULESH",
+            "sha256": "dc606a45173169811bd465b0191a07fe97bddb464ea8281c7b0d279623f12bd4",
+            "upstream_path": "lulesh.cc",
+            "license_path": "eval/hpc_corpus/sources/LULESH/3e01c40b3281aadb7f996525cdd4a3354f6d3801/lulesh.cc",
+            "license_notice_lines": [
+              1,
+              146
+            ],
+            "function": "CalcElemNodeNormals",
+            "start_byte": 15846,
+            "end_byte": 18269,
+            "start_line": 419,
+            "end_line": 474,
+            "extraction_sha256": "c00ebd54d4abb485968a82ee592da49cee19f732c2b6f069636a6a476fac1dcb"
+          },
+          {
+            "bytes": 91247,
+            "commit": "3e01c40b3281aadb7f996525cdd4a3354f6d3801",
+            "license": "BSD-3-Clause with additional LLNL/DOE notices in lulesh.cc",
+            "path": "eval/hpc_corpus/sources/LULESH/3e01c40b3281aadb7f996525cdd4a3354f6d3801/lulesh.cc",
+            "project": "LULESH",
+            "raw_url": "https://github.com/LLNL/LULESH/raw/3e01c40b3281aadb7f996525cdd4a3354f6d3801/lulesh.cc",
+            "repository": "https://github.com/LLNL/LULESH",
+            "sha256": "dc606a45173169811bd465b0191a07fe97bddb464ea8281c7b0d279623f12bd4",
+            "upstream_path": "lulesh.cc",
+            "license_path": "eval/hpc_corpus/sources/LULESH/3e01c40b3281aadb7f996525cdd4a3354f6d3801/lulesh.cc",
+            "license_notice_lines": [
+              1,
+              146
+            ],
+            "function": "SumElemFaceNormal",
+            "start_byte": 14328,
+            "end_byte": 15798,
+            "start_line": 381,
+            "end_line": 415,
+            "extraction_sha256": "9f7247871c78812a5cc1d68fa537e270a8fd90aaf48daf0d7143d7d988e77ccf",
+            "role": "byte_exact_compile_helper"
+          }
+        ],
+        "adaptation": "Only the first initialization loop is distributed; all six face calls and the original function bytes are otherwise retained. Real_t/Index_t and SumElemFaceNormal are explicit shared compile context.",
+        "transformation": {
+          "kind": "mechanical_loop_fission",
+          "loop_header": "for (Index_t i = 0 ; i < 8 ; ++i) {",
+          "groups": [
+            [
+              0,
+              1
+            ],
+            [
+              2
+            ]
+          ],
+          "cloned_pure_prefix_statements": [],
+          "candidate_loop_count": 2,
+          "fp_expressions_changed": false,
+          "iteration_domains_changed": false,
+          "restrict_added": false
+        },
+        "compile_prelude": "using Real_t = double;\nusing Index_t = int;\n",
+        "compile_helpers": "static inline\nvoid SumElemFaceNormal(Real_t *normalX0, Real_t *normalY0, Real_t *normalZ0,\n                       Real_t *normalX1, Real_t *normalY1, Real_t *normalZ1,\n                       Real_t *normalX2, Real_t *normalY2, Real_t *normalZ2,\n                       Real_t *normalX3, Real_t *normalY3, Real_t *normalZ3,\n                       const Real_t x0, const Real_t y0, const Real_t z0,\n                       const Real_t x1, const Real_t y1, const Real_t z1,\n                       const Real_t x2, const Real_t y2, const Real_t z2,\n                       const Real_t x3, const Real_t y3, const Real_t z3)\n{\n   Real_t bisectX0 = Real_t(0.5) * (x3 + x2 - x1 - x0);\n   Real_t bisectY0 = Real_t(0.5) * (y3 + y2 - y1 - y0);\n   Real_t bisectZ0 = Real_t(0.5) * (z3 + z2 - z1 - z0);\n   Real_t bisectX1 = Real_t(0.5) * (x2 + x1 - x3 - x0);\n   Real_t bisectY1 = Real_t(0.5) * (y2 + y1 - y3 - y0);\n   Real_t bisectZ1 = Real_t(0.5) * (z2 + z1 - z3 - z0);\n   Real_t areaX = Real_t(0.25) * (bisectY0 * bisectZ1 - bisectZ0 * bisectY1);\n   Real_t areaY = Real_t(0.25) * (bisectZ0 * bisectX1 - bisectX0 * bisectZ1);\n   Real_t areaZ = Real_t(0.25) * (bisectX0 * bisectY1 - bisectY0 * bisectX1);\n\n   *normalX0 += areaX;\n   *normalX1 += areaX;\n   *normalX2 += areaX;\n   *normalX3 += areaX;\n\n   *normalY0 += areaY;\n   *normalY1 += areaY;\n   *normalY2 += areaY;\n   *normalY3 += areaY;\n\n   *normalZ0 += areaZ;\n   *normalZ1 += areaZ;\n   *normalZ2 += areaZ;\n   *normalZ3 += areaZ;\n}",
+        "compile_namespace": "",
+        "native_adapter": "\nvoid kernel(double* a0, double* a1, double* a2, double* a3, double* a4, double* a5, int n) {\n  (void)n;\n  CalcElemNodeNormals(a0, a1, a2, a3, a4, a5);\n}\n",
+        "native_function": "kernel",
+        "analysis_function": "CalcElemNodeNormals",
+        "input_contract": "Ordinary pointers may alias unless restrict is present in the upstream function. Exact bitwise outputs are compared for all six logical arrays.",
+        "alias_profiles": [],
+        "size_multiplier": 1,
+        "minimum_logical_size": 8
+      }
+    },
+    {
+      "case_id": "minife_fused_waxpby_split_reversed",
+      "family": "minife_fused_waxpby",
+      "original": "template<typename VectorType>\nvoid\n  fused_waxpby(typename VectorType::ScalarType alpha, const VectorType& x,\n         typename VectorType::ScalarType beta, const VectorType& y,\n         VectorType& w,\n         typename VectorType::ScalarType alpha2, const VectorType& x2,\n         typename VectorType::ScalarType beta2, const VectorType& y2,\n         VectorType& w2)\n{\n  typedef typename VectorType::ScalarType ScalarType;\n\n#ifdef MINIFE_DEBUG\n  if (y.local_size < x.local_size || w.local_size < x.local_size) {\n    std::cerr << \"miniFE::waxpby ERROR, y and w must be at least as long as x.\" << std::endl;\n    return;\n  }\n#endif\n\n  int n = x.coefs.size();\n  const ScalarType* xcoefs = &x.coefs[0];\n  const ScalarType* ycoefs = &y.coefs[0];\n        ScalarType* wcoefs = &w.coefs[0];\n\n  const ScalarType* x2coefs = &x2.coefs[0];\n  const ScalarType* y2coefs = &y2.coefs[0];\n        ScalarType* w2coefs = &w2.coefs[0];\n\n  for(int i=0; i<n; ++i) {\n    wcoefs[i] = alpha*xcoefs[i] + beta*ycoefs[i];\n    w2coefs[i] = alpha2*x2coefs[i] + beta2*y2coefs[i];\n  }\n}",
+      "candidate": "template<typename VectorType>\nvoid\n  fused_waxpby(typename VectorType::ScalarType alpha, const VectorType& x,\n         typename VectorType::ScalarType beta, const VectorType& y,\n         VectorType& w,\n         typename VectorType::ScalarType alpha2, const VectorType& x2,\n         typename VectorType::ScalarType beta2, const VectorType& y2,\n         VectorType& w2)\n{\n  typedef typename VectorType::ScalarType ScalarType;\n\n#ifdef MINIFE_DEBUG\n  if (y.local_size < x.local_size || w.local_size < x.local_size) {\n    std::cerr << \"miniFE::waxpby ERROR, y and w must be at least as long as x.\" << std::endl;\n    return;\n  }\n#endif\n\n  int n = x.coefs.size();\n  const ScalarType* xcoefs = &x.coefs[0];\n  const ScalarType* ycoefs = &y.coefs[0];\n        ScalarType* wcoefs = &w.coefs[0];\n\n  const ScalarType* x2coefs = &x2.coefs[0];\n  const ScalarType* y2coefs = &y2.coefs[0];\n        ScalarType* w2coefs = &w2.coefs[0];\n\n  for(int i=0; i<n; ++i) {\n  w2coefs[i] = alpha2*x2coefs[i] + beta2*y2coefs[i];\n}\nfor(int i=0; i<n; ++i) {\n  wcoefs[i] = alpha*xcoefs[i] + beta*ycoefs[i];\n}\n}",
+      "ground_truth": {
+        "label": "non_equivalent",
+        "rationale": "The upstream signature has no restrict or non-aliasing contract. The candidate runs the w2 pass before the w pass. If w aliases x2/y2, the original w2 expression observes the same-iteration w update, while the reversed candidate reads the old x2/y2 values.",
+        "method": "source_semantics_review_before_v3_certificate",
+        "reviewer": "single_agent_source_review_not_human",
+        "blinded": true
+      },
+      "provenance": {
+        "benchmark": "miniFE",
+        "repository": "https://github.com/Mantevo/miniFE",
+        "commit": "c79e0f7f7afdd6c8191936efce7a668316159cc3",
+        "license": "LGPL-2.1-or-later (upstream source notice)",
+        "sources": [
+          {
+            "bytes": 6637,
+            "commit": "c79e0f7f7afdd6c8191936efce7a668316159cc3",
+            "license": "LGPL-2.1-or-later (upstream source notice)",
+            "path": "eval/hpc_corpus/sources/miniFE/c79e0f7f7afdd6c8191936efce7a668316159cc3/ref/src/Vector_functions.hpp",
+            "project": "miniFE",
+            "raw_url": "https://github.com/Mantevo/miniFE/raw/c79e0f7f7afdd6c8191936efce7a668316159cc3/ref/src/Vector_functions.hpp",
+            "repository": "https://github.com/Mantevo/miniFE",
+            "sha256": "c4b5f0fe3dc4a88f90975e28ed20edc4ac5341d81ed85daca9a004e8d0d4e7c5",
+            "upstream_path": "ref/src/Vector_functions.hpp",
+            "license_path": "eval/hpc_corpus/sources/miniFE/c79e0f7f7afdd6c8191936efce7a668316159cc3/LICENSE",
+            "license_sha256": "b170c94196cfb817d50d04a1a20e9c9a2a3e304d9492fe7ee2a31e93652f3fe2",
+            "function": "fused_waxpby",
+            "start_byte": 4493,
+            "end_byte": 5547,
+            "start_line": 154,
+            "end_line": 185,
+            "extraction_sha256": "9e1461e6aea844699c4929e4b670e8358062d6ac2fa2a69ff2fed70943ebc3e3"
+          }
+        ],
+        "adaptation": "The real upstream fused loop is split into its two existing updates with the pass order reversed. A non-owning Vector/CoefView compile shim and one instantiate the template; they are identical for original and candidate.",
+        "transformation": {
+          "kind": "mechanical_loop_fission",
+          "loop_header": "for(int i=0; i<n; ++i) {",
+          "groups": [
+            [
+              1
+            ],
+            [
+              0
+            ]
+          ],
+          "cloned_pure_prefix_statements": [],
+          "candidate_loop_count": 2,
+          "fp_expressions_changed": false,
+          "iteration_domains_changed": false,
+          "restrict_added": false
+        },
+        "compile_prelude": "\nnamespace miniFE {\nstruct Vector {\n  using ScalarType = double;\n  struct CoefView {\n    double* data;\n    int length;\n    int size() const { return length; }\n    double& operator[](int index) { return data[index]; }\n    const double& operator[](int index) const { return data[index]; }\n  };\n  CoefView coefs;\n  int local_size;\n};\n}\n",
+        "compile_helpers": "",
+        "compile_namespace": "miniFE",
+        "native_adapter": "\nvoid kernel(double* a0, double* a1, double* a2, double* a3, double* a4, double* a5, int n) {\n  using V = miniFE::Vector;\n  V x{{a0, n}, n};\n  V y{{a1, n}, n};\n  V w{{a2, n}, n};\n  V x2{{a3, n}, n};\n  V y2{{a4, n}, n};\n  V w2{{a5, n}, n};\n  miniFE::fused_waxpby<V>(1.25, x, -0.75, y, w, 0.5, x2, 1.5, y2, w2);\n}\n",
+        "native_function": "kernel",
+        "analysis_function": "fused_waxpby",
+        "input_contract": "Ordinary pointers may alias unless restrict is present in the upstream function. Exact bitwise outputs are compared for all six logical arrays.",
+        "alias_profiles": [
+          [
+            2,
+            3
+          ],
+          [
+            2,
+            4
+          ]
+        ],
+        "size_multiplier": 1,
+        "minimum_logical_size": 0
+      }
+    },
+    {
+      "case_id": "hecbench_cross_kernel_output_fission",
+      "family": "hecbench_cross_kernel",
+      "original": "template <typename T, typename StrideType>\nvoid cross_kernel(\n    int numel,\n          T* out,\n    const T* x1,\n    const T* x2,\n    StrideType ostride,\n    StrideType x1stride,\n    StrideType x2stride)\n{\n  #pragma omp target teams distribute parallel for num_threads(256)\n  for (int i = 0; i < numel; i++) {\n    auto* out_row = out + 3*i;\n    const auto* x1_row = x1 + 3*i;\n    const auto* x2_row = x2 + 3*i;\n\n    const T val0 = (x1_row[1 * x1stride] * x2_row[2 * x2stride] -\n                    x1_row[2 * x1stride] * x2_row[1 * x2stride]);\n\n    const T val1 = (x1_row[2 * x1stride] * x2_row[0 * x2stride] -\n                    x1_row[0 * x1stride] * x2_row[2 * x2stride]);\n\n    const T val2 = (x1_row[0 * x1stride] * x2_row[1 * x2stride] -\n                    x1_row[1 * x1stride] * x2_row[0 * x2stride]);\n\n    out_row[0 * ostride] = val0;\n    out_row[1 * ostride] = val1;\n    out_row[2 * ostride] = val2;\n  }\n}",
+      "candidate": "template <typename T, typename StrideType>\nvoid cross_kernel(\n    int numel,\n          T* out,\n    const T* x1,\n    const T* x2,\n    StrideType ostride,\n    StrideType x1stride,\n    StrideType x2stride)\n{\n  #pragma omp target teams distribute parallel for num_threads(256)\n  for (int i = 0; i < numel; i++) {\n  auto* out_row = out + 3*i;\n  const auto* x1_row = x1 + 3*i;\n  const auto* x2_row = x2 + 3*i;\n  const T val0 = (x1_row[1 * x1stride] * x2_row[2 * x2stride] -\n                      x1_row[2 * x1stride] * x2_row[1 * x2stride]);\n  out_row[0 * ostride] = val0;\n}\n  #pragma omp target teams distribute parallel for num_threads(256)\nfor (int i = 0; i < numel; i++) {\n  auto* out_row = out + 3*i;\n  const auto* x1_row = x1 + 3*i;\n  const auto* x2_row = x2 + 3*i;\n  const T val1 = (x1_row[2 * x1stride] * x2_row[0 * x2stride] -\n                      x1_row[0 * x1stride] * x2_row[2 * x2stride]);\n  out_row[1 * ostride] = val1;\n}\n  #pragma omp target teams distribute parallel for num_threads(256)\nfor (int i = 0; i < numel; i++) {\n  auto* out_row = out + 3*i;\n  const auto* x1_row = x1 + 3*i;\n  const auto* x2_row = x2 + 3*i;\n  const T val2 = (x1_row[0 * x1stride] * x2_row[1 * x2stride] -\n                      x1_row[1 * x1stride] * x2_row[0 * x2stride]);\n  out_row[2 * ostride] = val2;\n}\n}",
+      "ground_truth": {
+        "label": "non_equivalent",
+        "rationale": "out may alias x1/x2. The original computes all three components before any component store. Separate passes re-read source values after earlier component stores, so an out==x1 input distinguishes them.",
+        "method": "source_semantics_review_before_v3_certificate",
+        "reviewer": "single_agent_source_review_not_human",
+        "blinded": true
+      },
+      "provenance": {
+        "benchmark": "HeCBench",
+        "repository": "https://github.com/zjin-lcf/HeCBench",
+        "commit": "15fdcde284b70fa965eec1eb587a34e881267a8c",
+        "license": "BSD-3-Clause (HeCBench root LICENSE)",
+        "sources": [
+          {
+            "bytes": 5470,
+            "commit": "15fdcde284b70fa965eec1eb587a34e881267a8c",
+            "license": "BSD-3-Clause (HeCBench root LICENSE)",
+            "path": "eval/hpc_corpus/sources/HeCBench/15fdcde284b70fa965eec1eb587a34e881267a8c/src/cross-omp/main.cpp",
+            "project": "HeCBench",
+            "raw_url": "https://github.com/zjin-lcf/HeCBench/raw/15fdcde284b70fa965eec1eb587a34e881267a8c/src/cross-omp/main.cpp",
+            "repository": "https://github.com/zjin-lcf/HeCBench",
+            "sha256": "00be5670ba012f04cfc4ccda2966f5356d6acd163040db05d78e8e2faa2e9c78",
+            "upstream_path": "src/cross-omp/main.cpp",
+            "license_path": "eval/hpc_corpus/sources/HeCBench/15fdcde284b70fa965eec1eb587a34e881267a8c/LICENSE",
+            "license_sha256": "eae7fae6934a2452b211684b270683d5e87d865604e388d9ca123f5438a4165a",
+            "function": "cross_kernel",
+            "start_byte": 250,
+            "end_byte": 1164,
+            "start_line": 12,
+            "end_line": 41,
+            "extraction_sha256": "8a1f3b21457d0b4d06a55bf927c84ca3c49b264299144cde694b2da759eb7598"
+          }
+        ],
+        "adaptation": "Each candidate pass retains one component calculation/store pair. Only the read-only pointer/input setup is cloned to satisfy lexical scope; arithmetic, strides, domains and the OpenMP directive are unchanged.",
+        "transformation": {
+          "kind": "mechanical_loop_fission",
+          "loop_header": "for (int i = 0; i < numel; i++) {",
+          "groups": [
+            [
+              3,
+              6
+            ],
+            [
+              4,
+              7
+            ],
+            [
+              5,
+              8
+            ]
+          ],
+          "cloned_pure_prefix_statements": [
+            0,
+            1,
+            2
+          ],
+          "candidate_loop_count": 3,
+          "fp_expressions_changed": false,
+          "iteration_domains_changed": false,
+          "restrict_added": false
+        },
+        "compile_prelude": "",
+        "compile_helpers": "",
+        "compile_namespace": "",
+        "native_adapter": "\nvoid kernel(double* a0, double* a1, double* a2, double* a3, double* a4, double* a5, int n) {\n  (void)a3; (void)a4; (void)a5;\n  cross_kernel<double, int>(n, a0, a1, a2, 1, 1, 1);\n}\n",
+        "native_function": "kernel",
+        "analysis_function": "cross_kernel",
+        "input_contract": "Ordinary pointers may alias unless restrict is present in the upstream function. Exact bitwise outputs are compared for all six logical arrays.",
+        "alias_profiles": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ]
+        ],
+        "size_multiplier": 3,
+        "minimum_logical_size": 0
+      }
+    },
+    {
+      "case_id": "hecbench_cross2_kernel_output_fission",
+      "family": "hecbench_cross2_kernel",
+      "original": "template <typename T, typename StrideType>\nvoid cross2_kernel(\n    int numel,\n          T* out,\n    const T* x1,\n    const T* x2,\n    StrideType ostride,\n    StrideType x1stride,\n    StrideType x2stride)\n{\n  #pragma omp target teams distribute parallel for num_threads(256)\n  for (int i = 0; i < numel; i++) {\n    auto* out_row = out + 3*i;\n    const auto* x1_row = x1 + 3*i;\n    const auto* x2_row = x2 + 3*i;\n\n    const T x1_c0 = x1_row[0 * x1stride];\n    const T x1_c1 = x1_row[1 * x1stride];\n    const T x1_c2 = x1_row[2 * x1stride];\n    const T x2_c0 = x2_row[0 * x2stride];\n    const T x2_c1 = x2_row[1 * x2stride];\n    const T x2_c2 = x2_row[2 * x2stride];\n\n    const T val0 = x1_c1 * x2_c2 - x1_c2 * x2_c1 ;\n\n    const T val1 = x1_c2 * x2_c0 - x1_c0 * x2_c2 ;\n\n    const T val2 = x1_c0 * x2_c1 - x1_c1 * x2_c0 ;\n\n    out_row[0 * ostride] = val0;\n    out_row[1 * ostride] = val1;\n    out_row[2 * ostride] = val2;\n  }\n}",
+      "candidate": "template <typename T, typename StrideType>\nvoid cross2_kernel(\n    int numel,\n          T* out,\n    const T* x1,\n    const T* x2,\n    StrideType ostride,\n    StrideType x1stride,\n    StrideType x2stride)\n{\n  #pragma omp target teams distribute parallel for num_threads(256)\n  for (int i = 0; i < numel; i++) {\n  auto* out_row = out + 3*i;\n  const auto* x1_row = x1 + 3*i;\n  const auto* x2_row = x2 + 3*i;\n  const T x1_c0 = x1_row[0 * x1stride];\n  const T x1_c1 = x1_row[1 * x1stride];\n  const T x1_c2 = x1_row[2 * x1stride];\n  const T x2_c0 = x2_row[0 * x2stride];\n  const T x2_c1 = x2_row[1 * x2stride];\n  const T x2_c2 = x2_row[2 * x2stride];\n  const T val0 = x1_c1 * x2_c2 - x1_c2 * x2_c1 ;\n  out_row[0 * ostride] = val0;\n}\n  #pragma omp target teams distribute parallel for num_threads(256)\nfor (int i = 0; i < numel; i++) {\n  auto* out_row = out + 3*i;\n  const auto* x1_row = x1 + 3*i;\n  const auto* x2_row = x2 + 3*i;\n  const T x1_c0 = x1_row[0 * x1stride];\n  const T x1_c1 = x1_row[1 * x1stride];\n  const T x1_c2 = x1_row[2 * x1stride];\n  const T x2_c0 = x2_row[0 * x2stride];\n  const T x2_c1 = x2_row[1 * x2stride];\n  const T x2_c2 = x2_row[2 * x2stride];\n  const T val1 = x1_c2 * x2_c0 - x1_c0 * x2_c2 ;\n  out_row[1 * ostride] = val1;\n}\n  #pragma omp target teams distribute parallel for num_threads(256)\nfor (int i = 0; i < numel; i++) {\n  auto* out_row = out + 3*i;\n  const auto* x1_row = x1 + 3*i;\n  const auto* x2_row = x2 + 3*i;\n  const T x1_c0 = x1_row[0 * x1stride];\n  const T x1_c1 = x1_row[1 * x1stride];\n  const T x1_c2 = x1_row[2 * x1stride];\n  const T x2_c0 = x2_row[0 * x2stride];\n  const T x2_c1 = x2_row[1 * x2stride];\n  const T x2_c2 = x2_row[2 * x2stride];\n  const T val2 = x1_c0 * x2_c1 - x1_c1 * x2_c0 ;\n  out_row[2 * ostride] = val2;\n}\n}",
+      "ground_truth": {
+        "label": "non_equivalent",
+        "rationale": "out may alias x1/x2. The original computes all three components before any component store. Separate passes re-read source values after earlier component stores, so an out==x1 input distinguishes them.",
+        "method": "source_semantics_review_before_v3_certificate",
+        "reviewer": "single_agent_source_review_not_human",
+        "blinded": true
+      },
+      "provenance": {
+        "benchmark": "HeCBench",
+        "repository": "https://github.com/zjin-lcf/HeCBench",
+        "commit": "15fdcde284b70fa965eec1eb587a34e881267a8c",
+        "license": "BSD-3-Clause (HeCBench root LICENSE)",
+        "sources": [
+          {
+            "bytes": 5470,
+            "commit": "15fdcde284b70fa965eec1eb587a34e881267a8c",
+            "license": "BSD-3-Clause (HeCBench root LICENSE)",
+            "path": "eval/hpc_corpus/sources/HeCBench/15fdcde284b70fa965eec1eb587a34e881267a8c/src/cross-omp/main.cpp",
+            "project": "HeCBench",
+            "raw_url": "https://github.com/zjin-lcf/HeCBench/raw/15fdcde284b70fa965eec1eb587a34e881267a8c/src/cross-omp/main.cpp",
+            "repository": "https://github.com/zjin-lcf/HeCBench",
+            "sha256": "00be5670ba012f04cfc4ccda2966f5356d6acd163040db05d78e8e2faa2e9c78",
+            "upstream_path": "src/cross-omp/main.cpp",
+            "license_path": "eval/hpc_corpus/sources/HeCBench/15fdcde284b70fa965eec1eb587a34e881267a8c/LICENSE",
+            "license_sha256": "eae7fae6934a2452b211684b270683d5e87d865604e388d9ca123f5438a4165a",
+            "function": "cross2_kernel",
+            "start_byte": 1166,
+            "end_byte": 2091,
+            "start_line": 43,
+            "end_line": 76,
+            "extraction_sha256": "bfd46bb8b7fbcdfd6af0fa96dbcff96d9556be3c749b91368761aeb6bb9c83cc"
+          }
+        ],
+        "adaptation": "Each candidate pass retains one component calculation/store pair. Only the read-only pointer/input setup is cloned to satisfy lexical scope; arithmetic, strides, domains and the OpenMP directive are unchanged.",
+        "transformation": {
+          "kind": "mechanical_loop_fission",
+          "loop_header": "for (int i = 0; i < numel; i++) {",
+          "groups": [
+            [
+              9,
+              12
+            ],
+            [
+              10,
+              13
+            ],
+            [
+              11,
+              14
+            ]
+          ],
+          "cloned_pure_prefix_statements": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ],
+          "candidate_loop_count": 3,
+          "fp_expressions_changed": false,
+          "iteration_domains_changed": false,
+          "restrict_added": false
+        },
+        "compile_prelude": "",
+        "compile_helpers": "",
+        "compile_namespace": "",
+        "native_adapter": "\nvoid kernel(double* a0, double* a1, double* a2, double* a3, double* a4, double* a5, int n) {\n  (void)a3; (void)a4; (void)a5;\n  cross2_kernel<double, int>(n, a0, a1, a2, 1, 1, 1);\n}\n",
+        "native_function": "kernel",
+        "analysis_function": "cross2_kernel",
+        "input_contract": "Ordinary pointers may alias unless restrict is present in the upstream function. Exact bitwise outputs are compared for all six logical arrays.",
+        "alias_profiles": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ]
+        ],
+        "size_multiplier": 3,
+        "minimum_logical_size": 0
+      }
+    },
+    {
+      "case_id": "hecbench_cross3_kernel_output_fission",
+      "family": "hecbench_cross3_kernel",
+      "original": "template <typename T>\nvoid cross3_kernel(\n    int numel,\n          T* out,\n    const T* x1,\n    const T* x2)\n{\n  #pragma omp target teams distribute parallel for num_threads(256)\n  for (int i = 0; i < numel; i++) {\n    auto* out_row = out + 3*i;\n    const auto* x1_row = x1 + 3*i;\n    const auto* x2_row = x2 + 3*i;\n\n    const T x1_c0 = x1_row[0];\n    const T x1_c1 = x1_row[1];\n    const T x1_c2 = x1_row[2];\n    const T x2_c0 = x2_row[0];\n    const T x2_c1 = x2_row[1];\n    const T x2_c2 = x2_row[2];\n\n    const T val0 = x1_c1 * x2_c2 - x1_c2 * x2_c1 ;\n\n    const T val1 = x1_c2 * x2_c0 - x1_c0 * x2_c2 ;\n\n    const T val2 = x1_c0 * x2_c1 - x1_c1 * x2_c0 ;\n\n    out_row[0] = val0;\n    out_row[1] = val1;\n    out_row[2] = val2;\n  }\n}",
+      "candidate": "template <typename T>\nvoid cross3_kernel(\n    int numel,\n          T* out,\n    const T* x1,\n    const T* x2)\n{\n  #pragma omp target teams distribute parallel for num_threads(256)\n  for (int i = 0; i < numel; i++) {\n  auto* out_row = out + 3*i;\n  const auto* x1_row = x1 + 3*i;\n  const auto* x2_row = x2 + 3*i;\n  const T x1_c0 = x1_row[0];\n  const T x1_c1 = x1_row[1];\n  const T x1_c2 = x1_row[2];\n  const T x2_c0 = x2_row[0];\n  const T x2_c1 = x2_row[1];\n  const T x2_c2 = x2_row[2];\n  const T val0 = x1_c1 * x2_c2 - x1_c2 * x2_c1 ;\n  out_row[0] = val0;\n}\n  #pragma omp target teams distribute parallel for num_threads(256)\nfor (int i = 0; i < numel; i++) {\n  auto* out_row = out + 3*i;\n  const auto* x1_row = x1 + 3*i;\n  const auto* x2_row = x2 + 3*i;\n  const T x1_c0 = x1_row[0];\n  const T x1_c1 = x1_row[1];\n  const T x1_c2 = x1_row[2];\n  const T x2_c0 = x2_row[0];\n  const T x2_c1 = x2_row[1];\n  const T x2_c2 = x2_row[2];\n  const T val1 = x1_c2 * x2_c0 - x1_c0 * x2_c2 ;\n  out_row[1] = val1;\n}\n  #pragma omp target teams distribute parallel for num_threads(256)\nfor (int i = 0; i < numel; i++) {\n  auto* out_row = out + 3*i;\n  const auto* x1_row = x1 + 3*i;\n  const auto* x2_row = x2 + 3*i;\n  const T x1_c0 = x1_row[0];\n  const T x1_c1 = x1_row[1];\n  const T x1_c2 = x1_row[2];\n  const T x2_c0 = x2_row[0];\n  const T x2_c1 = x2_row[1];\n  const T x2_c2 = x2_row[2];\n  const T val2 = x1_c0 * x2_c1 - x1_c1 * x2_c0 ;\n  out_row[2] = val2;\n}\n}",
+      "ground_truth": {
+        "label": "non_equivalent",
+        "rationale": "out may alias x1/x2. The original computes all three components before any component store. Separate passes re-read source values after earlier component stores, so an out==x1 input distinguishes them.",
+        "method": "source_semantics_review_before_v3_certificate",
+        "reviewer": "single_agent_source_review_not_human",
+        "blinded": true
+      },
+      "provenance": {
+        "benchmark": "HeCBench",
+        "repository": "https://github.com/zjin-lcf/HeCBench",
+        "commit": "15fdcde284b70fa965eec1eb587a34e881267a8c",
+        "license": "BSD-3-Clause (HeCBench root LICENSE)",
+        "sources": [
+          {
+            "bytes": 5470,
+            "commit": "15fdcde284b70fa965eec1eb587a34e881267a8c",
+            "license": "BSD-3-Clause (HeCBench root LICENSE)",
+            "path": "eval/hpc_corpus/sources/HeCBench/15fdcde284b70fa965eec1eb587a34e881267a8c/src/cross-omp/main.cpp",
+            "project": "HeCBench",
+            "raw_url": "https://github.com/zjin-lcf/HeCBench/raw/15fdcde284b70fa965eec1eb587a34e881267a8c/src/cross-omp/main.cpp",
+            "repository": "https://github.com/zjin-lcf/HeCBench",
+            "sha256": "00be5670ba012f04cfc4ccda2966f5356d6acd163040db05d78e8e2faa2e9c78",
+            "upstream_path": "src/cross-omp/main.cpp",
+            "license_path": "eval/hpc_corpus/sources/HeCBench/15fdcde284b70fa965eec1eb587a34e881267a8c/LICENSE",
+            "license_sha256": "eae7fae6934a2452b211684b270683d5e87d865604e388d9ca123f5438a4165a",
+            "function": "cross3_kernel",
+            "start_byte": 2093,
+            "end_byte": 2827,
+            "start_line": 78,
+            "end_line": 108,
+            "extraction_sha256": "607c976a89ac75b480037437cee0ae3a73ee1ea3c07fe37858324267802148c8"
+          }
+        ],
+        "adaptation": "Each candidate pass retains one component calculation/store pair. Only the read-only pointer/input setup is cloned to satisfy lexical scope; arithmetic, strides, domains and the OpenMP directive are unchanged.",
+        "transformation": {
+          "kind": "mechanical_loop_fission",
+          "loop_header": "for (int i = 0; i < numel; i++) {",
+          "groups": [
+            [
+              9,
+              12
+            ],
+            [
+              10,
+              13
+            ],
+            [
+              11,
+              14
+            ]
+          ],
+          "cloned_pure_prefix_statements": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ],
+          "candidate_loop_count": 3,
+          "fp_expressions_changed": false,
+          "iteration_domains_changed": false,
+          "restrict_added": false
+        },
+        "compile_prelude": "",
+        "compile_helpers": "",
+        "compile_namespace": "",
+        "native_adapter": "\nvoid kernel(double* a0, double* a1, double* a2, double* a3, double* a4, double* a5, int n) {\n  (void)a3; (void)a4; (void)a5;\n  cross3_kernel<double>(n, a0, a1, a2);\n}\n",
+        "native_function": "kernel",
+        "analysis_function": "cross3_kernel",
+        "input_contract": "Ordinary pointers may alias unless restrict is present in the upstream function. Exact bitwise outputs are compared for all six logical arrays.",
+        "alias_profiles": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ]
+        ],
+        "size_multiplier": 3,
+        "minimum_logical_size": 0
+      }
+    },
+    {
+      "case_id": "hecbench_resize_inner_index_fission",
+      "family": "hecbench_resize_inner_indices",
+      "original": "template <class T, std::size_t CHANNELS_PER_ITER>\nvoid resize (\n    T *__restrict output,\n    size_t output_size, int out_height, int out_width,\n    const T *__restrict input, int in_height, int in_width,\n    float o2i_fy, float o2i_fx, bool round, bool half_pixel_centers)\n{\n    auto iters_required = output_size / CHANNELS_PER_ITER;\n\n    #pragma omp target teams distribute parallel for num_teams(29184) thread_limit(256)\n    for (int iter = 0; iter < iters_required; iter++) {\n\n       auto in_image_size = in_height * in_width;\n       auto out_image_size = out_height * out_width;\n\n       /* we need `num_channel_iters_per_xy` iterations per (x, y) and there are `out_image_size`\n        * combinations of (x, y); hence, we'll need `num_channel_iters_per_xy * out_image_size`\n        * iterations in total to finish the resize operation\n        */\n        const int c_start = (iter / out_image_size) * CHANNELS_PER_ITER;\n\n        /* note here that consecutive `iter` values will often have consecutive `x` values\n         * => stores into output will be coalesced across threads\n         */\n        const int y = (iter % out_image_size) / out_width;\n        const int x = iter % out_width;\n\n        auto in_yf = half_pixel_centers ? (y + 0.5f) * o2i_fy : y * o2i_fy;\n        int in_y = round ? lroundf(in_yf) : static_cast<int>(in_yf);\n\n        auto in_xf = half_pixel_centers ? (x + 0.5f) * o2i_fx : x * o2i_fx;\n        int in_x = round ? lroundf(in_xf) : static_cast<int>(in_xf);\n\n        in_x = min(in_x, in_width - 1);\n        in_y = min(in_y, in_height - 1);\n\n        int in_idx = c_start * in_image_size + in_y * in_width + in_x;\n        int out_idx = c_start * out_image_size + y * out_width + x;\n\n        for (int i = 0; i < CHANNELS_PER_ITER; i++) {\n            output[out_idx] = input[in_idx];\n            in_idx += in_image_size;\n            out_idx += out_image_size;\n        }\n    }\n}",
+      "candidate": "template <class T, std::size_t CHANNELS_PER_ITER>\nvoid resize (\n    T *__restrict output,\n    size_t output_size, int out_height, int out_width,\n    const T *__restrict input, int in_height, int in_width,\n    float o2i_fy, float o2i_fx, bool round, bool half_pixel_centers)\n{\n    auto iters_required = output_size / CHANNELS_PER_ITER;\n\n    #pragma omp target teams distribute parallel for num_teams(29184) thread_limit(256)\n    for (int iter = 0; iter < iters_required; iter++) {\n\n       auto in_image_size = in_height * in_width;\n       auto out_image_size = out_height * out_width;\n\n       /* we need `num_channel_iters_per_xy` iterations per (x, y) and there are `out_image_size`\n        * combinations of (x, y); hence, we'll need `num_channel_iters_per_xy * out_image_size`\n        * iterations in total to finish the resize operation\n        */\n        const int c_start = (iter / out_image_size) * CHANNELS_PER_ITER;\n\n        /* note here that consecutive `iter` values will often have consecutive `x` values\n         * => stores into output will be coalesced across threads\n         */\n        const int y = (iter % out_image_size) / out_width;\n        const int x = iter % out_width;\n\n        auto in_yf = half_pixel_centers ? (y + 0.5f) * o2i_fy : y * o2i_fy;\n        int in_y = round ? lroundf(in_yf) : static_cast<int>(in_yf);\n\n        auto in_xf = half_pixel_centers ? (x + 0.5f) * o2i_fx : x * o2i_fx;\n        int in_x = round ? lroundf(in_xf) : static_cast<int>(in_xf);\n\n        in_x = min(in_x, in_width - 1);\n        in_y = min(in_y, in_height - 1);\n\n        int in_idx = c_start * in_image_size + in_y * in_width + in_x;\n        int out_idx = c_start * out_image_size + y * out_width + x;\n\n        for (int i = 0; i < CHANNELS_PER_ITER; i++) {\n  output[out_idx] = input[in_idx];\n}\nfor (int i = 0; i < CHANNELS_PER_ITER; i++) {\n  in_idx += in_image_size;\n}\nfor (int i = 0; i < CHANNELS_PER_ITER; i++) {\n  out_idx += out_image_size;\n}\n    }\n}",
+      "ground_truth": {
+        "label": "non_equivalent",
+        "rationale": "For CHANNELS_PER_ITER=4, output uses in_idx/out_idx before their updates in the original iteration. In the candidate all output stores occur before either index-update pass, so they repeatedly use the initial indices.",
+        "method": "source_semantics_review_before_v3_certificate",
+        "reviewer": "single_agent_source_review_not_human",
+        "blinded": true
+      },
+      "provenance": {
+        "benchmark": "HeCBench",
+        "repository": "https://github.com/zjin-lcf/HeCBench",
+        "commit": "15fdcde284b70fa965eec1eb587a34e881267a8c",
+        "license": "Apache-2.0 (resize-omp directory LICENSE)",
+        "sources": [
+          {
+            "bytes": 7663,
+            "commit": "15fdcde284b70fa965eec1eb587a34e881267a8c",
+            "license": "Apache-2.0 (resize-omp directory LICENSE)",
+            "path": "eval/hpc_corpus/sources/HeCBench/15fdcde284b70fa965eec1eb587a34e881267a8c/src/resize-omp/main.cpp",
+            "project": "HeCBench",
+            "raw_url": "https://github.com/zjin-lcf/HeCBench/raw/15fdcde284b70fa965eec1eb587a34e881267a8c/src/resize-omp/main.cpp",
+            "repository": "https://github.com/zjin-lcf/HeCBench",
+            "sha256": "44415bd5acc237172de84ea952cc69d4a641d450b6b03e23987fc11f5995740a",
+            "upstream_path": "src/resize-omp/main.cpp",
+            "license_path": "eval/hpc_corpus/sources/HeCBench/15fdcde284b70fa965eec1eb587a34e881267a8c/src/resize-omp/LICENSE",
+            "license_sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+            "function": "resize",
+            "start_byte": 136,
+            "end_byte": 2036,
+            "start_line": 9,
+            "end_line": 54,
+            "extraction_sha256": "db8eabf945ed1b606e32ca84b05c358c56104c00ed6f3aa01a1b7daccc0e16f1"
+          }
+        ],
+        "adaptation": "The existing inner channel loop is distributed into output, in_idx and out_idx passes. The upstream min macro, cstddef/cmath context and a fixed four-channel adapter are shared by both revisions.",
+        "transformation": {
+          "kind": "mechanical_loop_fission",
+          "loop_header": "for (int i = 0; i < CHANNELS_PER_ITER; i++) {",
+          "groups": [
+            [
+              0
+            ],
+            [
+              1
+            ],
+            [
+              2
+            ]
+          ],
+          "cloned_pure_prefix_statements": [],
+          "candidate_loop_count": 3,
+          "fp_expressions_changed": false,
+          "iteration_domains_changed": false,
+          "restrict_added": false
+        },
+        "compile_prelude": "#include <cstddef>\n#include <cmath>\nusing std::size_t;\n#define min(x, y) ((x) < (y) ? (x) : (y))\n",
+        "compile_helpers": "",
+        "compile_namespace": "",
+        "native_adapter": "\nvoid kernel(double* a0, double* a1, double* a2, double* a3, double* a4, double* a5, int n) {\n  (void)a2; (void)a3; (void)a4; (void)a5;\n  resize<double, 4>(a0, static_cast<size_t>(n), 1, n / 4,\n                    a1, 1, n / 4, 1.0f, 1.0f, false, false);\n}\n",
+        "native_function": "kernel",
+        "analysis_function": "resize",
+        "input_contract": "Ordinary pointers may alias unless restrict is present in the upstream function. Exact bitwise outputs are compared for all six logical arrays.",
+        "alias_profiles": [],
+        "size_multiplier": 1,
+        "minimum_logical_size": 0
+      }
+    }
+  ]
+}

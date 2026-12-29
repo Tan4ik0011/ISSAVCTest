@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "samples": 31,
+  "runs": 3,
+  "cpu": 2,
+  "scalar_types": [
+    "double",
+    "float"
+  ],
+  "verification": {
+    "m_capacity": 32,
+    "n_capacity": 33,
+    "padding": [
+      0,
+      1,
+      3
+    ],
+    "cases_per_build": 22464
+  },
+  "benchmarks": [
+    [
+      256,
+      192,
+      3
+    ],
+    [
+      1024,
+      512,
+      1
+    ]
+  ],
+  "profiles": [
+    "smooth finite matrix and shared vector; seed=.25, scale=.25",
+    "zero matrix, constant vector; seed=.25, scale=.25"
+  ],
+  "scopes": [
+    "whole_function",
+    "allocation_init_function_free"
+  ],
+  "acceptance": "Per compile context: existing comparison() confirmed_gain for both compilers, all three processes, both profiles, both timing scopes; >=9 odd paired samples, both medians>=1us, robust CV<=.10, CI low>1; complete correctness and sanitizer evidence. Otherwise retain original.",
+  "quality": "All four owner buffers and live-out scalars via auxiliary output compared to the original; agreed tolerances, matching NaN/Inf. Empty column range checked bitwise.",
+  "load_gate": {
+    "target_idle_fraction_min": 0.9,
+    "aggregate_busy_fraction_max": 0.2,
+    "probe_seconds": 0.5,
+    "attempts": 10
+  },
+  "scope_note": "Full raw control function with prefix/suffix, pointer bindings, guards and conversions; separate allocation/init/function/free scope. Four-column SIMD for both types.",
+  "supplemental_measurements_after_numeric_rule_freeze": true
+}

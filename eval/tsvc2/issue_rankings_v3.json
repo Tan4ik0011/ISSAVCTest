@@ -1,0 +1,612 @@
+{
+  "schema_version": 3,
+  "source_revision": "badf9adb2974867ac0937718d85a44dec6dec95a",
+  "source_sha256": "65da5843203915198426573d9465b8f5a59661cdb47dc9480d62b27bf20c8aa7",
+  "compiler_reports_sha256": "a5e34587456dffc8bfe26b8bea744864bd59bd6b1fddee3d2fd8e68a2c2effed",
+  "raw_log_sha256": {
+    "baseline_GCC": "e07d0619240c3f59c6d960adc9cc470ed717078cf535f70757cbac14762d4277",
+    "paper_flags_GCC": "466fee337890dfe22ae280c315737685219af92ee6d685ce84803b7918d4373d",
+    "baseline_Clang": "63d534fa449693207f2b08acee13faa1f2c8f24f9f9209804fc1e1c1a68ed0f9",
+    "paper_flags_Clang": "5a2668fe5c7763a6ecc381a14bb903bdc8febc69b106e7feebf526387da2050b"
+  },
+  "flags_and_versions": {
+    "baseline_GCC": {
+      "flags": [
+        "-O3",
+        "-march=native",
+        "-std=c99",
+        "-fopt-info-vec-all"
+      ],
+      "version": "gcc (Debian 12.2.0-14+deb12u1) 12.2.0"
+    },
+    "paper_flags_GCC": {
+      "flags": [
+        "-O3",
+        "-march=native",
+        "-std=c99",
+        "-ffast-math",
+        "-fopt-info-vec-all"
+      ],
+      "version": "gcc (Debian 12.2.0-14+deb12u1) 12.2.0"
+    },
+    "baseline_Clang": {
+      "flags": [
+        "-O3",
+        "-march=native",
+        "-std=c99",
+        "-Rpass=loop-vectorize",
+        "-Rpass-missed=loop-vectorize",
+        "-Rpass-analysis=loop-vectorize"
+      ],
+      "version": "Debian clang version 14.0.6"
+    },
+    "paper_flags_Clang": {
+      "flags": [
+        "-O3",
+        "-march=native",
+        "-std=c99",
+        "-ffast-math",
+        "-Rpass=loop-vectorize",
+        "-Rpass-missed=loop-vectorize",
+        "-Rpass-analysis=loop-vectorize"
+      ],
+      "version": "Debian clang version 14.0.6"
+    }
+  },
+  "population": {
+    "ast_loops": 300,
+    "computational_loops": 162,
+    "baseline_dual_explicit_misses": 50,
+    "paper_flags_dual_explicit_misses": 41,
+    "baseline_only_functions": [
+      "s118",
+      "s3113",
+      "s312",
+      "s314",
+      "s316",
+      "s317",
+      "s319",
+      "s451",
+      "s453"
+    ]
+  },
+  "selection": "Computational AST loop with explicit missed status from both GCC and Clang at -O3 -ffast-math; one source-pattern label per selected loop.",
+  "interpretation": "Source patterns are provisional manual review labels, not proven causal blockers. Compiler diagnostic phrase counts overlap and are not categories of failure.",
+  "ease_scale": "1=local bounded split with controlled pilot; 2=local index normalization with boundary proof; 3=multi-statement dependence proof; 4=complex bounds/control/FP semantics; 5=parallel algorithm or hard recurrence. Estimated effort, not measured speedup.",
+  "diagnostic_phrase_counts_overlapping": {
+    "clang_switch": 1,
+    "clang_unidentified_reduction": 33,
+    "clang_unknown_array_bounds": 1,
+    "clang_unknown_trip_count": 1,
+    "clang_unsafe_dependent_memory": 11,
+    "gcc_complicated_access": 5,
+    "gcc_control_flow": 1,
+    "gcc_no_vectype": 26
+  },
+  "by_count": [
+    {
+      "source_pattern": "conditional_argmax",
+      "title_ru": "Условный максимум с индексом",
+      "count": 4,
+      "share_of_41": 0.0976,
+      "ease_score": 4,
+      "ease_condition": "Сохранить правило выбора индекса при равенстве, NaN и signed zero; для s318 также разобрать goto и индекс k.",
+      "functions": [
+        "s315",
+        "s318",
+        "s3110",
+        "s13110"
+      ],
+      "review_state": "provisional_source_pattern_not_causal_proof"
+    },
+    {
+      "source_pattern": "data_dependent_output_index",
+      "title_ru": "Индекс записи зависит от данных",
+      "count": 4,
+      "share_of_41": 0.0976,
+      "ease_score": 5,
+      "ease_condition": "Определить итоговые позиции через префиксную сумму/упаковку и проверить порядок записей и границы.",
+      "functions": [
+        "s341",
+        "s342",
+        "s343",
+        "s123"
+      ],
+      "review_state": "provisional_source_pattern_not_causal_proof"
+    },
+    {
+      "source_pattern": "node_splitting",
+      "title_ru": "Расщепление через временный массив",
+      "count": 4,
+      "share_of_41": 0.0976,
+      "ease_score": 4,
+      "ease_condition": "Доказать границы и зависимость между исходными/промежуточными массивами, выделить память и сохранить порядок вычислений.",
+      "functions": [
+        "s241",
+        "s242",
+        "s244",
+        "s1244"
+      ],
+      "review_state": "provisional_source_pattern_not_causal_proof"
+    },
+    {
+      "source_pattern": "lagged_state",
+      "title_ru": "Предыдущий индекс или значение в скалярном состоянии",
+      "count": 3,
+      "share_of_41": 0.0732,
+      "ease_score": 2,
+      "ease_condition": "Вывести закрытую форму сдвига, выделить начальные итерации и доказать начальные значения и отсутствие изменяющих записей.",
+      "functions": [
+        "s255",
+        "s291",
+        "s292"
+      ],
+      "review_state": "provisional_source_pattern_not_causal_proof"
+    },
+    {
+      "source_pattern": "linear_recurrence",
+      "title_ru": "Линейная рекуррентность",
+      "count": 3,
+      "share_of_41": 0.0732,
+      "ease_score": 5,
+      "ease_condition": "Нужен специальный параллельный алгоритм; для floating point проверить порядок и точность.",
+      "functions": [
+        "s321",
+        "s322",
+        "s323"
+      ],
+      "review_state": "provisional_source_pattern_not_causal_proof"
+    },
+    {
+      "source_pattern": "loop_interchange",
+      "title_ru": "Вложенный обход с зависимостью",
+      "count": 3,
+      "share_of_41": 0.0732,
+      "ease_score": 5,
+      "ease_condition": "Перестановка возможна только после анализа векторов зависимостей и порядка вычислений; название теста не доказывает допустимость.",
+      "functions": [
+        "s232",
+        "s233",
+        "s2233"
+      ],
+      "review_state": "provisional_source_pattern_not_causal_proof"
+    },
+    {
+      "source_pattern": "scalar_carry",
+      "title_ru": "Оставшееся скалярное состояние между итерациями",
+      "count": 3,
+      "share_of_41": 0.0732,
+      "ease_score": 5,
+      "ease_condition": "Зависимость по состоянию требует отдельной алгебраической формы и проверки всех путей управления.",
+      "functions": [
+        "s2251",
+        "s258",
+        "s261"
+      ],
+      "review_state": "provisional_source_pattern_not_causal_proof"
+    },
+    {
+      "source_pattern": "statement_reordering",
+      "title_ru": "Порядок операторов и соседние обращения",
+      "count": 3,
+      "share_of_41": 0.0732,
+      "ease_score": 3,
+      "ease_condition": "Построить зависимости чтение/запись для соседних итераций; менять порядок только при доказанном сохранении значений.",
+      "functions": [
+        "s1213",
+        "s211",
+        "s212"
+      ],
+      "review_state": "provisional_source_pattern_not_causal_proof"
+    },
+    {
+      "source_pattern": "fixed_element_dependency",
+      "title_ru": "Чтение фиксированного элемента записываемого массива",
+      "count": 2,
+      "share_of_41": 0.0488,
+      "ease_score": 1,
+      "ease_condition": "Выделить итерацию, которая пишет читаемый элемент, и доказать порядок чтений; затем проверить границы и точное совпадение результатов.",
+      "functions": [
+        "s1113",
+        "s293"
+      ],
+      "review_state": "provisional_source_pattern_not_causal_proof"
+    },
+    {
+      "source_pattern": "loop_distribution",
+      "title_ru": "Разделение операторов по проходам",
+      "count": 2,
+      "share_of_41": 0.0488,
+      "ease_score": 3,
+      "ease_condition": "Проверить все межоператорные зависимости и наблюдаемое состояние между проходами; отдельно оценить, станет ли этап векторным.",
+      "functions": [
+        "s221",
+        "s222"
+      ],
+      "review_state": "provisional_source_pattern_not_causal_proof"
+    },
+    {
+      "source_pattern": "array_expansion",
+      "title_ru": "Расширение временного массива",
+      "count": 1,
+      "share_of_41": 0.0244,
+      "ease_score": 5,
+      "ease_condition": "Проверить размер временного состояния, инициализацию и перенос значения между итерациями.",
+      "functions": [
+        "s256"
+      ],
+      "review_state": "provisional_source_pattern_not_causal_proof"
+    },
+    {
+      "source_pattern": "goto_control",
+      "title_ru": "Переход внутри цикла",
+      "count": 1,
+      "share_of_41": 0.0244,
+      "ease_score": 4,
+      "ease_condition": "Построить CFG и доказать число итераций, а также отсутствие изменения порядка побочных эффектов.",
+      "functions": [
+        "s277"
+      ],
+      "review_state": "provisional_source_pattern_not_causal_proof"
+    },
+    {
+      "source_pattern": "linear_memory_dependence",
+      "title_ru": "Линейная зависимость в массиве",
+      "count": 1,
+      "share_of_41": 0.0244,
+      "ease_score": 5,
+      "ease_condition": "Нужен специальный параллельный алгоритм или волновой обход с доказательством порядка и точности.",
+      "functions": [
+        "s116"
+      ],
+      "review_state": "provisional_source_pattern_not_causal_proof"
+    },
+    {
+      "source_pattern": "nested_induction",
+      "title_ru": "Вложенная индукция и зависимость по j",
+      "count": 1,
+      "share_of_41": 0.0244,
+      "ease_score": 5,
+      "ease_condition": "Проверить формулу индекса k и границы; отдельно решать настоящую зависимость bb[j-1][i] → bb[j][i].",
+      "functions": [
+        "s126"
+      ],
+      "review_state": "provisional_source_pattern_not_causal_proof"
+    },
+    {
+      "source_pattern": "packed_array_index",
+      "title_ru": "Упакованный двумерный индекс",
+      "count": 1,
+      "share_of_41": 0.0244,
+      "ease_score": 4,
+      "ease_condition": "Проверить формулу смещения, переполнение и пределы массива; реконструировать независимые итерации.",
+      "functions": [
+        "s141"
+      ],
+      "review_state": "provisional_source_pattern_not_causal_proof"
+    },
+    {
+      "source_pattern": "reverse_crossing",
+      "title_ru": "Встречные индексы одного массива",
+      "count": 1,
+      "share_of_41": 0.0244,
+      "ease_score": 4,
+      "ease_condition": "Разделить область на независимые участки и доказать, какие чтения видят старые или новые значения.",
+      "functions": [
+        "s281"
+      ],
+      "review_state": "provisional_source_pattern_not_causal_proof"
+    },
+    {
+      "source_pattern": "running_sum",
+      "title_ru": "Накопленная сумма",
+      "count": 1,
+      "share_of_41": 0.0244,
+      "ease_score": 5,
+      "ease_condition": "Для floating point требуется учитывать порядок сложений; параллельная scan меняет результат при строгой точности.",
+      "functions": [
+        "s3112"
+      ],
+      "review_state": "provisional_source_pattern_not_causal_proof"
+    },
+    {
+      "source_pattern": "switch_control",
+      "title_ru": "switch с переходами",
+      "count": 1,
+      "share_of_41": 0.0244,
+      "ease_score": 4,
+      "ease_condition": "Развернуть ветви лишь после проверки CFG, fallthrough и эквивалентности каждого пути.",
+      "functions": [
+        "s442"
+      ],
+      "review_state": "provisional_source_pattern_not_causal_proof"
+    },
+    {
+      "source_pattern": "triangular_transpose",
+      "title_ru": "Треугольный обход с транспонированным чтением",
+      "count": 1,
+      "share_of_41": 0.0244,
+      "ease_score": 3,
+      "ease_condition": "Доказать непересечение чтений верхнего и записей нижнего треугольника; проверить границы и перестановку обхода.",
+      "functions": [
+        "s114"
+      ],
+      "review_state": "provisional_source_pattern_not_causal_proof"
+    },
+    {
+      "source_pattern": "wavefront",
+      "title_ru": "Волновая зависимость",
+      "count": 1,
+      "share_of_41": 0.0244,
+      "ease_score": 5,
+      "ease_condition": "Нужен волновой порядок с доказательством зависимостей по обеим координатам.",
+      "functions": [
+        "s2111"
+      ],
+      "review_state": "provisional_source_pattern_not_causal_proof"
+    }
+  ],
+  "by_ease": [
+    {
+      "source_pattern": "fixed_element_dependency",
+      "title_ru": "Чтение фиксированного элемента записываемого массива",
+      "count": 2,
+      "share_of_41": 0.0488,
+      "ease_score": 1,
+      "ease_condition": "Выделить итерацию, которая пишет читаемый элемент, и доказать порядок чтений; затем проверить границы и точное совпадение результатов.",
+      "functions": [
+        "s1113",
+        "s293"
+      ],
+      "review_state": "provisional_source_pattern_not_causal_proof"
+    },
+    {
+      "source_pattern": "lagged_state",
+      "title_ru": "Предыдущий индекс или значение в скалярном состоянии",
+      "count": 3,
+      "share_of_41": 0.0732,
+      "ease_score": 2,
+      "ease_condition": "Вывести закрытую форму сдвига, выделить начальные итерации и доказать начальные значения и отсутствие изменяющих записей.",
+      "functions": [
+        "s255",
+        "s291",
+        "s292"
+      ],
+      "review_state": "provisional_source_pattern_not_causal_proof"
+    },
+    {
+      "source_pattern": "statement_reordering",
+      "title_ru": "Порядок операторов и соседние обращения",
+      "count": 3,
+      "share_of_41": 0.0732,
+      "ease_score": 3,
+      "ease_condition": "Построить зависимости чтение/запись для соседних итераций; менять порядок только при доказанном сохранении значений.",
+      "functions": [
+        "s1213",
+        "s211",
+        "s212"
+      ],
+      "review_state": "provisional_source_pattern_not_causal_proof"
+    },
+    {
+      "source_pattern": "loop_distribution",
+      "title_ru": "Разделение операторов по проходам",
+      "count": 2,
+      "share_of_41": 0.0488,
+      "ease_score": 3,
+      "ease_condition": "Проверить все межоператорные зависимости и наблюдаемое состояние между проходами; отдельно оценить, станет ли этап векторным.",
+      "functions": [
+        "s221",
+        "s222"
+      ],
+      "review_state": "provisional_source_pattern_not_causal_proof"
+    },
+    {
+      "source_pattern": "triangular_transpose",
+      "title_ru": "Треугольный обход с транспонированным чтением",
+      "count": 1,
+      "share_of_41": 0.0244,
+      "ease_score": 3,
+      "ease_condition": "Доказать непересечение чтений верхнего и записей нижнего треугольника; проверить границы и перестановку обхода.",
+      "functions": [
+        "s114"
+      ],
+      "review_state": "provisional_source_pattern_not_causal_proof"
+    },
+    {
+      "source_pattern": "conditional_argmax",
+      "title_ru": "Условный максимум с индексом",
+      "count": 4,
+      "share_of_41": 0.0976,
+      "ease_score": 4,
+      "ease_condition": "Сохранить правило выбора индекса при равенстве, NaN и signed zero; для s318 также разобрать goto и индекс k.",
+      "functions": [
+        "s315",
+        "s318",
+        "s3110",
+        "s13110"
+      ],
+      "review_state": "provisional_source_pattern_not_causal_proof"
+    },
+    {
+      "source_pattern": "node_splitting",
+      "title_ru": "Расщепление через временный массив",
+      "count": 4,
+      "share_of_41": 0.0976,
+      "ease_score": 4,
+      "ease_condition": "Доказать границы и зависимость между исходными/промежуточными массивами, выделить память и сохранить порядок вычислений.",
+      "functions": [
+        "s241",
+        "s242",
+        "s244",
+        "s1244"
+      ],
+      "review_state": "provisional_source_pattern_not_causal_proof"
+    },
+    {
+      "source_pattern": "goto_control",
+      "title_ru": "Переход внутри цикла",
+      "count": 1,
+      "share_of_41": 0.0244,
+      "ease_score": 4,
+      "ease_condition": "Построить CFG и доказать число итераций, а также отсутствие изменения порядка побочных эффектов.",
+      "functions": [
+        "s277"
+      ],
+      "review_state": "provisional_source_pattern_not_causal_proof"
+    },
+    {
+      "source_pattern": "packed_array_index",
+      "title_ru": "Упакованный двумерный индекс",
+      "count": 1,
+      "share_of_41": 0.0244,
+      "ease_score": 4,
+      "ease_condition": "Проверить формулу смещения, переполнение и пределы массива; реконструировать независимые итерации.",
+      "functions": [
+        "s141"
+      ],
+      "review_state": "provisional_source_pattern_not_causal_proof"
+    },
+    {
+      "source_pattern": "reverse_crossing",
+      "title_ru": "Встречные индексы одного массива",
+      "count": 1,
+      "share_of_41": 0.0244,
+      "ease_score": 4,
+      "ease_condition": "Разделить область на независимые участки и доказать, какие чтения видят старые или новые значения.",
+      "functions": [
+        "s281"
+      ],
+      "review_state": "provisional_source_pattern_not_causal_proof"
+    },
+    {
+      "source_pattern": "switch_control",
+      "title_ru": "switch с переходами",
+      "count": 1,
+      "share_of_41": 0.0244,
+      "ease_score": 4,
+      "ease_condition": "Развернуть ветви лишь после проверки CFG, fallthrough и эквивалентности каждого пути.",
+      "functions": [
+        "s442"
+      ],
+      "review_state": "provisional_source_pattern_not_causal_proof"
+    },
+    {
+      "source_pattern": "data_dependent_output_index",
+      "title_ru": "Индекс записи зависит от данных",
+      "count": 4,
+      "share_of_41": 0.0976,
+      "ease_score": 5,
+      "ease_condition": "Определить итоговые позиции через префиксную сумму/упаковку и проверить порядок записей и границы.",
+      "functions": [
+        "s341",
+        "s342",
+        "s343",
+        "s123"
+      ],
+      "review_state": "provisional_source_pattern_not_causal_proof"
+    },
+    {
+      "source_pattern": "linear_recurrence",
+      "title_ru": "Линейная рекуррентность",
+      "count": 3,
+      "share_of_41": 0.0732,
+      "ease_score": 5,
+      "ease_condition": "Нужен специальный параллельный алгоритм; для floating point проверить порядок и точность.",
+      "functions": [
+        "s321",
+        "s322",
+        "s323"
+      ],
+      "review_state": "provisional_source_pattern_not_causal_proof"
+    },
+    {
+      "source_pattern": "loop_interchange",
+      "title_ru": "Вложенный обход с зависимостью",
+      "count": 3,
+      "share_of_41": 0.0732,
+      "ease_score": 5,
+      "ease_condition": "Перестановка возможна только после анализа векторов зависимостей и порядка вычислений; название теста не доказывает допустимость.",
+      "functions": [
+        "s232",
+        "s233",
+        "s2233"
+      ],
+      "review_state": "provisional_source_pattern_not_causal_proof"
+    },
+    {
+      "source_pattern": "scalar_carry",
+      "title_ru": "Оставшееся скалярное состояние между итерациями",
+      "count": 3,
+      "share_of_41": 0.0732,
+      "ease_score": 5,
+      "ease_condition": "Зависимость по состоянию требует отдельной алгебраической формы и проверки всех путей управления.",
+      "functions": [
+        "s2251",
+        "s258",
+        "s261"
+      ],
+      "review_state": "provisional_source_pattern_not_causal_proof"
+    },
+    {
+      "source_pattern": "array_expansion",
+      "title_ru": "Расширение временного массива",
+      "count": 1,
+      "share_of_41": 0.0244,
+      "ease_score": 5,
+      "ease_condition": "Проверить размер временного состояния, инициализацию и перенос значения между итерациями.",
+      "functions": [
+        "s256"
+      ],
+      "review_state": "provisional_source_pattern_not_causal_proof"
+    },
+    {
+      "source_pattern": "linear_memory_dependence",
+      "title_ru": "Линейная зависимость в массиве",
+      "count": 1,
+      "share_of_41": 0.0244,
+      "ease_score": 5,
+      "ease_condition": "Нужен специальный параллельный алгоритм или волновой обход с доказательством порядка и точности.",
+      "functions": [
+        "s116"
+      ],
+      "review_state": "provisional_source_pattern_not_causal_proof"
+    },
+    {
+      "source_pattern": "nested_induction",
+      "title_ru": "Вложенная индукция и зависимость по j",
+      "count": 1,
+      "share_of_41": 0.0244,
+      "ease_score": 5,
+      "ease_condition": "Проверить формулу индекса k и границы; отдельно решать настоящую зависимость bb[j-1][i] → bb[j][i].",
+      "functions": [
+        "s126"
+      ],
+      "review_state": "provisional_source_pattern_not_causal_proof"
+    },
+    {
+      "source_pattern": "running_sum",
+      "title_ru": "Накопленная сумма",
+      "count": 1,
+      "share_of_41": 0.0244,
+      "ease_score": 5,
+      "ease_condition": "Для floating point требуется учитывать порядок сложений; параллельная scan меняет результат при строгой точности.",
+      "functions": [
+        "s3112"
+      ],
+      "review_state": "provisional_source_pattern_not_causal_proof"
+    },
+    {
+      "source_pattern": "wavefront",
+      "title_ru": "Волновая зависимость",
+      "count": 1,
+      "share_of_41": 0.0244,
+      "ease_score": 5,
+      "ease_condition": "Нужен волновой порядок с доказательством зависимостей по обеим координатам.",
+      "functions": [
+        "s2111"
+      ],
+      "review_state": "provisional_source_pattern_not_causal_proof"
+    }
+  ]
+}

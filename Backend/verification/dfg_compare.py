@@ -1,4 +1,4 @@
-"""DataFlowComparator — compare two DataFlowGraphs for semantic equivalence."""
+"""Compare extracted dependence summaries; this is structural diagnostic data, not a proof of C++ equivalence."""
 from __future__ import annotations
 
 from dataclasses import dataclass, field
@@ -34,8 +34,8 @@ class DFGComparisonResult:
 class DataFlowComparator:
     """Compare original and rewritten DataFlowGraph.
 
-    A rewrite is semantically preserving if the DFG structure (nodes, edges,
-    dependence kinds) remains equivalent.
+    Matching extracted dependencies is a diagnostic signal. Runtime checking
+    and transformation-specific preconditions are still required.
     """
 
     def compare(self, original: DataFlowGraph, optimized: DataFlowGraph) -> DFGComparisonResult:

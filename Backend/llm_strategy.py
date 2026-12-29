@@ -225,7 +225,14 @@ class LLMIntegrationStrategy:
             recommendation=recommendation,
             fix_type=fix_type if selected else "llm_diagnostic",
             original_fragment=None,
-            suggested_rewrite=suggestion.suggested_code if selected else None,
+            # Keep the code for every correctness-verified candidate so the UI
+            # can expose the full portfolio for an explicit comparison run.
+            # Rejected/unsupported candidates never receive executable code.
+            suggested_rewrite=(
+                suggestion.suggested_code
+                if status is VerificationStatus.VERIFIED
+                else None
+            ),
             auto_safe=False,
             extra_info=metadata,
         )

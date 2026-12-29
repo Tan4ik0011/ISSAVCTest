@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "frozen_at": "2026-10-02T13:48:13.827732+00:00",
+  "phase": "rule frozen before held-out source construction and final evaluation",
+  "files": {
+    "Backend/gramschmidt_ast.py": "f79e89767f8ec349ba23722d46ac88ac4ca5e1fefbb00480be45169cf2dd66e6",
+    "Backend/checked_gramschmidt.py": "be1c1f57604113a8622ca467c089c59173c7b5d2f856cd313a57a836e8173d32",
+    "Backend/gramschmidt_runner.py": "dece28c79f6fb342ec0ae6b57327f8317b191d33cf6113771c6471b6641ddde8",
+    "eval/gramschmidt_checked_harness.cpp": "d56b8b6dfcaa1110cd38c495cb8c6d61d4fa4aa1e7ca5eb9505fe6b97149dfb1",
+    "eval/gramschmidt_protocol.json": "44d6646ea4c9773fba4e42d7210daabc0329f894412fda2c4d9b5d78c33fc991"
+  },
+  "development_sources": [
+    "PolyBench original",
+    "tests/test_gramschmidt_ast.py variants",
+    "eval/gramschmidt_development.py own_flat"
+  ],
+  "post_assessment_rule_changes": []
+}

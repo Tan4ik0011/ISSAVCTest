@@ -1,0 +1,124 @@
+{
+  "schema_version": 1,
+  "frozen_at": "2026-10-02T13:51:37.707428+00:00",
+  "rule_freeze_sha256": "54eeb6e5ada4f203ce032e084c3d077ccfe194993ef348f1acd1c0f4905784f2",
+  "protocol_sha256": "05661d1ccae668ba62ee7595f2b9c90ed518b595d4618a0088eb7fb8cb0c7c19",
+  "records": [
+    {
+      "id": "polybench_original",
+      "path": "eval/real_row_corpus/upstream/polybench/linear-algebra/solvers/gramschmidt/gramschmidt.c",
+      "sha256": "a693f97c1a9d3cf1de8568919772e281075590f1ab703b4a79a3658ce9a41184",
+      "category": "real_original",
+      "origin": "PolyBench/C 4.2.1-beta10, existing pinned corpus",
+      "independent_of_development_fixtures": false,
+      "expected_legal": true
+    },
+    {
+      "id": "polybench_renamed",
+      "path": "eval/gramschmidt_coverage/polybench_renamed.c",
+      "sha256": "c2a24680d76e70524834a019dea52faa0042651550c9c0aa8e48e4ab775cd59b",
+      "category": "syntactic_variation",
+      "origin": "PolyBench original: identifiers and explicit runtime bounds",
+      "independent_of_development_fixtures": false,
+      "expected_legal": true
+    },
+    {
+      "id": "polybench_bounds",
+      "path": "eval/gramschmidt_coverage/polybench_bounds.c",
+      "sha256": "97695009a6ecef12d14379f4447d1b2e241d6f13af7a27e04e5b793e5fb1ba25",
+      "category": "syntactic_variation",
+      "origin": "PolyBench original: immutable local integer aliases",
+      "independent_of_development_fixtures": false,
+      "expected_legal": true
+    },
+    {
+      "id": "polybench_equivalent",
+      "path": "eval/gramschmidt_coverage/polybench_equivalent.c",
+      "sha256": "9eabff6bd6316ebd8ae8cb25bab087cc17bea1a52794086cd5e308a90c21cb33",
+      "category": "syntactic_variation",
+      "origin": "PolyBench original: local dot and equivalent operations/indices",
+      "independent_of_development_fixtures": false,
+      "expected_legal": true
+    },
+    {
+      "id": "polybench_flat_adapter",
+      "path": "eval/gramschmidt_coverage/polybench_flat_adapter.c",
+      "sha256": "2fb4d4e50dfa23a7509a6113d9c2b542472fac4d6924b6a75c4d8656598ea324",
+      "category": "manual_adaptation",
+      "origin": "PolyBench function: manually flattened, explicit common row pitch",
+      "independent_of_development_fixtures": false,
+      "expected_legal": true
+    },
+    {
+      "id": "independent_2d",
+      "path": "eval/gramschmidt_coverage/independent_2d.c",
+      "sha256": "2e311e0ab9e9d0fcf72eeb6fbc63d1d2f5bdf86f586db57607d7a728dca77ff8",
+      "category": "independent_synthetic",
+      "origin": "own full implementation from phase contract after rule freeze; same author, not author-blinded",
+      "independent_of_development_fixtures": true,
+      "expected_legal": true
+    },
+    {
+      "id": "independent_flat",
+      "path": "eval/gramschmidt_coverage/independent_flat.c",
+      "sha256": "febcbaf619c4afadcda1c60a231139b1312f9925ff01a910654bee3513868072",
+      "category": "independent_synthetic",
+      "origin": "own full implementation from phase contract after rule freeze; same author, not author-blinded",
+      "independent_of_development_fixtures": true,
+      "expected_legal": true
+    },
+    {
+      "id": "reject_wrong_dependency",
+      "path": "eval/gramschmidt_coverage/reject_wrong_dependency.c",
+      "sha256": "c8e9ec52267a31171dd1dceb7f16fceb80ee1c26814c9bc30dfe1e486f971606",
+      "category": "negative_mutation",
+      "origin": "PolyBench mutation; not an independent implementation",
+      "independent_of_development_fixtures": false,
+      "expected_legal": false
+    },
+    {
+      "id": "reject_side_effect",
+      "path": "eval/gramschmidt_coverage/reject_side_effect.c",
+      "sha256": "d3760d6cbfbf9a2a24af6a463778cfdccee202ff1f41b0ce14b147ba85ea85a0",
+      "category": "negative_mutation",
+      "origin": "PolyBench mutation; not an independent implementation",
+      "independent_of_development_fixtures": false,
+      "expected_legal": false
+    },
+    {
+      "id": "reject_mutable_bound",
+      "path": "eval/gramschmidt_coverage/reject_mutable_bound.c",
+      "sha256": "9dd43c70a3ea7871ae38860e067d617419063d016649312a368e882b830b6626",
+      "category": "negative_mutation",
+      "origin": "PolyBench mutation; not an independent implementation",
+      "independent_of_development_fixtures": false,
+      "expected_legal": false
+    },
+    {
+      "id": "reject_out_of_bounds",
+      "path": "eval/gramschmidt_coverage/reject_out_of_bounds.c",
+      "sha256": "d0aeb1bc42dd6ca1bae55d7730327827846149c280ecb0fa007ebefd428234a2",
+      "category": "negative_mutation",
+      "origin": "PolyBench mutation; not an independent implementation",
+      "independent_of_development_fixtures": false,
+      "expected_legal": false
+    },
+    {
+      "id": "trilinos_original",
+      "path": "eval/gramschmidt_coverage/trilinos_original.hpp",
+      "sha256": "2c00d4fcf8e63d7f6333fe54d9e433fbe85f7a4e1b98c63b6e9581ad40da8ddc",
+      "category": "real_original",
+      "origin": "https://github.com/trilinos/Trilinos/blob/trilinos-release-17-0-0/packages/thyra/core/example/operator_vector/sillyModifiedGramSchmidt.hpp",
+      "independent_of_development_fixtures": true,
+      "expected_legal": false,
+      "limitation": "C++ templates, multivector calls and in-place Q, outside C99 three-matrix class"
+    }
+  ],
+  "counting": "source records distinct from independent implementations, builds, numeric cases, timing configurations",
+  "rule_changes_after_assessment": [],
+  "evaluation_code_freeze": {
+    "Backend/gramschmidt_ast.py": "f79e89767f8ec349ba23722d46ac88ac4ca5e1fefbb00480be45169cf2dd66e6",
+    "Backend/checked_gramschmidt.py": "be1c1f57604113a8622ca467c089c59173c7b5d2f856cd313a57a836e8173d32",
+    "Backend/gramschmidt_runner.py": "dece28c79f6fb342ec0ae6b57327f8317b191d33cf6113771c6471b6641ddde8"
+  }
+}

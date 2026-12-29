@@ -1,0 +1,6 @@
+Polynomial Regression (degree 3):
+a0 = 0.000
+a1 = 0.000
+a2 = 0.000
+a3 = 1.000
+The Equation: 0.000 + 0.000x^1 + 0.000x^2 + 1.000x^3 = 0

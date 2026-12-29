@@ -14,10 +14,10 @@ import clang.cindex
 
 from ..source import SourceContext, analyze_affine_expression
 from .ir import (
-    AoSInfo,
     AccessPatternKind,
     AccessType,
     AffineIndex,
+    AoSInfo,
     Bound,
     ExpressionNode,
     ExpressionSummary,
@@ -43,8 +43,11 @@ class LoopIRExtractor:
         loop_ir = extractor.extract()
     """
 
-    def __init__(self, source_path: str | Path):
+    def __init__(
+        self, source_path: str | Path, *, extra_args: list[str] | None = None
+    ):
         self.source_path = Path(source_path).resolve()
+        self.extra_args = list(extra_args or [])
         self.context = SourceContext(self.source_path)
         self._loop_counter: int = 0
         self._current_aligned_pointers: dict[str, int] = {}
@@ -78,6 +81,7 @@ class LoopIRExtractor:
                     break
                 needle = parent
 
+        args.extend(self.extra_args)
         return args
 
     def extract(self) -> LoopIR | None:
@@ -99,15 +103,30 @@ class LoopIRExtractor:
 
         loop_ir = LoopIR(source_text=self.context.text)
 
-        # Обходим все функции на верхнем уровне
-        for child in tu.cursor.get_children():
-            if (
-                child.kind == clang.cindex.CursorKind.FUNCTION_DECL
-                and self._cursor_is_from_source_file(child)
-            ):
-                func_ir = self._extract_function(child)
-                if func_ir:
-                    loop_ir.functions[func_ir.signature.name] = func_ir
+        # Обходим функции верхнего уровня, включая прозрачные C++-контексты.
+        # Шаблоны и namespace раньше молча исчезали из LoopIR, хотя их тело
+        # описывается теми же FOR_STMT и не требует приближений при извлечении.
+        def visit(children):
+            for child in children:
+                if child.kind in {
+                    clang.cindex.CursorKind.NAMESPACE,
+                    clang.cindex.CursorKind.LINKAGE_SPEC,
+                }:
+                    visit(child.get_children())
+                    continue
+                if (
+                    child.kind
+                    in {
+                        clang.cindex.CursorKind.FUNCTION_DECL,
+                        clang.cindex.CursorKind.FUNCTION_TEMPLATE,
+                    }
+                    and self._cursor_is_from_source_file(child)
+                ):
+                    func_ir = self._extract_function(child)
+                    if func_ir:
+                        loop_ir.functions[func_ir.signature.name] = func_ir
+
+        visit(tu.cursor.get_children())
 
         # Мета-информация о файле
         loop_ir.has_restrict = bool(
@@ -1526,7 +1545,7 @@ class LoopIRExtractor:
                     info.pattern = (
                         AccessPatternKind.SCATTER
                         if info.pattern == AccessPatternKind.GATHER
-                        else AccessPatternKind.REDUCTION
+                        else info.pattern
                     )
                     self._record_memory_rhs_scalar_uses(
                         loop,
@@ -1619,7 +1638,7 @@ class LoopIRExtractor:
                         info.pattern = (
                             AccessPatternKind.SCATTER
                             if info.pattern == AccessPatternKind.GATHER
-                            else AccessPatternKind.REDUCTION
+                            else info.pattern
                         )
                         self._record_memory_rhs_scalar_uses(
                             loop,
@@ -1808,7 +1827,7 @@ class LoopIRExtractor:
                 coefficient = self._parse_int_literal(index_affine.coefficient)
                 if coefficient is not None and abs(coefficient) == 1:
                     pattern, stride, leading_dim = (
-                        AccessPatternKind.SEQUENTIAL, coefficient, None
+                        AccessPatternKind.SEQUENTIAL, coefficient, leading_dim
                     )
                 elif coefficient is not None:
                     pattern, stride, leading_dim = (

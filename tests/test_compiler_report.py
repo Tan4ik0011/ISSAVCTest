@@ -27,6 +27,12 @@ def test_parse_gcc_vectorized() -> None:
     assert "vectorized" in remarks[0].message
 
 
+@pytest.mark.parametrize('total', [0, 1, 3])
+def test_gcc_function_total_is_not_a_loop_scoped_success(total):
+    remarks=CompilerReportEngine()._parse_remarks(f'report.cpp:1:6: note: vectorized {total} loops in function.\n','GCC')
+    assert remarks[0].kind=='unavailable'
+
+
 def test_parse_gcc_not_vectorized() -> None:
     """GCC remark: loop was NOT vectorized (with reason)."""
     engine = CompilerReportEngine()
@@ -52,6 +58,27 @@ def test_parse_real_gcc_missed_remark_and_normalize_reason() -> None:
 
     assert [item.kind for item in remarks] == ["not_vectorized", "not_vectorized"]
     assert remarks[1].reason_code == "aliasing"
+    assert remarks[0].blocker_code == "unknown"
+    assert remarks[1].blocker_code == "possible_aliasing"
+
+
+@pytest.mark.parametrize(
+    ("message", "expected"),
+    [
+        ("loop not vectorized: possible aliasing", "possible_aliasing"),
+        ("value that could not be identified as reduction is used outside the loop",
+         "reduction_not_recognized"),
+        ("not vectorized: control flow in loop", "complex_control_flow"),
+        ("call instruction cannot be vectorized", "unsupported_call"),
+        ("not vectorized: non consecutive access", "non_contiguous_access"),
+        ("couldn't vectorize loop", "unknown"),
+        ("unsafe dependent memory operations in loop", "unknown"),
+    ],
+)
+def test_five_class_blocker_requires_specific_diagnostic(
+    message: str, expected: str,
+) -> None:
+    assert CompilerReportEngine._classify_blocker(message) == expected
 
 
 def test_parse_gcc_non_vector_remark_ignored() -> None:
@@ -278,6 +305,9 @@ def test_compiler_evidence_is_loop_scoped_and_keeps_raw_reason() -> None:
     evidence = compiler_evidence_for_loop(reports, start_line=4, end_line=8)
 
     assert evidence["normalized_obstacles"] == ["aliasing", "branching"]
+    assert evidence["normalized_blockers"] == [
+        "complex_control_flow", "possible_aliasing"
+    ]
     assert [item["status"] for item in evidence["compilers"]] == [
         "not_vectorized", "not_vectorized"
     ]

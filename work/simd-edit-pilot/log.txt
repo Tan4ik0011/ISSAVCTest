@@ -1,0 +1,8 @@
+Debian clang version 14.0.6
+Target: x86_64-pc-linux-gnu
+Thread model: posix
+InstalledDir: /usr/local/bin
+baseline
+240 cases passed
+edited
+240 cases passed

@@ -1,0 +1,167 @@
+
+/workspace/eval/expression_study/results_rev5_transfer/study/BabelStream_Futhark_float_init_arrays_even_odd_fission/original/kernel.o:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+0000000000000000 <kernel(int, float*, float*, float*, float, float, float)>:
+kernel(int, float*, float*, float*, float, float, float):
+/workspace/eval/expression_study/results_rev5_transfer/study/BabelStream_Futhark_float_init_arrays_even_odd_fission/original/kernel.cpp:1
+   0:	55                   	push   %rbp
+   1:	41 57                	push   %r15
+   3:	41 56                	push   %r14
+   5:	53                   	push   %rbx
+/workspace/eval/expression_study/results_rev5_transfer/study/BabelStream_Futhark_float_init_arrays_even_odd_fission/original/kernel.cpp:2
+   6:	85 ff                	test   %edi,%edi
+   8:	0f 8e 05 02 00 00    	jle    213 <kernel(int, float*, float*, float*, float, float, float)+0x213>
+   e:	41 89 f8             	mov    %edi,%r8d
+  11:	83 ff 20             	cmp    $0x20,%edi
+  14:	73 59                	jae    6f <kernel(int, float*, float*, float*, float, float, float)+0x6f>
+  16:	31 ff                	xor    %edi,%edi
+  18:	48 89 f8             	mov    %rdi,%rax
+  1b:	48 f7 d0             	not    %rax
+  1e:	41 f6 c0 01          	test   $0x1,%r8b
+  22:	74 13                	je     37 <kernel(int, float*, float*, float*, float, float, float)+0x37>
+/workspace/eval/expression_study/results_rev5_transfer/study/BabelStream_Futhark_float_init_arrays_even_odd_fission/original/kernel.cpp:3
+  24:	c5 fa 11 04 be       	vmovss %xmm0,(%rsi,%rdi,4)
+/workspace/eval/expression_study/results_rev5_transfer/study/BabelStream_Futhark_float_init_arrays_even_odd_fission/original/kernel.cpp:4
+  29:	c5 fa 11 0c ba       	vmovss %xmm1,(%rdx,%rdi,4)
+/workspace/eval/expression_study/results_rev5_transfer/study/BabelStream_Futhark_float_init_arrays_even_odd_fission/original/kernel.cpp:5
+  2e:	c5 fa 11 14 b9       	vmovss %xmm2,(%rcx,%rdi,4)
+/workspace/eval/expression_study/results_rev5_transfer/study/BabelStream_Futhark_float_init_arrays_even_odd_fission/original/kernel.cpp:2
+  33:	48 83 cf 01          	or     $0x1,%rdi
+  37:	4c 01 c0             	add    %r8,%rax
+  3a:	0f 84 d3 01 00 00    	je     213 <kernel(int, float*, float*, float*, float, float, float)+0x213>
+/workspace/eval/expression_study/results_rev5_transfer/study/BabelStream_Futhark_float_init_arrays_even_odd_fission/original/kernel.cpp:3
+  40:	c5 fa 11 04 be       	vmovss %xmm0,(%rsi,%rdi,4)
+/workspace/eval/expression_study/results_rev5_transfer/study/BabelStream_Futhark_float_init_arrays_even_odd_fission/original/kernel.cpp:4
+  45:	c5 fa 11 0c ba       	vmovss %xmm1,(%rdx,%rdi,4)
+/workspace/eval/expression_study/results_rev5_transfer/study/BabelStream_Futhark_float_init_arrays_even_odd_fission/original/kernel.cpp:5
+  4a:	c5 fa 11 14 b9       	vmovss %xmm2,(%rcx,%rdi,4)
+/workspace/eval/expression_study/results_rev5_transfer/study/BabelStream_Futhark_float_init_arrays_even_odd_fission/original/kernel.cpp:3
+  4f:	c5 fa 11 44 be 04    	vmovss %xmm0,0x4(%rsi,%rdi,4)
+/workspace/eval/expression_study/results_rev5_transfer/study/BabelStream_Futhark_float_init_arrays_even_odd_fission/original/kernel.cpp:4
+  55:	c5 fa 11 4c ba 04    	vmovss %xmm1,0x4(%rdx,%rdi,4)
+/workspace/eval/expression_study/results_rev5_transfer/study/BabelStream_Futhark_float_init_arrays_even_odd_fission/original/kernel.cpp:5
+  5b:	c5 fa 11 54 b9 04    	vmovss %xmm2,0x4(%rcx,%rdi,4)
+/workspace/eval/expression_study/results_rev5_transfer/study/BabelStream_Futhark_float_init_arrays_even_odd_fission/original/kernel.cpp:2
+  61:	48 83 c7 02          	add    $0x2,%rdi
+  65:	49 39 f8             	cmp    %rdi,%r8
+  68:	75 d6                	jne    40 <kernel(int, float*, float*, float*, float, float, float)+0x40>
+  6a:	e9 a4 01 00 00       	jmp    213 <kernel(int, float*, float*, float*, float, float, float)+0x213>
+  6f:	4a 8d 3c 82          	lea    (%rdx,%r8,4),%rdi
+  73:	48 39 f7             	cmp    %rsi,%rdi
+  76:	41 0f 97 c7          	seta   %r15b
+  7a:	4a 8d 1c 86          	lea    (%rsi,%r8,4),%rbx
+  7e:	48 39 d3             	cmp    %rdx,%rbx
+  81:	41 0f 97 c6          	seta   %r14b
+  85:	4a 8d 2c 81          	lea    (%rcx,%r8,4),%rbp
+  89:	48 39 f5             	cmp    %rsi,%rbp
+  8c:	0f 97 c0             	seta   %al
+  8f:	48 39 cb             	cmp    %rcx,%rbx
+  92:	41 0f 97 c2          	seta   %r10b
+  96:	48 39 d5             	cmp    %rdx,%rbp
+  99:	41 0f 97 c1          	seta   %r9b
+  9d:	48 39 cf             	cmp    %rcx,%rdi
+  a0:	41 0f 97 c3          	seta   %r11b
+  a4:	31 ff                	xor    %edi,%edi
+  a6:	45 84 f7             	test   %r14b,%r15b
+  a9:	0f 85 69 ff ff ff    	jne    18 <kernel(int, float*, float*, float*, float, float, float)+0x18>
+  af:	44 20 d0             	and    %r10b,%al
+  b2:	0f 85 60 ff ff ff    	jne    18 <kernel(int, float*, float*, float*, float, float, float)+0x18>
+  b8:	45 20 d9             	and    %r11b,%r9b
+  bb:	0f 85 57 ff ff ff    	jne    18 <kernel(int, float*, float*, float*, float, float, float)+0x18>
+  c1:	44 89 c7             	mov    %r8d,%edi
+  c4:	83 e7 e0             	and    $0xffffffe0,%edi
+  c7:	c4 e2 7d 18 e8       	vbroadcastss %xmm0,%ymm5
+  cc:	c4 e2 7d 18 e1       	vbroadcastss %xmm1,%ymm4
+  d1:	c4 e2 7d 18 da       	vbroadcastss %xmm2,%ymm3
+  d6:	48 8d 47 e0          	lea    -0x20(%rdi),%rax
+  da:	49 89 c1             	mov    %rax,%r9
+  dd:	49 c1 e9 05          	shr    $0x5,%r9
+  e1:	49 83 c1 01          	add    $0x1,%r9
+  e5:	48 85 c0             	test   %rax,%rax
+  e8:	0f 84 2f 01 00 00    	je     21d <kernel(int, float*, float*, float*, float, float, float)+0x21d>
+  ee:	4d 89 ca             	mov    %r9,%r10
+  f1:	49 83 e2 fe          	and    $0xfffffffffffffffe,%r10
+  f5:	31 c0                	xor    %eax,%eax
+  f7:	66 0f 1f 84 00 00 00 	nopw   0x0(%rax,%rax,1)
+  fe:	00 00 
+/workspace/eval/expression_study/results_rev5_transfer/study/BabelStream_Futhark_float_init_arrays_even_odd_fission/original/kernel.cpp:3
+ 100:	c5 fc 11 2c 86       	vmovups %ymm5,(%rsi,%rax,4)
+ 105:	c5 fc 11 6c 86 20    	vmovups %ymm5,0x20(%rsi,%rax,4)
+ 10b:	c5 fc 11 6c 86 40    	vmovups %ymm5,0x40(%rsi,%rax,4)
+ 111:	c5 fc 11 6c 86 60    	vmovups %ymm5,0x60(%rsi,%rax,4)
+/workspace/eval/expression_study/results_rev5_transfer/study/BabelStream_Futhark_float_init_arrays_even_odd_fission/original/kernel.cpp:4
+ 117:	c5 fc 11 24 82       	vmovups %ymm4,(%rdx,%rax,4)
+ 11c:	c5 fc 11 64 82 20    	vmovups %ymm4,0x20(%rdx,%rax,4)
+ 122:	c5 fc 11 64 82 40    	vmovups %ymm4,0x40(%rdx,%rax,4)
+ 128:	c5 fc 11 64 82 60    	vmovups %ymm4,0x60(%rdx,%rax,4)
+/workspace/eval/expression_study/results_rev5_transfer/study/BabelStream_Futhark_float_init_arrays_even_odd_fission/original/kernel.cpp:5
+ 12e:	c5 fc 11 1c 81       	vmovups %ymm3,(%rcx,%rax,4)
+ 133:	c5 fc 11 5c 81 20    	vmovups %ymm3,0x20(%rcx,%rax,4)
+ 139:	c5 fc 11 5c 81 40    	vmovups %ymm3,0x40(%rcx,%rax,4)
+ 13f:	c5 fc 11 5c 81 60    	vmovups %ymm3,0x60(%rcx,%rax,4)
+/workspace/eval/expression_study/results_rev5_transfer/study/BabelStream_Futhark_float_init_arrays_even_odd_fission/original/kernel.cpp:3
+ 145:	c5 fc 11 ac 86 80 00 	vmovups %ymm5,0x80(%rsi,%rax,4)
+ 14c:	00 00 
+ 14e:	c5 fc 11 ac 86 a0 00 	vmovups %ymm5,0xa0(%rsi,%rax,4)
+ 155:	00 00 
+ 157:	c5 fc 11 ac 86 c0 00 	vmovups %ymm5,0xc0(%rsi,%rax,4)
+ 15e:	00 00 
+ 160:	c5 fc 11 ac 86 e0 00 	vmovups %ymm5,0xe0(%rsi,%rax,4)
+ 167:	00 00 
+/workspace/eval/expression_study/results_rev5_transfer/study/BabelStream_Futhark_float_init_arrays_even_odd_fission/original/kernel.cpp:4
+ 169:	c5 fc 11 a4 82 80 00 	vmovups %ymm4,0x80(%rdx,%rax,4)
+ 170:	00 00 
+ 172:	c5 fc 11 a4 82 a0 00 	vmovups %ymm4,0xa0(%rdx,%rax,4)
+ 179:	00 00 
+ 17b:	c5 fc 11 a4 82 c0 00 	vmovups %ymm4,0xc0(%rdx,%rax,4)
+ 182:	00 00 
+ 184:	c5 fc 11 a4 82 e0 00 	vmovups %ymm4,0xe0(%rdx,%rax,4)
+ 18b:	00 00 
+/workspace/eval/expression_study/results_rev5_transfer/study/BabelStream_Futhark_float_init_arrays_even_odd_fission/original/kernel.cpp:5
+ 18d:	c5 fc 11 9c 81 80 00 	vmovups %ymm3,0x80(%rcx,%rax,4)
+ 194:	00 00 
+ 196:	c5 fc 11 9c 81 a0 00 	vmovups %ymm3,0xa0(%rcx,%rax,4)
+ 19d:	00 00 
+ 19f:	c5 fc 11 9c 81 c0 00 	vmovups %ymm3,0xc0(%rcx,%rax,4)
+ 1a6:	00 00 
+ 1a8:	c5 fc 11 9c 81 e0 00 	vmovups %ymm3,0xe0(%rcx,%rax,4)
+ 1af:	00 00 
+/workspace/eval/expression_study/results_rev5_transfer/study/BabelStream_Futhark_float_init_arrays_even_odd_fission/original/kernel.cpp:2
+ 1b1:	48 83 c0 40          	add    $0x40,%rax
+ 1b5:	49 83 c2 fe          	add    $0xfffffffffffffffe,%r10
+ 1b9:	0f 85 41 ff ff ff    	jne    100 <kernel(int, float*, float*, float*, float, float, float)+0x100>
+ 1bf:	41 f6 c1 01          	test   $0x1,%r9b
+ 1c3:	74 45                	je     20a <kernel(int, float*, float*, float*, float, float, float)+0x20a>
+/workspace/eval/expression_study/results_rev5_transfer/study/BabelStream_Futhark_float_init_arrays_even_odd_fission/original/kernel.cpp:3
+ 1c5:	c5 fc 11 2c 86       	vmovups %ymm5,(%rsi,%rax,4)
+ 1ca:	c5 fc 11 6c 86 20    	vmovups %ymm5,0x20(%rsi,%rax,4)
+ 1d0:	c5 fc 11 6c 86 40    	vmovups %ymm5,0x40(%rsi,%rax,4)
+ 1d6:	c5 fc 11 6c 86 60    	vmovups %ymm5,0x60(%rsi,%rax,4)
+/workspace/eval/expression_study/results_rev5_transfer/study/BabelStream_Futhark_float_init_arrays_even_odd_fission/original/kernel.cpp:4
+ 1dc:	c5 fc 11 24 82       	vmovups %ymm4,(%rdx,%rax,4)
+ 1e1:	c5 fc 11 64 82 20    	vmovups %ymm4,0x20(%rdx,%rax,4)
+ 1e7:	c5 fc 11 64 82 40    	vmovups %ymm4,0x40(%rdx,%rax,4)
+ 1ed:	c5 fc 11 64 82 60    	vmovups %ymm4,0x60(%rdx,%rax,4)
+/workspace/eval/expression_study/results_rev5_transfer/study/BabelStream_Futhark_float_init_arrays_even_odd_fission/original/kernel.cpp:5
+ 1f3:	c5 fc 11 1c 81       	vmovups %ymm3,(%rcx,%rax,4)
+ 1f8:	c5 fc 11 5c 81 20    	vmovups %ymm3,0x20(%rcx,%rax,4)
+ 1fe:	c5 fc 11 5c 81 40    	vmovups %ymm3,0x40(%rcx,%rax,4)
+ 204:	c5 fc 11 5c 81 60    	vmovups %ymm3,0x60(%rcx,%rax,4)
+/workspace/eval/expression_study/results_rev5_transfer/study/BabelStream_Futhark_float_init_arrays_even_odd_fission/original/kernel.cpp:2
+ 20a:	4c 39 c7             	cmp    %r8,%rdi
+ 20d:	0f 85 05 fe ff ff    	jne    18 <kernel(int, float*, float*, float*, float, float, float)+0x18>
+/workspace/eval/expression_study/results_rev5_transfer/study/BabelStream_Futhark_float_init_arrays_even_odd_fission/original/kernel.cpp:7
+ 213:	5b                   	pop    %rbx
+ 214:	41 5e                	pop    %r14
+ 216:	41 5f                	pop    %r15
+ 218:	5d                   	pop    %rbp
+ 219:	c5 f8 77             	vzeroupper
+ 21c:	c3                   	ret
+ 21d:	31 c0                	xor    %eax,%eax
+/workspace/eval/expression_study/results_rev5_transfer/study/BabelStream_Futhark_float_init_arrays_even_odd_fission/original/kernel.cpp:2
+ 21f:	41 f6 c1 01          	test   $0x1,%r9b
+ 223:	75 a0                	jne    1c5 <kernel(int, float*, float*, float*, float, float, float)+0x1c5>
+ 225:	eb e3                	jmp    20a <kernel(int, float*, float*, float*, float, float, float)+0x20a>

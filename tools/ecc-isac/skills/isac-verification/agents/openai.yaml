@@ -1,0 +1,4 @@
+interface:
+  display_name: "ISAC verification"
+  short_description: "Targeted pytest, Ruff, Docker, and numeric checks"
+  default_prompt: "Use $isac-verification to verify the current ISAC changes and report the evidence."

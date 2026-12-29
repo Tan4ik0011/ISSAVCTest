@@ -1,0 +1,458 @@
+{
+  "adapters_count": 4,
+  "cases": [
+    {
+      "current_ast": {
+        "reason": "input.cpp:1:2: error: expected unqualified-id",
+        "reason_code": "parse_failed",
+        "supported": false
+      },
+      "first_line": 205,
+      "id": "lapack_dlarf_right",
+      "kind": "original",
+      "label": "computational_match",
+      "last_line": 220,
+      "path": "upstream/lapack/SRC/dlarf.f",
+      "project": "lapack",
+      "reason": "Dense real right reflector; Fortran, BLAS calls, column-major and INCV prevent direct lowering.",
+      "region_sha256": "f1ff27af71dbde63cac389cb783c80f219f5a54519650f2c8f0ed10cec7e1a34",
+      "source_sha256": "c1a4990c808ff3381226863350c16e25e54fd6833bb320d3d6c335208eece011"
+    },
+    {
+      "current_ast": {
+        "reason": "input.cpp:1:2: error: expected unqualified-id",
+        "reason_code": "parse_failed",
+        "supported": false
+      },
+      "first_line": 205,
+      "id": "lapack_slarf_right",
+      "kind": "original",
+      "label": "computational_match",
+      "last_line": 220,
+      "path": "upstream/lapack/SRC/slarf.f",
+      "project": "lapack",
+      "reason": "FP32 counterpart; same dense right operation and unsupported representation.",
+      "region_sha256": "3f17c7e95fefd649680d0a2401c20f37626e20a7d8df9e95d0ef573a521d32ab",
+      "source_sha256": "f101e49df5b2bb6f1154ee9fa44e89728df72c3a53033a462c68b739e9dbf3e5"
+    },
+    {
+      "current_ast": {
+        "reason": "input.cpp:1:2: error: expected unqualified-id",
+        "reason_code": "parse_failed",
+        "supported": false
+      },
+      "first_line": 189,
+      "id": "lapack_dlarf_left",
+      "kind": "original",
+      "label": "computational_match",
+      "last_line": 204,
+      "path": "upstream/lapack/SRC/dlarf.f",
+      "project": "lapack",
+      "reason": "Same dot/update on transposed storage; left backend and conversion costs must be separate.",
+      "region_sha256": "b4898910fc521a56a5027bc9e6fb87c039dd3f7a1442954c3e4f92fd9ff40ff8",
+      "source_sha256": "c1a4990c808ff3381226863350c16e25e54fd6833bb320d3d6c335208eece011"
+    },
+    {
+      "current_ast": {
+        "reason": "input.cpp:1:2: error: expected unqualified-id",
+        "reason_code": "parse_failed",
+        "supported": false
+      },
+      "first_line": 202,
+      "id": "lapack_dgehd2_right",
+      "kind": "original",
+      "label": "computational_match",
+      "last_line": 205,
+      "path": "upstream/lapack/SRC/dgehd2.f",
+      "project": "lapack",
+      "reason": "DLARF1F right call inside a Hessenberg procedure; implicit first entry, inter-phase dependencies, aliasing and context need proofs.",
+      "region_sha256": "0ccd062e11f50a1b8a01156fe03cefca59db9c7566eadde5107011f8f35e4ff3",
+      "source_sha256": "1396491aec81fb28e6dd936d85e81a5d60a3dac26638ef6ed00bf848e7217a1d"
+    },
+    {
+      "current_ast": {
+        "reason": "input.cpp:1:2: error: expected unqualified-id",
+        "reason_code": "parse_failed",
+        "supported": false
+      },
+      "first_line": 139,
+      "id": "lapack_dlarfg",
+      "kind": "original",
+      "label": "not_fit",
+      "last_line": 189,
+      "path": "upstream/lapack/SRC/dlarfg.f",
+      "project": "lapack",
+      "reason": "Builds a reflector using norms, scaling and branches; no row dot/update pair.",
+      "region_sha256": "a0f88952fb4942505ef26e13a9060f4a9d2249801d20d1e7f2d30f4513daf609",
+      "source_sha256": "2e6f99fe4c695860699362b5206f205952d598ffcb0e6ef62eb0f31954e311cb"
+    },
+    {
+      "current_ast": {
+        "reason": "preprocessor directives and continuations are unsupported",
+        "reason_code": "preprocessor",
+        "supported": false
+      },
+      "first_line": 151,
+      "id": "eigen_householder_right",
+      "kind": "original",
+      "label": "computational_match",
+      "last_line": 172,
+      "path": "upstream/eigen/Eigen/src/Householder/Householder.h",
+      "project": "eigen",
+      "reason": "Real specialization of C -= tau*(C*v)*v^T; v[0]=1, expression templates and workspace.",
+      "region_sha256": "9e079eb6eebe3f5b7b8202d42d4a3c8f8d9248eb85352c7a1b382f78138abcea",
+      "source_sha256": "4a6f35c282bd96fad7f18717a8b4ad66a7681f2594c4ef5594b3b313688e8b2d"
+    },
+    {
+      "current_ast": {
+        "reason": "preprocessor directives and continuations are unsupported",
+        "reason_code": "preprocessor",
+        "supported": false
+      },
+      "first_line": 113,
+      "id": "eigen_householder_left",
+      "kind": "original",
+      "label": "computational_match",
+      "last_line": 134,
+      "path": "upstream/eigen/Eigen/src/Householder/Householder.h",
+      "project": "eigen",
+      "reason": "Left operation matches after transposition; production row layout does not directly support it.",
+      "region_sha256": "bd9be6c54e4112d57e77202500e867231a440a1b153b7fc1a6aad86587289f60",
+      "source_sha256": "4a6f35c282bd96fad7f18717a8b4ad66a7681f2594c4ef5594b3b313688e8b2d"
+    },
+    {
+      "current_ast": {
+        "reason": "preprocessor directives and continuations are unsupported",
+        "reason_code": "preprocessor",
+        "supported": false
+      },
+      "first_line": 316,
+      "id": "eigen_hessenberg_right",
+      "kind": "original",
+      "label": "computational_match",
+      "last_line": 318,
+      "path": "upstream/eigen/Eigen/src/Eigenvalues/HessenbergDecomposition.h",
+      "project": "eigen",
+      "reason": "Right call in dependent outer decomposition; complex conjugation excluded from real pilot.",
+      "region_sha256": "152a9eb91e7a954d6ce216af7616d3e9ec538e5fc9c77388cf7ddb6144e4a754",
+      "source_sha256": "3b956b75ba5931285e0ac53f6d4b2bed51ffb09528e4687c460f83d2712de95b"
+    },
+    {
+      "current_ast": {
+        "reason": "preprocessor directives and continuations are unsupported",
+        "reason_code": "preprocessor",
+        "supported": false
+      },
+      "first_line": 96,
+      "id": "poly_gramschmidt_projection",
+      "kind": "original",
+      "label": "computational_match",
+      "last_line": 103,
+      "path": "upstream/polybench/linear-algebra/solvers/gramschmidt/gramschmidt.c",
+      "project": "polybench",
+      "reason": "For fixed k, each remaining column has dot/update with Q[:,k]. Transposed adapter represents A update only; R output and full QR omitted.",
+      "region_sha256": "c4205cf63f028d921dea5c03c48b463adb33af2ea33af36bdaf29a9ae63e2917",
+      "source_sha256": "a693f97c1a9d3cf1de8568919772e281075590f1ab703b4a79a3658ce9a41184"
+    },
+    {
+      "current_ast": {
+        "reason": "preprocessor directives and continuations are unsupported",
+        "reason_code": "preprocessor",
+        "supported": false
+      },
+      "first_line": 95,
+      "id": "poly_gemver",
+      "kind": "original",
+      "label": "not_fit",
+      "last_line": 112,
+      "path": "upstream/polybench/linear-algebra/blas/gemver/gemver.c",
+      "project": "polybench",
+      "reason": "Rank-two addition and matrix/vector products use different vectors; no same-vector dot-dependent matrix update.",
+      "region_sha256": "5869fa98cfccc3d0253bb3238a8df7aace14067e8a28aa3ca40d99b483d8c0e7",
+      "source_sha256": "fc130ebf4e632bfb24dabe9f61d9184a05ad8618551bef7533d4a903caee4147"
+    },
+    {
+      "current_ast": {
+        "reason": "preprocessor directives and continuations are unsupported",
+        "reason_code": "preprocessor",
+        "supported": false
+      },
+      "first_line": 81,
+      "id": "poly_gesummv",
+      "kind": "original",
+      "label": "not_fit",
+      "last_line": 97,
+      "path": "upstream/polybench/linear-algebra/blas/gesummv/gesummv.c",
+      "project": "polybench",
+      "reason": "Two matrix/vector reductions with vector outputs; no matrix update.",
+      "region_sha256": "83b8c0011d7a7ae4ea140e984c1afa0fa266b51176ccded2b8521e6732911599",
+      "source_sha256": "0500b876ed3d2058cdea353119d0e8e9d814e8c531c9437e069121d13e80231f"
+    },
+    {
+      "current_ast": {
+        "reason": "preprocessor directives and continuations are unsupported",
+        "reason_code": "preprocessor",
+        "supported": false
+      },
+      "first_line": 75,
+      "id": "poly_atax",
+      "kind": "original",
+      "label": "not_fit",
+      "last_line": 91,
+      "path": "upstream/polybench/linear-algebra/kernels/atax/atax.c",
+      "project": "polybench",
+      "reason": "A^T*(A*x) writes output vectors; matrix remains unchanged.",
+      "region_sha256": "407a2afac4259a8c8468c393df1d096ff1cc70f3c6ed6006d7940af0082a08c5",
+      "source_sha256": "b3925adb41b5efb545ee1c9278ee2776e4970fdec64e72398494a336d59facbb"
+    },
+    {
+      "current_ast": {
+        "reason": "preprocessor directives and continuations are unsupported",
+        "reason_code": "preprocessor",
+        "supported": false
+      },
+      "first_line": 84,
+      "id": "poly_bicg",
+      "kind": "original",
+      "label": "not_fit",
+      "last_line": 96,
+      "path": "upstream/polybench/linear-algebra/kernels/bicg/bicg.c",
+      "project": "polybench",
+      "reason": "Two reductions into vectors; matrix is not updated.",
+      "region_sha256": "cf06ef0dc3df9cb3ea83cd944d44368be7bcef20836514ac74b5f6d376000fb8",
+      "source_sha256": "540a0f5864bc443857a5fa5ac473c7302980f32294a33c8dc10f49ddf8612115"
+    },
+    {
+      "current_ast": {
+        "reason": "preprocessor directives and continuations are unsupported",
+        "reason_code": "preprocessor",
+        "supported": false
+      },
+      "first_line": 86,
+      "id": "poly_gemm",
+      "kind": "original",
+      "label": "not_fit",
+      "last_line": 98,
+      "path": "upstream/polybench/linear-algebra/blas/gemm/gemm.c",
+      "project": "polybench",
+      "reason": "Matrix/matrix product has per-column operands, not a shared-vector row reflector.",
+      "region_sha256": "8ad01dd4529b3d97cdc92312c1c95f1ecba59df8d79a556e2604dc5c79b26053",
+      "source_sha256": "1568eec3636bbca13d576643eb9d44b280fb37409679a747ae89123e5f310acc"
+    },
+    {
+      "current_ast": {
+        "reason": "preprocessor directives and continuations are unsupported",
+        "reason_code": "preprocessor",
+        "supported": false
+      },
+      "first_line": 70,
+      "id": "poly_durbin",
+      "kind": "original",
+      "label": "not_fit",
+      "last_line": 98,
+      "path": "upstream/polybench/linear-algebra/solvers/durbin/durbin.c",
+      "project": "polybench",
+      "reason": "Toeplitz recurrence with ordered updates; not independent row dot/update.",
+      "region_sha256": "bbbe98146815a869b011459b5cfcebf78a7b713435f4ddc5c4aee76c7dffd9a7",
+      "source_sha256": "d9fc23c870a83e8dc1baf02cd22d1172df460636893a64604e5f229e774bfabc"
+    },
+    {
+      "current_ast": {
+        "reason": "preprocessor directives and continuations are unsupported",
+        "reason_code": "preprocessor",
+        "supported": false
+      },
+      "first_line": 74,
+      "id": "poly_jacobi",
+      "kind": "original",
+      "label": "not_fit",
+      "last_line": 82,
+      "path": "upstream/polybench/stencils/jacobi-1d/jacobi-1d.c",
+      "project": "polybench",
+      "reason": "Neighbour stencil and time dependence; unrelated to the target operation.",
+      "region_sha256": "a2d2efc0f1ce30b7a318f7c262dd37e179acc7ce605e1bf7d00f1252a6d9541a",
+      "source_sha256": "b8390a18c6b42f1c68dcd241bd2403265c73469e07d002fcbad860c9c2925e7e"
+    },
+    {
+      "changes": "Dense real right branch, INCV=1; matrix repacked column-major -> row-major. BLAS calls scalarized; zero-tail trimming omitted; workspace eliminated. Packaging/copy/BLAS costs excluded.",
+      "current_ast": {
+        "plans": [
+          {
+            "loop_offset": 203,
+            "node_offset": 271,
+            "source_sha256": "d1e1114aee6096621ce19a91acdda5f8ba0440f7d75f2949d97be38d8d058deb",
+            "template_id": "leading_vectors.fp64.v1"
+          }
+        ],
+        "supported": true
+      },
+      "first_line": 2,
+      "id": "lapack_right_double",
+      "kind": "adapter",
+      "label": "supported_now",
+      "last_line": 9,
+      "parent_id": "lapack_dlarf_right",
+      "parent_sha256": "c1a4990c808ff3381226863350c16e25e54fd6833bb320d3d6c335208eece011",
+      "path": "adapters/lapack_right_double.cpp",
+      "project": "lapack",
+      "scalar_type": "double",
+      "source_sha256": "d1e1114aee6096621ce19a91acdda5f8ba0440f7d75f2949d97be38d8d058deb",
+      "whole_original_equivalence_claimed": false
+    },
+    {
+      "changes": "Same manual layout/BLAS adaptation for SLARF, real FP32 and INCV=1; conversion and workspace costs excluded.",
+      "current_ast": {
+        "plans": [
+          {
+            "loop_offset": 199,
+            "node_offset": 267,
+            "source_sha256": "e8c31b909f5680711bde031d9975d2f9aef2f2c2e5edd04cff05e49011217bda",
+            "template_id": "leading_vectors.fp32.v1"
+          }
+        ],
+        "supported": true
+      },
+      "first_line": 2,
+      "id": "lapack_right_float",
+      "kind": "adapter",
+      "label": "supported_now",
+      "last_line": 9,
+      "parent_id": "lapack_slarf_right",
+      "parent_sha256": "f101e49df5b2bb6f1154ee9fa44e89728df72c3a53033a462c68b739e9dbf3e5",
+      "path": "adapters/lapack_right_float.cpp",
+      "project": "lapack",
+      "scalar_type": "float",
+      "source_sha256": "e8c31b909f5680711bde031d9975d2f9aef2f2c2e5edd04cff05e49011217bda",
+      "whole_original_equivalence_claimed": false
+    },
+    {
+      "changes": "Real specialization, essential vector materialized with v[start]=1. Eigen expressions and workspace replaced by scalar row passes; only prepared buffers timed. Complex specialization excluded.",
+      "current_ast": {
+        "plans": [
+          {
+            "loop_offset": 225,
+            "node_offset": 344,
+            "source_sha256": "fe3b53ec8589d8ac21b2faad09097b57fce730fbaf479a0feb3c016c196bdb89",
+            "template_id": "leading_vectors.fp64.v1"
+          }
+        ],
+        "supported": true
+      },
+      "first_line": 2,
+      "id": "eigen_right_double",
+      "kind": "adapter",
+      "label": "supported_now",
+      "last_line": 10,
+      "parent_id": "eigen_householder_right",
+      "parent_sha256": "4a6f35c282bd96fad7f18717a8b4ad66a7681f2594c4ef5594b3b313688e8b2d",
+      "path": "adapters/eigen_right_double.cpp",
+      "project": "eigen",
+      "scalar_type": "double",
+      "source_sha256": "fe3b53ec8589d8ac21b2faad09097b57fce730fbaf479a0feb3c016c196bdb89",
+      "whole_original_equivalence_claimed": false
+    },
+    {
+      "changes": "Fixed k and remaining columns only; transposed A stored as rows, Q[:,k] copied to independent vector. Coefficient must be 1 in the original projection. R[k,j] observable output is NOT represented; full QR and repacking are excluded.",
+      "current_ast": {
+        "plans": [
+          {
+            "loop_offset": 234,
+            "node_offset": 310,
+            "source_sha256": "a298824038b8a31be1c28de5a29ca317fba0a48c996b56f5be079e0e96025562",
+            "template_id": "leading_vectors.fp64.v1"
+          }
+        ],
+        "supported": true
+      },
+      "first_line": 2,
+      "id": "poly_projection_double",
+      "kind": "adapter",
+      "label": "supported_now",
+      "last_line": 9,
+      "parent_id": "poly_gramschmidt_projection",
+      "parent_sha256": "a693f97c1a9d3cf1de8568919772e281075590f1ab703b4a79a3658ce9a41184",
+      "path": "adapters/poly_projection_double.cpp",
+      "project": "polybench",
+      "scalar_type": "double",
+      "source_sha256": "a298824038b8a31be1c28de5a29ca317fba0a48c996b56f5be079e0e96025562",
+      "whole_original_equivalence_claimed": false
+    }
+  ],
+  "labels": "supported_now / computational_match / not_fit",
+  "leakage_policy": "labels frozen before model calls; model receives source text and task only, never labels or adapter links",
+  "local_polybench": [
+    {
+      "canonical_lf_sha256": "a693f97c1a9d3cf1de8568919772e281075590f1ab703b4a79a3658ce9a41184",
+      "difference": "CRLF vs LF only",
+      "path": "examples/polybench/linear-algebra/solvers/gramschmidt/gramschmidt.c",
+      "raw_sha256": "eac89a9c311e86bf362547b102a97233e1dc13393373183b6854c8d6067aee57",
+      "upstream_sha256": "a693f97c1a9d3cf1de8568919772e281075590f1ab703b4a79a3658ce9a41184"
+    },
+    {
+      "canonical_lf_sha256": "fc130ebf4e632bfb24dabe9f61d9184a05ad8618551bef7533d4a903caee4147",
+      "difference": "CRLF vs LF only",
+      "path": "examples/polybench/linear-algebra/blas/gemver/gemver.c",
+      "raw_sha256": "fa2876f5e51656e9110b339bf037aff67d84792c664415f5b915b173fb46c8d8",
+      "upstream_sha256": "fc130ebf4e632bfb24dabe9f61d9184a05ad8618551bef7533d4a903caee4147"
+    },
+    {
+      "canonical_lf_sha256": "0500b876ed3d2058cdea353119d0e8e9d814e8c531c9437e069121d13e80231f",
+      "difference": "CRLF vs LF only",
+      "path": "examples/polybench/linear-algebra/blas/gesummv/gesummv.c",
+      "raw_sha256": "ccbe497d376fc4b54d68fd508985fab4cc5d74de352cb828c337f7a3c8309793",
+      "upstream_sha256": "0500b876ed3d2058cdea353119d0e8e9d814e8c531c9437e069121d13e80231f"
+    },
+    {
+      "canonical_lf_sha256": "b3925adb41b5efb545ee1c9278ee2776e4970fdec64e72398494a336d59facbb",
+      "difference": "CRLF vs LF only",
+      "path": "examples/polybench/linear-algebra/kernels/atax/atax.c",
+      "raw_sha256": "2bda7a3f1c9b8ed9b42f3366adf1c10afaa4a64eebf38d1d411e37ddea5b5b5b",
+      "upstream_sha256": "b3925adb41b5efb545ee1c9278ee2776e4970fdec64e72398494a336d59facbb"
+    },
+    {
+      "canonical_lf_sha256": "540a0f5864bc443857a5fa5ac473c7302980f32294a33c8dc10f49ddf8612115",
+      "difference": "CRLF vs LF only",
+      "path": "examples/polybench/linear-algebra/kernels/bicg/bicg.c",
+      "raw_sha256": "9d886b64b8aa95fc8aaebf9263b2e6a4c285d5a0a79136948a7739f12f6df2ba",
+      "upstream_sha256": "540a0f5864bc443857a5fa5ac473c7302980f32294a33c8dc10f49ddf8612115"
+    },
+    {
+      "canonical_lf_sha256": "1568eec3636bbca13d576643eb9d44b280fb37409679a747ae89123e5f310acc",
+      "difference": "CRLF vs LF only",
+      "path": "examples/polybench/linear-algebra/blas/gemm/gemm.c",
+      "raw_sha256": "9520363e58f52a3128fa3470013831caf3abc9a56526a754f1e46d06fb853ec3",
+      "upstream_sha256": "1568eec3636bbca13d576643eb9d44b280fb37409679a747ae89123e5f310acc"
+    },
+    {
+      "canonical_lf_sha256": "d9fc23c870a83e8dc1baf02cd22d1172df460636893a64604e5f229e774bfabc",
+      "difference": "CRLF vs LF only",
+      "path": "examples/polybench/linear-algebra/solvers/durbin/durbin.c",
+      "raw_sha256": "0df367c2abe454b57365c581c69eca8695d147ba6dffbb990a953e6446ee51c7",
+      "upstream_sha256": "d9fc23c870a83e8dc1baf02cd22d1172df460636893a64604e5f229e774bfabc"
+    },
+    {
+      "canonical_lf_sha256": "b8390a18c6b42f1c68dcd241bd2403265c73469e07d002fcbad860c9c2925e7e",
+      "difference": "CRLF vs LF only",
+      "path": "examples/polybench/stencils/jacobi-1d/jacobi-1d.c",
+      "raw_sha256": "281ce343ec8810f3ac6c540414165c4ac7001fb83a29e571671cec6e57e7a052",
+      "upstream_sha256": "b8390a18c6b42f1c68dcd241bd2403265c73469e07d002fcbad860c9c2925e7e"
+    },
+    {
+      "canonical_lf_sha256": "051cd26bce2f040209767780e375fb048efb14eb97001b24259f532f54917a4f",
+      "difference": "CRLF vs LF only",
+      "path": "examples/polybench/LICENSE.txt",
+      "raw_sha256": "7d901c2028bc20f4926ea06e24280dab6f7cdcb8b0f1019278c46991dd49f5a7",
+      "upstream_sha256": "051cd26bce2f040209767780e375fb048efb14eb97001b24259f532f54917a4f"
+    },
+    {
+      "canonical_lf_sha256": "73f8389b3582df0f055d1784d48ab8d3a06da76d8bd8410898976daef3aabeb3",
+      "difference": "CRLF vs LF only",
+      "path": "examples/polybench/README",
+      "raw_sha256": "694129d170658ec0eb3e2dd31a19cb9331cd0adfa9f613c44b8833c4b9d9547f",
+      "upstream_sha256": "73f8389b3582df0f055d1784d48ab8d3a06da76d8bd8410898976daef3aabeb3"
+    }
+  ],
+  "originals_count": 16,
+  "schema_version": 1,
+  "scope": "same-vector dot plus dot-dependent matrix update; not general SIMD suitability"
+}

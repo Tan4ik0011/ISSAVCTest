@@ -1,0 +1,565 @@
+{
+  "version": "expression-fission-corpus-v2",
+  "description": "Eight synthetic v1 pairs plus sixteen TSVC-derived fission pairs with independent source-semantics labels.",
+  "ground_truth_contract": "Exact output equality for all defined inputs. Restrict pointers are disjoint; ordinary pointers permit aliasing. FP operation identity, iteration domains and read/write order are part of the contract.",
+  "labeling": {
+    "reviewers": 1,
+    "human_annotation": false,
+    "new_cases": "Source labels authored before running the v2 certificate.",
+    "synthetic_v1": "Retrospective unblinded labels; reported separately."
+  },
+  "cases": [
+    {
+      "case_id": "restrict_independent_a",
+      "family": "independent_memory",
+      "original": "void kernel(float* __restrict a, float* __restrict b, float* __restrict c, int n) {\n  for (int i = 0; i < n; ++i) {\n    a[i] = a[i] + c[i];\n    b[i] = b[i] * c[i];\n  }\n}\n",
+      "candidate": "void kernel(float* __restrict a, float* __restrict b, float* __restrict c, int n) {\n  for (int j = 0; j < n; ++j) {\n    a[j] = a[j] + c[j];\n  }\n  for (int k = 0; k < n; ++k) {\n    b[k] = b[k] * c[k];\n  }\n}\n",
+      "ground_truth": {
+        "label": "equivalent",
+        "rationale": "Independent restrict updates preserve per-element semantics.",
+        "method": "retrospective_source_semantics_review",
+        "reviewer": "single_agent_source_review_not_human",
+        "blinded": false
+      },
+      "provenance": {
+        "benchmark": "ISAC synthetic v1",
+        "sources": [],
+        "adaptation": "Original synthetic pair preserved byte-for-byte."
+      }
+    },
+    {
+      "case_id": "restrict_independent_b",
+      "family": "independent_memory",
+      "original": "void kernel(float* __restrict a, float* __restrict b, float* __restrict c, int n) {\n  for (int i = 0; i < n; ++i) {\n    a[i] = c[i] + a[i];\n    b[i] = c[i] * b[i];\n  }\n}\n",
+      "candidate": "void kernel(float* __restrict a, float* __restrict b, float* __restrict c, int n) {\n  for (int j = 0; j < n; ++j) {\n    a[j] = c[j] + a[j];\n  }\n  for (int k = 0; k < n; ++k) {\n    b[k] = c[k] * b[k];\n  }\n}\n",
+      "ground_truth": {
+        "label": "equivalent",
+        "rationale": "Independent restrict updates preserve per-element semantics.",
+        "method": "retrospective_source_semantics_review",
+        "reviewer": "single_agent_source_review_not_human",
+        "blinded": false
+      },
+      "provenance": {
+        "benchmark": "ISAC synthetic v1",
+        "sources": [],
+        "adaptation": "Original synthetic pair preserved byte-for-byte."
+      }
+    },
+    {
+      "case_id": "restrict_read_after_write",
+      "family": "read_after_write",
+      "original": "void kernel(float* __restrict a, float* __restrict b, float* __restrict c, int n) {\n  for (int i = 0; i < n; ++i) {\n    a[i] = a[i] + b[i];\n    b[i] = a[i] * c[i];\n  }\n}\n",
+      "candidate": "void kernel(float* __restrict a, float* __restrict b, float* __restrict c, int n) {\n  for (int j = 0; j < n; ++j) {\n    a[j] = a[j] + b[j];\n  }\n  for (int k = 0; k < n; ++k) {\n    b[k] = a[k] * c[k];\n  }\n}\n",
+      "ground_truth": {
+        "label": "equivalent",
+        "rationale": "The a pass precedes b reads, preserving read-after-write.",
+        "method": "retrospective_source_semantics_review",
+        "reviewer": "single_agent_source_review_not_human",
+        "blinded": false
+      },
+      "provenance": {
+        "benchmark": "ISAC synthetic v1",
+        "sources": [],
+        "adaptation": "Original synthetic pair preserved byte-for-byte."
+      }
+    },
+    {
+      "case_id": "alias_independent",
+      "family": "unproven_alias_independent",
+      "original": "void kernel(float* a, float* b, float* c, int n) {\n  for (int i = 0; i < n; ++i) {\n    a[i] = a[i] + c[i];\n    b[i] = b[i] * c[i];\n  }\n}\n",
+      "candidate": "void kernel(float* a, float* b, float* c, int n) {\n  for (int j = 0; j < n; ++j) {\n    a[j] = a[j] + c[j];\n  }\n  for (int k = 0; k < n; ++k) {\n    b[k] = b[k] * c[k];\n  }\n}\n",
+      "ground_truth": {
+        "label": "non_equivalent",
+        "rationale": "Permitted forward aliasing makes the split passes observably different.",
+        "method": "retrospective_source_semantics_review",
+        "reviewer": "single_agent_source_review_not_human",
+        "blinded": false
+      },
+      "provenance": {
+        "benchmark": "ISAC synthetic v1",
+        "sources": [],
+        "adaptation": "Original synthetic pair preserved byte-for-byte."
+      }
+    },
+    {
+      "case_id": "alias_read_after_write",
+      "family": "unproven_alias_read_after_write",
+      "original": "void kernel(float* a, float* b, float* c, int n) {\n  for (int i = 0; i < n; ++i) {\n    a[i] = a[i] + b[i];\n    b[i] = a[i] * c[i];\n  }\n}\n",
+      "candidate": "void kernel(float* a, float* b, float* c, int n) {\n  for (int j = 0; j < n; ++j) {\n    a[j] = a[j] + b[j];\n  }\n  for (int k = 0; k < n; ++k) {\n    b[k] = a[k] * c[k];\n  }\n}\n",
+      "ground_truth": {
+        "label": "non_equivalent",
+        "rationale": "Aliasing and read-after-write ordering are not preserved for all inputs.",
+        "method": "retrospective_source_semantics_review",
+        "reviewer": "single_agent_source_review_not_human",
+        "blinded": false
+      },
+      "provenance": {
+        "benchmark": "ISAC synthetic v1",
+        "sources": [],
+        "adaptation": "Original synthetic pair preserved byte-for-byte."
+      }
+    },
+    {
+      "case_id": "reordered_read_after_write",
+      "family": "reordered_dependence",
+      "original": "void kernel(float* __restrict a, float* __restrict b, float* __restrict c, int n) {\n  for (int i = 0; i < n; ++i) {\n    a[i] = a[i] + b[i];\n    b[i] = a[i] * c[i];\n  }\n}\n",
+      "candidate": "void kernel(float* __restrict a, float* __restrict b, float* __restrict c, int n) {\n  for (int k = 0; k < n; ++k) {\n    b[k] = a[k] * c[k];\n  }\n  for (int j = 0; j < n; ++j) {\n    a[j] = a[j] + b[j];\n  }\n}\n",
+      "ground_truth": {
+        "label": "non_equivalent",
+        "rationale": "The reversed passes read a before its original update.",
+        "method": "retrospective_source_semantics_review",
+        "reviewer": "single_agent_source_review_not_human",
+        "blinded": false
+      },
+      "provenance": {
+        "benchmark": "ISAC synthetic v1",
+        "sources": [],
+        "adaptation": "Original synthetic pair preserved byte-for-byte."
+      }
+    },
+    {
+      "case_id": "changed_iteration_domain",
+      "family": "changed_domain",
+      "original": "void kernel(float* __restrict a, float* __restrict b, float* __restrict c, int n) {\n  for (int i = 0; i < n; ++i) {\n    a[i] = a[i] + c[i];\n    b[i] = b[i] * c[i];\n  }\n}\n",
+      "candidate": "void kernel(float* __restrict a, float* __restrict b, float* __restrict c, int n) {\n  for (int j = 0; j < n; ++j) {\n    a[j] = a[j] + c[j];\n  }\n  for (int k = 0; k < n - 1; ++k) {\n    b[k] = b[k] * c[k];\n  }\n}\n",
+      "ground_truth": {
+        "label": "non_equivalent",
+        "rationale": "The candidate omits one update iteration.",
+        "method": "retrospective_source_semantics_review",
+        "reviewer": "single_agent_source_review_not_human",
+        "blinded": false
+      },
+      "provenance": {
+        "benchmark": "ISAC synthetic v1",
+        "sources": [],
+        "adaptation": "Original synthetic pair preserved byte-for-byte."
+      }
+    },
+    {
+      "case_id": "changed_fp_expression",
+      "family": "changed_expression",
+      "original": "void kernel(float* __restrict a, float* __restrict b, float* __restrict c, int n) {\n  for (int i = 0; i < n; ++i) {\n    a[i] = a[i] + c[i];\n    b[i] = b[i] * c[i];\n  }\n}\n",
+      "candidate": "void kernel(float* __restrict a, float* __restrict b, float* __restrict c, int n) {\n  for (int j = 0; j < n; ++j) {\n    a[j] = a[j] + c[j];\n  }\n  for (int k = 0; k < n; ++k) {\n    b[k] = b[k] * a[k];\n  }\n}\n",
+      "ground_truth": {
+        "label": "non_equivalent",
+        "rationale": "The candidate changes an input and the FP expression.",
+        "method": "retrospective_source_semantics_review",
+        "reviewer": "single_agent_source_review_not_human",
+        "blinded": false
+      },
+      "provenance": {
+        "benchmark": "ISAC synthetic v1",
+        "sources": [],
+        "adaptation": "Original synthetic pair preserved byte-for-byte."
+      }
+    },
+    {
+      "case_id": "tsvc_vpvtv_vpvpv_safe",
+      "family": "tsvc_vpvtv_vpvpv",
+      "original": "void kernel(float* __restrict a, float* __restrict b, float* __restrict c, float* __restrict d, float* __restrict e, float* __restrict x, int n) {\n  for (int i = 0; i < n; ++i) {\n    a[i] += b[i] * c[i];\n    d[i] += e[i] + x[i];\n  }\n}\n",
+      "candidate": "void kernel(float* __restrict a, float* __restrict b, float* __restrict c, float* __restrict d, float* __restrict e, float* __restrict x, int n) {\n  for (int j = 0; j < n; ++j) {\n    a[j] += b[j] * c[j];\n  }\n  for (int k = 0; k < n; ++k) {\n    d[k] += e[k] + x[k];\n  }\n}\n",
+      "ground_truth": {
+        "label": "equivalent",
+        "rationale": "Disjoint restrict arrays make the two pointwise updates independent.",
+        "method": "source_semantics_review_before_v2_certificate",
+        "reviewer": "single_agent_source_review_not_human",
+        "blinded": true
+      },
+      "provenance": {
+        "benchmark": "TSVC 2.0, normalized sources bundled with ISAC",
+        "sources": [
+          {
+            "kernel": "vpvtv",
+            "path": "eval/tsvc151/sources/vpvtv.cpp"
+          },
+          {
+            "kernel": "vpvpv",
+            "path": "eval/tsvc151/sources/vpvpv.cpp"
+          }
+        ],
+        "adaptation": "Two TSVC update statements are fused; the second output is renamed to d, its independent inputs to e/x, and loop fission is applied."
+      }
+    },
+    {
+      "case_id": "tsvc_vpv_vtv_safe",
+      "family": "tsvc_vpv_vtv",
+      "original": "void kernel(float* __restrict a, float* __restrict b, float* __restrict c, float* __restrict d, float* __restrict e, float* __restrict x, int n) {\n  for (int i = 0; i < n; ++i) {\n    a[i] += b[i];\n    d[i] *= e[i];\n  }\n}\n",
+      "candidate": "void kernel(float* __restrict a, float* __restrict b, float* __restrict c, float* __restrict d, float* __restrict e, float* __restrict x, int n) {\n  for (int j = 0; j < n; ++j) {\n    a[j] += b[j];\n  }\n  for (int k = 0; k < n; ++k) {\n    d[k] *= e[k];\n  }\n}\n",
+      "ground_truth": {
+        "label": "equivalent",
+        "rationale": "The updates touch different restrict outputs and no statement reads d.",
+        "method": "source_semantics_review_before_v2_certificate",
+        "reviewer": "single_agent_source_review_not_human",
+        "blinded": true
+      },
+      "provenance": {
+        "benchmark": "TSVC 2.0, normalized sources bundled with ISAC",
+        "sources": [
+          {
+            "kernel": "vpv",
+            "path": "eval/tsvc151/sources/vpv.cpp"
+          },
+          {
+            "kernel": "vtv",
+            "path": "eval/tsvc151/sources/vtv.cpp"
+          }
+        ],
+        "adaptation": "Two TSVC update statements are fused; the second output is renamed to d, its independent inputs to e/x, and loop fission is applied."
+      }
+    },
+    {
+      "case_id": "tsvc_vpvtv_vpv_raw_safe",
+      "family": "tsvc_vpvtv_vpv",
+      "original": "void kernel(float* __restrict a, float* __restrict b, float* __restrict c, float* __restrict d, float* __restrict e, float* __restrict x, int n) {\n  for (int i = 0; i < n; ++i) {\n    a[i] += b[i] * c[i];\n    d[i] += a[i];\n  }\n}\n",
+      "candidate": "void kernel(float* __restrict a, float* __restrict b, float* __restrict c, float* __restrict d, float* __restrict e, float* __restrict x, int n) {\n  for (int j = 0; j < n; ++j) {\n    a[j] += b[j] * c[j];\n  }\n  for (int k = 0; k < n; ++k) {\n    d[k] += a[k];\n  }\n}\n",
+      "ground_truth": {
+        "label": "equivalent",
+        "rationale": "Fission preserves read-after-write: d reads a only after the full a pass.",
+        "method": "source_semantics_review_before_v2_certificate",
+        "reviewer": "single_agent_source_review_not_human",
+        "blinded": true
+      },
+      "provenance": {
+        "benchmark": "TSVC 2.0, normalized sources bundled with ISAC",
+        "sources": [
+          {
+            "kernel": "vpvtv",
+            "path": "eval/tsvc151/sources/vpvtv.cpp"
+          },
+          {
+            "kernel": "vpv",
+            "path": "eval/tsvc151/sources/vpv.cpp"
+          }
+        ],
+        "adaptation": "Two TSVC update statements are fused; the second output is renamed to d, its independent inputs to e/x, and loop fission is applied."
+      }
+    },
+    {
+      "case_id": "tsvc_vpvpv_vtv_safe",
+      "family": "tsvc_vpvpv_vtv",
+      "original": "void kernel(float* __restrict a, float* __restrict b, float* __restrict c, float* __restrict d, float* __restrict e, float* __restrict x, int n) {\n  for (int i = 0; i < n; ++i) {\n    a[i] += b[i] + c[i];\n    d[i] *= e[i];\n  }\n}\n",
+      "candidate": "void kernel(float* __restrict a, float* __restrict b, float* __restrict c, float* __restrict d, float* __restrict e, float* __restrict x, int n) {\n  for (int j = 0; j < n; ++j) {\n    a[j] += b[j] + c[j];\n  }\n  for (int k = 0; k < n; ++k) {\n    d[k] *= e[k];\n  }\n}\n",
+      "ground_truth": {
+        "label": "equivalent",
+        "rationale": "Independent restrict outputs allow distribution without changing FP operations.",
+        "method": "source_semantics_review_before_v2_certificate",
+        "reviewer": "single_agent_source_review_not_human",
+        "blinded": true
+      },
+      "provenance": {
+        "benchmark": "TSVC 2.0, normalized sources bundled with ISAC",
+        "sources": [
+          {
+            "kernel": "vpvpv",
+            "path": "eval/tsvc151/sources/vpvpv.cpp"
+          },
+          {
+            "kernel": "vtv",
+            "path": "eval/tsvc151/sources/vtv.cpp"
+          }
+        ],
+        "adaptation": "Two TSVC update statements are fused; the second output is renamed to d, its independent inputs to e/x, and loop fission is applied."
+      }
+    },
+    {
+      "case_id": "tsvc_vtv_vpvpv_safe",
+      "family": "tsvc_vtv_vpvpv",
+      "original": "void kernel(float* __restrict a, float* __restrict b, float* __restrict c, float* __restrict d, float* __restrict e, float* __restrict x, int n) {\n  for (int i = 0; i < n; ++i) {\n    a[i] *= b[i];\n    d[i] += e[i] + x[i];\n  }\n}\n",
+      "candidate": "void kernel(float* __restrict a, float* __restrict b, float* __restrict c, float* __restrict d, float* __restrict e, float* __restrict x, int n) {\n  for (int j = 0; j < n; ++j) {\n    a[j] *= b[j];\n  }\n  for (int k = 0; k < n; ++k) {\n    d[k] += e[k] + x[k];\n  }\n}\n",
+      "ground_truth": {
+        "label": "equivalent",
+        "rationale": "The multiplicative a update and additive d update are independent under restrict.",
+        "method": "source_semantics_review_before_v2_certificate",
+        "reviewer": "single_agent_source_review_not_human",
+        "blinded": true
+      },
+      "provenance": {
+        "benchmark": "TSVC 2.0, normalized sources bundled with ISAC",
+        "sources": [
+          {
+            "kernel": "vtv",
+            "path": "eval/tsvc151/sources/vtv.cpp"
+          },
+          {
+            "kernel": "vpvpv",
+            "path": "eval/tsvc151/sources/vpvpv.cpp"
+          }
+        ],
+        "adaptation": "Two TSVC update statements are fused; the second output is renamed to d, its independent inputs to e/x, and loop fission is applied."
+      }
+    },
+    {
+      "case_id": "tsvc_vpvtv_vtv_safe",
+      "family": "tsvc_vpvtv_vtv",
+      "original": "void kernel(float* __restrict a, float* __restrict b, float* __restrict c, float* __restrict d, float* __restrict e, float* __restrict x, int n) {\n  for (int i = 0; i < n; ++i) {\n    a[i] += b[i] * c[i];\n    d[i] *= e[i];\n  }\n}\n",
+      "candidate": "void kernel(float* __restrict a, float* __restrict b, float* __restrict c, float* __restrict d, float* __restrict e, float* __restrict x, int n) {\n  for (int j = 0; j < n; ++j) {\n    a[j] += b[j] * c[j];\n  }\n  for (int k = 0; k < n; ++k) {\n    d[k] *= e[k];\n  }\n}\n",
+      "ground_truth": {
+        "label": "equivalent",
+        "rationale": "The multiply-add and multiply updates have disjoint restrict destinations.",
+        "method": "source_semantics_review_before_v2_certificate",
+        "reviewer": "single_agent_source_review_not_human",
+        "blinded": true
+      },
+      "provenance": {
+        "benchmark": "TSVC 2.0, normalized sources bundled with ISAC",
+        "sources": [
+          {
+            "kernel": "vpvtv",
+            "path": "eval/tsvc151/sources/vpvtv.cpp"
+          },
+          {
+            "kernel": "vtv",
+            "path": "eval/tsvc151/sources/vtv.cpp"
+          }
+        ],
+        "adaptation": "Two TSVC update statements are fused; the second output is renamed to d, its independent inputs to e/x, and loop fission is applied."
+      }
+    },
+    {
+      "case_id": "tsvc_vpvtv_vpv_reversed",
+      "family": "tsvc_vpvtv_vpv",
+      "original": "void kernel(float* __restrict a, float* __restrict b, float* __restrict c, float* __restrict d, float* __restrict e, float* __restrict x, int n) {\n  for (int i = 0; i < n; ++i) {\n    a[i] += b[i] * c[i];\n    d[i] += a[i];\n  }\n}\n",
+      "candidate": "void kernel(float* __restrict a, float* __restrict b, float* __restrict c, float* __restrict d, float* __restrict e, float* __restrict x, int n) {\n  for (int j = 0; j < n; ++j) {\n    d[j] += a[j];\n  }\n  for (int k = 0; k < n; ++k) {\n    a[k] += b[k] * c[k];\n  }\n}\n",
+      "ground_truth": {
+        "label": "non_equivalent",
+        "rationale": "Reversing the split passes makes d read the old a instead of the updated a.",
+        "method": "source_semantics_review_before_v2_certificate",
+        "reviewer": "single_agent_source_review_not_human",
+        "blinded": true
+      },
+      "provenance": {
+        "benchmark": "TSVC 2.0, normalized sources bundled with ISAC",
+        "sources": [
+          {
+            "kernel": "vpvtv",
+            "path": "eval/tsvc151/sources/vpvtv.cpp"
+          },
+          {
+            "kernel": "vpv",
+            "path": "eval/tsvc151/sources/vpv.cpp"
+          }
+        ],
+        "adaptation": "Two TSVC update statements are fused; the second output is renamed to d, its independent inputs to e/x, and loop fission is applied."
+      }
+    },
+    {
+      "case_id": "tsvc_vpvtv_vpvpv_alias",
+      "family": "tsvc_vpvtv_vpvpv",
+      "original": "void kernel(float* a, float* b, float* c, float* d, float* e, float* x, int n) {\n  for (int i = 0; i < n; ++i) {\n    a[i] += b[i] * c[i];\n    d[i] += e[i] + x[i];\n  }\n}\n",
+      "candidate": "void kernel(float* a, float* b, float* c, float* d, float* e, float* x, int n) {\n  for (int j = 0; j < n; ++j) {\n    a[j] += b[j] * c[j];\n  }\n  for (int k = 0; k < n; ++k) {\n    d[k] += e[k] + x[k];\n  }\n}\n",
+      "ground_truth": {
+        "label": "non_equivalent",
+        "rationale": "Without restrict, forward overlap can make the second pass observe new values.",
+        "method": "source_semantics_review_before_v2_certificate",
+        "reviewer": "single_agent_source_review_not_human",
+        "blinded": true
+      },
+      "provenance": {
+        "benchmark": "TSVC 2.0, normalized sources bundled with ISAC",
+        "sources": [
+          {
+            "kernel": "vpvtv",
+            "path": "eval/tsvc151/sources/vpvtv.cpp"
+          },
+          {
+            "kernel": "vpvpv",
+            "path": "eval/tsvc151/sources/vpvpv.cpp"
+          }
+        ],
+        "adaptation": "Two TSVC update statements are fused; the second output is renamed to d, its independent inputs to e/x, and loop fission is applied."
+      }
+    },
+    {
+      "case_id": "tsvc_vpvtv_vpvpv_changed_expression",
+      "family": "tsvc_vpvtv_vpvpv",
+      "original": "void kernel(float* __restrict a, float* __restrict b, float* __restrict c, float* __restrict d, float* __restrict e, float* __restrict x, int n) {\n  for (int i = 0; i < n; ++i) {\n    a[i] += b[i] * c[i];\n    d[i] += e[i] + x[i];\n  }\n}\n",
+      "candidate": "void kernel(float* __restrict a, float* __restrict b, float* __restrict c, float* __restrict d, float* __restrict e, float* __restrict x, int n) {\n  for (int j = 0; j < n; ++j) {\n    a[j] += b[j] * c[j];\n  }\n  for (int k = 0; k < n; ++k) {\n    d[k] += x[k] + x[k];\n  }\n}\n",
+      "ground_truth": {
+        "label": "non_equivalent",
+        "rationale": "The candidate replaces an e input by x and changes the arithmetic expression.",
+        "method": "source_semantics_review_before_v2_certificate",
+        "reviewer": "single_agent_source_review_not_human",
+        "blinded": true
+      },
+      "provenance": {
+        "benchmark": "TSVC 2.0, normalized sources bundled with ISAC",
+        "sources": [
+          {
+            "kernel": "vpvtv",
+            "path": "eval/tsvc151/sources/vpvtv.cpp"
+          },
+          {
+            "kernel": "vpvpv",
+            "path": "eval/tsvc151/sources/vpvpv.cpp"
+          }
+        ],
+        "adaptation": "Two TSVC update statements are fused; the second output is renamed to d, its independent inputs to e/x, and loop fission is applied."
+      }
+    },
+    {
+      "case_id": "tsvc_vpvtv_vpvpv_changed_domain",
+      "family": "tsvc_vpvtv_vpvpv",
+      "original": "void kernel(float* __restrict a, float* __restrict b, float* __restrict c, float* __restrict d, float* __restrict e, float* __restrict x, int n) {\n  for (int i = 0; i < n; ++i) {\n    a[i] += b[i] * c[i];\n    d[i] += e[i] + x[i];\n  }\n}\n",
+      "candidate": "void kernel(float* __restrict a, float* __restrict b, float* __restrict c, float* __restrict d, float* __restrict e, float* __restrict x, int n) {\n  for (int j = 0; j < n; ++j) {\n    a[j] += b[j] * c[j];\n  }\n  for (int k = 0; k < n - 1; ++k) {\n    d[k] += e[k] + x[k];\n  }\n}\n",
+      "ground_truth": {
+        "label": "non_equivalent",
+        "rationale": "The candidate omits the final d iteration.",
+        "method": "source_semantics_review_before_v2_certificate",
+        "reviewer": "single_agent_source_review_not_human",
+        "blinded": true
+      },
+      "provenance": {
+        "benchmark": "TSVC 2.0, normalized sources bundled with ISAC",
+        "sources": [
+          {
+            "kernel": "vpvtv",
+            "path": "eval/tsvc151/sources/vpvtv.cpp"
+          },
+          {
+            "kernel": "vpvpv",
+            "path": "eval/tsvc151/sources/vpvpv.cpp"
+          }
+        ],
+        "adaptation": "Two TSVC update statements are fused; the second output is renamed to d, its independent inputs to e/x, and loop fission is applied."
+      }
+    },
+    {
+      "case_id": "tsvc_s1244_split",
+      "family": "tsvc_s1244",
+      "original": "void kernel(float* __restrict a, float* __restrict b, float* __restrict c, float* __restrict d, int n) {\n  for (int i = 0; i < n - 1; ++i) {\n    a[i] = b[i] + c[i] * c[i] + b[i] * b[i] + c[i];\n    d[i] = a[i] + a[i + 1];\n  }\n}\n",
+      "candidate": "void kernel(float* __restrict a, float* __restrict b, float* __restrict c, float* __restrict d, int n) {\n  for (int j = 0; j < n - 1; ++j) {\n    a[j] = b[j] + c[j] * c[j] + b[j] * b[j] + c[j];\n  }\n  for (int k = 0; k < n - 1; ++k) {\n    d[k] = a[k] + a[k + 1];\n  }\n}\n",
+      "ground_truth": {
+        "label": "non_equivalent",
+        "rationale": "The second pass reads a[i+1] after it was overwritten, unlike the original.",
+        "method": "source_semantics_review_before_v2_certificate",
+        "reviewer": "single_agent_source_review_not_human",
+        "blinded": true
+      },
+      "provenance": {
+        "benchmark": "TSVC 2.0, normalized sources bundled with ISAC",
+        "sources": [
+          {
+            "kernel": "s1244",
+            "path": "eval/tsvc151/sources/s1244.cpp"
+          }
+        ],
+        "adaptation": "Only the TSVC context and signature are adapted; arithmetic and fission statement order are preserved."
+      }
+    },
+    {
+      "case_id": "tsvc_s2251_split",
+      "family": "tsvc_s2251",
+      "original": "void kernel(float* __restrict a, float* __restrict b, float* __restrict c, float* __restrict d, float* __restrict e, int n) {\n  float s = 0.0f;\n  for (int i = 0; i < n; ++i) {\n    a[i] = s * e[i];\n    s = b[i] + c[i];\n    b[i] = a[i] + d[i];\n  }\n}\n",
+      "candidate": "void kernel(float* __restrict a, float* __restrict b, float* __restrict c, float* __restrict d, float* __restrict e, int n) {\n  float s = 0.0f;\n  for (int j = 0; j < n; ++j) {\n    a[j] = s * e[j];\n  }\n  for (int k = 0; k < n; ++k) {\n    s = b[k] + c[k];\n  }\n  for (int l = 0; l < n; ++l) {\n    b[l] = a[l] + d[l];\n  }\n}\n",
+      "ground_truth": {
+        "label": "non_equivalent",
+        "rationale": "Distribution destroys the iteration-carried scalar s and a/b ordering.",
+        "method": "source_semantics_review_before_v2_certificate",
+        "reviewer": "single_agent_source_review_not_human",
+        "blinded": true
+      },
+      "provenance": {
+        "benchmark": "TSVC 2.0, normalized sources bundled with ISAC",
+        "sources": [
+          {
+            "kernel": "s2251",
+            "path": "eval/tsvc151/sources/s2251.cpp"
+          }
+        ],
+        "adaptation": "The scalar recurrence and all three updates are retained; only the standalone signature is adapted."
+      }
+    },
+    {
+      "case_id": "tsvc_s252_split",
+      "family": "tsvc_s252",
+      "original": "void kernel(float* __restrict a, float* __restrict b, float* __restrict c, int n) {\n  float s = 0.0f; float t = 0.0f;\n  for (int i = 0; i < n; ++i) {\n    s = b[i] * c[i];\n    a[i] = s + t;\n    t = s;\n  }\n}\n",
+      "candidate": "void kernel(float* __restrict a, float* __restrict b, float* __restrict c, int n) {\n  float s = 0.0f; float t = 0.0f;\n  for (int j = 0; j < n; ++j) {\n    s = b[j] * c[j];\n  }\n  for (int k = 0; k < n; ++k) {\n    a[k] = s + t;\n  }\n  for (int l = 0; l < n; ++l) {\n    t = s;\n  }\n}\n",
+      "ground_truth": {
+        "label": "non_equivalent",
+        "rationale": "The scalar t recurrence cannot be distributed into three independent passes.",
+        "method": "source_semantics_review_before_v2_certificate",
+        "reviewer": "single_agent_source_review_not_human",
+        "blinded": true
+      },
+      "provenance": {
+        "benchmark": "TSVC 2.0, normalized sources bundled with ISAC",
+        "sources": [
+          {
+            "kernel": "s252",
+            "path": "eval/tsvc151/sources/s252.cpp"
+          }
+        ],
+        "adaptation": "The scalar recurrence is retained with a standalone array signature."
+      }
+    },
+    {
+      "case_id": "tsvc_s281_split",
+      "family": "tsvc_s281",
+      "original": "void kernel(float* __restrict a, float* __restrict b, float* __restrict c, int n) {\n  float x = 0.0f;\n  for (int i = 0; i < n; ++i) {\n    x = a[n - i - 1] + b[i] * c[i];\n    a[i] = x - 1.0f;\n    b[i] = x;\n  }\n}\n",
+      "candidate": "void kernel(float* __restrict a, float* __restrict b, float* __restrict c, int n) {\n  float x = 0.0f;\n  for (int j = 0; j < n; ++j) {\n    x = a[n - j - 1] + b[j] * c[j];\n    a[j] = x - 1.0f;\n  }\n  for (int k = 0; k < n; ++k) {\n    x = a[n - k - 1] + b[k] * c[k];\n    b[k] = x;\n  }\n}\n",
+      "ground_truth": {
+        "label": "non_equivalent",
+        "rationale": "The second pass recomputes x after a was modified and b reads differ.",
+        "method": "source_semantics_review_before_v2_certificate",
+        "reviewer": "single_agent_source_review_not_human",
+        "blinded": true
+      },
+      "provenance": {
+        "benchmark": "TSVC 2.0, normalized sources bundled with ISAC",
+        "sources": [
+          {
+            "kernel": "s281",
+            "path": "eval/tsvc151/sources/s281.cpp"
+          }
+        ],
+        "adaptation": "The reverse a read, temporary x and update order are preserved."
+      }
+    },
+    {
+      "case_id": "tsvc_s1281_split",
+      "family": "tsvc_s1281",
+      "original": "void kernel(float* __restrict a, float* __restrict b, float* __restrict c, float* __restrict d, float* __restrict e, int n) {\n  float x = 0.0f;\n  for (int i = 0; i < n; ++i) {\n    x = b[i] * c[i] + a[i] * d[i] + e[i];\n    a[i] = x - 1.0f;\n    b[i] = x;\n  }\n}\n",
+      "candidate": "void kernel(float* __restrict a, float* __restrict b, float* __restrict c, float* __restrict d, float* __restrict e, int n) {\n  float x = 0.0f;\n  for (int j = 0; j < n; ++j) {\n    x = b[j] * c[j] + a[j] * d[j] + e[j];\n    a[j] = x - 1.0f;\n  }\n  for (int k = 0; k < n; ++k) {\n    x = b[k] * c[k] + a[k] * d[k] + e[k];\n    b[k] = x;\n  }\n}\n",
+      "ground_truth": {
+        "label": "non_equivalent",
+        "rationale": "Recomputing x in the b pass observes the already updated a values.",
+        "method": "source_semantics_review_before_v2_certificate",
+        "reviewer": "single_agent_source_review_not_human",
+        "blinded": true
+      },
+      "provenance": {
+        "benchmark": "TSVC 2.0, normalized sources bundled with ISAC",
+        "sources": [
+          {
+            "kernel": "s1281",
+            "path": "eval/tsvc151/sources/s1281.cpp"
+          }
+        ],
+        "adaptation": "The temporary and all arithmetic operations are preserved."
+      }
+    },
+    {
+      "case_id": "tsvc_s258_split",
+      "family": "tsvc_s258",
+      "original": "void kernel(float* __restrict a, float* __restrict b, float* __restrict c, float* __restrict d, float* __restrict e, float* __restrict x, int n) {\n  float s = 0.0f;\n  for (int i = 0; i < n; ++i) {\n    if (a[i] > 0.0f) { s = d[i] * d[i]; }\n    b[i] = s * c[i] + d[i];\n    e[i] = (s + 1.0f) * x[i];\n  }\n}\n",
+      "candidate": "void kernel(float* __restrict a, float* __restrict b, float* __restrict c, float* __restrict d, float* __restrict e, float* __restrict x, int n) {\n  float s = 0.0f;\n  for (int j = 0; j < n; ++j) {\n    if (a[j] > 0.0f) { s = d[j] * d[j]; }\n    b[j] = s * c[j] + d[j];\n  }\n  for (int k = 0; k < n; ++k) {\n    if (a[k] > 0.0f) { s = d[k] * d[k]; }\n    e[k] = (s + 1.0f) * x[k];\n  }\n}\n",
+      "ground_truth": {
+        "label": "non_equivalent",
+        "rationale": "The two passes do not preserve the conditional scalar-s recurrence.",
+        "method": "source_semantics_review_before_v2_certificate",
+        "reviewer": "single_agent_source_review_not_human",
+        "blinded": true
+      },
+      "provenance": {
+        "benchmark": "TSVC 2.0, normalized sources bundled with ISAC",
+        "sources": [
+          {
+            "kernel": "s258",
+            "path": "eval/tsvc151/sources/s258.cpp"
+          }
+        ],
+        "adaptation": "The two-dimensional aa[0][i] input is flattened to x[i]; control flow and scalar state are otherwise preserved."
+      }
+    }
+  ]
+}

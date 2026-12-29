@@ -1,0 +1,98 @@
+{
+  "cases": [
+    {
+      "adapter_alias_contract": "The adapter additionally tests recvCount==sendCount as a read-only alias; no stronger restrict assumption is introduced and shifted overlaps are untested.",
+      "alias_profiles": [
+        [
+          0,
+          1
+        ]
+      ],
+      "candidate": "// Minimal compile shim; the selected upstream loop remains byte-exact.\nint num_procs_;\nint *recvCount, *sendCount;\nvoid kernel(int* observed) {\n  int total_recvCount=0;\n  int total_sendCount=0;\nfor(int i=0; i<num_procs_; ++i){\n  total_recvCount += recvCount[i];\n}\nfor(int i=0; i<num_procs_; ++i){\n  total_sendCount += sendCount[i];\n}\n  observed[0] = total_recvCount;\n  observed[1] = total_sendCount;\n}\n",
+      "case_id": "miniAero_setupCommunication_independent_integer_reductions",
+      "ground_truth": {
+        "human_annotation": false,
+        "label": "equivalent",
+        "method": "source_semantics_review_after_selection_before_any_execution",
+        "rationale": "The two scalar accumulators are independent. Each reduction retains its original iteration order and both arrays are read-only, so fission preserves both sums for every defined input, including read-only aliases."
+      },
+      "original": "// Minimal compile shim; the selected upstream loop remains byte-exact.\nint num_procs_;\nint *recvCount, *sendCount;\nvoid kernel(int* observed) {\n  int total_recvCount=0;\n  int total_sendCount=0;\nfor(int i=0; i<num_procs_; ++i){\n    total_recvCount += recvCount[i];\n    total_sendCount += sendCount[i];\n  }\n  observed[0] = total_recvCount;\n  observed[1] = total_sendCount;\n}\n",
+      "project": "miniAero",
+      "provenance": {
+        "adapter": "// Minimal compile shim; the selected upstream loop remains byte-exact.\nint num_procs_;\nint *recvCount, *sendCount;\nvoid kernel(int* observed) {\n  int total_recvCount=0;\n  int total_sendCount=0;\n  observed[0] = total_recvCount;\n  observed[1] = total_sendCount;\n}\n",
+        "adapter_sha256": "19c2b3703b32221399bb2c7be748d1dfcc71a020b2ecf2d93f0fa2229216112b",
+        "commit": "66f204e8074703c6f791785dfede05368c0b943f",
+        "end_byte": 14583,
+        "end_line": 392,
+        "function": "setupCommunication",
+        "license": "BSD-3-Clause-like Sandia notice in kokkos/LICENSE",
+        "license_path": "eval/hpc_corpus/sources_rev4/miniAero/66f204e8074703c6f791785dfede05368c0b943f/kokkos/LICENSE",
+        "license_sha256": "5216b999316007dbff076b3bcb63ae77f35578c496997cb687baf9b271eedfee",
+        "loop_sha256": "fce65c546159d1eff1a3d8251587834f1ead30f54c86f586c62fea158d253993",
+        "native_driver": "\n#include <cstdint>\n#include <iomanip>\n#include <iostream>\n#include <sstream>\n#include <string>\n#include <vector>\nvoid kernel(int*);\nstatic uint64_t mix(uint64_t left, uint64_t right) {\n  return (left ^ right) * UINT64_C(1099511628211);\n}\nstatic std::string run_case(int n, bool alias, const std::string& name) {\n  std::vector<int> recv_storage(static_cast<size_t>(n));\n  std::vector<int> send_storage(static_cast<size_t>(n));\n  for (int slot = 0; slot < 2; ++slot) {\n    auto& storage = slot == 0 ? recv_storage : send_storage;\n    for (int index = 0; index < n; ++index)\n      storage[static_cast<size_t>(index)] = (index * 37 + slot * 61 + 19) % 65;\n  }\n  recvCount = recv_storage.data();\n  sendCount = alias ? recv_storage.data() : send_storage.data();\n  num_procs_ = n;\n  int observed[2] = {-1, -1};\n  kernel(observed);\n  uint64_t hash = UINT64_C(1469598103934665603);\n  for (int slot = 0; slot < 2; ++slot) {\n    const auto& storage = slot == 0 ? recv_storage : send_storage;\n    for (int value : storage) hash = mix(hash, static_cast<uint32_t>(value));\n  }\n  for (int value : observed) hash = mix(hash, static_cast<uint32_t>(value));\n  std::ostringstream output;\n  output << name << \" \" << observed[0] << \",\" << observed[1] << \";\"\n         << std::hex << std::setw(16) << std::setfill('0') << hash;\n  return output.str();\n}\nint main() {\n  for (int n : {0, 1, 2, 3, 7, 8, 31, 32, 33, 1024})\n    std::cout << run_case(n, false, \"size_\" + std::to_string(n)) << \"\\n\";\n  for (int n : {8, 33})\n    std::cout << run_case(n, true, \"adapter_alias_\" + std::to_string(n)) << \"\\n\";\n  return 0;\n}\n",
+        "native_driver_sha256": "a5e8c885fb337cc0a8462253cbf780afabb24259dbed07c428b7f71a88b31ff9",
+        "path": "kokkos/Parallel3DMesh.C",
+        "project": "miniAero",
+        "repository": "https://github.com/Mantevo/miniAero",
+        "selection_rank_sha256": "23ed5b636b148b2b0422f81fe9c4807d980369f94cb1f3e6454af8eafeee8296",
+        "snapshot_path": "eval/hpc_corpus/sources_rev4/miniAero/66f204e8074703c6f791785dfede05368c0b943f/kokkos/Parallel3DMesh.C",
+        "snapshot_sha256": "8c246ae6cf5fbb4e4f1daa7b48bd68555b7fb9dab4bee6e14d393df9c65e52cb",
+        "start_byte": 14473,
+        "start_line": 389,
+        "transformation": {
+          "candidate_loop_count": 2,
+          "cloned_pure_prefix_statements": [],
+          "fp_expressions_changed": false,
+          "groups": [
+            [
+              0
+            ],
+            [
+              1
+            ]
+          ],
+          "iteration_domains_changed": false,
+          "kind": "mechanical_loop_fission",
+          "loop_header": "for(int i=0; i<num_procs_; ++i){",
+          "restrict_added": false
+        },
+        "upstream_loop_byte_exact": true
+      },
+      "real_program_alias_contract": "Upstream sendCount and recvCount are distinct std::vector<int> objects; counts are nonnegative and their totals size subsequent vectors.",
+      "valid_input_contract": {
+        "arrays": "recvCount/sendCount have at least n readable int cells",
+        "num_procs": "0 <= n <= 1024 in native tests; any nonnegative n in the source contract",
+        "observable": "total_recvCount and total_sendCount; input arrays remain unchanged",
+        "overflow": "both partial and final signed-int sums must be representable"
+      }
+    }
+  ],
+  "certificate_or_native_executed_during_build": false,
+  "corpus_payload_sha256": "62ca7a26d44fab2f89285dc4aade1687365ee0a4bd74ed160356ef48b864968e",
+  "freeze_commit": "da684f31d196321b6073b46566903226e6ca51a1",
+  "labels_and_adapters_frozen_before_execution": true,
+  "projects": {
+    "miniAMR": {
+      "commit": "635fef2f83558f09805725428daf366c32428d0c",
+      "eligible_unique_loops": 0,
+      "repository": "https://github.com/Mantevo/miniAMR",
+      "requested_loops": 4,
+      "selected_loops": 0,
+      "shortfall": 4
+    },
+    "miniAero": {
+      "commit": "66f204e8074703c6f791785dfede05368c0b943f",
+      "eligible_unique_loops": 1,
+      "repository": "https://github.com/Mantevo/miniAero",
+      "requested_loops": 4,
+      "selected_loops": 1,
+      "shortfall": 3
+    }
+  },
+  "protocol": "isac-rev4-miniAero-miniAMR-execution-v1",
+  "runner_sha256": "9fe3a4b85d0131ed1e59cd35c2e228f7cf12a1a36548c7927785453cfa8aca29",
+  "selected_case_count": 1,
+  "selection_payload_sha256": "588188dd781bef6b498b15e01f5b6dfd676894e7857fc9f4b135cfa2fe851f2f",
+  "selection_sha256": "4fb7c560f39882a848e01bcbf3a52a3ee603d47624d1fd3deb3bfb3da6124014",
+  "version": "isac-rev4-unseen-corpus-v1"
+}

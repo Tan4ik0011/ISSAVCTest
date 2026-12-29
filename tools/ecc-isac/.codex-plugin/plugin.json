@@ -1,0 +1,16 @@
+{
+  "name": "ecc-isac",
+  "version": "2.2.3-isac.2",
+  "description": "Selected ECC workflows and ISAC-specific verification for Python, C++, FastAPI, and Docker development.",
+  "author": {
+    "name": "ISAC local adaptation of Affaan Mustafa's ECC"
+  },
+  "homepage": "https://github.com/affaan-m/ECC",
+  "repository": "https://github.com/affaan-m/ECC",
+  "license": "MIT",
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "ECC for ISAC",
+    "shortDescription": "Selected ECC skills, ISAC agents, and project checks"
+  }
+}

@@ -78,14 +78,12 @@ def setup_clang() -> None:
 class AnalyzerEngine:
     """Анализатор C++ HPC-кода, построенный на формальной модели.
 
-    Использует новый пайплайн (AnalysisPipeline) вместо старых regex-стратегий.
-    API совместим с предыдущей версией для обратной совместимости.
+    Извлекает циклы и зависимости через libclang и AnalysisPipeline.
     """
 
     def __init__(
         self,
         repository: AnalysisRepository | None = None,
-        strategies: object | None = None,   # заглушка для совместимости
         levels: set[int] | None = None,
         rules_dir: str | None = None,
     ):
@@ -101,9 +99,9 @@ class AnalyzerEngine:
         *,
         annotate: bool = True,
         mode: str = "annotate",
-        use_new_pipeline: bool = True,
         collect_fact_report: bool = False,
         collect_rule_report: bool = False,
+        collect_expression_provenance: bool = False,
         extra_args: list[str] | None = None,
     ) -> AnalysisResult:
         """Запустить полный анализ C++ файла.
@@ -112,7 +110,7 @@ class AnalyzerEngine:
             filename: путь к .cpp файлу
             annotate: добавлять ли аннотации в код
             mode: "annotate" | "rewrite" | "rewrite_all"
-            use_new_pipeline: использовать новый пайплайн (всегда True)
+            collect_expression_provenance: добавить SHA-bound Clang/ELF evidence
             extra_args: дополнительные аргументы для libclang (напр. -I пути)
 
         Returns:
@@ -162,6 +160,7 @@ class AnalyzerEngine:
             mode=mode,
             collect_fact_report=collect_fact_report,
             collect_rule_report=collect_rule_report,
+            collect_expression_provenance=collect_expression_provenance,
             levels=self.levels,
         )
 

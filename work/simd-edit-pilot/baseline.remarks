@@ -1,0 +1,13 @@
+baseline.cpp:37:17: remark: vectorized loop (vectorization width: 8, interleaved count: 2) [-Rpass=loop-vectorize]
+                for (size_t col = 0; col < width; ++col)
+                ^
+baseline.cpp:54:17: remark: the cost-model indicates that vectorization is not beneficial [-Rpass-missed=loop-vectorize]
+                for (size_t col = 0; col < width; ++col)
+                ^
+baseline.cpp:54:17: remark: the cost-model indicates that interleaving is not beneficial [-Rpass-missed=loop-vectorize]
+baseline.cpp:84:17: remark: loop not vectorized [-Rpass-missed=loop-vectorize]
+                for (size_t col = 0; col < width; ++col)
+                ^
+baseline.cpp:125:17: remark: loop not vectorized [-Rpass-missed=loop-vectorize]
+                for (size_t col = 0; col < width; ++col)
+                ^

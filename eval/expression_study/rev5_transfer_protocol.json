@@ -1,0 +1,129 @@
+{
+  "development_examples": [
+    "miniAero setupCommunication integer reductions",
+    "miniAMR inventory and rejected loop forms",
+    "TSVC_2 s319 and both data-dependent/changed-bound regressions",
+    "synthetic independent reductions and shared-scalar noncommutative witness"
+  ],
+  "evaluation_implementation_sha256": {
+    "eval/expression_study/integer_reduction_study.py": "7fbe8a03d30ef82e060035f0f2293e62ce338b3a00e4051ec17fde1c258022d5",
+    "tests/test_integer_reduction_study.py": "3da01d0755fe9b4be1ba8e986ce055286d3fc9e84b1fecf5f0f9fdc81ca9358a"
+  },
+  "freshness_contract": {
+    "certificate_or_native_before_freeze": false,
+    "pre_freeze_access": "Only repository existence and HEAD commit metadata were queried; no source functions were inspected.",
+    "rule_changes_after_source_review": "Any fresh example that motivates a rule, selection, adapter or threshold change immediately becomes development evidence and is permanently removed from transfer metrics."
+  },
+  "label_and_adapter_contract": {
+    "candidate_changes_allowed": "Mechanical fission only. No new restrict, changed expression, changed effective bound, fast-math or FMA.",
+    "inputs": "Boundary sizes 0,1,2,3,7,8,31,32,33,1024 where representable; declared alias profiles; exclude signed-overflow and other undefined behavior.",
+    "labels": "equivalent, non_equivalent or undetermined; single-agent source review is not human annotation and must be reported as such.",
+    "order": "After selection and before the first certificate or native execution, record source-semantics labels, valid inputs, alias profiles, compile shims, native drivers and analysis function names.",
+    "unknown_and_errors": "Cases without a sound adapter or certain label remain selected and are published as unknown or infrastructure_error, never silently dropped."
+  },
+  "native_contract": {
+    "evidence": "Keep source SHA-256, LLVM IR, object SHA-256, objdump and concrete ExpressionID bindings for every selected pair.",
+    "fp": "Exact FP; no fast-math, no additional FMA and no changed expression order inside a statement",
+    "isolation": "Existing hpc-kernel-analyzer-verification:latest container with --network none",
+    "language": "C++17",
+    "optimized_flags": "-O3 -mavx2 -ffp-contract=off",
+    "sanitizers": "ASan and UBSan for executable adapted cases"
+  },
+  "protocol": "isac-rev5-fresh-source-transfer-v1",
+  "reporting_contract": {
+    "aggregate": "Report all selected pairs, certificate/replay/unknown/infrastructure counts, resolved transition counts, gained/lost/retained/not_vectorized counts and shortfall.",
+    "correctness": "Report producer status and independent replay separately; only valid replayed verified counts as independently replayed verified.",
+    "simd": "Count a pair only when the same pair is independently replayed verified and at least one bound ExpressionID has a resolved source->LLVM->ELF transition. Strict and emitted-path evidence remain separate.",
+    "speedup": "Not measured and never inferred from correctness or emitted SIMD."
+  },
+  "rule_implementation_sha256": {
+    "Backend/verification/certificate_verifier.py": "da69b094bf7238ee42c612b98f9da92c44baed8637835af8380192238172804a",
+    "Backend/verification/effect_ir.py": "4c5c7d8f06223b5aae98860c123cc561b26c9c806fad9e3e8c74d2600b73be42",
+    "Backend/verification/experiment_matrix.py": "f9a3a22565804671632c2279b8f772b3ed72d24d8f66299a0e41c7ced67915f0",
+    "Backend/verification/expression_provenance.py": "aa767b2d4abbc375ab812641a790554efa94de3c8c1b4828f75dec1aa41b44a1",
+    "Backend/verification/fission_certificate.py": "e1a718ff008dbda07175a674b21494a745e71eb407b8136772a3b68b45f8b055",
+    "Backend/verification/integer_reduction.py": "8408cdafd2a0b0f5cdab3a2de30668af7461c39dee702bad7f5b30968c2c5a20",
+    "Backend/verification/integer_reduction_replay.py": "86aea823863d2b132e5664920c800758aa43480a7a2f25386321abfdb04e203f",
+    "Backend/verification/loop_split.py": "91d1a9df12712de98e2001bbc6a8db0f8c0738fe4b8ae49ba44a182d3c9320b3",
+    "Backend/verification/source_fission.py": "cf2ff7b75439c7c85ac40e351621d74bdbcc0f5e94d77cf63f12a2b619dcc9ec",
+    "tests/test_fission_soundness_regressions.py": "89d864f6fcdbbaad53d6ec8c1f4100a546ba42314ada2d169693f669ac991255",
+    "tests/test_hpc_corpus.py": "e39a761ee91c59c060ee9e52ed9e1c7bcf93cb158b9f9a4112063cdfadb40b43",
+    "tests/test_integer_reduction_fission.py": "983ac95c62ed56d5564c3455bb586b55bb7a4850dce4d18cdab715de33c74e22",
+    "tests/test_macro_bound_rev4.py": "50c8542dbdd164a3976fcf9a30f5e0bd68789aecb7579ec0dc959b685c903ae8",
+    "tests/test_reduction_fission.py": "68e1d578c0d9226936eae16dd8ae77418c13308175167540cb1898963f523b62"
+  },
+  "selection_contract": {
+    "candidate": "Two passes with identical headers and unchanged surrounding tokens; source statement indices [0,2,4] then [1,3,5].",
+    "deduplication": "Identical complete loop bytes are one selection unit within and across projects, in frozen project order.",
+    "eligibility": "Standalone function-body loop; 2-6 unique simple assignment statements; local IV declared from zero with unit increment; scalar or affine-IV indices; no member access, side-effect increment or non-whitelisted calls.",
+    "file_order": "Lexicographic relative paths; C/C++ source suffixes only; test/testing/example/driver directories excluded.",
+    "loop_order": "Independent scanner encounter order within each file.",
+    "publication": "Publish selection inventory, every selected original/candidate pair, every verdict and every infrastructure error.",
+    "ranking": "SHA-256(seed || NUL || complete loop bytes), then path and start byte; verdicts and source semantics are not consulted.",
+    "runner": "eval/expression_study/select_rev5_transfer.py",
+    "seed": "isac-rev5-fresh-integer-fission-transfer-v1"
+  },
+  "selection_runner_sha256": "e61f66c68cd9e3ea06f25d9bc4ab95224fb01c514155a9675ecb617245e9647f",
+  "source_order": [
+    {
+      "commit": "2662065eb2b2264a673bda780a23d296f05a2c87",
+      "project": "miniMD",
+      "repository": "https://github.com/Mantevo/miniMD",
+      "role": "primary"
+    },
+    {
+      "commit": "ef1acf2645bcafc701d714564517eb4227483a21",
+      "project": "miniXyce",
+      "repository": "https://github.com/Mantevo/miniXyce",
+      "role": "primary"
+    },
+    {
+      "commit": "9771c71f3d25023fc50bc6e84a905d6d50e81151",
+      "project": "miniTri",
+      "repository": "https://github.com/Mantevo/miniTri",
+      "role": "primary"
+    },
+    {
+      "commit": "f90446714226eeef650b78bce06ca4967792e74d",
+      "project": "miniSMAC",
+      "repository": "https://github.com/Mantevo/miniSMAC",
+      "role": "primary"
+    },
+    {
+      "commit": "e01b4a41c98c09c5dfba486efe09cf2e8cd138b8",
+      "project": "BabelStream",
+      "repository": "https://github.com/UoB-HPC/BabelStream",
+      "role": "ordered_reserve"
+    },
+    {
+      "commit": "2b23c27e80792f48fdf12a3ed232620160979e4c",
+      "project": "miniBUDE",
+      "repository": "https://github.com/UoB-HPC/miniBUDE",
+      "role": "ordered_reserve"
+    },
+    {
+      "commit": "883b811fbd17888c5071e951776ede1ab8783542",
+      "project": "TeaLeaf",
+      "repository": "https://github.com/UoB-HPC/TeaLeaf",
+      "role": "ordered_reserve"
+    },
+    {
+      "commit": "c2102b521568a74862fa5abb0741fc222",
+      "project": "miniGhost",
+      "repository": "https://github.com/Mantevo/miniGhost",
+      "role": "ordered_reserve"
+    },
+    {
+      "commit": "15fdcde284b70fa965eec1eb587a34e881267a8c",
+      "project": "HeCBench",
+      "repository": "https://github.com/zjin-lcf/HeCBench",
+      "role": "ordered_reserve"
+    }
+  ],
+  "status": "frozen_by_rev5_commit_before_source_download",
+  "target": {
+    "minimum_selected_pairs": 8,
+    "per_project_cap": 2,
+    "shortfall_policy": "Traverse every ordered reserve and publish any remaining shortfall; never relax eligibility to reach eight."
+  }
+}

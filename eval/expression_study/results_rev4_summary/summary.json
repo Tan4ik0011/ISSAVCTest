@@ -1,0 +1,521 @@
+{
+  "base_commit": "4d5f2ea7bf746a28b6770ecaa1a9d0b8c98cf293",
+  "freeze_commit": "da684f31d196321b6073b46566903226e6ca51a1",
+  "holdout": {
+    "cases_detail": [
+      {
+        "alias_mismatches": 0,
+        "case_id": "miniAero_setupCommunication_independent_integer_reductions",
+        "commit": "66f204e8074703c6f791785dfede05368c0b943f",
+        "emitted_simd": "no ExpressionID",
+        "expected": "equivalent",
+        "function": "setupCommunication",
+        "independent": "unknown",
+        "infrastructure_errors": 0,
+        "lines": "389–392",
+        "loop_sha256": "fce65c546159d1eff1a3d8251587834f1ead30f54c86f586c62fea158d253993",
+        "ordinary_mismatches": 0,
+        "path": "kokkos/Parallel3DMesh.C",
+        "producer": "unknown",
+        "producer_reason": "recognized_fission_requires_general_fp_proof",
+        "project": "miniAero",
+        "replayed": false,
+        "repository": "https://github.com/Mantevo/miniAero",
+        "strict_simd": "no ExpressionID",
+        "verified_and_simd": false
+      }
+    ],
+    "corpus_payload_sha256": "7d1078b5d14bb32090293114fb47591af1cd227aff603cdf8df0fcdadad7f3f6",
+    "independent_statuses": {
+      "unknown": 1
+    },
+    "independently_replayed_decisive": 0,
+    "independently_replayed_verified": 0,
+    "native": {
+      "adapter_alias_executions": 8,
+      "adapter_alias_mismatches": 0,
+      "configurations": 4,
+      "infrastructure_errors": 0,
+      "ordinary_executions": 40,
+      "ordinary_mismatches": 0
+    },
+    "native_adapter_alias_mismatches": 0,
+    "native_infrastructure_errors": 0,
+    "native_ordinary_mismatches": 0,
+    "producer_statuses": {
+      "unknown": 1
+    },
+    "projects": {
+      "miniAMR": {
+        "commit": "635fef2f83558f09805725428daf366c32428d0c",
+        "eligible_unique_loops": 0,
+        "repository": "https://github.com/Mantevo/miniAMR",
+        "requested_loops": 4,
+        "selected_loops": 0,
+        "shortfall": 4
+      },
+      "miniAero": {
+        "commit": "66f204e8074703c6f791785dfede05368c0b943f",
+        "eligible_unique_loops": 1,
+        "repository": "https://github.com/Mantevo/miniAero",
+        "requested_loops": 4,
+        "selected_loops": 1,
+        "shortfall": 3
+      }
+    },
+    "report_payload_sha256": "8db0f1812cfda0f89a1ac0c48dec9536e56c5d07f1179bb59e139996dbce61e1",
+    "runner_sha256": "71b7013089fbac815278e8065daf34a628c196216949f6cd4c508469cd338e40",
+    "selected_cases": 1,
+    "selection_sha256": "4fb7c560f39882a848e01bcbf3a52a3ee603d47624d1fd3deb3bfb3da6124014",
+    "speedup_measured": false,
+    "verified_and_traced_simd_pairs": 0
+  },
+  "limitations": [
+    "Only one loop satisfied the frozen criteria across two projects; shortfall was published, not manually repaired.",
+    "The unseen source label is single-agent semantics review, not independent human annotation.",
+    "Native equality covers bounded deterministic inputs and declared read-only alias only; shifted overlaps are untested.",
+    "The selected integer-reduction loop produced no ExpressionID, so no strict or emitted SIMD transition is claimed.",
+    "s319 is development evidence and is excluded from unseen transfer counts.",
+    "No runtime vector-path coverage or speedup was measured."
+  ],
+  "macro_regressions": [
+    {
+      "after": "verified / verified, replayed=True",
+      "before": "verified / replayed verified",
+      "case": "Неизменённый s319, LEN_1D=32000"
+    },
+    {
+      "after": "unknown / unknown",
+      "before": "не засчитывалась как доказанная",
+      "case": "Одинаковая data-dependent граница"
+    },
+    {
+      "after": "unknown / unknown",
+      "before": "verified / verified, replayed=True",
+      "case": "#define 32000 → #undef → #define (32000 * (a[0] == 0))"
+    },
+    {
+      "after": "unknown / unknown",
+      "before": "verified у producer; independent verifier не подтверждал",
+      "case": "Только candidate 32000 → 31999"
+    },
+    {
+      "after": "unknown / unknown",
+      "before": "не покрывалось",
+      "case": "Изменение только перед вторым проходом"
+    },
+    {
+      "after": "verified / replayed verified (tests/test_macro_bound_rev4.py)",
+      "before": "не покрывалось",
+      "case": "Другое значение в #if 0"
+    },
+    {
+      "after": "verified при том же context; unknown при missing/wrong context",
+      "before": "не проверялось independent replay",
+      "case": "Header/CLI bound; missing или wrong replay context"
+    },
+    {
+      "after": "integrity/semantic disagreement, unknown",
+      "before": "подтверждался для macro-контрпримера",
+      "case": "Forged positive certificate"
+    }
+  ],
+  "pre_fix_native": [
+    {
+      "compiler": "clang++",
+      "compiler_version": "Debian clang version 14.0.6",
+      "config": "Clang -O3 exact-FP",
+      "flags": [
+        "-O3",
+        "-mavx2",
+        "-std=c++17",
+        "-ffp-contract=off"
+      ],
+      "revisions": {
+        "candidate": {
+          "records": {
+            "observed": "0",
+            "sum": "0"
+          },
+          "revision": "candidate"
+        },
+        "original": {
+          "records": {
+            "observed": "2",
+            "sum": "2"
+          },
+          "revision": "original"
+        }
+      }
+    },
+    {
+      "compiler": "g++",
+      "compiler_version": "g++ (Debian 12.2.0-14+deb12u1) 12.2.0",
+      "config": "GCC -O3 exact-FP",
+      "flags": [
+        "-O3",
+        "-mavx2",
+        "-std=c++17",
+        "-ffp-contract=off"
+      ],
+      "revisions": {
+        "candidate": {
+          "records": {
+            "observed": "0",
+            "sum": "0"
+          },
+          "revision": "candidate"
+        },
+        "original": {
+          "records": {
+            "observed": "2",
+            "sum": "2"
+          },
+          "revision": "original"
+        }
+      }
+    }
+  ],
+  "protocol": "docs/rev4_protocol.md",
+  "s319": {
+    "effective_bound_regression": {
+      "decisions": {
+        "candidate_changed_bound": {
+          "independent_verification": {
+            "errors": [],
+            "independent_policy": "isac-independent-bounded-replay-v2",
+            "replay_reason": "effective_loop_bound_not_proven",
+            "replayed": false,
+            "scope": "Integrity plus constructive replay of four bounded source rules; other semantics and unproved witnesses remain unknown",
+            "status": "unknown",
+            "valid": true
+          },
+          "producer_reason": "effective_loop_bound_not_proven",
+          "producer_status": "unknown"
+        },
+        "same_data_dependent_bound": {
+          "independent_verification": {
+            "errors": [],
+            "independent_policy": "isac-independent-bounded-replay-v2",
+            "replay_reason": "effective_loop_bound_not_proven",
+            "replayed": false,
+            "scope": "Integrity plus constructive replay of four bounded source rules; other semantics and unproved witnesses remain unknown",
+            "status": "unknown",
+            "valid": true
+          },
+          "producer_reason": "effective_loop_bound_not_proven",
+          "producer_status": "unknown"
+        },
+        "second_pass_changed_bound": {
+          "independent_verification": {
+            "errors": [],
+            "independent_policy": "isac-independent-bounded-replay-v2",
+            "replay_reason": "effective_loop_bound_not_proven",
+            "replayed": false,
+            "scope": "Integrity plus constructive replay of four bounded source rules; other semantics and unproved witnesses remain unknown",
+            "status": "unknown",
+            "valid": true
+          },
+          "producer_reason": "effective_loop_bound_not_proven",
+          "producer_status": "unknown"
+        },
+        "undef_redefine_data_dependent_bound": {
+          "independent_verification": {
+            "errors": [],
+            "independent_policy": "isac-independent-bounded-replay-v2",
+            "replay_reason": "effective_loop_bound_not_proven",
+            "replayed": false,
+            "scope": "Integrity plus constructive replay of four bounded source rules; other semantics and unproved witnesses remain unknown",
+            "status": "unknown",
+            "valid": true
+          },
+          "producer_reason": "effective_loop_bound_not_proven",
+          "producer_status": "unknown"
+        }
+      },
+      "input": "five pairwise-disjoint zero arrays except c[0]=1; initially a[0]=0",
+      "native": {
+        "comparison": "decimal returned and observed scalar values, not hashes",
+        "executions": [
+          {
+            "candidate": {
+              "observed": "0",
+              "sum": "0"
+            },
+            "compiler": "clang++",
+            "config": "Clang -O3 exact-FP",
+            "flags": [
+              "-O3",
+              "-mavx2",
+              "-std=c++17",
+              "-ffp-contract=off"
+            ],
+            "original": {
+              "observed": "2",
+              "sum": "2"
+            },
+            "status": "completed"
+          },
+          {
+            "candidate": {
+              "observed": "0",
+              "sum": "0"
+            },
+            "compiler": "g++",
+            "config": "GCC -O3 exact-FP",
+            "flags": [
+              "-O3",
+              "-mavx2",
+              "-std=c++17",
+              "-ffp-contract=off"
+            ],
+            "original": {
+              "observed": "2",
+              "sum": "2"
+            },
+            "status": "completed"
+          }
+        ],
+        "infrastructure_errors": 0,
+        "observed": {
+          "Clang -O3 exact-FP": {
+            "candidate_sum": "0",
+            "original_sum": "2"
+          },
+          "GCC -O3 exact-FP": {
+            "candidate_sum": "0",
+            "original_sum": "2"
+          }
+        },
+        "two_vs_zero_observed": true
+      },
+      "role": "development_regression_not_external_holdout"
+    },
+    "environment": {
+      "clang": "Debian clang version 14.0.6",
+      "gcc": "g++ (Debian 12.2.0-14+deb12u1) 12.2.0",
+      "network": "none",
+      "objdump": "GNU objdump (GNU Binutils for Debian) 2.40",
+      "platform": "Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.36",
+      "python": "3.11.16"
+    },
+    "report_sha256": "98858f7bc4966d909d9f2ef70961502849dfcd4b4d73666ea3e5688e4a3d8129",
+    "role": "development_example_used_to_design_the_bounded_rule_not_transfer_holdout",
+    "runner_sha256": "52d7399c512f21d824706318678154ddde149cd5b939da628cda932808fa9a96",
+    "variants": {
+      "aligned_arrays": {
+        "certificate_status": "verified",
+        "effective_loop_bound": {
+          "build_context_required": false,
+          "build_context_sha256": null,
+          "candidate_evaluations": [
+            {
+              "issues": [],
+              "literal_trip_count": 32000,
+              "macro": "LEN_1D",
+              "origins": [
+                "source"
+              ],
+              "reliable": true,
+              "replacement": "32000"
+            },
+            {
+              "issues": [],
+              "literal_trip_count": 32000,
+              "macro": "LEN_1D",
+              "origins": [
+                "source"
+              ],
+              "reliable": true,
+              "replacement": "32000"
+            }
+          ],
+          "candidate_replacement": "32000",
+          "candidate_replacements": [
+            "32000",
+            "32000"
+          ],
+          "identical": true,
+          "literal_trip_count": 32000,
+          "macro": "LEN_1D",
+          "original_evaluation": {
+            "issues": [],
+            "literal_trip_count": 32000,
+            "macro": "LEN_1D",
+            "origins": [
+              "source"
+            ],
+            "reliable": true,
+            "replacement": "32000"
+          },
+          "original_replacement": "32000",
+          "reason": "effective_loop_bound_literal_proven"
+        },
+        "independent_verification": {
+          "errors": [],
+          "independent_policy": "isac-independent-bounded-replay-v2",
+          "replay_reason": "effective_loop_bound_literal_proven",
+          "replayed": true,
+          "scope": "Integrity plus constructive replay of four bounded source rules; other semantics and unproved witnesses remain unknown",
+          "status": "verified",
+          "valid": true
+        },
+        "native": {
+          "configurations": 4,
+          "infrastructure_errors": 0,
+          "mismatches": 0,
+          "statuses": {
+            "verified": 4
+          },
+          "valid_input_executions": 12
+        },
+        "proof_rule_id": "bounded.disjoint-coupled-reduction-fission.v1",
+        "summary": {
+          "certificate_status": "verified",
+          "correctness_and_simd_same_pair": true,
+          "fission_induced_emitted_simd_confirmed": false,
+          "gained_destinations": [],
+          "gained_expression_count": 0,
+          "independently_replayed_correctness_verified": true,
+          "native_infrastructure_errors": 0,
+          "native_mismatches": 0,
+          "speedup_measured": false,
+          "strict_gained_destinations": [
+            "a",
+            "b"
+          ],
+          "strict_gained_expression_count": 2,
+          "strict_simd_gain_confirmed": true
+        }
+      },
+      "pointer_adapter": {
+        "certificate_status": "verified",
+        "effective_loop_bound": {
+          "build_context_required": false,
+          "build_context_sha256": null,
+          "candidate_evaluations": [
+            {
+              "issues": [],
+              "literal_trip_count": 32000,
+              "macro": "LEN_1D",
+              "origins": [
+                "source"
+              ],
+              "reliable": true,
+              "replacement": "32000"
+            },
+            {
+              "issues": [],
+              "literal_trip_count": 32000,
+              "macro": "LEN_1D",
+              "origins": [
+                "source"
+              ],
+              "reliable": true,
+              "replacement": "32000"
+            }
+          ],
+          "candidate_replacement": "32000",
+          "candidate_replacements": [
+            "32000",
+            "32000"
+          ],
+          "identical": true,
+          "literal_trip_count": 32000,
+          "macro": "LEN_1D",
+          "original_evaluation": {
+            "issues": [],
+            "literal_trip_count": 32000,
+            "macro": "LEN_1D",
+            "origins": [
+              "source"
+            ],
+            "reliable": true,
+            "replacement": "32000"
+          },
+          "original_replacement": "32000",
+          "reason": "effective_loop_bound_literal_proven"
+        },
+        "independent_verification": {
+          "errors": [],
+          "independent_policy": "isac-independent-bounded-replay-v2",
+          "replay_reason": "effective_loop_bound_literal_proven",
+          "replayed": true,
+          "scope": "Integrity plus constructive replay of four bounded source rules; other semantics and unproved witnesses remain unknown",
+          "status": "verified",
+          "valid": true
+        },
+        "native": {
+          "configurations": 4,
+          "infrastructure_errors": 0,
+          "mismatches": 0,
+          "statuses": {
+            "verified": 4
+          },
+          "valid_input_executions": 12
+        },
+        "proof_rule_id": "bounded.disjoint-coupled-reduction-fission.v1",
+        "summary": {
+          "certificate_status": "verified",
+          "correctness_and_simd_same_pair": true,
+          "fission_induced_emitted_simd_confirmed": true,
+          "gained_destinations": [
+            "a",
+            "b"
+          ],
+          "gained_expression_count": 2,
+          "independently_replayed_correctness_verified": true,
+          "native_infrastructure_errors": 0,
+          "native_mismatches": 0,
+          "speedup_measured": false,
+          "strict_gained_destinations": [],
+          "strict_gained_expression_count": 0,
+          "strict_simd_gain_confirmed": false
+        }
+      }
+    }
+  },
+  "schema": "isac.rev4-consolidated-results.v1",
+  "source_reports": {
+    "corpus": {
+      "path": "eval/expression_study/results_rev4_holdout/corpus.json",
+      "sha256": "5c8276faf885daf041aa486f7bd2cdb2bed2a3b2d8b07bdb66902fda3dfa2a25"
+    },
+    "holdout": {
+      "path": "eval/expression_study/results_rev4_holdout/study.json",
+      "sha256": "332931b9f773b5f4988a142b11ee3da680bb63da5d7932ce34077068be372714"
+    },
+    "initial_corpus": {
+      "path": "eval/expression_study/results_rev4_holdout/corpus_initial.json",
+      "sha256": "43ccc4825ac5b56c2e5eb305ee4c74b5d5707485cb295407eb0efc73546f0556"
+    },
+    "initial_holdout": {
+      "path": "eval/expression_study/results_rev4_holdout/study_initial_infra_error.json",
+      "sha256": "1de303b35fb8b1135b0455ce85ebc3e9f9e3c75306515b0d6e3b7a028c89e54d"
+    },
+    "pre_fix": {
+      "path": "eval/expression_study/results_rev4_pre_fix/report.json",
+      "sha256": "b848d3617e526e98aa880f0dd62fd68a9a72b38b0d47e765e129a7b887849af5"
+    },
+    "s319": {
+      "path": "eval/expression_study/results_upstream_simd_rev4/study.json",
+      "sha256": "b3249a4ae7ca9a0391e204f350074b1d545bef252ff453e25220b7c3d546cd49"
+    },
+    "selection": {
+      "path": "eval/expression_study/results_rev4_holdout/selection.json",
+      "sha256": "4fb7c560f39882a848e01bcbf3a52a3ee603d47624d1fd3deb3bfb3da6124014"
+    }
+  },
+  "speedup_measured": false,
+  "summary_payload_sha256": "595539aa91bb8e3f9ca99b2e3feb61ed0b1c716da3c904b839ce7b25cc787101",
+  "technical_rerun": {
+    "final_infrastructure_errors": 0,
+    "fix": "Temporary native executables now use separate per-configuration temporary directories.",
+    "initial_infrastructure_errors": 4,
+    "initial_report": "eval/expression_study/results_rev4_holdout/study_initial_infra_error.json",
+    "initial_report_sha256": "1de303b35fb8b1135b0455ce85ebc3e9f9e3c75306515b0d6e3b7a028c89e54d",
+    "reason": "Linker output names collided with existing original/candidate provenance directories.",
+    "selection_labels_inputs_transformation_rules_changed": false,
+    "semantic_cases_unchanged": true
+  }
+}

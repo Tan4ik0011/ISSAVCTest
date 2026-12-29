@@ -27,7 +27,10 @@ def test_probe_instruments_baseline_only_and_prepares_threshold_inputs(operator)
     assert "std::nextafter(branch_threshold" in wrapper
     assert "quiet_NaN()" in probe.inputs()
     assert "std::signbit(left) != std::signbit(right)" in wrapper
-    assert "if (!std::isfinite(diff_val)) { ++mismatches; continue; }" in wrapper
+    # Non-finite mismatches must retain the counterexample, not only increment
+    # a count: repair feedback needs the affected buffer and both values.
+    assert 'if (!std::isfinite(diff_val)) { record_mismatch("out", _i, left, right); continue; }' in wrapper
+    assert " first_expected=" in wrapper and " first_actual=" in wrapper
     if operator == ">=":
         assert "k % 2 ? branch_low : branch_threshold" in probe.inputs()
 
@@ -68,7 +71,14 @@ def test_scalar_threshold_and_bias_are_distinct():
     source, _ = _evidence_for_case(case)
     sig = _parse_kernel_sig(source)
     wrapper = BenchmarkEngine()._generate_wrapper(source, source, sig)
-    assert ", C_N, 1.5, 2.0);" in wrapper
+    # Correctness inputs can override each scalar independently; timed inputs
+    # keep the same distinct defaults for the original and candidate.
+    arguments = (
+        ", C_N, (argc > 5 ? std::strtod(argv[5], nullptr) : 1.5), "
+        "(argc > 6 ? std::strtod(argv[6], nullptr) : 2.0));"
+    )
+    assert wrapper.count(arguments) == 2
+    assert wrapper.count(", 10240, 1.5, 2.0);") == 2
     assert "branch_threshold = static_cast<double>(1.5);" in wrapper
 
 

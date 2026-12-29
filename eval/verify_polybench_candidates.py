@@ -32,6 +32,10 @@ class PolyBenchEvalError(RuntimeError):
     pass
 
 
+def _march(target_isa: str) -> str:
+    return {"native": "-march=native", "avx2": "-march=x86-64-v3"}[target_isa]
+
+
 def _compiler_path(name: str) -> str | None:
     return shutil.which(name)
 
@@ -48,9 +52,10 @@ def _compile(
     sanitizers: bool = False,
     force_fallback: bool = False,
     source_include_dir: Path | None = None,
+    target_isa: str = "native",
 ) -> dict[str, Any]:
     command = [
-        compiler, "-x", "c", "-std=c99", "-O3", "-march=native",
+        compiler, "-x", "c", "-std=c99", "-O3", _march(target_isa),
         "-fopenmp-simd", f"-D{dataset}_DATASET",
         "-I", str(root / "utilities"), "-I", str(source_include_dir or source.parent),
     ]
@@ -63,7 +68,7 @@ def _compile(
     if sanitizers:
         command.extend((
             "-O1", "-fno-omit-frame-pointer",
-            "-fsanitize=address,undefined",
+            "-fsanitize=address,undefined", "-fno-pie", "-no-pie",
         ))
     command.extend((
         str(source), str(root / "utilities" / "polybench.c"),
@@ -144,6 +149,29 @@ def _timing(executable: Path) -> float:
     return value
 
 
+def _sanitizer_status(compiled: dict[str, Any],
+                      run: subprocess.CompletedProcess[str] | None) -> str:
+    if not compiled["ok"]:
+        diagnostic = str(compiled.get("diagnostic", "")).lower()
+        if "libclang_rt.asan" in diagnostic or "cannot find -lasan" in diagnostic:
+            return "infrastructure_failed"
+        if "compile_timeout:" in diagnostic:
+            return "timeout"
+        return "candidate_failed"
+    if run is None:
+        return "infrastructure_failed"
+    if run.returncode == 0:
+        return "passed"
+    if run.returncode == 124 and "execution_timeout:" in run.stderr:
+        return "timeout"
+    diagnostic = run.stderr + run.stdout
+    if "ERROR: AddressSanitizer:" in diagnostic or "runtime error:" in diagnostic:
+        return "candidate_failed"
+    # A bare DEADLYSIGNAL carries no stack trace or location.  It is not
+    # enough evidence to attribute the failure to code or infrastructure.
+    return "unresolved_runtime_failure"
+
+
 def _correctness_for_compiler(
     compiler: str,
     original: Path,
@@ -153,14 +181,16 @@ def _correctness_for_compiler(
     alias_guarded: bool,
     relative_tolerance: float,
     work: Path,
+    target_isa: str,
+    dataset: str,
 ) -> dict[str, Any]:
     modes = [("fast", False)]
     if alias_guarded:
         modes.append(("forced_fallback", True))
     original_exe = work / "original-dump"
     compiled = _compile(
-        compiler, original, original_exe, root=root, dataset="MINI", dump_arrays=True,
-        source_include_dir=original.parent,
+        compiler, original, original_exe, root=root, dataset=dataset, dump_arrays=True,
+        source_include_dir=original.parent, target_isa=target_isa,
     )
     if not compiled["ok"]:
         return {"compiler": compiler, "passed": False, "stage": "compile_original", **compiled}
@@ -172,9 +202,9 @@ def _correctness_for_compiler(
     for mode, force_fallback in modes:
         candidate_exe = work / f"candidate-{mode}"
         candidate_compile = _compile(
-            compiler, candidate, candidate_exe, root=root, dataset="MINI",
+            compiler, candidate, candidate_exe, root=root, dataset=dataset,
             dump_arrays=True, force_fallback=force_fallback,
-            source_include_dir=original.parent,
+            source_include_dir=original.parent, target_isa=target_isa,
         )
         if not candidate_compile["ok"]:
             mode_rows.append({"mode": mode, "passed": False, "stage": "compile", **candidate_compile})
@@ -189,24 +219,24 @@ def _correctness_for_compiler(
 
     sanitizer_exe = work / "candidate-sanitized"
     sanitizer_compile = _compile(
-        compiler, candidate, sanitizer_exe, root=root, dataset="MINI",
+        compiler, candidate, sanitizer_exe, root=root, dataset=dataset,
         sanitizers=True, source_include_dir=original.parent,
+        target_isa=target_isa,
     )
-    sanitizer_run = _run(sanitizer_exe, timeout=5) if sanitizer_compile["ok"] else None
-    sanitizer_ok = bool(
-        sanitizer_run is not None and sanitizer_run.returncode == 0
-    )
+    sanitizer_run = _run(sanitizer_exe, timeout=30) if sanitizer_compile["ok"] else None
+    sanitizer_status = _sanitizer_status(sanitizer_compile, sanitizer_run)
+    sanitizer_ok = sanitizer_status == "passed"
     modes_ok = all(item["passed"] for item in mode_rows)
     return {
         "compiler": compiler,
-        # Cross-compiler semantic equivalence and sanitizer coverage are
-        # separate gates.  A distribution may ship Clang without compiler-rt;
-        # GCC ASan+UBSan still supplies the required dynamic safety coverage.
+        "dataset": dataset,
         "passed": modes_ok,
         "modes": mode_rows,
         "sanitizers": {
             "compiled": sanitizer_compile["ok"],
             "passed": sanitizer_ok,
+            "status": sanitizer_status,
+            "returncode": sanitizer_run.returncode if sanitizer_run is not None else None,
             "diagnostic": (
                 (sanitizer_run.stderr + sanitizer_run.stdout)[-2000:]
                 if sanitizer_run is not None else sanitizer_compile["diagnostic"]
@@ -224,16 +254,17 @@ def _benchmark_compiler(
     samples: int,
     dataset: str,
     work: Path,
+    target_isa: str,
 ) -> dict[str, Any]:
     original_exe = work / "original-time"
     candidate_exe = work / "candidate-time"
     left = _compile(
         compiler, original, original_exe, root=root, dataset=dataset, timing=True,
-        source_include_dir=original.parent,
+        source_include_dir=original.parent, target_isa=target_isa,
     )
     right = _compile(
         compiler, candidate, candidate_exe, root=root, dataset=dataset, timing=True,
-        source_include_dir=original.parent,
+        source_include_dir=original.parent, target_isa=target_isa,
     )
     if not left["ok"] or not right["ok"]:
         return {
@@ -274,6 +305,8 @@ def evaluate(
     min_speedup: float,
     max_cv: float,
     case_ids: tuple[str, ...] = (),
+    target_isa: str = "native",
+    correctness_dataset: str = "MINI",
 ) -> dict[str, Any]:
     manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
     generation = json.loads((candidate_dir / "summary.json").read_text(encoding="utf-8"))
@@ -308,12 +341,15 @@ def evaluate(
                     compiler, original, candidate, root=root,
                     alias_guarded=bool(generated["alias_guarded"]),
                     relative_tolerance=tolerance, work=compiler_dir,
+                    target_isa=target_isa, dataset=correctness_dataset,
                 ))
             compiler_semantics_verified = (
                 len(compilers) == 2 and all(item["passed"] for item in correctness)
             )
-            sanitizer_verified = any(
-                item["sanitizers"]["passed"] for item in correctness
+            sanitizer_verified = (
+                len(compilers) == 2 and all(
+                    item["sanitizers"]["passed"] for item in correctness
+                )
             )
             verified = compiler_semantics_verified and sanitizer_verified
             if verified:
@@ -324,7 +360,7 @@ def evaluate(
                     benchmarks.append(_benchmark_compiler(
                         compiler, original, candidate, root=root,
                         samples=samples, dataset=benchmark_dataset,
-                        work=compiler_dir,
+                        work=compiler_dir, target_isa=target_isa,
                     ))
         benchmark_result: dict[str, Any] = {
             "success": verified and all(item.get("valid") for item in benchmarks),
@@ -361,8 +397,17 @@ def evaluate(
             outcome = "verified_not_selected"
         elif not semantics_ok:
             outcome = "correctness_failed"
+        elif any(item["sanitizers"]["status"] == "candidate_failed"
+                 for item in correctness):
+            outcome = "sanitizer_candidate_failed"
+        elif any(item["sanitizers"]["status"] == "timeout"
+                 for item in correctness):
+            outcome = "sanitizer_timeout"
+        elif any(item["sanitizers"]["status"] == "unresolved_runtime_failure"
+                 for item in correctness):
+            outcome = "sanitizer_unresolved_runtime_failure"
         else:
-            outcome = "sanitizer_incomplete"
+            outcome = "sanitizer_infrastructure_failed"
         rows.append({
             "id": generated["id"], "family": family,
             "verified": verified, "correctness": correctness,
@@ -379,6 +424,8 @@ def evaluate(
         "schema_version": 1,
         "samples": samples,
         "benchmark_dataset": benchmark_dataset,
+        "target_isa": target_isa,
+        "correctness_dataset": correctness_dataset,
         "min_speedup": min_speedup,
         "max_cv": max_cv,
         "compiler_count": len(compilers),
@@ -406,6 +453,11 @@ def main(argv: Sequence[str] | None = None) -> int:
     )
     parser.add_argument("--min-speedup", type=float, default=1.02)
     parser.add_argument("--max-cv", type=float, default=0.10)
+    parser.add_argument("--target-isa", choices=("native", "avx2"), default="native")
+    parser.add_argument(
+        "--correctness-dataset", choices=("MINI", "SMALL", "MEDIUM", "LARGE"),
+        default="MINI",
+    )
     parser.add_argument(
         "--case", action="append", dest="case_ids", default=[],
         help="evaluate only the named generated case (repeatable)",
@@ -418,7 +470,8 @@ def main(argv: Sequence[str] | None = None) -> int:
         candidate_dir=args.candidate_dir.resolve(), samples=args.samples,
         benchmark_dataset=args.benchmark_dataset,
         min_speedup=args.min_speedup, max_cv=args.max_cv,
-        case_ids=tuple(dict.fromkeys(args.case_ids)),
+        case_ids=tuple(dict.fromkeys(args.case_ids)), target_isa=args.target_isa,
+        correctness_dataset=args.correctness_dataset,
     )
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(json.dumps(result, indent=2), encoding="utf-8")

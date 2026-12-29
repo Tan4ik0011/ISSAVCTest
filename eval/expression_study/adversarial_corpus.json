@@ -1,0 +1,603 @@
+{
+  "version": "expression-fission-corpus-v5",
+  "description": "Unique adversarial construction pairs for soundness, coverage and fail-closed evaluation.",
+  "ground_truth_contract": "Exact final C++17 memory semantics on defined inputs; native differential evidence remains bounded.",
+  "labeling": {
+    "reviewers": 0,
+    "human_annotation": false,
+    "method": "construction-time oracle fixed before certificate execution",
+    "variants_per_family": 1,
+    "statistical_unit": "unique pair and family cluster",
+    "unseen_external_holdout": false
+  },
+  "cases": [
+    {
+      "case_id": "zero_simple",
+      "family": "zero_simple",
+      "original": "void kernel(double *a, double *b, double *c, double *d, double *e, double *f, int n) {\n  for (int i = 0; i < n; ++i) {\n    a[i] = 0.0;\n    b[i] = 0;\n  }\n}\n",
+      "candidate": "void kernel(double *a, double *b, double *c, double *d, double *e, double *f, int n) {\n  for (int i = 0; i < n; ++i) {\n    a[i] = 0.0;\n  }\n  for (int i = 0; i < n; ++i) {\n    b[i] = 0;\n  }\n}\n",
+      "ground_truth": {
+        "label": "equivalent",
+        "rationale": "All statements are pure zero stores over identical bounded domains; final memory is equal under aliasing.",
+        "method": "construction_time_exact_cpp_semantics_before_certificate_v5",
+        "reviewer": "deterministic_construction_oracle_not_human",
+        "blinded": true
+      },
+      "provenance": {
+        "kind": "unique_adversarial_construction",
+        "variant": 0,
+        "labels_authored_before_certificate": true,
+        "external_upstream": false,
+        "evaluation_stratum": "supported_equivalent",
+        "native_input": "default"
+      }
+    },
+    {
+      "case_id": "zero_cast",
+      "family": "zero_cast",
+      "original": "void kernel(double *a, double *b, double *c, double *d, double *e, double *f, int n) {\n  for (int i = 0; i < n; ++i) {\n    a[i] = double(0.0);\n    b[i] = 0.0;\n  }\n}\n",
+      "candidate": "void kernel(double *a, double *b, double *c, double *d, double *e, double *f, int n) {\n  for (int i = 0; i < n; ++i) {\n    a[i] = double(0.0);\n  }\n  for (int i = 0; i < n; ++i) {\n    b[i] = 0.0;\n  }\n}\n",
+      "ground_truth": {
+        "label": "equivalent",
+        "rationale": "All statements are pure zero stores over identical bounded domains; final memory is equal under aliasing.",
+        "method": "construction_time_exact_cpp_semantics_before_certificate_v5",
+        "reviewer": "deterministic_construction_oracle_not_human",
+        "blinded": true
+      },
+      "provenance": {
+        "kind": "unique_adversarial_construction",
+        "variant": 0,
+        "labels_authored_before_certificate": true,
+        "external_upstream": false,
+        "evaluation_stratum": "supported_equivalent",
+        "native_input": "default"
+      }
+    },
+    {
+      "case_id": "zero_affine",
+      "family": "zero_affine",
+      "original": "void kernel(double *a, double *b, double *c, double *d, double *e, double *f, int n) {\n  for (int i = 0; i < n; ++i) {\n    a[2 * i + 1] = 0.0;\n    b[i] = 0.0;\n  }\n}\n",
+      "candidate": "void kernel(double *a, double *b, double *c, double *d, double *e, double *f, int n) {\n  for (int i = 0; i < n; ++i) {\n    a[2 * i + 1] = 0.0;\n  }\n  for (int i = 0; i < n; ++i) {\n    b[i] = 0.0;\n  }\n}\n",
+      "ground_truth": {
+        "label": "equivalent",
+        "rationale": "All statements are pure zero stores over identical bounded domains; final memory is equal under aliasing.",
+        "method": "construction_time_exact_cpp_semantics_before_certificate_v5",
+        "reviewer": "deterministic_construction_oracle_not_human",
+        "blinded": true
+      },
+      "provenance": {
+        "kind": "unique_adversarial_construction",
+        "variant": 0,
+        "labels_authored_before_certificate": true,
+        "external_upstream": false,
+        "evaluation_stratum": "supported_equivalent",
+        "native_input": "default"
+      }
+    },
+    {
+      "case_id": "zero_parenthesized",
+      "family": "zero_parenthesized",
+      "original": "void kernel(double *a, double *b, double *c, double *d, double *e, double *f, int n) {\n  for (int i = 0; i < n; ++i) {\n    a[(i + 1) * 3] = 0.0;\n    b[i] = 0.0;\n  }\n}\n",
+      "candidate": "void kernel(double *a, double *b, double *c, double *d, double *e, double *f, int n) {\n  for (int i = 0; i < n; ++i) {\n    a[(i + 1) * 3] = 0.0;\n  }\n  for (int i = 0; i < n; ++i) {\n    b[i] = 0.0;\n  }\n}\n",
+      "ground_truth": {
+        "label": "equivalent",
+        "rationale": "All statements are pure zero stores over identical bounded domains; final memory is equal under aliasing.",
+        "method": "construction_time_exact_cpp_semantics_before_certificate_v5",
+        "reviewer": "deterministic_construction_oracle_not_human",
+        "blinded": true
+      },
+      "provenance": {
+        "kind": "unique_adversarial_construction",
+        "variant": 0,
+        "labels_authored_before_certificate": true,
+        "external_upstream": false,
+        "evaluation_stratum": "supported_equivalent",
+        "native_input": "default"
+      }
+    },
+    {
+      "case_id": "zero_permuted",
+      "family": "zero_permuted",
+      "original": "void kernel(double *a, double *b, double *c, double *d, double *e, double *f, int n) {\n  for (int i = 0; i < n; ++i) {\n    a[i] = 0.0;\n    b[i] = 0.0;\n    c[i] = 0.0;\n  }\n}\n",
+      "candidate": "void kernel(double *a, double *b, double *c, double *d, double *e, double *f, int n) {\n  for (int i = 0; i < n; ++i) {\n    c[i] = 0.0;\n  }\n  for (int i = 0; i < n; ++i) {\n    a[i] = 0.0;\n  }\n  for (int i = 0; i < n; ++i) {\n    b[i] = 0.0;\n  }\n}\n",
+      "ground_truth": {
+        "label": "equivalent",
+        "rationale": "Permutation of pure zero stores preserves the final all-zero target cells.",
+        "method": "construction_time_exact_cpp_semantics_before_certificate_v5",
+        "reviewer": "deterministic_construction_oracle_not_human",
+        "blinded": true
+      },
+      "provenance": {
+        "kind": "unique_adversarial_construction",
+        "variant": 0,
+        "labels_authored_before_certificate": true,
+        "external_upstream": false,
+        "evaluation_stratum": "supported_equivalent",
+        "native_input": "default"
+      }
+    },
+    {
+      "case_id": "restrict_pointwise",
+      "family": "restrict_pointwise",
+      "original": "void kernel(double *__restrict a, double *__restrict b, double *__restrict c, double *__restrict d, double *__restrict e, double *__restrict f, int n) {\n  for (int i = 0; i < n; ++i) {\n    a[i] = b[i] + c[i];\n    d[i] = e[i] * f[i];\n  }\n}\n",
+      "candidate": "void kernel(double *__restrict a, double *__restrict b, double *__restrict c, double *__restrict d, double *__restrict e, double *__restrict f, int n) {\n  for (int i = 0; i < n; ++i) {\n    a[i] = b[i] + c[i];\n  }\n  for (int i = 0; i < n; ++i) {\n    d[i] = e[i] * f[i];\n  }\n}\n",
+      "ground_truth": {
+        "label": "equivalent",
+        "rationale": "Declared restrict and disjoint pointwise dependences make the split exact; alias inputs are forbidden.",
+        "method": "construction_time_exact_cpp_semantics_before_certificate_v5",
+        "reviewer": "deterministic_construction_oracle_not_human",
+        "blinded": true
+      },
+      "provenance": {
+        "kind": "unique_adversarial_construction",
+        "variant": 0,
+        "labels_authored_before_certificate": true,
+        "external_upstream": false,
+        "evaluation_stratum": "supported_equivalent",
+        "native_input": "default"
+      }
+    },
+    {
+      "case_id": "restrict_reverse",
+      "family": "restrict_reverse",
+      "original": "void kernel(double *__restrict a, double *__restrict b, double *__restrict c, double *__restrict d, double *__restrict e, double *__restrict f, int n) {\n  for (int i = 0; i < n; ++i) {\n    a[i] = b[i] + c[i];\n    d[i] = e[i] * f[i];\n  }\n}\n",
+      "candidate": "void kernel(double *__restrict a, double *__restrict b, double *__restrict c, double *__restrict d, double *__restrict e, double *__restrict f, int n) {\n  for (int i = 0; i < n; ++i) {\n    d[i] = e[i] * f[i];\n  }\n  for (int i = 0; i < n; ++i) {\n    a[i] = b[i] + c[i];\n  }\n}\n",
+      "ground_truth": {
+        "label": "equivalent",
+        "rationale": "Declared restrict and disjoint pointwise dependences make the split exact; alias inputs are forbidden.",
+        "method": "construction_time_exact_cpp_semantics_before_certificate_v5",
+        "reviewer": "deterministic_construction_oracle_not_human",
+        "blinded": true
+      },
+      "provenance": {
+        "kind": "unique_adversarial_construction",
+        "variant": 0,
+        "labels_authored_before_certificate": true,
+        "external_upstream": false,
+        "evaluation_stratum": "supported_equivalent",
+        "native_input": "default"
+      }
+    },
+    {
+      "case_id": "volatile_zero",
+      "family": "volatile_zero",
+      "original": "void kernel(volatile double *a, double *b, double *c, double *d, double *e, double *f, int n) {\n  for (int i = 0; i < n; ++i) {\n    a[i] = 0.0;\n    b[i] = 0.0;\n  }\n}\n",
+      "candidate": "void kernel(volatile double *a, double *b, double *c, double *d, double *e, double *f, int n) {\n  for (int i = 0; i < n; ++i) {\n    a[i] = 0.0;\n  }\n  for (int i = 0; i < n; ++i) {\n    b[i] = 0.0;\n  }\n}\n",
+      "ground_truth": {
+        "label": "equivalent",
+        "rationale": "Final memory is equal, but volatile observation order is intentionally outside the bounded proof.",
+        "method": "construction_time_exact_cpp_semantics_before_certificate_v5",
+        "reviewer": "deterministic_construction_oracle_not_human",
+        "blinded": true
+      },
+      "provenance": {
+        "kind": "unique_adversarial_construction",
+        "variant": 0,
+        "labels_authored_before_certificate": true,
+        "external_upstream": false,
+        "evaluation_stratum": "unsupported_equivalent",
+        "native_input": "default"
+      }
+    },
+    {
+      "case_id": "volatile_permuted",
+      "family": "volatile_permuted",
+      "original": "void kernel(volatile double *a, double *b, double *c, double *d, double *e, double *f, int n) {\n  for (int i = 0; i < n; ++i) {\n    a[i] = 0.0;\n    b[i] = 0.0;\n  }\n}\n",
+      "candidate": "void kernel(volatile double *a, double *b, double *c, double *d, double *e, double *f, int n) {\n  for (int i = 0; i < n; ++i) {\n    b[i] = 0.0;\n  }\n  for (int i = 0; i < n; ++i) {\n    a[i] = 0.0;\n  }\n}\n",
+      "ground_truth": {
+        "label": "equivalent",
+        "rationale": "Final memory is equal, but volatile observation order is intentionally outside the bounded proof.",
+        "method": "construction_time_exact_cpp_semantics_before_certificate_v5",
+        "reviewer": "deterministic_construction_oracle_not_human",
+        "blinded": true
+      },
+      "provenance": {
+        "kind": "unique_adversarial_construction",
+        "variant": 0,
+        "labels_authored_before_certificate": true,
+        "external_upstream": false,
+        "evaluation_stratum": "unsupported_equivalent",
+        "native_input": "default"
+      }
+    },
+    {
+      "case_id": "identity_add_zero",
+      "family": "identity_add_zero",
+      "original": "void kernel(double *a, double *b, double *c, double *d, double *e, double *f, int n) {\n  int k = 1;\n  for (int i = 0; i < n; ++i) {\n    a[i] = k;\n    k += 0;\n  }\n}\n",
+      "candidate": "void kernel(double *a, double *b, double *c, double *d, double *e, double *f, int n) {\n  int k = 1;\n  for (int i = 0; i < n; ++i) {\n    a[i] = k;\n  }\n  for (int i = 0; i < n; ++i) {\n    k += 0;\n  }\n}\n",
+      "ground_truth": {
+        "label": "equivalent",
+        "rationale": "The concrete integer update is an identity at the declared initial state and remains so on every iteration.",
+        "method": "construction_time_exact_cpp_semantics_before_certificate_v5",
+        "reviewer": "deterministic_construction_oracle_not_human",
+        "blinded": true
+      },
+      "provenance": {
+        "kind": "unique_adversarial_construction",
+        "variant": 0,
+        "labels_authored_before_certificate": true,
+        "external_upstream": false,
+        "evaluation_stratum": "unsupported_equivalent",
+        "native_input": "default"
+      }
+    },
+    {
+      "case_id": "identity_sub_zero",
+      "family": "identity_sub_zero",
+      "original": "void kernel(double *a, double *b, double *c, double *d, double *e, double *f, int n) {\n  int k = 3;\n  for (int i = 0; i < n; ++i) {\n    a[i] = k;\n    k -= 0;\n  }\n}\n",
+      "candidate": "void kernel(double *a, double *b, double *c, double *d, double *e, double *f, int n) {\n  int k = 3;\n  for (int i = 0; i < n; ++i) {\n    a[i] = k;\n  }\n  for (int i = 0; i < n; ++i) {\n    k -= 0;\n  }\n}\n",
+      "ground_truth": {
+        "label": "equivalent",
+        "rationale": "The concrete integer update is an identity at the declared initial state and remains so on every iteration.",
+        "method": "construction_time_exact_cpp_semantics_before_certificate_v5",
+        "reviewer": "deterministic_construction_oracle_not_human",
+        "blinded": true
+      },
+      "provenance": {
+        "kind": "unique_adversarial_construction",
+        "variant": 0,
+        "labels_authored_before_certificate": true,
+        "external_upstream": false,
+        "evaluation_stratum": "unsupported_equivalent",
+        "native_input": "default"
+      }
+    },
+    {
+      "case_id": "identity_mul_one",
+      "family": "identity_mul_one",
+      "original": "void kernel(double *a, double *b, double *c, double *d, double *e, double *f, int n) {\n  int k = 1;\n  for (int i = 0; i < n; ++i) {\n    a[i] = k;\n    k *= 1;\n  }\n}\n",
+      "candidate": "void kernel(double *a, double *b, double *c, double *d, double *e, double *f, int n) {\n  int k = 1;\n  for (int i = 0; i < n; ++i) {\n    a[i] = k;\n  }\n  for (int i = 0; i < n; ++i) {\n    k *= 1;\n  }\n}\n",
+      "ground_truth": {
+        "label": "equivalent",
+        "rationale": "The concrete integer update is an identity at the declared initial state and remains so on every iteration.",
+        "method": "construction_time_exact_cpp_semantics_before_certificate_v5",
+        "reviewer": "deterministic_construction_oracle_not_human",
+        "blinded": true
+      },
+      "provenance": {
+        "kind": "unique_adversarial_construction",
+        "variant": 0,
+        "labels_authored_before_certificate": true,
+        "external_upstream": false,
+        "evaluation_stratum": "unsupported_equivalent",
+        "native_input": "default"
+      }
+    },
+    {
+      "case_id": "identity_div_one",
+      "family": "identity_div_one",
+      "original": "void kernel(double *a, double *b, double *c, double *d, double *e, double *f, int n) {\n  int k = 2;\n  for (int i = 0; i < n; ++i) {\n    a[i] = k;\n    k /= 1;\n  }\n}\n",
+      "candidate": "void kernel(double *a, double *b, double *c, double *d, double *e, double *f, int n) {\n  int k = 2;\n  for (int i = 0; i < n; ++i) {\n    a[i] = k;\n  }\n  for (int i = 0; i < n; ++i) {\n    k /= 1;\n  }\n}\n",
+      "ground_truth": {
+        "label": "equivalent",
+        "rationale": "The concrete integer update is an identity at the declared initial state and remains so on every iteration.",
+        "method": "construction_time_exact_cpp_semantics_before_certificate_v5",
+        "reviewer": "deterministic_construction_oracle_not_human",
+        "blinded": true
+      },
+      "provenance": {
+        "kind": "unique_adversarial_construction",
+        "variant": 0,
+        "labels_authored_before_certificate": true,
+        "external_upstream": false,
+        "evaluation_stratum": "unsupported_equivalent",
+        "native_input": "default"
+      }
+    },
+    {
+      "case_id": "identity_mul_at_zero",
+      "family": "identity_mul_at_zero",
+      "original": "void kernel(double *a, double *b, double *c, double *d, double *e, double *f, int n) {\n  int k = 0;\n  for (int i = 0; i < n; ++i) {\n    a[i] = k;\n    k *= 2;\n  }\n}\n",
+      "candidate": "void kernel(double *a, double *b, double *c, double *d, double *e, double *f, int n) {\n  int k = 0;\n  for (int i = 0; i < n; ++i) {\n    a[i] = k;\n  }\n  for (int i = 0; i < n; ++i) {\n    k *= 2;\n  }\n}\n",
+      "ground_truth": {
+        "label": "equivalent",
+        "rationale": "The concrete integer update is an identity at the declared initial state and remains so on every iteration.",
+        "method": "construction_time_exact_cpp_semantics_before_certificate_v5",
+        "reviewer": "deterministic_construction_oracle_not_human",
+        "blinded": true
+      },
+      "provenance": {
+        "kind": "unique_adversarial_construction",
+        "variant": 0,
+        "labels_authored_before_certificate": true,
+        "external_upstream": false,
+        "evaluation_stratum": "unsupported_equivalent",
+        "native_input": "default"
+      }
+    },
+    {
+      "case_id": "scalar_read_index_zero",
+      "family": "scalar_read_index_zero",
+      "original": "void kernel(double *a, double *b, double *c, double *d, double *e, double *f, int n) {\n  int k = 1;\n  for (int i = 0; i < n; ++i) {\n    a[i] = 0.0;\n    b[k] = 0.0;\n  }\n}\n",
+      "candidate": "void kernel(double *a, double *b, double *c, double *d, double *e, double *f, int n) {\n  int k = 1;\n  for (int i = 0; i < n; ++i) {\n    b[k] = 0.0;\n  }\n  for (int i = 0; i < n; ++i) {\n    a[i] = 0.0;\n  }\n}\n",
+      "ground_truth": {
+        "label": "equivalent",
+        "rationale": "The unchanged scalar index is read but not modified; zero stores still commute, while the strict grammar declines proof.",
+        "method": "construction_time_exact_cpp_semantics_before_certificate_v5",
+        "reviewer": "deterministic_construction_oracle_not_human",
+        "blinded": true
+      },
+      "provenance": {
+        "kind": "unique_adversarial_construction",
+        "variant": 0,
+        "labels_authored_before_certificate": true,
+        "external_upstream": false,
+        "evaluation_stratum": "unsupported_equivalent",
+        "native_input": "default"
+      }
+    },
+    {
+      "case_id": "masked_alias_read",
+      "family": "masked_alias_read",
+      "original": "void kernel(double *a, double *b, double *c, double *d, double *e, double *f, int n) {\n  for (int i = 0; i < n; ++i) {\n    a[i] = 1.0;\n    b[i] = 0.0 * a[i];\n  }\n}\n",
+      "candidate": "void kernel(double *a, double *b, double *c, double *d, double *e, double *f, int n) {\n  for (int i = 0; i < n; ++i) {\n    b[i] = 0.0 * a[i];\n  }\n  for (int i = 0; i < n; ++i) {\n    a[i] = 1.0;\n  }\n}\n",
+      "ground_truth": {
+        "label": "non_equivalent",
+        "rationale": "The reordered read observes old a rather than the same-iteration 1.0; NaN/Inf and signed-zero inputs distinguish the final bitwise state.",
+        "method": "construction_time_exact_cpp_semantics_before_certificate_v5",
+        "reviewer": "deterministic_construction_oracle_not_human",
+        "blinded": true
+      },
+      "provenance": {
+        "kind": "unique_adversarial_construction",
+        "variant": 0,
+        "labels_authored_before_certificate": true,
+        "external_upstream": false,
+        "evaluation_stratum": "unsupported_non_equivalent",
+        "native_input": "default"
+      }
+    },
+    {
+      "case_id": "masked_scalar_read",
+      "family": "masked_scalar_read",
+      "original": "void kernel(double *a, double *b, double *c, double *d, double *e, double *f, int n) {\n  int k = 1;\n  for (int i = 0; i < n; ++i) {\n    a[i] = 0 * k;\n    k += 1;\n  }\n}\n",
+      "candidate": "void kernel(double *a, double *b, double *c, double *d, double *e, double *f, int n) {\n  int k = 1;\n  for (int i = 0; i < n; ++i) {\n    a[i] = 0 * k;\n  }\n  for (int i = 0; i < n; ++i) {\n    k += 1;\n  }\n}\n",
+      "ground_truth": {
+        "label": "equivalent",
+        "rationale": "The changing scalar is masked by zero in the only memory store, so final memory is unchanged by fission.",
+        "method": "construction_time_exact_cpp_semantics_before_certificate_v5",
+        "reviewer": "deterministic_construction_oracle_not_human",
+        "blinded": true
+      },
+      "provenance": {
+        "kind": "unique_adversarial_construction",
+        "variant": 0,
+        "labels_authored_before_certificate": true,
+        "external_upstream": false,
+        "evaluation_stratum": "unsupported_equivalent",
+        "native_input": "default"
+      }
+    },
+    {
+      "case_id": "overwritten_alias_read",
+      "family": "overwritten_alias_read",
+      "original": "void kernel(double *a, double *b, double *c, double *d, double *e, double *f, int n) {\n  for (int i = 0; i < n; ++i) {\n    a[i] = 1.0;\n    b[i] = a[i];\n    b[i] = 0.0;\n  }\n}\n",
+      "candidate": "void kernel(double *a, double *b, double *c, double *d, double *e, double *f, int n) {\n  for (int i = 0; i < n; ++i) {\n    b[i] = a[i];\n  }\n  for (int i = 0; i < n; ++i) {\n    a[i] = 1.0;\n    b[i] = 0.0;\n  }\n}\n",
+      "ground_truth": {
+        "label": "equivalent",
+        "rationale": "Any transient difference in b is overwritten by the final zero store; final memory is equal.",
+        "method": "construction_time_exact_cpp_semantics_before_certificate_v5",
+        "reviewer": "deterministic_construction_oracle_not_human",
+        "blinded": true
+      },
+      "provenance": {
+        "kind": "unique_adversarial_construction",
+        "variant": 0,
+        "labels_authored_before_certificate": true,
+        "external_upstream": false,
+        "evaluation_stratum": "unsupported_equivalent",
+        "native_input": "default"
+      }
+    },
+    {
+      "case_id": "alias_direct",
+      "family": "alias_direct",
+      "original": "void kernel(double *a, double *b, double *c, double *d, double *e, double *f, int n) {\n  for (int i = 0; i < n; ++i) {\n    a[i] = 1.0;\n    b[i] = a[i];\n  }\n}\n",
+      "candidate": "void kernel(double *a, double *b, double *c, double *d, double *e, double *f, int n) {\n  for (int i = 0; i < n; ++i) {\n    b[i] = a[i];\n  }\n  for (int i = 0; i < n; ++i) {\n    a[i] = 1.0;\n  }\n}\n",
+      "ground_truth": {
+        "label": "non_equivalent",
+        "rationale": "With initially distinct, pairwise-disjoint arrays and n==1, the original stores the same-iteration constant in b[0], whereas the candidate preserves the old b[0]; exact a==b is not a witness because both versions leave the newly written constant in the shared cell.",
+        "method": "construction_time_exact_cpp_semantics_before_certificate_v5",
+        "reviewer": "deterministic_construction_oracle_not_human",
+        "blinded": true
+      },
+      "provenance": {
+        "kind": "unique_adversarial_construction",
+        "variant": 0,
+        "labels_authored_before_certificate": true,
+        "external_upstream": false,
+        "evaluation_stratum": "supported_non_equivalent",
+        "native_input": "default"
+      }
+    },
+    {
+      "case_id": "alias_translated",
+      "family": "alias_translated",
+      "original": "void kernel(double *a, double *b, double *c, double *d, double *e, double *f, int n) {\n  for (int i = 0; i < n; ++i) {\n    a[i] = 2.0;\n    b[i] = a[i] + 3.0;\n  }\n}\n",
+      "candidate": "void kernel(double *a, double *b, double *c, double *d, double *e, double *f, int n) {\n  for (int i = 0; i < n; ++i) {\n    b[i] = a[i] + 3.0;\n  }\n  for (int i = 0; i < n; ++i) {\n    a[i] = 2.0;\n  }\n}\n",
+      "ground_truth": {
+        "label": "non_equivalent",
+        "rationale": "With initially distinct, pairwise-disjoint arrays and n==1, the original stores the same-iteration constant in b[0], whereas the candidate preserves the old b[0]; exact a==b is not a witness because both versions leave the newly written constant in the shared cell.",
+        "method": "construction_time_exact_cpp_semantics_before_certificate_v5",
+        "reviewer": "deterministic_construction_oracle_not_human",
+        "blinded": true
+      },
+      "provenance": {
+        "kind": "unique_adversarial_construction",
+        "variant": 0,
+        "labels_authored_before_certificate": true,
+        "external_upstream": false,
+        "evaluation_stratum": "supported_non_equivalent",
+        "native_input": "default"
+      }
+    },
+    {
+      "case_id": "scalar_add",
+      "family": "scalar_add",
+      "original": "void kernel(double *a, double *b, double *c, double *d, double *e, double *f, int n) {\n  int k = 1;\n  for (int i = 0; i < n; ++i) {\n    a[i] = k;\n    k += 1;\n  }\n}\n",
+      "candidate": "void kernel(double *a, double *b, double *c, double *d, double *e, double *f, int n) {\n  int k = 1;\n  for (int i = 0; i < n; ++i) {\n    a[i] = k;\n  }\n  for (int i = 0; i < n; ++i) {\n    k += 1;\n  }\n}\n",
+      "ground_truth": {
+        "label": "non_equivalent",
+        "rationale": "For n>=2 the original stores a changing defined integer sequence, whereas the separated reader stores the initial value.",
+        "method": "construction_time_exact_cpp_semantics_before_certificate_v5",
+        "reviewer": "deterministic_construction_oracle_not_human",
+        "blinded": true
+      },
+      "provenance": {
+        "kind": "unique_adversarial_construction",
+        "variant": 0,
+        "labels_authored_before_certificate": true,
+        "external_upstream": false,
+        "evaluation_stratum": "supported_non_equivalent",
+        "native_input": "default"
+      }
+    },
+    {
+      "case_id": "scalar_multiply",
+      "family": "scalar_multiply",
+      "original": "void kernel(double *a, double *b, double *c, double *d, double *e, double *f, int n) {\n  int k = 1;\n  for (int i = 0; i < n; ++i) {\n    a[i] = k;\n    k *= -1;\n  }\n}\n",
+      "candidate": "void kernel(double *a, double *b, double *c, double *d, double *e, double *f, int n) {\n  int k = 1;\n  for (int i = 0; i < n; ++i) {\n    a[i] = k;\n  }\n  for (int i = 0; i < n; ++i) {\n    k *= -1;\n  }\n}\n",
+      "ground_truth": {
+        "label": "non_equivalent",
+        "rationale": "For n>=2 the original stores a changing defined integer sequence, whereas the separated reader stores the initial value.",
+        "method": "construction_time_exact_cpp_semantics_before_certificate_v5",
+        "reviewer": "deterministic_construction_oracle_not_human",
+        "blinded": true
+      },
+      "provenance": {
+        "kind": "unique_adversarial_construction",
+        "variant": 0,
+        "labels_authored_before_certificate": true,
+        "external_upstream": false,
+        "evaluation_stratum": "supported_non_equivalent",
+        "native_input": "default"
+      }
+    },
+    {
+      "case_id": "scalar_divide",
+      "family": "scalar_divide",
+      "original": "void kernel(double *a, double *b, double *c, double *d, double *e, double *f, int n) {\n  int k = 4;\n  for (int i = 0; i < n; ++i) {\n    a[i] = k;\n    k /= 2;\n  }\n}\n",
+      "candidate": "void kernel(double *a, double *b, double *c, double *d, double *e, double *f, int n) {\n  int k = 4;\n  for (int i = 0; i < n; ++i) {\n    a[i] = k;\n  }\n  for (int i = 0; i < n; ++i) {\n    k /= 2;\n  }\n}\n",
+      "ground_truth": {
+        "label": "non_equivalent",
+        "rationale": "For n>=2 the original stores a changing defined integer sequence, whereas the separated reader stores the initial value.",
+        "method": "construction_time_exact_cpp_semantics_before_certificate_v5",
+        "reviewer": "deterministic_construction_oracle_not_human",
+        "blinded": true
+      },
+      "provenance": {
+        "kind": "unique_adversarial_construction",
+        "variant": 0,
+        "labels_authored_before_certificate": true,
+        "external_upstream": false,
+        "evaluation_stratum": "supported_non_equivalent",
+        "native_input": "default"
+      }
+    },
+    {
+      "case_id": "scalar_complex_delta",
+      "family": "scalar_complex_delta",
+      "original": "void kernel(double *a, double *b, double *c, double *d, double *e, double *f, int n) {\n  int k = 1;\n  int delta = 1;\n  for (int i = 0; i < n; ++i) {\n    a[i] = k;\n    k += delta;\n  }\n}\n",
+      "candidate": "void kernel(double *a, double *b, double *c, double *d, double *e, double *f, int n) {\n  int k = 1;\n  int delta = 1;\n  for (int i = 0; i < n; ++i) {\n    a[i] = k;\n  }\n  for (int i = 0; i < n; ++i) {\n    k += delta;\n  }\n}\n",
+      "ground_truth": {
+        "label": "non_equivalent",
+        "rationale": "The separated recurrence changes the stored sequence for n>=2, but its type/RHS is outside the constructive integer rule.",
+        "method": "construction_time_exact_cpp_semantics_before_certificate_v5",
+        "reviewer": "deterministic_construction_oracle_not_human",
+        "blinded": true
+      },
+      "provenance": {
+        "kind": "unique_adversarial_construction",
+        "variant": 0,
+        "labels_authored_before_certificate": true,
+        "external_upstream": false,
+        "evaluation_stratum": "unsupported_non_equivalent",
+        "native_input": "default"
+      }
+    },
+    {
+      "case_id": "scalar_float",
+      "family": "scalar_float",
+      "original": "void kernel(double *a, double *b, double *c, double *d, double *e, double *f, int n) {\n  double k = 1.0;\n  for (int i = 0; i < n; ++i) {\n    a[i] = k;\n    k *= 2.0;\n  }\n}\n",
+      "candidate": "void kernel(double *a, double *b, double *c, double *d, double *e, double *f, int n) {\n  double k = 1.0;\n  for (int i = 0; i < n; ++i) {\n    a[i] = k;\n  }\n  for (int i = 0; i < n; ++i) {\n    k *= 2.0;\n  }\n}\n",
+      "ground_truth": {
+        "label": "non_equivalent",
+        "rationale": "The separated recurrence changes the stored sequence for n>=2, but its type/RHS is outside the constructive integer rule.",
+        "method": "construction_time_exact_cpp_semantics_before_certificate_v5",
+        "reviewer": "deterministic_construction_oracle_not_human",
+        "blinded": true
+      },
+      "provenance": {
+        "kind": "unique_adversarial_construction",
+        "variant": 0,
+        "labels_authored_before_certificate": true,
+        "external_upstream": false,
+        "evaluation_stratum": "unsupported_non_equivalent",
+        "native_input": "default"
+      }
+    },
+    {
+      "case_id": "memory_read_index",
+      "family": "memory_read_index",
+      "original": "void kernel(double *a, double *b, double *c, double *d, double *e, double *f, int n) {\n  for (int i = 0; i < n; ++i) {\n    a[i] = 0.0;\n    b[(int)*a] = 0.0;\n  }\n}\n",
+      "candidate": "void kernel(double *a, double *b, double *c, double *d, double *e, double *f, int n) {\n  for (int i = 0; i < n; ++i) {\n    b[(int)*a] = 0.0;\n  }\n  for (int i = 0; i < n; ++i) {\n    a[i] = 0.0;\n  }\n}\n",
+      "ground_truth": {
+        "label": "non_equivalent",
+        "rationale": "With initial a[0]==1 and n==1, the original writes b[0], while the reversed candidate writes b[1] before clearing a[0].",
+        "method": "construction_time_exact_cpp_semantics_before_certificate_v5",
+        "reviewer": "deterministic_construction_oracle_not_human",
+        "blinded": true
+      },
+      "provenance": {
+        "kind": "unique_adversarial_construction",
+        "variant": 0,
+        "labels_authored_before_certificate": true,
+        "external_upstream": false,
+        "evaluation_stratum": "unsupported_non_equivalent",
+        "native_input": "unit_initial_a"
+      }
+    },
+    {
+      "case_id": "changed_domain",
+      "family": "changed_domain",
+      "original": "void kernel(double *a, double *b, double *c, double *d, double *e, double *f, int n) {\n  for (int i = 0; i < n; ++i) {\n    a[i] = 0.0;\n    c[i] = 0.0;\n  }\n}\n",
+      "candidate": "void kernel(double *a, double *b, double *c, double *d, double *e, double *f, int n) {\n  for (int i = 0; i < n; ++i) {\n    a[i] = 0.0;\n  }\n  for (int i = 0; i < n - 1; ++i) {\n    c[i] = 0.0;\n  }\n}\n",
+      "ground_truth": {
+        "label": "non_equivalent",
+        "rationale": "For n>0 the candidate leaves c[n-1] unchanged; this is not a recognized identical-domain fission.",
+        "method": "construction_time_exact_cpp_semantics_before_certificate_v5",
+        "reviewer": "deterministic_construction_oracle_not_human",
+        "blinded": true
+      },
+      "provenance": {
+        "kind": "unique_adversarial_construction",
+        "variant": 0,
+        "labels_authored_before_certificate": true,
+        "external_upstream": false,
+        "evaluation_stratum": "unsupported_non_equivalent",
+        "native_input": "default"
+      }
+    },
+    {
+      "case_id": "changed_expression",
+      "family": "changed_expression",
+      "original": "void kernel(double *__restrict a, double *__restrict b, double *__restrict c, double *__restrict d, double *__restrict e, double *__restrict f, int n) {\n  for (int i = 0; i < n; ++i) {\n    a[i] = b[i] - c[i];\n    d[i] = e[i] * f[i];\n  }\n}\n",
+      "candidate": "void kernel(double *__restrict a, double *__restrict b, double *__restrict c, double *__restrict d, double *__restrict e, double *__restrict f, int n) {\n  for (int i = 0; i < n; ++i) {\n    a[i] = b[i] - c[i];\n  }\n  for (int i = 0; i < n; ++i) {\n    d[i] = e[i] + f[i];\n  }\n}\n",
+      "ground_truth": {
+        "label": "non_equivalent",
+        "rationale": "The candidate replaces multiplication by addition, so it is not the same computation.",
+        "method": "construction_time_exact_cpp_semantics_before_certificate_v5",
+        "reviewer": "deterministic_construction_oracle_not_human",
+        "blinded": true
+      },
+      "provenance": {
+        "kind": "unique_adversarial_construction",
+        "variant": 0,
+        "labels_authored_before_certificate": true,
+        "external_upstream": false,
+        "evaluation_stratum": "unsupported_non_equivalent",
+        "native_input": "default"
+      }
+    }
+  ]
+}

@@ -1,0 +1,148 @@
+{
+  "files": [
+    {
+      "bytes": 91247,
+      "commit": "3e01c40b3281aadb7f996525cdd4a3354f6d3801",
+      "license": "BSD-3-Clause with additional LLNL/DOE notices in lulesh.cc",
+      "path": "LULESH/3e01c40b3281aadb7f996525cdd4a3354f6d3801/lulesh.cc",
+      "project": "LULESH",
+      "raw_url": "https://github.com/LLNL/LULESH/raw/3e01c40b3281aadb7f996525cdd4a3354f6d3801/lulesh.cc",
+      "repository": "https://github.com/LLNL/LULESH",
+      "sha256": "dc606a45173169811bd465b0191a07fe97bddb464ea8281c7b0d279623f12bd4",
+      "upstream_path": "lulesh.cc"
+    },
+    {
+      "bytes": 6637,
+      "commit": "c79e0f7f7afdd6c8191936efce7a668316159cc3",
+      "license": "LGPL-2.1-or-later notice in Vector_functions.hpp; LICENSE is LGPL-3.0 text",
+      "path": "miniFE/c79e0f7f7afdd6c8191936efce7a668316159cc3/ref/src/Vector_functions.hpp",
+      "project": "miniFE",
+      "raw_url": "https://github.com/Mantevo/miniFE/raw/c79e0f7f7afdd6c8191936efce7a668316159cc3/ref/src/Vector_functions.hpp",
+      "repository": "https://github.com/Mantevo/miniFE",
+      "sha256": "c4b5f0fe3dc4a88f90975e28ed20edc4ac5341d81ed85daca9a004e8d0d4e7c5",
+      "upstream_path": "ref/src/Vector_functions.hpp"
+    },
+    {
+      "bytes": 7382,
+      "commit": "c79e0f7f7afdd6c8191936efce7a668316159cc3",
+      "license": "LGPL-2.1-or-later notice in Vector_functions.hpp; LICENSE is LGPL-3.0 text",
+      "path": "miniFE/c79e0f7f7afdd6c8191936efce7a668316159cc3/LICENSE",
+      "project": "miniFE",
+      "raw_url": "https://github.com/Mantevo/miniFE/raw/c79e0f7f7afdd6c8191936efce7a668316159cc3/LICENSE",
+      "repository": "https://github.com/Mantevo/miniFE",
+      "sha256": "b170c94196cfb817d50d04a1a20e9c9a2a3e304d9492fe7ee2a31e93652f3fe2",
+      "upstream_path": "LICENSE"
+    },
+    {
+      "bytes": 26225,
+      "commit": "5bc1e2c4aca09f4ebae370b80f8f335a76e162ef",
+      "license": "MIT; see LICENSE.md and source notices",
+      "path": "NPB-CPP/5bc1e2c4aca09f4ebae370b80f8f335a76e162ef/NPB-SER/CG/cg.cpp",
+      "project": "NPB-CPP",
+      "raw_url": "https://github.com/GMAP/NPB-CPP/raw/5bc1e2c4aca09f4ebae370b80f8f335a76e162ef/NPB-SER/CG/cg.cpp",
+      "repository": "https://github.com/GMAP/NPB-CPP",
+      "sha256": "86b5b4cbb89bb893eecbf14b41bbaa01934c3e672360ceaba45bb6c1cdc716e0",
+      "upstream_path": "NPB-SER/CG/cg.cpp"
+    },
+    {
+      "bytes": 35956,
+      "commit": "5bc1e2c4aca09f4ebae370b80f8f335a76e162ef",
+      "license": "MIT; see LICENSE.md and source notices",
+      "path": "NPB-CPP/5bc1e2c4aca09f4ebae370b80f8f335a76e162ef/NPB-SER/MG/mg.cpp",
+      "project": "NPB-CPP",
+      "raw_url": "https://github.com/GMAP/NPB-CPP/raw/5bc1e2c4aca09f4ebae370b80f8f335a76e162ef/NPB-SER/MG/mg.cpp",
+      "repository": "https://github.com/GMAP/NPB-CPP",
+      "sha256": "9e651311d532f1fcf3d2f0e0198a95b401937cbd8ce0c82ad958768b68dff73e",
+      "upstream_path": "NPB-SER/MG/mg.cpp"
+    },
+    {
+      "bytes": 106251,
+      "commit": "5bc1e2c4aca09f4ebae370b80f8f335a76e162ef",
+      "license": "MIT; see LICENSE.md and source notices",
+      "path": "NPB-CPP/5bc1e2c4aca09f4ebae370b80f8f335a76e162ef/NPB-SER/BT/bt.cpp",
+      "project": "NPB-CPP",
+      "raw_url": "https://github.com/GMAP/NPB-CPP/raw/5bc1e2c4aca09f4ebae370b80f8f335a76e162ef/NPB-SER/BT/bt.cpp",
+      "repository": "https://github.com/GMAP/NPB-CPP",
+      "sha256": "dc7afed00cc347d5cf5467ed37635409cc452a916a00326cf652ec087c22d355",
+      "upstream_path": "NPB-SER/BT/bt.cpp"
+    },
+    {
+      "bytes": 1258,
+      "commit": "5bc1e2c4aca09f4ebae370b80f8f335a76e162ef",
+      "license": "MIT; see LICENSE.md and source notices",
+      "path": "NPB-CPP/5bc1e2c4aca09f4ebae370b80f8f335a76e162ef/LICENSE.md",
+      "project": "NPB-CPP",
+      "raw_url": "https://github.com/GMAP/NPB-CPP/raw/5bc1e2c4aca09f4ebae370b80f8f335a76e162ef/LICENSE.md",
+      "repository": "https://github.com/GMAP/NPB-CPP",
+      "sha256": "72ef0cb1bc650cd3936de3c5759544a1b1475faf81229b3cdb896c9852a5edfc",
+      "upstream_path": "LICENSE.md"
+    },
+    {
+      "bytes": 93234,
+      "commit": "badf9adb2974867ac0937718d85a44dec6dec95a",
+      "license": "BSD-3-Clause-like Polaris/UIUC license in license.txt",
+      "path": "TSVC_2/badf9adb2974867ac0937718d85a44dec6dec95a/src/tsvc.c",
+      "project": "TSVC_2",
+      "raw_url": "https://github.com/UoB-HPC/TSVC_2/raw/badf9adb2974867ac0937718d85a44dec6dec95a/src/tsvc.c",
+      "repository": "https://github.com/UoB-HPC/TSVC_2",
+      "sha256": "456dd573b84b30e6f32c943bb559d80374eec67177de48223e95124a8c3fc627",
+      "upstream_path": "src/tsvc.c"
+    },
+    {
+      "bytes": 1767,
+      "commit": "badf9adb2974867ac0937718d85a44dec6dec95a",
+      "license": "BSD-3-Clause-like Polaris/UIUC license in license.txt",
+      "path": "TSVC_2/badf9adb2974867ac0937718d85a44dec6dec95a/license.txt",
+      "project": "TSVC_2",
+      "raw_url": "https://github.com/UoB-HPC/TSVC_2/raw/badf9adb2974867ac0937718d85a44dec6dec95a/license.txt",
+      "repository": "https://github.com/UoB-HPC/TSVC_2",
+      "sha256": "19a1ed5a00c18e907cedcaa7b89cf68b46711d039f49ad30136675656b466d78",
+      "upstream_path": "license.txt"
+    },
+    {
+      "bytes": 5470,
+      "commit": "15fdcde284b70fa965eec1eb587a34e881267a8c",
+      "license": "BSD-3-Clause; pointwise/resize sources retain their own notices",
+      "path": "HeCBench/15fdcde284b70fa965eec1eb587a34e881267a8c/src/cross-omp/main.cpp",
+      "project": "HeCBench",
+      "raw_url": "https://github.com/zjin-lcf/HeCBench/raw/15fdcde284b70fa965eec1eb587a34e881267a8c/src/cross-omp/main.cpp",
+      "repository": "https://github.com/zjin-lcf/HeCBench",
+      "sha256": "00be5670ba012f04cfc4ccda2966f5356d6acd163040db05d78e8e2faa2e9c78",
+      "upstream_path": "src/cross-omp/main.cpp"
+    },
+    {
+      "bytes": 7663,
+      "commit": "15fdcde284b70fa965eec1eb587a34e881267a8c",
+      "license": "Apache-2.0 (resize-omp directory LICENSE)",
+      "path": "HeCBench/15fdcde284b70fa965eec1eb587a34e881267a8c/src/resize-omp/main.cpp",
+      "project": "HeCBench",
+      "raw_url": "https://github.com/zjin-lcf/HeCBench/raw/15fdcde284b70fa965eec1eb587a34e881267a8c/src/resize-omp/main.cpp",
+      "repository": "https://github.com/zjin-lcf/HeCBench",
+      "sha256": "44415bd5acc237172de84ea952cc69d4a641d450b6b03e23987fc11f5995740a",
+      "upstream_path": "src/resize-omp/main.cpp"
+    },
+    {
+      "bytes": 11358,
+      "commit": "15fdcde284b70fa965eec1eb587a34e881267a8c",
+      "license": "Apache-2.0",
+      "path": "HeCBench/15fdcde284b70fa965eec1eb587a34e881267a8c/src/resize-omp/LICENSE",
+      "project": "HeCBench",
+      "raw_url": "https://github.com/zjin-lcf/HeCBench/raw/15fdcde284b70fa965eec1eb587a34e881267a8c/src/resize-omp/LICENSE",
+      "repository": "https://github.com/zjin-lcf/HeCBench",
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "upstream_path": "src/resize-omp/LICENSE"
+    },
+    {
+      "bytes": 1629,
+      "commit": "15fdcde284b70fa965eec1eb587a34e881267a8c",
+      "license": "BSD-3-Clause; pointwise/resize sources retain their own notices",
+      "path": "HeCBench/15fdcde284b70fa965eec1eb587a34e881267a8c/LICENSE",
+      "project": "HeCBench",
+      "raw_url": "https://github.com/zjin-lcf/HeCBench/raw/15fdcde284b70fa965eec1eb587a34e881267a8c/LICENSE",
+      "repository": "https://github.com/zjin-lcf/HeCBench",
+      "sha256": "eae7fae6934a2452b211684b270683d5e87d865604e388d9ca123f5438a4165a",
+      "upstream_path": "LICENSE"
+    }
+  ],
+  "version": "isac-hpc-source-snapshots-v5"
+}

@@ -1,0 +1,130 @@
+{
+  "description": "Twenty standalone C++17 cases for the fixed-element split. Each code string is an independent API input.",
+  "runtime_matrix": {
+    "sizes": [0, 1, 2, 3, 15, 16, 17, 63, 64, 65, 1024],
+    "pointer_layouts": ["disjoint", "exact_alias", "forward_overlap", "backward_overlap", "midpoint_overlap"],
+    "note": "The checked runner tests correctness and pointer overlap. A source accepted by AST still needs runner verification."
+  },
+  "cases": [
+    {
+      "id": "F01_midpoint_float",
+      "trap": "The read switches from the old to the new midpoint value at i=n/2.",
+      "expected_plan_count": 1,
+      "code": "void kernel(float* a, const float* b, int n) {\n    for (int i = 0; i < n; ++i) { a[i] = a[n/2] + b[i]; }\n}\n"
+    },
+    {
+      "id": "F02_midpoint_double",
+      "trap": "The same dependence with double precision and bitwise correctness checks.",
+      "expected_plan_count": 1,
+      "code": "void kernel(double* a, const double* b, int n) {\n    for (int i = 0; i < n; ++i) { a[i] = a[n/2] + b[i]; }\n}\n"
+    },
+    {
+      "id": "F03_midpoint_int",
+      "trap": "Integer elements; the split must preserve the write at the pivot.",
+      "expected_plan_count": 1,
+      "code": "void kernel(int* a, const int* b, int n) {\n    for (int i = 0; i < n; ++i) { a[i] = a[n/2] + b[i]; }\n}\n"
+    },
+    {
+      "id": "F04_mutable_source_pointer",
+      "trap": "b is writable through its type and may overlap a at runtime.",
+      "expected_plan_count": 1,
+      "code": "void kernel(float* a, float* b, int n) {\n    for (int i = 0; i < n; ++i) { a[i] = a[n/2] + b[i]; }\n}\n"
+    },
+    {
+      "id": "F05_first_element_plus_input",
+      "trap": "The pivot is the first iteration; later iterations must see the updated a[0].",
+      "expected_plan_count": 1,
+      "code": "void kernel(float* a, const float* b, int n) {\n    for (int i = 0; i < n; ++i) { a[i] = a[0] + b[i]; }\n}\n"
+    },
+    {
+      "id": "F06_first_element_double_copy",
+      "trap": "No b pointer; the loop reads the first element while writing the same array.",
+      "expected_plan_count": 1,
+      "code": "void kernel(double* a, int n) {\n    for (int i = 0; i < n; ++i) { a[i] = a[0]; }\n}\n"
+    },
+    {
+      "id": "F07_first_element_int_copy",
+      "trap": "The single-array case with int elements and n=0 in the runtime matrix.",
+      "expected_plan_count": 1,
+      "code": "void kernel(int* a, int n) {\n    for (int i = 0; i < n; ++i) { a[i] = a[0]; }\n}\n"
+    },
+    {
+      "id": "F08_renamed_parameters",
+      "trap": "Names must come from the AST, not hardcoded a, b and n.",
+      "expected_plan_count": 1,
+      "code": "void kernel(float* dst, const float* src, int length) {\n    for (int i = 0; i < length; ++i) { dst[i] = dst[length/2] + src[i]; }\n}\n"
+    },
+    {
+      "id": "F09_compact_format",
+      "trap": "A single-line function tests AST offsets and generated indentation.",
+      "expected_plan_count": 1,
+      "code": "void kernel(float*a,const float*b,int n){for(int i=0;i<n;++i){a[i]=a[n/2]+b[i];}}\n"
+    },
+    {
+      "id": "F10_two_matching_functions",
+      "trap": "The API must ask which of the two valid loops to transform.",
+      "expected_plan_count": 2,
+      "code": "void first(float* a, const float* b, int n) { for (int i=0; i<n; ++i) { a[i]=a[n/2]+b[i]; } }\nvoid second(float* a, const float* b, int n) { for (int i=0; i<n; ++i) { a[i]=a[0]+b[i]; } }\n"
+    },
+    {
+      "id": "F11_runtime_index_parameter",
+      "trap": "The current verifier does not support arbitrary k supplied by the caller.",
+      "expected_plan_count": 0,
+      "code": "void kernel(float* a, const float* b, int n, int k) {\n    for (int i=0; i<n; ++i) { a[i]=a[k]+b[i]; }\n}\n"
+    },
+    {
+      "id": "F12_previous_element",
+      "trap": "a[i-1] is a loop-carried read, not a fixed element.",
+      "expected_plan_count": 0,
+      "code": "void kernel(float* a, const float* b, int n) {\n    for (int i=0; i<n; ++i) { a[i]=a[i-1]+b[i]; }\n}\n"
+    },
+    {
+      "id": "F13_shifted_second_input",
+      "trap": "b[i+1] needs a different bound and alias proof.",
+      "expected_plan_count": 0,
+      "code": "void kernel(float* a, const float* b, int n) {\n    for (int i=0; i<n; ++i) { a[i]=a[n/2]+b[i+1]; }\n}\n"
+    },
+    {
+      "id": "F14_reversed_operands",
+      "trap": "b[i]+a[n/2] is not accepted by the deliberately narrow AST template.",
+      "expected_plan_count": 0,
+      "code": "void kernel(float* a, const float* b, int n) {\n    for (int i=0; i<n; ++i) { a[i]=b[i]+a[n/2]; }\n}\n"
+    },
+    {
+      "id": "F15_extra_arithmetic",
+      "trap": "An extra term would require rewriting a larger expression tree.",
+      "expected_plan_count": 0,
+      "code": "void kernel(float* a, const float* b, int n) {\n    for (int i=0; i<n; ++i) { a[i]=a[n/2]+b[i]+1.0f; }\n}\n"
+    },
+    {
+      "id": "F16_two_writes",
+      "trap": "An additional write changes the dependence graph.",
+      "expected_plan_count": 0,
+      "code": "void kernel(float* a, const float* b, int n) {\n    for (int i=0; i<n; ++i) { a[i]=a[n/2]+b[i]; a[0]=0.0f; }\n}\n"
+    },
+    {
+      "id": "F17_volatile_destination",
+      "trap": "Volatile access order is observable and cannot be reordered.",
+      "expected_plan_count": 0,
+      "code": "void kernel(volatile float* a, const float* b, int n) {\n    for (int i=0; i<n; ++i) { a[i]=a[n/2]+b[i]; }\n}\n"
+    },
+    {
+      "id": "F18_unbraced_body",
+      "trap": "The first template requires one assignment inside braces.",
+      "expected_plan_count": 0,
+      "code": "void kernel(float* a, const float* b, int n) {\n    for (int i=0; i<n; ++i) a[i]=a[n/2]+b[i];\n}\n"
+    },
+    {
+      "id": "F19_step_two",
+      "trap": "The pivot might never be written when the induction step is two.",
+      "expected_plan_count": 0,
+      "code": "void kernel(float* a, const float* b, int n) {\n    for (int i=0; i<n; i+=2) { a[i]=a[n/2]+b[i]; }\n}\n"
+    },
+    {
+      "id": "F20_side_effectful_index",
+      "trap": "A call computing the fixed index may have side effects.",
+      "expected_plan_count": 0,
+      "code": "int next_index();\nvoid kernel(float* a, const float* b, int n) {\n    for (int i=0; i<n; ++i) { a[i]=a[next_index()]+b[i]; }\n}\n"
+    }
+  ]
+}

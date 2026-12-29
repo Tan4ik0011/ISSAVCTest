@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "samples": 31,
+  "runs": 3,
+  "cpu": 2,
+  "scalar_types": [
+    "double",
+    "float"
+  ],
+  "verification": {
+    "m_capacity": 32,
+    "n_capacity": 33,
+    "padding": [
+      0,
+      1,
+      3
+    ],
+    "cases_per_build": 4704
+  },
+  "benchmarks": [
+    [
+      200,
+      240,
+      0
+    ],
+    [
+      128,
+      96,
+      1
+    ]
+  ],
+  "profiles": [
+    "native PolyBench init_array where unchanged; otherwise owned equivalent PolyBench input family",
+    "[I;0]+E, ||E||_F<=.01 (full column rank only if m>=n)"
+  ],
+  "scopes": [
+    "whole_function",
+    "allocation_init_function_free"
+  ],
+  "acceptance": "Per compile context: existing comparison() confirmed_gain for both compilers, all three processes, both profiles, both timing scopes; >=9 odd paired samples, both medians>=1us, robust CV<=.10, CI low>1; complete correctness and sanitizer evidence. Otherwise retain original.",
+  "quality": "All A/R/Q compared with agreed type tolerances; inactive storage bitwise. NaN/Inf classes must match. Well-conditioned profile: original and candidate residual/orthogonality <=64*eps*max(m,n)*1.01/.99 (engineering bound, not universal theorem). Other profiles/aliases require parity, not ideal orthogonality.",
+  "load_gate": {
+    "target_idle_fraction_min": 0.9,
+    "aggregate_busy_fraction_max": 0.2,
+    "probe_seconds": 0.5,
+    "attempts": 10
+  },
+  "assessment_version": "semantic-coverage-v1"
+}

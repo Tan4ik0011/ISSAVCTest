@@ -68,6 +68,7 @@ class VerificationResult:
     similarity: float = 1.0
     runtime_passed: bool | None = None
     explanation: str = ""
+    loop_splits: tuple[dict[str, object], ...] = ()
 
     @property
     def passed(self) -> bool:
@@ -94,6 +95,8 @@ class AnalysisResult:
     annotated_code: str = ""
     diff: str = ""
     verification: VerificationResult | None = None
+    # Optional SHA-bound source/LLVM/ELF evidence; no runtime or speedup claim.
+    expression_provenance: dict[str, object] | None = None
     # Debug data for fact/rule reports (populated on demand)
     facts_per_loop: dict[str, list[dict[str, object]]] = field(default_factory=dict)
     rules_per_loop: dict[str, list[dict[str, object]]] = field(default_factory=dict)
@@ -113,6 +116,8 @@ class AnalysisResult:
             "annotated_code": self.annotated_code,
             "diff": self.diff,
         }
+        if self.expression_provenance is not None:
+            d["expression_provenance"] = self.expression_provenance
         if self.verification is not None:
             d["verification"] = {
                 "ast_equivalent": self.verification.ast_equivalent,
@@ -121,6 +126,7 @@ class AnalysisResult:
                 "runtime_passed": self.verification.runtime_passed,
                 "explanation": self.verification.explanation,
                 "diffs": [asdict(item) for item in self.verification.diffs],
+                "loop_splits": list(self.verification.loop_splits),
             }
         return d
 
@@ -662,6 +668,7 @@ def _result_from_dict(d: dict[str, object]) -> AnalysisResult:
             similarity=float(v.get("similarity", 1.0)),
             runtime_passed=v.get("runtime_passed"),
             explanation=str(v.get("explanation", "")),
+            loop_splits=tuple(v.get("loop_splits", [])),
         )
 
     return AnalysisResult(
@@ -673,6 +680,7 @@ def _result_from_dict(d: dict[str, object]) -> AnalysisResult:
         annotated_code=str(d.get("annotated_code", "")),
         diff=str(d.get("diff", "")),
         verification=verification,
+        expression_provenance=d.get("expression_provenance"),  # type: ignore[arg-type]
     )
 
 

@@ -1,0 +1,1179 @@
+{
+  "cases": [
+    {
+      "analysis_errors": [
+        {
+          "error": "RuntimeError(\"clang++ failed (1): dentifier 'iswap'; did you mean 'nswap'?\\n  pbc_flags[iswap * 4 + 2] = pbc_flagy[iswap];\\n                                       ^~~~~\\n                                       nswap\\n/workspace/eval/expression_study/results_rev5_transfer/study/miniMD_setup_pbc_flags_even_odd_fission/candidate/kernel.cpp:1:17: note: 'nswap' declared here\\nvoid kernel(int nswap, int* pbc_any, int* pbc_flagx, int* pbc_flagy, int* pbc_flagz, int* pbc_flags) {\\n                ^\\n/workspace/eval/expression_study/results_rev5_transfer/study/miniMD_setup_pbc_flags_even_odd_fission/candidate/kernel.cpp:6:1: error: expected unqualified-id\\nfor(int iswap = 0; iswap < nswap; iswap++)\\n^\\n/workspace/eval/expression_study/results_rev5_transfer/study/miniMD_setup_pbc_flags_even_odd_fission/candidate/kernel.cpp:8:13: error: use of undeclared identifier 'iswap'\\n  pbc_flags[iswap * 4 + 3] = pbc_flagz[iswap];\\n            ^\\n/workspace/eval/expression_study/results_rev5_transfer/study/miniMD_setup_pbc_flags_even_odd_fission/candidate/kernel.cpp:8:3: error: C++ requires a type specifier for all declarations\\n  pbc_flags[iswap * 4 + 3] = pbc_flagz[iswap];\\n  ^\\n/workspace/eval/expression_study/results_rev5_transfer/study/miniMD_setup_pbc_flags_even_odd_fission/candidate/kernel.cpp:8:30: error: use of undeclared identifier 'pbc_flagz'\\n  pbc_flags[iswap * 4 + 3] = pbc_flagz[iswap];\\n                             ^\\n/workspace/eval/expression_study/results_rev5_transfer/study/miniMD_setup_pbc_flags_even_odd_fission/candidate/kernel.cpp:8:40: error: use of undeclared identifier 'iswap'\\n  pbc_flags[iswap * 4 + 3] = pbc_flagz[iswap];\\n                                       ^\\n/workspace/eval/expression_study/results_rev5_transfer/study/miniMD_setup_pbc_flags_even_odd_fission/candidate/kernel.cpp:9:1: error: extraneous closing brace ('}')\\n}\\n^\\n/workspace/eval/expression_study/results_rev5_transfer/study/miniMD_setup_pbc_flags_even_odd_fission/candidate/kernel.cpp:10:1: error: extraneous closing brace ('}')\\n}\\n^\\n9 errors generated.\\n\")",
+          "stage": "provenance_candidate"
+        }
+      ],
+      "case_id": "miniMD_setup_pbc_flags_even_odd_fission",
+      "certificate": {
+        "errors": [
+          {
+            "error": "RuntimeError(\"clang++ failed (1): dentifier 'iswap'; did you mean 'nswap'?\\n  pbc_flags[iswap * 4 + 2] = pbc_flagy[iswap];\\n                                       ^~~~~\\n                                       nswap\\n/workspace/eval/expression_study/results_rev5_transfer/study/miniMD_setup_pbc_flags_even_odd_fission/candidate/kernel.cpp:1:17: note: 'nswap' declared here\\nvoid kernel(int nswap, int* pbc_any, int* pbc_flagx, int* pbc_flagy, int* pbc_flagz, int* pbc_flags) {\\n                ^\\n/workspace/eval/expression_study/results_rev5_transfer/study/miniMD_setup_pbc_flags_even_odd_fission/candidate/kernel.cpp:6:1: error: expected unqualified-id\\nfor(int iswap = 0; iswap < nswap; iswap++)\\n^\\n/workspace/eval/expression_study/results_rev5_transfer/study/miniMD_setup_pbc_flags_even_odd_fission/candidate/kernel.cpp:8:13: error: use of undeclared identifier 'iswap'\\n  pbc_flags[iswap * 4 + 3] = pbc_flagz[iswap];\\n            ^\\n/workspace/eval/expression_study/results_rev5_transfer/study/miniMD_setup_pbc_flags_even_odd_fission/candidate/kernel.cpp:8:3: error: C++ requires a type specifier for all declarations\\n  pbc_flags[iswap * 4 + 3] = pbc_flagz[iswap];\\n  ^\\n/workspace/eval/expression_study/results_rev5_transfer/study/miniMD_setup_pbc_flags_even_odd_fission/candidate/kernel.cpp:8:30: error: use of undeclared identifier 'pbc_flagz'\\n  pbc_flags[iswap * 4 + 3] = pbc_flagz[iswap];\\n                             ^\\n/workspace/eval/expression_study/results_rev5_transfer/study/miniMD_setup_pbc_flags_even_odd_fission/candidate/kernel.cpp:8:40: error: use of undeclared identifier 'iswap'\\n  pbc_flags[iswap * 4 + 3] = pbc_flagz[iswap];\\n                                       ^\\n/workspace/eval/expression_study/results_rev5_transfer/study/miniMD_setup_pbc_flags_even_odd_fission/candidate/kernel.cpp:9:1: error: extraneous closing brace ('}')\\n}\\n^\\n/workspace/eval/expression_study/results_rev5_transfer/study/miniMD_setup_pbc_flags_even_odd_fission/candidate/kernel.cpp:10:1: error: extraneous closing brace ('}')\\n}\\n^\\n9 errors generated.\\n\")",
+            "stage": "provenance_candidate"
+          }
+        ],
+        "reason": "analysis_infrastructure_error",
+        "simd_evidence": {
+          "status": "unknown",
+          "transitions": {}
+        },
+        "source_schedule": {
+          "reason": "analysis_infrastructure_error",
+          "recognized": false,
+          "status": "unknown"
+        },
+        "status": "unknown"
+      },
+      "ground_truth": {
+        "human_annotation": false,
+        "label": "non_equivalent",
+        "method": "source_semantics_review_after_selection_before_any_execution",
+        "rationale": "With pbc_flags==pbc_any, n=2, pbc_any[1]=11 and pbc_flagx[0]=99, the original writes 99 through pbc_flags[1] before reading pbc_any[1], so pbc_flags[4]=99. The even/odd candidate reads the old value 11 in its first pass, so pbc_flags[4]=11.",
+        "selection_frozen_before_review": true
+      },
+      "independent_verification": {
+        "reason": "not_run_after_analysis_infrastructure_error",
+        "replayed": false,
+        "status": "unknown",
+        "valid": false
+      },
+      "native": {
+        "executions": [
+          {
+            "config": "Clang -O3 exact-FP",
+            "errors": [
+              {
+                "diagnostics": "/workspace/eval/expression_study/results_rev5_transfer/study/miniMD_setup_pbc_flags_even_odd_fission/native/candidate.cpp:4:13: error: use of undeclared identifier 'iswap'; did you mean 'nswap'?\n  pbc_flags[iswap * 4 + 2] = pbc_flagy[iswap];\n            ^~~~~\n            nswap\n/workspace/eval/expression_study/results_rev5_transfer/study/miniMD_setup_pbc_flags_even_odd_fission/native/candidate.cpp:1:17: note: 'nswap' declared here\nvoid kernel(int nswap, int* pbc_any, int* pbc_flagx, int* pbc_flagy, int* pbc_flagz, int* pbc_flags) {\n                ^\n/workspace/eval/expression_study/results_rev5_transfer/study/miniMD_setup_pbc_flags_even_odd_fission/native/candidate.cpp:4:40: error: use of undeclared identifier 'iswap'; did you mean 'nswap'?\n  pbc_flags[iswap * 4 + 2] = pbc_flagy[iswap];\n                                       ^~~~~\n                                       nswap\n/workspace/eval/expression_study/results_rev5_transfer/study/miniMD_setup_pbc_flags_even_odd_fission/native/candidate.cpp:1:17: note: 'nswap' declared here\nvoid kernel(int nswap, int* pbc_any, int* pbc_flagx, int* pbc_flagy, int* pbc_flagz, int* pbc_flags) {\n                ^\n/workspace/eval/expression_study/results_rev5_transfer/study/miniMD_setup_pbc_flags_even_odd_fission/native/candidate.cpp:6:1: error: expected unqualified-id\nfor(int iswap = 0; iswap < nswap; iswap++)\n^\n/workspace/eval/expression_study/results_rev5_transfer/study/miniMD_setup_pbc_flags_even_odd_fission/native/candidate.cpp:8:13: error: use of undeclared identifier 'iswap'\n  pbc_flags[iswap * 4 + 3] = pbc_flagz[iswap];\n            ^\n/workspace/eval/expression_study/results_rev5_transfer/study/miniMD_setup_pbc_flags_even_odd_fission/native/candidate.cpp:8:3: error: C++ requires a type specifier for all declarations\n  pbc_flags[iswap * 4 + 3] = pbc_flagz[iswap];\n  ^\n/workspace/eval/expression_study/results_rev5_transfer/study/miniMD_setup_pbc_flags_even_odd_fission/native/candidate.cpp:8:30: error: use of undeclared identifier 'pbc_flagz'\n  pbc_flags[iswap * 4 + 3] = pbc_flagz[iswap];\n                             ^\n/workspace/eval/expression_study/results_rev5_transfer/study/miniMD_setup_pbc_flags_even_odd_fission/native/candidate.cpp:8:40: error: use of undeclared identifier 'iswap'\n  pbc_flags[iswap * 4 + 3] = pbc_flagz[iswap];\n                                       ^\n/workspace/eval/expression_study/results_rev5_transfer/study/miniMD_setup_pbc_flags_even_odd_fission/native/candidate.cpp:9:1: error: extraneous closing brace ('}')\n}\n^\n/workspace/eval/expression_study/results_rev5_transfer/study/miniMD_setup_pbc_flags_even_odd_fission/native/candidate.cpp:10:1: error: extraneous closing brace ('}')\n}\n^\n9 errors generated.\n",
+                "error": "compilation_failed",
+                "revision": "candidate"
+              }
+            ],
+            "status": "infrastructure_error"
+          },
+          {
+            "config": "GCC -O3 exact-FP",
+            "errors": [
+              {
+                "diagnostics": "/workspace/eval/expression_study/results_rev5_transfer/study/miniMD_setup_pbc_flags_even_odd_fission/native/candidate.cpp: In function ‘void kernel(int, int*, int*, int*, int*, int*)’:\n/workspace/eval/expression_study/results_rev5_transfer/study/miniMD_setup_pbc_flags_even_odd_fission/native/candidate.cpp:4:13: error: ‘iswap’ was not declared in this scope; did you mean ‘nswap’?\n    4 |   pbc_flags[iswap * 4 + 2] = pbc_flagy[iswap];\n      |             ^~~~~\n      |             nswap\n/workspace/eval/expression_study/results_rev5_transfer/study/miniMD_setup_pbc_flags_even_odd_fission/native/candidate.cpp: At global scope:\n/workspace/eval/expression_study/results_rev5_transfer/study/miniMD_setup_pbc_flags_even_odd_fission/native/candidate.cpp:6:1: error: expected unqualified-id before ‘for’\n    6 | for(int iswap = 0; iswap < nswap; iswap++)\n      | ^~~\n/workspace/eval/expression_study/results_rev5_transfer/study/miniMD_setup_pbc_flags_even_odd_fission/native/candidate.cpp:6:20: error: ‘iswap’ does not name a type\n    6 | for(int iswap = 0; iswap < nswap; iswap++)\n      |                    ^~~~~\n/workspace/eval/expression_study/results_rev5_transfer/study/miniMD_setup_pbc_flags_even_odd_fission/native/candidate.cpp:6:35: error: ‘iswap’ does not name a type\n    6 | for(int iswap = 0; iswap < nswap; iswap++)\n      |                                   ^~~~~\n/workspace/eval/expression_study/results_rev5_transfer/study/miniMD_setup_pbc_flags_even_odd_fission/native/candidate.cpp:8:3: error: ‘pbc_flags’ does not name a type\n    8 |   pbc_flags[iswap * 4 + 3] = pbc_flagz[iswap];\n      |   ^~~~~~~~~\n/workspace/eval/expression_study/results_rev5_transfer/study/miniMD_setup_pbc_flags_even_odd_fission/native/candidate.cpp:9:1: error: expected declaration before ‘}’ token\n    9 | }\n      | ^\n/workspace/eval/expression_study/results_rev5_transfer/study/miniMD_setup_pbc_flags_even_odd_fission/native/candidate.cpp:10:1: error: expected declaration before ‘}’ token\n   10 | }\n      | ^\n",
+                "error": "compilation_failed",
+                "revision": "candidate"
+              }
+            ],
+            "status": "infrastructure_error"
+          },
+          {
+            "config": "ASan",
+            "errors": [
+              {
+                "diagnostics": "/workspace/eval/expression_study/results_rev5_transfer/study/miniMD_setup_pbc_flags_even_odd_fission/native/candidate.cpp:4:13: error: use of undeclared identifier 'iswap'; did you mean 'nswap'?\n  pbc_flags[iswap * 4 + 2] = pbc_flagy[iswap];\n            ^~~~~\n            nswap\n/workspace/eval/expression_study/results_rev5_transfer/study/miniMD_setup_pbc_flags_even_odd_fission/native/candidate.cpp:1:17: note: 'nswap' declared here\nvoid kernel(int nswap, int* pbc_any, int* pbc_flagx, int* pbc_flagy, int* pbc_flagz, int* pbc_flags) {\n                ^\n/workspace/eval/expression_study/results_rev5_transfer/study/miniMD_setup_pbc_flags_even_odd_fission/native/candidate.cpp:4:40: error: use of undeclared identifier 'iswap'; did you mean 'nswap'?\n  pbc_flags[iswap * 4 + 2] = pbc_flagy[iswap];\n                                       ^~~~~\n                                       nswap\n/workspace/eval/expression_study/results_rev5_transfer/study/miniMD_setup_pbc_flags_even_odd_fission/native/candidate.cpp:1:17: note: 'nswap' declared here\nvoid kernel(int nswap, int* pbc_any, int* pbc_flagx, int* pbc_flagy, int* pbc_flagz, int* pbc_flags) {\n                ^\n/workspace/eval/expression_study/results_rev5_transfer/study/miniMD_setup_pbc_flags_even_odd_fission/native/candidate.cpp:6:1: error: expected unqualified-id\nfor(int iswap = 0; iswap < nswap; iswap++)\n^\n/workspace/eval/expression_study/results_rev5_transfer/study/miniMD_setup_pbc_flags_even_odd_fission/native/candidate.cpp:8:13: error: use of undeclared identifier 'iswap'\n  pbc_flags[iswap * 4 + 3] = pbc_flagz[iswap];\n            ^\n/workspace/eval/expression_study/results_rev5_transfer/study/miniMD_setup_pbc_flags_even_odd_fission/native/candidate.cpp:8:3: error: C++ requires a type specifier for all declarations\n  pbc_flags[iswap * 4 + 3] = pbc_flagz[iswap];\n  ^\n/workspace/eval/expression_study/results_rev5_transfer/study/miniMD_setup_pbc_flags_even_odd_fission/native/candidate.cpp:8:30: error: use of undeclared identifier 'pbc_flagz'\n  pbc_flags[iswap * 4 + 3] = pbc_flagz[iswap];\n                             ^\n/workspace/eval/expression_study/results_rev5_transfer/study/miniMD_setup_pbc_flags_even_odd_fission/native/candidate.cpp:8:40: error: use of undeclared identifier 'iswap'\n  pbc_flags[iswap * 4 + 3] = pbc_flagz[iswap];\n                                       ^\n/workspace/eval/expression_study/results_rev5_transfer/study/miniMD_setup_pbc_flags_even_odd_fission/native/candidate.cpp:9:1: error: extraneous closing brace ('}')\n}\n^\n/workspace/eval/expression_study/results_rev5_transfer/study/miniMD_setup_pbc_flags_even_odd_fission/native/candidate.cpp:10:1: error: extraneous closing brace ('}')\n}\n^\n9 errors generated.\n",
+                "error": "compilation_failed",
+                "revision": "candidate"
+              }
+            ],
+            "status": "infrastructure_error"
+          },
+          {
+            "config": "UBSan",
+            "errors": [
+              {
+                "diagnostics": "/workspace/eval/expression_study/results_rev5_transfer/study/miniMD_setup_pbc_flags_even_odd_fission/native/candidate.cpp:4:13: error: use of undeclared identifier 'iswap'; did you mean 'nswap'?\n  pbc_flags[iswap * 4 + 2] = pbc_flagy[iswap];\n            ^~~~~\n            nswap\n/workspace/eval/expression_study/results_rev5_transfer/study/miniMD_setup_pbc_flags_even_odd_fission/native/candidate.cpp:1:17: note: 'nswap' declared here\nvoid kernel(int nswap, int* pbc_any, int* pbc_flagx, int* pbc_flagy, int* pbc_flagz, int* pbc_flags) {\n                ^\n/workspace/eval/expression_study/results_rev5_transfer/study/miniMD_setup_pbc_flags_even_odd_fission/native/candidate.cpp:4:40: error: use of undeclared identifier 'iswap'; did you mean 'nswap'?\n  pbc_flags[iswap * 4 + 2] = pbc_flagy[iswap];\n                                       ^~~~~\n                                       nswap\n/workspace/eval/expression_study/results_rev5_transfer/study/miniMD_setup_pbc_flags_even_odd_fission/native/candidate.cpp:1:17: note: 'nswap' declared here\nvoid kernel(int nswap, int* pbc_any, int* pbc_flagx, int* pbc_flagy, int* pbc_flagz, int* pbc_flags) {\n                ^\n/workspace/eval/expression_study/results_rev5_transfer/study/miniMD_setup_pbc_flags_even_odd_fission/native/candidate.cpp:6:1: error: expected unqualified-id\nfor(int iswap = 0; iswap < nswap; iswap++)\n^\n/workspace/eval/expression_study/results_rev5_transfer/study/miniMD_setup_pbc_flags_even_odd_fission/native/candidate.cpp:8:13: error: use of undeclared identifier 'iswap'\n  pbc_flags[iswap * 4 + 3] = pbc_flagz[iswap];\n            ^\n/workspace/eval/expression_study/results_rev5_transfer/study/miniMD_setup_pbc_flags_even_odd_fission/native/candidate.cpp:8:3: error: C++ requires a type specifier for all declarations\n  pbc_flags[iswap * 4 + 3] = pbc_flagz[iswap];\n  ^\n/workspace/eval/expression_study/results_rev5_transfer/study/miniMD_setup_pbc_flags_even_odd_fission/native/candidate.cpp:8:30: error: use of undeclared identifier 'pbc_flagz'\n  pbc_flags[iswap * 4 + 3] = pbc_flagz[iswap];\n                             ^\n/workspace/eval/expression_study/results_rev5_transfer/study/miniMD_setup_pbc_flags_even_odd_fission/native/candidate.cpp:8:40: error: use of undeclared identifier 'iswap'\n  pbc_flags[iswap * 4 + 3] = pbc_flagz[iswap];\n                                       ^\n/workspace/eval/expression_study/results_rev5_transfer/study/miniMD_setup_pbc_flags_even_odd_fission/native/candidate.cpp:9:1: error: extraneous closing brace ('}')\n}\n^\n/workspace/eval/expression_study/results_rev5_transfer/study/miniMD_setup_pbc_flags_even_odd_fission/native/candidate.cpp:10:1: error: extraneous closing brace ('}')\n}\n^\n9 errors generated.\n",
+                "error": "compilation_failed",
+                "revision": "candidate"
+              }
+            ],
+            "status": "infrastructure_error"
+          }
+        ],
+        "infrastructure_errors": 4,
+        "mismatches": 0,
+        "speedup_measured": false
+      },
+      "project": "miniMD",
+      "provenance": {
+        "original": {
+          "artifacts": {
+            "llvm_ir": "/workspace/eval/expression_study/results_rev5_transfer/study/miniMD_setup_pbc_flags_even_odd_fission/original/kernel.ll",
+            "objdump": "/workspace/eval/expression_study/results_rev5_transfer/study/miniMD_setup_pbc_flags_even_odd_fission/original/kernel.objdump.txt",
+            "object": "/workspace/eval/expression_study/results_rev5_transfer/study/miniMD_setup_pbc_flags_even_odd_fission/original/kernel.o",
+            "source": "/workspace/eval/expression_study/results_rev5_transfer/study/miniMD_setup_pbc_flags_even_odd_fission/original/kernel.cpp"
+          },
+          "attributions": [],
+          "compiler": "Clang",
+          "effects": [],
+          "flags": [
+            "-O3",
+            "-mavx2",
+            "-std=c++17",
+            "-ffp-contract=off",
+            "-gline-tables-only"
+          ],
+          "function": "kernel",
+          "llvm_ir_sha256": "2c86db3282cec580e6409fe79c5ed8f25943f9479621e376310b411bdf619486",
+          "object_sha256": "1bc95f8e30df39097a689385259bf60760ae519a3fdd4cfb27da5300bb885950",
+          "scope": "supported flat loops; source -> optimized LLVM IR -> hashed ELF object; no runtime-path or speedup claim",
+          "source_sha256": "aa249be1f1b781059aae9cbd9ca0701e1be4df9a80a6ac7bead24060e849df49",
+          "status": "completed",
+          "unsupported_loops": [
+            {
+              "loop_id": "kernel.cpp:2:1",
+              "reason": "unsupported_loop_shape_or_expression"
+            }
+          ]
+        }
+      },
+      "role": "fresh_transfer",
+      "source_sha256": {
+        "candidate": "c615773b44b3673a35bdd7d2c27bcd7d0970f55f3d0147fbf9dd0074871af51b",
+        "original": "aa249be1f1b781059aae9cbd9ca0701e1be4df9a80a6ac7bead24060e849df49"
+      },
+      "summary": {
+        "analysis_infrastructure_errors": 1,
+        "certificate_status": "unknown",
+        "correctness_and_traced_simd_same_pair": false,
+        "expression_status": null,
+        "independently_replayed_verified": false,
+        "native_infrastructure_errors": 4,
+        "native_mismatches": 0,
+        "simd_gained_same_pair": false,
+        "speedup_measured": false,
+        "traced_expression_ids": [],
+        "traced_transitions": {}
+      },
+      "upstream_provenance": {
+        "adaptation": "The byte-exact selected loop is wrapped in a free kernel with the five upstream int pointer types and nswap. No restrict, different index arithmetic or changed statement order is introduced.",
+        "adapter_prelude": "",
+        "adapter_sha256": "273ef8daed36e6658b609cc1c22c6cc779ab7ced05d2db8947d138e2d4ad6540",
+        "adapter_signature": "int nswap, int* pbc_any, int* pbc_flagx, int* pbc_flagy, int* pbc_flagz, int* pbc_flags",
+        "alias_profiles": [
+          {
+            "kind": "exact",
+            "relation": "pbc_flags==pbc_any",
+            "sizes": [
+              2
+            ]
+          }
+        ],
+        "commit": "2662065eb2b2264a673bda780a23d296f05a2c87",
+        "compile_contract": "C++17; no fast-math, FMA contraction or restrict added.",
+        "end_byte": 10206,
+        "end_line": 346,
+        "function": "setup",
+        "license": "LGPL-3.0-or-later (upstream source notice and target/LICENSE)",
+        "license_path": "eval/hpc_corpus/sources_rev5/miniMD/2662065eb2b2264a673bda780a23d296f05a2c87/target/LICENSE",
+        "license_sha256": "e0673b00dc304c7647374e63e8a5ddd7e89282e12a1254401aef032ef8518bcb",
+        "loop_sha256": "bcca42f4b35fa28d8f0d2537e687a0e2cc208eee5541f10e0213c8bb8c349f83",
+        "native_comparison": "Exact bitwise array hashes plus explicit observable values; no timing.",
+        "native_driver": "\n#include <cstddef>\n#include <cstdint>\n#include <cstring>\n#include <iomanip>\n#include <iostream>\n#include <sstream>\n#include <string>\n#include <vector>\nstatic uint64_t mix(uint64_t left, uint64_t right) {\n  return (left ^ right) * UINT64_C(1099511628211);\n}\ntemplate <typename T> static uint64_t exact_bits(const T& value) {\n  uint64_t bits = 0;\n  static_assert(sizeof(T) <= sizeof(bits), \"unexpected scalar size\");\n  std::memcpy(&bits, &value, sizeof(T));\n  return bits;\n}\ntemplate <typename T>\nstatic void hash_cells(uint64_t& hash, const T* values, std::size_t count) {\n  for (std::size_t index = 0; index < count; ++index)\n    hash = mix(hash, exact_bits(values[index]));\n}\nstatic int input_value(int slot, int index) {\n  return (index * 37 + slot * 61 + 19) % 257 - 128;\n}\n\nvoid kernel(int, int*, int*, int*, int*, int*);\nstatic std::string run_case(int n, bool alias_flags_any, const std::string& name) {\n  const std::size_t allocated = static_cast<std::size_t>(4 * n + 4);\n  std::vector<int> any(allocated), flagx(allocated), flagy(allocated);\n  std::vector<int> flagz(allocated), flags(allocated);\n  std::vector<int*> slots{any.data(), flagx.data(), flagy.data(), flagz.data(), flags.data()};\n  for (int slot = 0; slot < 5; ++slot)\n    for (std::size_t index = 0; index < allocated; ++index)\n      slots[slot][index] = input_value(slot, static_cast<int>(index));\n  if (n == 2) {\n    any[1] = 11;\n    flagx[0] = 99;\n  }\n  int* flags_pointer = alias_flags_any ? any.data() : flags.data();\n  kernel(n, any.data(), flagx.data(), flagy.data(), flagz.data(), flags_pointer);\n  uint64_t hash = UINT64_C(1469598103934665603);\n  hash_cells(hash, any.data(), static_cast<std::size_t>(n));\n  hash_cells(hash, flagx.data(), static_cast<std::size_t>(n));\n  hash_cells(hash, flagy.data(), static_cast<std::size_t>(n));\n  hash_cells(hash, flagz.data(), static_cast<std::size_t>(n));\n  hash_cells(hash, flags_pointer, static_cast<std::size_t>(4 * n));\n  const int observable = n > 1 ? flags_pointer[4] : -1;\n  std::ostringstream output;\n  output << name << \" \" << std::hex << std::setw(16) << std::setfill('0') << hash\n         << \";obs=\" << std::dec << observable;\n  return output.str();\n}\nint main() {\n  for (int n : {0, 1, 2, 3, 7, 8, 31, 32, 33, 1024})\n    std::cout << run_case(n, false, \"size_\" + std::to_string(n)) << \"\\n\";\n  std::cout << run_case(2, true, \"alias_flags_any_2\") << \"\\n\";\n  return 0;\n}\n",
+        "native_driver_sha256": "e34a7e78c2ccf1a82ae260f30ffbe552ab675385c0eb26a6d65cccff095f7cad",
+        "native_sizes": [
+          0,
+          1,
+          2,
+          3,
+          7,
+          8,
+          31,
+          32,
+          33,
+          1024
+        ],
+        "path": "target/comm.cpp",
+        "project": "miniMD",
+        "repository": "https://github.com/Mantevo/miniMD",
+        "selection_rank_sha256": "22deb08882f974d0932d7162a81b06274eb4b1bc86ee1c08d29317ef9027ccd7",
+        "snapshot_path": "eval/hpc_corpus/sources_rev5/miniMD/2662065eb2b2264a673bda780a23d296f05a2c87/target/comm.cpp",
+        "snapshot_sha256": "42b8ee8254ca4820e06448db0537d5a01e78fc4a02e16bd8649ab8587c24181b",
+        "start_byte": 9962,
+        "start_line": 340,
+        "transformation": {
+          "candidate_loop_count": 2,
+          "cloned_pure_prefix_statements": [],
+          "fp_expressions_changed": false,
+          "groups": [
+            [
+              0,
+              2
+            ],
+            [
+              1,
+              3
+            ]
+          ],
+          "iteration_domains_changed": false,
+          "kind": "mechanical_loop_fission",
+          "loop_header": "for(int iswap = 0; iswap < nswap; iswap++)",
+          "restrict_added": false
+        },
+        "upstream_element_types": "int* for all five arrays",
+        "upstream_loop_byte_exact": true
+      }
+    },
+    {
+      "analysis_errors": [
+        {
+          "error": "RuntimeError(\"clang++ failed (1): /workspace/eval/expression_study/results_rev5_transfer/study/miniTri_permute_three_copies_even_odd_fission/candidate/kernel.cpp:4:11: error: use of undeclared identifier 'rownum'\\n  tmpVals[rownum] = vals[rownum];\\n          ^\\n/workspace/eval/expression_study/results_rev5_transfer/study/miniTri_permute_three_copies_even_odd_fission/candidate/kernel.cpp:4:26: error: use of undeclared identifier 'rownum'\\n  tmpVals[rownum] = vals[rownum];\\n                         ^\\n/workspace/eval/expression_study/results_rev5_transfer/study/miniTri_permute_three_copies_even_odd_fission/candidate/kernel.cpp:6:1: error: expected unqualified-id\\nfor(int rownum=0; rownum<m; rownum++)\\n^\\n/workspace/eval/expression_study/results_rev5_transfer/study/miniTri_permute_three_copies_even_odd_fission/candidate/kernel.cpp:8:1: error: extraneous closing brace ('}')\\n}\\n^\\n/workspace/eval/expression_study/results_rev5_transfer/study/miniTri_permute_three_copies_even_odd_fission/candidate/kernel.cpp:9:1: error: extraneous closing brace ('}')\\n}\\n^\\n5 errors generated.\\n\")",
+          "stage": "provenance_candidate"
+        }
+      ],
+      "case_id": "miniTri_permute_three_copies_even_odd_fission",
+      "certificate": {
+        "errors": [
+          {
+            "error": "RuntimeError(\"clang++ failed (1): /workspace/eval/expression_study/results_rev5_transfer/study/miniTri_permute_three_copies_even_odd_fission/candidate/kernel.cpp:4:11: error: use of undeclared identifier 'rownum'\\n  tmpVals[rownum] = vals[rownum];\\n          ^\\n/workspace/eval/expression_study/results_rev5_transfer/study/miniTri_permute_three_copies_even_odd_fission/candidate/kernel.cpp:4:26: error: use of undeclared identifier 'rownum'\\n  tmpVals[rownum] = vals[rownum];\\n                         ^\\n/workspace/eval/expression_study/results_rev5_transfer/study/miniTri_permute_three_copies_even_odd_fission/candidate/kernel.cpp:6:1: error: expected unqualified-id\\nfor(int rownum=0; rownum<m; rownum++)\\n^\\n/workspace/eval/expression_study/results_rev5_transfer/study/miniTri_permute_three_copies_even_odd_fission/candidate/kernel.cpp:8:1: error: extraneous closing brace ('}')\\n}\\n^\\n/workspace/eval/expression_study/results_rev5_transfer/study/miniTri_permute_three_copies_even_odd_fission/candidate/kernel.cpp:9:1: error: extraneous closing brace ('}')\\n}\\n^\\n5 errors generated.\\n\")",
+            "stage": "provenance_candidate"
+          }
+        ],
+        "reason": "analysis_infrastructure_error",
+        "simd_evidence": {
+          "status": "unknown",
+          "transitions": {}
+        },
+        "source_schedule": {
+          "reason": "analysis_infrastructure_error",
+          "recognized": false,
+          "status": "unknown"
+        },
+        "status": "unknown"
+      },
+      "ground_truth": {
+        "human_annotation": false,
+        "label": "non_equivalent",
+        "method": "source_semantics_review_after_selection_before_any_execution",
+        "rationale": "All six adapted arrays have their upstream int element type and no restrict contract. For n=2 let tmpNNZ=overlap and cols=overlap+1, so tmpNNZ[1] aliases cols[0]. With initial cols[0]=11 and nnzInRow[1]=77, the original stores 11 into tmpCols[0] before tmpNNZ[1] changes cols[0]; the candidate performs the latter write in its first pass and stores 77 into tmpCols[0] in the second.",
+        "selection_frozen_before_review": true
+      },
+      "independent_verification": {
+        "reason": "not_run_after_analysis_infrastructure_error",
+        "replayed": false,
+        "status": "unknown",
+        "valid": false
+      },
+      "native": {
+        "executions": [
+          {
+            "config": "Clang -O3 exact-FP",
+            "errors": [
+              {
+                "diagnostics": "/workspace/eval/expression_study/results_rev5_transfer/study/miniTri_permute_three_copies_even_odd_fission/native/candidate.cpp:4:11: error: use of undeclared identifier 'rownum'\n  tmpVals[rownum] = vals[rownum];\n          ^\n/workspace/eval/expression_study/results_rev5_transfer/study/miniTri_permute_three_copies_even_odd_fission/native/candidate.cpp:4:26: error: use of undeclared identifier 'rownum'\n  tmpVals[rownum] = vals[rownum];\n                         ^\n/workspace/eval/expression_study/results_rev5_transfer/study/miniTri_permute_three_copies_even_odd_fission/native/candidate.cpp:6:1: error: expected unqualified-id\nfor(int rownum=0; rownum<m; rownum++)\n^\n/workspace/eval/expression_study/results_rev5_transfer/study/miniTri_permute_three_copies_even_odd_fission/native/candidate.cpp:8:1: error: extraneous closing brace ('}')\n}\n^\n/workspace/eval/expression_study/results_rev5_transfer/study/miniTri_permute_three_copies_even_odd_fission/native/candidate.cpp:9:1: error: extraneous closing brace ('}')\n}\n^\n5 errors generated.\n",
+                "error": "compilation_failed",
+                "revision": "candidate"
+              }
+            ],
+            "status": "infrastructure_error"
+          },
+          {
+            "config": "GCC -O3 exact-FP",
+            "errors": [
+              {
+                "diagnostics": "/workspace/eval/expression_study/results_rev5_transfer/study/miniTri_permute_three_copies_even_odd_fission/native/candidate.cpp: In function ‘void kernel(int, int*, int*, int*, int*, int*, int*)’:\n/workspace/eval/expression_study/results_rev5_transfer/study/miniTri_permute_three_copies_even_odd_fission/native/candidate.cpp:4:11: error: ‘rownum’ was not declared in this scope\n    4 |   tmpVals[rownum] = vals[rownum];\n      |           ^~~~~~\n/workspace/eval/expression_study/results_rev5_transfer/study/miniTri_permute_three_copies_even_odd_fission/native/candidate.cpp: At global scope:\n/workspace/eval/expression_study/results_rev5_transfer/study/miniTri_permute_three_copies_even_odd_fission/native/candidate.cpp:6:1: error: expected unqualified-id before ‘for’\n    6 | for(int rownum=0; rownum<m; rownum++)\n      | ^~~\n/workspace/eval/expression_study/results_rev5_transfer/study/miniTri_permute_three_copies_even_odd_fission/native/candidate.cpp:6:19: error: ‘rownum’ does not name a type\n    6 | for(int rownum=0; rownum<m; rownum++)\n      |                   ^~~~~~\n/workspace/eval/expression_study/results_rev5_transfer/study/miniTri_permute_three_copies_even_odd_fission/native/candidate.cpp:6:29: error: ‘rownum’ does not name a type\n    6 | for(int rownum=0; rownum<m; rownum++)\n      |                             ^~~~~~\n/workspace/eval/expression_study/results_rev5_transfer/study/miniTri_permute_three_copies_even_odd_fission/native/candidate.cpp:8:1: error: expected declaration before ‘}’ token\n    8 | }\n      | ^\n/workspace/eval/expression_study/results_rev5_transfer/study/miniTri_permute_three_copies_even_odd_fission/native/candidate.cpp:9:1: error: expected declaration before ‘}’ token\n    9 | }\n      | ^\n",
+                "error": "compilation_failed",
+                "revision": "candidate"
+              }
+            ],
+            "status": "infrastructure_error"
+          },
+          {
+            "config": "ASan",
+            "errors": [
+              {
+                "diagnostics": "/workspace/eval/expression_study/results_rev5_transfer/study/miniTri_permute_three_copies_even_odd_fission/native/candidate.cpp:4:11: error: use of undeclared identifier 'rownum'\n  tmpVals[rownum] = vals[rownum];\n          ^\n/workspace/eval/expression_study/results_rev5_transfer/study/miniTri_permute_three_copies_even_odd_fission/native/candidate.cpp:4:26: error: use of undeclared identifier 'rownum'\n  tmpVals[rownum] = vals[rownum];\n                         ^\n/workspace/eval/expression_study/results_rev5_transfer/study/miniTri_permute_three_copies_even_odd_fission/native/candidate.cpp:6:1: error: expected unqualified-id\nfor(int rownum=0; rownum<m; rownum++)\n^\n/workspace/eval/expression_study/results_rev5_transfer/study/miniTri_permute_three_copies_even_odd_fission/native/candidate.cpp:8:1: error: extraneous closing brace ('}')\n}\n^\n/workspace/eval/expression_study/results_rev5_transfer/study/miniTri_permute_three_copies_even_odd_fission/native/candidate.cpp:9:1: error: extraneous closing brace ('}')\n}\n^\n5 errors generated.\n",
+                "error": "compilation_failed",
+                "revision": "candidate"
+              }
+            ],
+            "status": "infrastructure_error"
+          },
+          {
+            "config": "UBSan",
+            "errors": [
+              {
+                "diagnostics": "/workspace/eval/expression_study/results_rev5_transfer/study/miniTri_permute_three_copies_even_odd_fission/native/candidate.cpp:4:11: error: use of undeclared identifier 'rownum'\n  tmpVals[rownum] = vals[rownum];\n          ^\n/workspace/eval/expression_study/results_rev5_transfer/study/miniTri_permute_three_copies_even_odd_fission/native/candidate.cpp:4:26: error: use of undeclared identifier 'rownum'\n  tmpVals[rownum] = vals[rownum];\n                         ^\n/workspace/eval/expression_study/results_rev5_transfer/study/miniTri_permute_three_copies_even_odd_fission/native/candidate.cpp:6:1: error: expected unqualified-id\nfor(int rownum=0; rownum<m; rownum++)\n^\n/workspace/eval/expression_study/results_rev5_transfer/study/miniTri_permute_three_copies_even_odd_fission/native/candidate.cpp:8:1: error: extraneous closing brace ('}')\n}\n^\n/workspace/eval/expression_study/results_rev5_transfer/study/miniTri_permute_three_copies_even_odd_fission/native/candidate.cpp:9:1: error: extraneous closing brace ('}')\n}\n^\n5 errors generated.\n",
+                "error": "compilation_failed",
+                "revision": "candidate"
+              }
+            ],
+            "status": "infrastructure_error"
+          }
+        ],
+        "infrastructure_errors": 4,
+        "mismatches": 0,
+        "speedup_measured": false
+      },
+      "project": "miniTri",
+      "provenance": {
+        "original": {
+          "artifacts": {
+            "llvm_ir": "/workspace/eval/expression_study/results_rev5_transfer/study/miniTri_permute_three_copies_even_odd_fission/original/kernel.ll",
+            "objdump": "/workspace/eval/expression_study/results_rev5_transfer/study/miniTri_permute_three_copies_even_odd_fission/original/kernel.objdump.txt",
+            "object": "/workspace/eval/expression_study/results_rev5_transfer/study/miniTri_permute_three_copies_even_odd_fission/original/kernel.o",
+            "source": "/workspace/eval/expression_study/results_rev5_transfer/study/miniTri_permute_three_copies_even_odd_fission/original/kernel.cpp"
+          },
+          "attributions": [
+            {
+              "destination": "tmpNNZ",
+              "expression_id": "expr_9fd181c633a757113e0e",
+              "ir_instructions": [],
+              "machine_instructions": [],
+              "reason": "non_arithmetic_expression",
+              "semantic_key": "kernel\u001fint@=0;@<m;@++\u001f\u001ftmpNNZ\u001f=nnzInRow[@]",
+              "source": {
+                "column_end": 38,
+                "column_start": 5,
+                "line": 4,
+                "path": "kernel.cpp"
+              },
+              "status": "unknown",
+              "vectorized": null
+            },
+            {
+              "destination": "tmpCols",
+              "expression_id": "expr_3431105cc46cb0bfac0b",
+              "ir_instructions": [],
+              "machine_instructions": [],
+              "reason": "non_arithmetic_expression",
+              "semantic_key": "kernel\u001fint@=0;@<m;@++\u001f\u001ftmpCols\u001f=cols[@]",
+              "source": {
+                "column_end": 35,
+                "column_start": 5,
+                "line": 5,
+                "path": "kernel.cpp"
+              },
+              "status": "unknown",
+              "vectorized": null
+            },
+            {
+              "destination": "tmpVals",
+              "expression_id": "expr_ddc2af5073ab1cfd2ccd",
+              "ir_instructions": [],
+              "machine_instructions": [],
+              "reason": "non_arithmetic_expression",
+              "semantic_key": "kernel\u001fint@=0;@<m;@++\u001f\u001ftmpVals\u001f=vals[@]",
+              "source": {
+                "column_end": 35,
+                "column_start": 5,
+                "line": 6,
+                "path": "kernel.cpp"
+              },
+              "status": "unknown",
+              "vectorized": null
+            }
+          ],
+          "compiler": "Clang",
+          "effects": [
+            {
+              "destination": "tmpNNZ",
+              "domain": "int@=0;@<m;@++",
+              "expression_id": "expr_9fd181c633a757113e0e",
+              "function": "kernel",
+              "loop_id": "kernel.cpp:2:1",
+              "operations": [],
+              "predicate": "",
+              "predicate_reads": [],
+              "reads": [
+                {
+                  "array": "nnzInRow",
+                  "offset": 0
+                }
+              ],
+              "rhs": "nnzInRow[@]",
+              "semantic_key": "kernel\u001fint@=0;@<m;@++\u001f\u001ftmpNNZ\u001f=nnzInRow[@]",
+              "span": {
+                "column_end": 38,
+                "column_start": 5,
+                "line": 4,
+                "path": "kernel.cpp"
+              },
+              "update_operator": "="
+            },
+            {
+              "destination": "tmpCols",
+              "domain": "int@=0;@<m;@++",
+              "expression_id": "expr_3431105cc46cb0bfac0b",
+              "function": "kernel",
+              "loop_id": "kernel.cpp:2:1",
+              "operations": [],
+              "predicate": "",
+              "predicate_reads": [],
+              "reads": [
+                {
+                  "array": "cols",
+                  "offset": 0
+                }
+              ],
+              "rhs": "cols[@]",
+              "semantic_key": "kernel\u001fint@=0;@<m;@++\u001f\u001ftmpCols\u001f=cols[@]",
+              "span": {
+                "column_end": 35,
+                "column_start": 5,
+                "line": 5,
+                "path": "kernel.cpp"
+              },
+              "update_operator": "="
+            },
+            {
+              "destination": "tmpVals",
+              "domain": "int@=0;@<m;@++",
+              "expression_id": "expr_ddc2af5073ab1cfd2ccd",
+              "function": "kernel",
+              "loop_id": "kernel.cpp:2:1",
+              "operations": [],
+              "predicate": "",
+              "predicate_reads": [],
+              "reads": [
+                {
+                  "array": "vals",
+                  "offset": 0
+                }
+              ],
+              "rhs": "vals[@]",
+              "semantic_key": "kernel\u001fint@=0;@<m;@++\u001f\u001ftmpVals\u001f=vals[@]",
+              "span": {
+                "column_end": 35,
+                "column_start": 5,
+                "line": 6,
+                "path": "kernel.cpp"
+              },
+              "update_operator": "="
+            }
+          ],
+          "flags": [
+            "-O3",
+            "-mavx2",
+            "-std=c++17",
+            "-ffp-contract=off",
+            "-gline-tables-only"
+          ],
+          "function": "kernel",
+          "llvm_ir_sha256": "6f355c58d0d9bb45f2aaab7a4885cf2f556da88a5312981183b31902ee859428",
+          "object_sha256": "ce27f64179d0bcd35a60502a9c2dbfada8591481791c82b2b837070c8c5c40a1",
+          "scope": "supported flat loops; source -> optimized LLVM IR -> hashed ELF object; no runtime-path or speedup claim",
+          "source_sha256": "d9bfc2a90bbd30f2442019e58e1f846f5832cda993b0ba7ae4e1f9431cd653e8",
+          "status": "completed",
+          "unsupported_loops": []
+        }
+      },
+      "role": "fresh_transfer",
+      "source_sha256": {
+        "candidate": "c59829784ae86b6edfd587b0fbf0e6089ba5aa294a323eeb517fc9465fc5dc30",
+        "original": "d9bfc2a90bbd30f2442019e58e1f846f5832cda993b0ba7ae4e1f9431cd653e8"
+      },
+      "summary": {
+        "analysis_infrastructure_errors": 1,
+        "certificate_status": "unknown",
+        "correctness_and_traced_simd_same_pair": false,
+        "expression_status": null,
+        "independently_replayed_verified": false,
+        "native_infrastructure_errors": 4,
+        "native_mismatches": 0,
+        "simd_gained_same_pair": false,
+        "speedup_measured": false,
+        "traced_expression_ids": [],
+        "traced_transitions": {}
+      },
+      "upstream_provenance": {
+        "adaptation": "The selected loop remains byte-exact. boost::shared_array<int> and std::vector<int> element accesses are represented by their common int* access semantics; all six upstream element types are int, not double.",
+        "adapter_prelude": "",
+        "adapter_sha256": "e16f2afe71bdef9906f16b0a2ac9e0b661c5e93fa824cd82b1a2f37d5952ab29",
+        "adapter_signature": "int m, int* nnzInRow, int* cols, int* vals, int* tmpNNZ, int* tmpCols, int* tmpVals",
+        "alias_profiles": [
+          {
+            "kind": "exact",
+            "relation": "tmpNNZ==nnzInRow",
+            "sizes": [
+              2,
+              8,
+              33
+            ]
+          },
+          {
+            "kind": "exact",
+            "relation": "tmpCols==cols",
+            "sizes": [
+              2,
+              8,
+              33
+            ]
+          },
+          {
+            "kind": "exact",
+            "relation": "tmpVals==vals",
+            "sizes": [
+              2,
+              8,
+              33
+            ]
+          },
+          {
+            "kind": "exact",
+            "relation": "tmpNNZ==tmpCols",
+            "sizes": [
+              2,
+              8,
+              33
+            ]
+          },
+          {
+            "kind": "exact",
+            "relation": "tmpNNZ==cols",
+            "sizes": [
+              2,
+              8,
+              33
+            ]
+          },
+          {
+            "kind": "exact",
+            "relation": "tmpCols==nnzInRow",
+            "sizes": [
+              2,
+              8,
+              33
+            ]
+          },
+          {
+            "kind": "shifted",
+            "relation": "tmpNNZ+1==cols",
+            "sizes": [
+              2
+            ]
+          }
+        ],
+        "commit": "9771c71f3d25023fc50bc6e84a905d6d50e81151",
+        "compile_contract": "C++17; no fast-math, FMA contraction or restrict added.",
+        "end_byte": 28773,
+        "end_line": 883,
+        "function": "permute",
+        "license": "BSD-3-Clause-like Sandia notice in LICENSE",
+        "license_path": "eval/hpc_corpus/sources_rev5/miniTri/9771c71f3d25023fc50bc6e84a905d6d50e81151/LICENSE",
+        "license_sha256": "032980652bb9e7c395a74e32fe5514699222f482896886726236680a28b4c9b8",
+        "loop_sha256": "5d67f092bb8c4cb0256f11ba3864164f6b7803dc0e2960c7669f86f057cd5727",
+        "native_comparison": "Exact bitwise array hashes plus explicit observable values; no timing.",
+        "native_driver": "\n#include <cstddef>\n#include <cstdint>\n#include <cstring>\n#include <iomanip>\n#include <iostream>\n#include <sstream>\n#include <string>\n#include <vector>\nstatic uint64_t mix(uint64_t left, uint64_t right) {\n  return (left ^ right) * UINT64_C(1099511628211);\n}\ntemplate <typename T> static uint64_t exact_bits(const T& value) {\n  uint64_t bits = 0;\n  static_assert(sizeof(T) <= sizeof(bits), \"unexpected scalar size\");\n  std::memcpy(&bits, &value, sizeof(T));\n  return bits;\n}\ntemplate <typename T>\nstatic void hash_cells(uint64_t& hash, const T* values, std::size_t count) {\n  for (std::size_t index = 0; index < count; ++index)\n    hash = mix(hash, exact_bits(values[index]));\n}\nstatic int input_value(int slot, int index) {\n  return (index * 37 + slot * 61 + 19) % 257 - 128;\n}\n\nvoid kernel(int, int*, int*, int*, int*, int*, int*);\nstatic std::string run_case(int n, int alias_mode, const std::string& name) {\n  const std::size_t allocated = static_cast<std::size_t>(n + 4);\n  std::vector<int> nnz(allocated), cols(allocated), vals(allocated);\n  std::vector<int> tmp_nnz(allocated), tmp_cols(allocated), tmp_vals(allocated);\n  std::vector<int> overlap(static_cast<std::size_t>(2 * n + 4));\n  std::vector<int*> slots{nnz.data(), cols.data(), vals.data(),\n                          tmp_nnz.data(), tmp_cols.data(), tmp_vals.data(), overlap.data()};\n  for (int slot = 0; slot < 7; ++slot)\n    for (std::size_t index = 0; index < (slot == 6 ? overlap.size() : allocated); ++index)\n      slots[slot][index] = input_value(slot, static_cast<int>(index));\n  int* nnz_pointer = nnz.data();\n  int* cols_pointer = cols.data();\n  int* vals_pointer = vals.data();\n  int* tmp_nnz_pointer = tmp_nnz.data();\n  int* tmp_cols_pointer = tmp_cols.data();\n  int* tmp_vals_pointer = tmp_vals.data();\n  if (alias_mode == 1) tmp_nnz_pointer = nnz_pointer;\n  if (alias_mode == 2) tmp_cols_pointer = cols_pointer;\n  if (alias_mode == 3) tmp_vals_pointer = vals_pointer;\n  if (alias_mode == 4) tmp_nnz_pointer = tmp_cols_pointer;\n  if (alias_mode == 5) tmp_nnz_pointer = cols_pointer;\n  if (alias_mode == 6) tmp_cols_pointer = nnz_pointer;\n  if (alias_mode == 7) {\n    tmp_nnz_pointer = overlap.data();\n    cols_pointer = overlap.data() + 1;\n    if (n == 2) {\n      overlap[1] = 11;\n      nnz[1] = 77;\n    }\n  }\n  kernel(n, nnz_pointer, cols_pointer, vals_pointer,\n         tmp_nnz_pointer, tmp_cols_pointer, tmp_vals_pointer);\n  uint64_t hash = UINT64_C(1469598103934665603);\n  hash_cells(hash, nnz_pointer, static_cast<std::size_t>(n));\n  hash_cells(hash, cols_pointer, static_cast<std::size_t>(n));\n  hash_cells(hash, vals_pointer, static_cast<std::size_t>(n));\n  hash_cells(hash, tmp_nnz_pointer, static_cast<std::size_t>(n));\n  hash_cells(hash, tmp_cols_pointer, static_cast<std::size_t>(n));\n  hash_cells(hash, tmp_vals_pointer, static_cast<std::size_t>(n));\n  const int observable = n > 0 ? tmp_cols_pointer[0] : -1;\n  std::ostringstream output;\n  output << name << \" \" << std::hex << std::setw(16) << std::setfill('0') << hash\n         << \";obs=\" << std::dec << observable;\n  return output.str();\n}\nint main() {\n  for (int n : {0, 1, 2, 3, 7, 8, 31, 32, 33, 1024})\n    std::cout << run_case(n, 0, \"size_\" + std::to_string(n)) << \"\\n\";\n  for (int mode = 1; mode <= 6; ++mode)\n    for (int n : {2, 8, 33})\n      std::cout << run_case(n, mode, \"alias_\" + std::to_string(mode) + \"_\" + std::to_string(n)) << \"\\n\";\n  std::cout << run_case(2, 7, \"shifted_tmpNNZ1_cols0_2\") << \"\\n\";\n  return 0;\n}\n",
+        "native_driver_sha256": "72c5302b139ae732643073b349d955fac27bc4aa17a96ea963f765ded6e493c6",
+        "native_sizes": [
+          0,
+          1,
+          2,
+          3,
+          7,
+          8,
+          31,
+          32,
+          33,
+          1024
+        ],
+        "path": "miniTri/linearAlgebra/HPX3/CSRMatrix.cc",
+        "project": "miniTri",
+        "repository": "https://github.com/Mantevo/miniTri",
+        "selection_rank_sha256": "0ec028a45f6cd69df4939a66c4bb52e35a436e949e5eac9d08028b56a499f177",
+        "snapshot_path": "eval/hpc_corpus/sources_rev5/miniTri/9771c71f3d25023fc50bc6e84a905d6d50e81151/miniTri/linearAlgebra/HPX3/CSRMatrix.cc",
+        "snapshot_sha256": "d390f5b402fcd0c61fa6255db21a238db6a4f75e9903e13c164ed04f8bd74dce",
+        "start_byte": 28617,
+        "start_line": 878,
+        "transformation": {
+          "candidate_loop_count": 2,
+          "cloned_pure_prefix_statements": [],
+          "fp_expressions_changed": false,
+          "groups": [
+            [
+              0,
+              2
+            ],
+            [
+              1
+            ]
+          ],
+          "iteration_domains_changed": false,
+          "kind": "mechanical_loop_fission",
+          "loop_header": "for(int rownum=0; rownum<m; rownum++)",
+          "restrict_added": false
+        },
+        "upstream_element_types": "int* for all six arrays (upstream boost/shared vector elements are int)",
+        "upstream_loop_byte_exact": true
+      }
+    },
+    {
+      "analysis_errors": [
+        {
+          "error": "RuntimeError(\"clang++ failed (1): /workspace/eval/expression_study/results_rev5_transfer/study/BabelStream_Futhark_float_init_arrays_even_odd_fission/candidate/kernel.cpp:4:5: error: use of undeclared identifier 'i'\\n  c[i] = initC;\\n    ^\\n/workspace/eval/expression_study/results_rev5_transfer/study/BabelStream_Futhark_float_init_arrays_even_odd_fission/candidate/kernel.cpp:6:1: error: expected unqualified-id\\nfor (int i = 0; i < array_size; i++)\\n^\\n/workspace/eval/expression_study/results_rev5_transfer/study/BabelStream_Futhark_float_init_arrays_even_odd_fission/candidate/kernel.cpp:8:1: error: extraneous closing brace ('}')\\n}\\n^\\n/workspace/eval/expression_study/results_rev5_transfer/study/BabelStream_Futhark_float_init_arrays_even_odd_fission/candidate/kernel.cpp:9:1: error: extraneous closing brace ('}')\\n}\\n^\\n4 errors generated.\\n\")",
+          "stage": "provenance_candidate"
+        }
+      ],
+      "case_id": "BabelStream_Futhark_float_init_arrays_even_odd_fission",
+      "certificate": {
+        "errors": [
+          {
+            "error": "RuntimeError(\"clang++ failed (1): /workspace/eval/expression_study/results_rev5_transfer/study/BabelStream_Futhark_float_init_arrays_even_odd_fission/candidate/kernel.cpp:4:5: error: use of undeclared identifier 'i'\\n  c[i] = initC;\\n    ^\\n/workspace/eval/expression_study/results_rev5_transfer/study/BabelStream_Futhark_float_init_arrays_even_odd_fission/candidate/kernel.cpp:6:1: error: expected unqualified-id\\nfor (int i = 0; i < array_size; i++)\\n^\\n/workspace/eval/expression_study/results_rev5_transfer/study/BabelStream_Futhark_float_init_arrays_even_odd_fission/candidate/kernel.cpp:8:1: error: extraneous closing brace ('}')\\n}\\n^\\n/workspace/eval/expression_study/results_rev5_transfer/study/BabelStream_Futhark_float_init_arrays_even_odd_fission/candidate/kernel.cpp:9:1: error: extraneous closing brace ('}')\\n}\\n^\\n4 errors generated.\\n\")",
+            "stage": "provenance_candidate"
+          }
+        ],
+        "reason": "analysis_infrastructure_error",
+        "simd_evidence": {
+          "status": "unknown",
+          "transitions": {}
+        },
+        "source_schedule": {
+          "reason": "analysis_infrastructure_error",
+          "recognized": false,
+          "status": "unknown"
+        },
+        "status": "unknown"
+      },
+      "ground_truth": {
+        "human_annotation": false,
+        "label": "non_equivalent",
+        "method": "source_semantics_review_after_selection_before_any_execution",
+        "rationale": "With b==c, n=1 and initB!=initC, each original iteration ends with initC, whereas the candidate executes the complete c pass before the b pass and ends with initB. The selected occurrence is the float specialization, so the adapter preserves float rather than silently substituting double.",
+        "selection_frozen_before_review": true
+      },
+      "independent_verification": {
+        "reason": "not_run_after_analysis_infrastructure_error",
+        "replayed": false,
+        "status": "unknown",
+        "valid": false
+      },
+      "native": {
+        "executions": [
+          {
+            "config": "Clang -O3 exact-FP",
+            "errors": [
+              {
+                "diagnostics": "/workspace/eval/expression_study/results_rev5_transfer/study/BabelStream_Futhark_float_init_arrays_even_odd_fission/native/candidate.cpp:4:5: error: use of undeclared identifier 'i'\n  c[i] = initC;\n    ^\n/workspace/eval/expression_study/results_rev5_transfer/study/BabelStream_Futhark_float_init_arrays_even_odd_fission/native/candidate.cpp:6:1: error: expected unqualified-id\nfor (int i = 0; i < array_size; i++)\n^\n/workspace/eval/expression_study/results_rev5_transfer/study/BabelStream_Futhark_float_init_arrays_even_odd_fission/native/candidate.cpp:8:1: error: extraneous closing brace ('}')\n}\n^\n/workspace/eval/expression_study/results_rev5_transfer/study/BabelStream_Futhark_float_init_arrays_even_odd_fission/native/candidate.cpp:9:1: error: extraneous closing brace ('}')\n}\n^\n4 errors generated.\n",
+                "error": "compilation_failed",
+                "revision": "candidate"
+              }
+            ],
+            "status": "infrastructure_error"
+          },
+          {
+            "config": "GCC -O3 exact-FP",
+            "errors": [
+              {
+                "diagnostics": "/workspace/eval/expression_study/results_rev5_transfer/study/BabelStream_Futhark_float_init_arrays_even_odd_fission/native/candidate.cpp: In function ‘void kernel(int, float*, float*, float*, float, float, float)’:\n/workspace/eval/expression_study/results_rev5_transfer/study/BabelStream_Futhark_float_init_arrays_even_odd_fission/native/candidate.cpp:4:5: error: ‘i’ was not declared in this scope\n    4 |   c[i] = initC;\n      |     ^\n/workspace/eval/expression_study/results_rev5_transfer/study/BabelStream_Futhark_float_init_arrays_even_odd_fission/native/candidate.cpp: At global scope:\n/workspace/eval/expression_study/results_rev5_transfer/study/BabelStream_Futhark_float_init_arrays_even_odd_fission/native/candidate.cpp:6:1: error: expected unqualified-id before ‘for’\n    6 | for (int i = 0; i < array_size; i++)\n      | ^~~\n/workspace/eval/expression_study/results_rev5_transfer/study/BabelStream_Futhark_float_init_arrays_even_odd_fission/native/candidate.cpp:6:17: error: ‘i’ does not name a type\n    6 | for (int i = 0; i < array_size; i++)\n      |                 ^\n/workspace/eval/expression_study/results_rev5_transfer/study/BabelStream_Futhark_float_init_arrays_even_odd_fission/native/candidate.cpp:6:33: error: ‘i’ does not name a type\n    6 | for (int i = 0; i < array_size; i++)\n      |                                 ^\n/workspace/eval/expression_study/results_rev5_transfer/study/BabelStream_Futhark_float_init_arrays_even_odd_fission/native/candidate.cpp:8:1: error: expected declaration before ‘}’ token\n    8 | }\n      | ^\n/workspace/eval/expression_study/results_rev5_transfer/study/BabelStream_Futhark_float_init_arrays_even_odd_fission/native/candidate.cpp:9:1: error: expected declaration before ‘}’ token\n    9 | }\n      | ^\n",
+                "error": "compilation_failed",
+                "revision": "candidate"
+              }
+            ],
+            "status": "infrastructure_error"
+          },
+          {
+            "config": "ASan",
+            "errors": [
+              {
+                "diagnostics": "/workspace/eval/expression_study/results_rev5_transfer/study/BabelStream_Futhark_float_init_arrays_even_odd_fission/native/candidate.cpp:4:5: error: use of undeclared identifier 'i'\n  c[i] = initC;\n    ^\n/workspace/eval/expression_study/results_rev5_transfer/study/BabelStream_Futhark_float_init_arrays_even_odd_fission/native/candidate.cpp:6:1: error: expected unqualified-id\nfor (int i = 0; i < array_size; i++)\n^\n/workspace/eval/expression_study/results_rev5_transfer/study/BabelStream_Futhark_float_init_arrays_even_odd_fission/native/candidate.cpp:8:1: error: extraneous closing brace ('}')\n}\n^\n/workspace/eval/expression_study/results_rev5_transfer/study/BabelStream_Futhark_float_init_arrays_even_odd_fission/native/candidate.cpp:9:1: error: extraneous closing brace ('}')\n}\n^\n4 errors generated.\n",
+                "error": "compilation_failed",
+                "revision": "candidate"
+              }
+            ],
+            "status": "infrastructure_error"
+          },
+          {
+            "config": "UBSan",
+            "errors": [
+              {
+                "diagnostics": "/workspace/eval/expression_study/results_rev5_transfer/study/BabelStream_Futhark_float_init_arrays_even_odd_fission/native/candidate.cpp:4:5: error: use of undeclared identifier 'i'\n  c[i] = initC;\n    ^\n/workspace/eval/expression_study/results_rev5_transfer/study/BabelStream_Futhark_float_init_arrays_even_odd_fission/native/candidate.cpp:6:1: error: expected unqualified-id\nfor (int i = 0; i < array_size; i++)\n^\n/workspace/eval/expression_study/results_rev5_transfer/study/BabelStream_Futhark_float_init_arrays_even_odd_fission/native/candidate.cpp:8:1: error: extraneous closing brace ('}')\n}\n^\n/workspace/eval/expression_study/results_rev5_transfer/study/BabelStream_Futhark_float_init_arrays_even_odd_fission/native/candidate.cpp:9:1: error: extraneous closing brace ('}')\n}\n^\n4 errors generated.\n",
+                "error": "compilation_failed",
+                "revision": "candidate"
+              }
+            ],
+            "status": "infrastructure_error"
+          }
+        ],
+        "infrastructure_errors": 4,
+        "mismatches": 0,
+        "speedup_measured": false
+      },
+      "project": "BabelStream",
+      "provenance": {
+        "original": {
+          "artifacts": {
+            "llvm_ir": "/workspace/eval/expression_study/results_rev5_transfer/study/BabelStream_Futhark_float_init_arrays_even_odd_fission/original/kernel.ll",
+            "objdump": "/workspace/eval/expression_study/results_rev5_transfer/study/BabelStream_Futhark_float_init_arrays_even_odd_fission/original/kernel.objdump.txt",
+            "object": "/workspace/eval/expression_study/results_rev5_transfer/study/BabelStream_Futhark_float_init_arrays_even_odd_fission/original/kernel.o",
+            "source": "/workspace/eval/expression_study/results_rev5_transfer/study/BabelStream_Futhark_float_init_arrays_even_odd_fission/original/kernel.cpp"
+          },
+          "attributions": [
+            {
+              "destination": "a",
+              "expression_id": "expr_9d134d0830129d710101",
+              "ir_instructions": [],
+              "machine_instructions": [],
+              "reason": "non_arithmetic_expression",
+              "semantic_key": "kernel\u001fint@=0;@<array_size;@++\u001f\u001fa\u001f=initA",
+              "source": {
+                "column_end": 17,
+                "column_start": 5,
+                "line": 3,
+                "path": "kernel.cpp"
+              },
+              "status": "unknown",
+              "vectorized": null
+            },
+            {
+              "destination": "b",
+              "expression_id": "expr_636e24f45a0510e43bd0",
+              "ir_instructions": [],
+              "machine_instructions": [],
+              "reason": "non_arithmetic_expression",
+              "semantic_key": "kernel\u001fint@=0;@<array_size;@++\u001f\u001fb\u001f=initB",
+              "source": {
+                "column_end": 17,
+                "column_start": 5,
+                "line": 4,
+                "path": "kernel.cpp"
+              },
+              "status": "unknown",
+              "vectorized": null
+            },
+            {
+              "destination": "c",
+              "expression_id": "expr_9fa10c4423559ab5a568",
+              "ir_instructions": [],
+              "machine_instructions": [],
+              "reason": "non_arithmetic_expression",
+              "semantic_key": "kernel\u001fint@=0;@<array_size;@++\u001f\u001fc\u001f=initC",
+              "source": {
+                "column_end": 17,
+                "column_start": 5,
+                "line": 5,
+                "path": "kernel.cpp"
+              },
+              "status": "unknown",
+              "vectorized": null
+            }
+          ],
+          "compiler": "Clang",
+          "effects": [
+            {
+              "destination": "a",
+              "domain": "int@=0;@<array_size;@++",
+              "expression_id": "expr_9d134d0830129d710101",
+              "function": "kernel",
+              "loop_id": "kernel.cpp:2:1",
+              "operations": [],
+              "predicate": "",
+              "predicate_reads": [],
+              "reads": [],
+              "rhs": "initA",
+              "semantic_key": "kernel\u001fint@=0;@<array_size;@++\u001f\u001fa\u001f=initA",
+              "span": {
+                "column_end": 17,
+                "column_start": 5,
+                "line": 3,
+                "path": "kernel.cpp"
+              },
+              "update_operator": "="
+            },
+            {
+              "destination": "b",
+              "domain": "int@=0;@<array_size;@++",
+              "expression_id": "expr_636e24f45a0510e43bd0",
+              "function": "kernel",
+              "loop_id": "kernel.cpp:2:1",
+              "operations": [],
+              "predicate": "",
+              "predicate_reads": [],
+              "reads": [],
+              "rhs": "initB",
+              "semantic_key": "kernel\u001fint@=0;@<array_size;@++\u001f\u001fb\u001f=initB",
+              "span": {
+                "column_end": 17,
+                "column_start": 5,
+                "line": 4,
+                "path": "kernel.cpp"
+              },
+              "update_operator": "="
+            },
+            {
+              "destination": "c",
+              "domain": "int@=0;@<array_size;@++",
+              "expression_id": "expr_9fa10c4423559ab5a568",
+              "function": "kernel",
+              "loop_id": "kernel.cpp:2:1",
+              "operations": [],
+              "predicate": "",
+              "predicate_reads": [],
+              "reads": [],
+              "rhs": "initC",
+              "semantic_key": "kernel\u001fint@=0;@<array_size;@++\u001f\u001fc\u001f=initC",
+              "span": {
+                "column_end": 17,
+                "column_start": 5,
+                "line": 5,
+                "path": "kernel.cpp"
+              },
+              "update_operator": "="
+            }
+          ],
+          "flags": [
+            "-O3",
+            "-mavx2",
+            "-std=c++17",
+            "-ffp-contract=off",
+            "-gline-tables-only"
+          ],
+          "function": "kernel",
+          "llvm_ir_sha256": "9c6c3ea9708bfdd162ac89ad13b15769f97b6c266694b88dbfe263ad2d25a793",
+          "object_sha256": "6425e617a2e26d242dc8a1e8e5260377712cabcbbbed829819d521823c0f8284",
+          "scope": "supported flat loops; source -> optimized LLVM IR -> hashed ELF object; no runtime-path or speedup claim",
+          "source_sha256": "11de74073fc2444d0f2be14a5294e7155d91df3cc75c4f6c6c384842219c3423",
+          "status": "completed",
+          "unsupported_loops": []
+        }
+      },
+      "role": "fresh_transfer",
+      "source_sha256": {
+        "candidate": "506e155a166cf23daa021ef397ae5676235bf6f0209a8928ce9ba140050b4253",
+        "original": "11de74073fc2444d0f2be14a5294e7155d91df3cc75c4f6c6c384842219c3423"
+      },
+      "summary": {
+        "analysis_infrastructure_errors": 1,
+        "certificate_status": "unknown",
+        "correctness_and_traced_simd_same_pair": false,
+        "expression_status": null,
+        "independently_replayed_verified": false,
+        "native_infrastructure_errors": 4,
+        "native_mismatches": 0,
+        "simd_gained_same_pair": false,
+        "speedup_measured": false,
+        "traced_expression_ids": [],
+        "traced_transitions": {}
+      },
+      "upstream_provenance": {
+        "adaptation": "Only the selected float-specialized loop is extracted byte-exactly into a free kernel with the same scalar and pointer types. No SYCL/Futhark runtime is needed to test this host loop.",
+        "adapter_prelude": "",
+        "adapter_sha256": "7be852e3f05d19df838aebbf93ed0cb4381c64d6fa9eaf3c725cf75b8a2989df",
+        "adapter_signature": "int array_size, float* a, float* b, float* c, float initA, float initB, float initC",
+        "alias_profiles": [
+          {
+            "kind": "exact",
+            "relation": "b==c",
+            "sizes": [
+              1,
+              8,
+              33
+            ]
+          }
+        ],
+        "commit": "e01b4a41c98c09c5dfba486efe09cf2e8cd138b8",
+        "compile_contract": "C++17; no fast-math, FMA contraction or restrict added.",
+        "end_byte": 1966,
+        "end_line": 72,
+        "function": "init_arrays",
+        "license": "BabelStream custom redistribution/publication license in LICENSE",
+        "license_path": "eval/hpc_corpus/sources_rev5/BabelStream/e01b4a41c98c09c5dfba486efe09cf2e8cd138b8/LICENSE",
+        "license_sha256": "7d2e4e8166d0656f6648ad495dc44c1176667ed1aa0473c177397a54d35a9112",
+        "loop_sha256": "4fd29e89a86d3652e1aae1b6b486eca35f813a68fb6771379f5509d8fb8bcad1",
+        "native_comparison": "Exact bitwise array hashes plus explicit observable values; no timing.",
+        "native_driver": "\n#include <cstddef>\n#include <cstdint>\n#include <cstring>\n#include <iomanip>\n#include <iostream>\n#include <sstream>\n#include <string>\n#include <vector>\nstatic uint64_t mix(uint64_t left, uint64_t right) {\n  return (left ^ right) * UINT64_C(1099511628211);\n}\ntemplate <typename T> static uint64_t exact_bits(const T& value) {\n  uint64_t bits = 0;\n  static_assert(sizeof(T) <= sizeof(bits), \"unexpected scalar size\");\n  std::memcpy(&bits, &value, sizeof(T));\n  return bits;\n}\ntemplate <typename T>\nstatic void hash_cells(uint64_t& hash, const T* values, std::size_t count) {\n  for (std::size_t index = 0; index < count; ++index)\n    hash = mix(hash, exact_bits(values[index]));\n}\nstatic int input_value(int slot, int index) {\n  return (index * 37 + slot * 61 + 19) % 257 - 128;\n}\n\nusing Scalar = float;\nvoid kernel(int, Scalar*, Scalar*, Scalar*, Scalar, Scalar, Scalar);\nstatic std::string run_case(std::size_t n, bool alias_b_c, const std::string& name) {\n  std::vector<Scalar> a(n + 1), b(n + 1), c(n + 1);\n  for (std::size_t index = 0; index < n + 1; ++index) {\n    a[index] = static_cast<Scalar>(input_value(0, static_cast<int>(index))) / 7;\n    b[index] = static_cast<Scalar>(input_value(1, static_cast<int>(index))) / 7;\n    c[index] = static_cast<Scalar>(input_value(2, static_cast<int>(index))) / 7;\n  }\n  Scalar* c_pointer = alias_b_c ? b.data() : c.data();\n  kernel(static_cast<int>(n), a.data(), b.data(), c_pointer,\n         static_cast<Scalar>(1.25), static_cast<Scalar>(-2.5), static_cast<Scalar>(3.75));\n  uint64_t hash = UINT64_C(1469598103934665603);\n  hash_cells(hash, a.data(), n);\n  hash_cells(hash, b.data(), n);\n  hash_cells(hash, c_pointer, n);\n  const uint64_t observed_b = n ? exact_bits(b[0]) : 0;\n  const uint64_t observed_c = n ? exact_bits(c_pointer[0]) : 0;\n  std::ostringstream output;\n  output << name << \" \" << std::hex << std::setw(16) << std::setfill('0') << hash\n         << \";b=\" << observed_b << \";c=\" << observed_c;\n  return output.str();\n}\nint main() {\n  for (std::size_t n : {0, 1, 2, 3, 7, 8, 31, 32, 33, 1024})\n    std::cout << run_case(n, false, \"size_\" + std::to_string(n)) << \"\\n\";\n  for (std::size_t n : {1, 8, 33})\n    std::cout << run_case(n, true, \"alias_b_c_\" + std::to_string(n)) << \"\\n\";\n  return 0;\n}\n",
+        "native_driver_sha256": "7d30e14c077072a96fe047833c155bfef78772be2cd297f81ab683b138e2505c",
+        "native_sizes": [
+          0,
+          1,
+          2,
+          3,
+          7,
+          8,
+          31,
+          32,
+          33,
+          1024
+        ],
+        "path": "src/futhark/FutharkStream.cpp",
+        "project": "BabelStream",
+        "repository": "https://github.com/UoB-HPC/BabelStream",
+        "selection_rank_sha256": "c5ed1855d555510882c254f13638d9b8ae4946edbdbe35bc46da2f69bd13f7dc",
+        "snapshot_path": "eval/hpc_corpus/sources_rev5/BabelStream/e01b4a41c98c09c5dfba486efe09cf2e8cd138b8/src/futhark/FutharkStream.cpp",
+        "snapshot_sha256": "5c0a4ecc4729761686ac88746865aaa6fd44977d0bcb94be7a19958cdf244fa4",
+        "start_byte": 1870,
+        "start_line": 68,
+        "transformation": {
+          "candidate_loop_count": 2,
+          "cloned_pure_prefix_statements": [],
+          "fp_expressions_changed": false,
+          "groups": [
+            [
+              0,
+              2
+            ],
+            [
+              1
+            ]
+          ],
+          "iteration_domains_changed": false,
+          "kind": "mechanical_loop_fission",
+          "loop_header": "for (int i = 0; i < array_size; i++)",
+          "restrict_added": false
+        },
+        "upstream_element_types": "float (selected lines 68-72 are FutharkStream<float>::init_arrays)",
+        "upstream_loop_byte_exact": true
+      }
+    },
+    {
+      "analysis_errors": [
+        {
+          "error": "RuntimeError(\"clang++ failed (1): /workspace/eval/expression_study/results_rev5_transfer/study/BabelStream_SYCL2020_double_init_arrays_even_odd_fission/candidate/kernel.cpp:6:5: error: use of undeclared identifier 'i'\\n  c[i] = initC;\\n    ^\\n/workspace/eval/expression_study/results_rev5_transfer/study/BabelStream_SYCL2020_double_init_arrays_even_odd_fission/candidate/kernel.cpp:8:1: error: expected unqualified-id\\nfor (size_t i = 0; i < array_size; i++)\\n^\\n/workspace/eval/expression_study/results_rev5_transfer/study/BabelStream_SYCL2020_double_init_arrays_even_odd_fission/candidate/kernel.cpp:10:1: error: extraneous closing brace ('}')\\n}\\n^\\n/workspace/eval/expression_study/results_rev5_transfer/study/BabelStream_SYCL2020_double_init_arrays_even_odd_fission/candidate/kernel.cpp:11:1: error: extraneous closing brace ('}')\\n}\\n^\\n4 errors generated.\\n\")",
+          "stage": "provenance_candidate"
+        }
+      ],
+      "case_id": "BabelStream_SYCL2020_double_init_arrays_even_odd_fission",
+      "certificate": {
+        "errors": [
+          {
+            "error": "RuntimeError(\"clang++ failed (1): /workspace/eval/expression_study/results_rev5_transfer/study/BabelStream_SYCL2020_double_init_arrays_even_odd_fission/candidate/kernel.cpp:6:5: error: use of undeclared identifier 'i'\\n  c[i] = initC;\\n    ^\\n/workspace/eval/expression_study/results_rev5_transfer/study/BabelStream_SYCL2020_double_init_arrays_even_odd_fission/candidate/kernel.cpp:8:1: error: expected unqualified-id\\nfor (size_t i = 0; i < array_size; i++)\\n^\\n/workspace/eval/expression_study/results_rev5_transfer/study/BabelStream_SYCL2020_double_init_arrays_even_odd_fission/candidate/kernel.cpp:10:1: error: extraneous closing brace ('}')\\n}\\n^\\n/workspace/eval/expression_study/results_rev5_transfer/study/BabelStream_SYCL2020_double_init_arrays_even_odd_fission/candidate/kernel.cpp:11:1: error: extraneous closing brace ('}')\\n}\\n^\\n4 errors generated.\\n\")",
+            "stage": "provenance_candidate"
+          }
+        ],
+        "reason": "analysis_infrastructure_error",
+        "simd_evidence": {
+          "status": "unknown",
+          "transitions": {}
+        },
+        "source_schedule": {
+          "reason": "analysis_infrastructure_error",
+          "recognized": false,
+          "status": "unknown"
+        },
+        "status": "unknown"
+      },
+      "ground_truth": {
+        "human_annotation": false,
+        "label": "non_equivalent",
+        "method": "source_semantics_review_after_selection_before_any_execution",
+        "rationale": "With b==c, n=1 and initB!=initC, each original iteration ends with initC, whereas the candidate executes the complete c pass before the b pass and ends with initB. The adapter concretizes the upstream template as double and retains size_t.",
+        "selection_frozen_before_review": true
+      },
+      "independent_verification": {
+        "reason": "not_run_after_analysis_infrastructure_error",
+        "replayed": false,
+        "status": "unknown",
+        "valid": false
+      },
+      "native": {
+        "executions": [
+          {
+            "config": "Clang -O3 exact-FP",
+            "errors": [
+              {
+                "diagnostics": "/workspace/eval/expression_study/results_rev5_transfer/study/BabelStream_SYCL2020_double_init_arrays_even_odd_fission/native/candidate.cpp:6:5: error: use of undeclared identifier 'i'\n  c[i] = initC;\n    ^\n/workspace/eval/expression_study/results_rev5_transfer/study/BabelStream_SYCL2020_double_init_arrays_even_odd_fission/native/candidate.cpp:8:1: error: expected unqualified-id\nfor (size_t i = 0; i < array_size; i++)\n^\n/workspace/eval/expression_study/results_rev5_transfer/study/BabelStream_SYCL2020_double_init_arrays_even_odd_fission/native/candidate.cpp:10:1: error: extraneous closing brace ('}')\n}\n^\n/workspace/eval/expression_study/results_rev5_transfer/study/BabelStream_SYCL2020_double_init_arrays_even_odd_fission/native/candidate.cpp:11:1: error: extraneous closing brace ('}')\n}\n^\n4 errors generated.\n",
+                "error": "compilation_failed",
+                "revision": "candidate"
+              }
+            ],
+            "status": "infrastructure_error"
+          },
+          {
+            "config": "GCC -O3 exact-FP",
+            "errors": [
+              {
+                "diagnostics": "/workspace/eval/expression_study/results_rev5_transfer/study/BabelStream_SYCL2020_double_init_arrays_even_odd_fission/native/candidate.cpp: In function ‘void kernel(std::size_t, double*, double*, double*, double, double, double)’:\n/workspace/eval/expression_study/results_rev5_transfer/study/BabelStream_SYCL2020_double_init_arrays_even_odd_fission/native/candidate.cpp:6:5: error: ‘i’ was not declared in this scope\n    6 |   c[i] = initC;\n      |     ^\n/workspace/eval/expression_study/results_rev5_transfer/study/BabelStream_SYCL2020_double_init_arrays_even_odd_fission/native/candidate.cpp: At global scope:\n/workspace/eval/expression_study/results_rev5_transfer/study/BabelStream_SYCL2020_double_init_arrays_even_odd_fission/native/candidate.cpp:8:1: error: expected unqualified-id before ‘for’\n    8 | for (size_t i = 0; i < array_size; i++)\n      | ^~~\n/workspace/eval/expression_study/results_rev5_transfer/study/BabelStream_SYCL2020_double_init_arrays_even_odd_fission/native/candidate.cpp:8:20: error: ‘i’ does not name a type\n    8 | for (size_t i = 0; i < array_size; i++)\n      |                    ^\n/workspace/eval/expression_study/results_rev5_transfer/study/BabelStream_SYCL2020_double_init_arrays_even_odd_fission/native/candidate.cpp:8:36: error: ‘i’ does not name a type\n    8 | for (size_t i = 0; i < array_size; i++)\n      |                                    ^\n/workspace/eval/expression_study/results_rev5_transfer/study/BabelStream_SYCL2020_double_init_arrays_even_odd_fission/native/candidate.cpp:10:1: error: expected declaration before ‘}’ token\n   10 | }\n      | ^\n/workspace/eval/expression_study/results_rev5_transfer/study/BabelStream_SYCL2020_double_init_arrays_even_odd_fission/native/candidate.cpp:11:1: error: expected declaration before ‘}’ token\n   11 | }\n      | ^\n",
+                "error": "compilation_failed",
+                "revision": "candidate"
+              }
+            ],
+            "status": "infrastructure_error"
+          },
+          {
+            "config": "ASan",
+            "errors": [
+              {
+                "diagnostics": "/workspace/eval/expression_study/results_rev5_transfer/study/BabelStream_SYCL2020_double_init_arrays_even_odd_fission/native/candidate.cpp:6:5: error: use of undeclared identifier 'i'\n  c[i] = initC;\n    ^\n/workspace/eval/expression_study/results_rev5_transfer/study/BabelStream_SYCL2020_double_init_arrays_even_odd_fission/native/candidate.cpp:8:1: error: expected unqualified-id\nfor (size_t i = 0; i < array_size; i++)\n^\n/workspace/eval/expression_study/results_rev5_transfer/study/BabelStream_SYCL2020_double_init_arrays_even_odd_fission/native/candidate.cpp:10:1: error: extraneous closing brace ('}')\n}\n^\n/workspace/eval/expression_study/results_rev5_transfer/study/BabelStream_SYCL2020_double_init_arrays_even_odd_fission/native/candidate.cpp:11:1: error: extraneous closing brace ('}')\n}\n^\n4 errors generated.\n",
+                "error": "compilation_failed",
+                "revision": "candidate"
+              }
+            ],
+            "status": "infrastructure_error"
+          },
+          {
+            "config": "UBSan",
+            "errors": [
+              {
+                "diagnostics": "/workspace/eval/expression_study/results_rev5_transfer/study/BabelStream_SYCL2020_double_init_arrays_even_odd_fission/native/candidate.cpp:6:5: error: use of undeclared identifier 'i'\n  c[i] = initC;\n    ^\n/workspace/eval/expression_study/results_rev5_transfer/study/BabelStream_SYCL2020_double_init_arrays_even_odd_fission/native/candidate.cpp:8:1: error: expected unqualified-id\nfor (size_t i = 0; i < array_size; i++)\n^\n/workspace/eval/expression_study/results_rev5_transfer/study/BabelStream_SYCL2020_double_init_arrays_even_odd_fission/native/candidate.cpp:10:1: error: extraneous closing brace ('}')\n}\n^\n/workspace/eval/expression_study/results_rev5_transfer/study/BabelStream_SYCL2020_double_init_arrays_even_odd_fission/native/candidate.cpp:11:1: error: extraneous closing brace ('}')\n}\n^\n4 errors generated.\n",
+                "error": "compilation_failed",
+                "revision": "candidate"
+              }
+            ],
+            "status": "infrastructure_error"
+          }
+        ],
+        "infrastructure_errors": 4,
+        "mismatches": 0,
+        "speedup_measured": false
+      },
+      "project": "BabelStream",
+      "provenance": {
+        "original": {
+          "artifacts": {
+            "llvm_ir": "/workspace/eval/expression_study/results_rev5_transfer/study/BabelStream_SYCL2020_double_init_arrays_even_odd_fission/original/kernel.ll",
+            "objdump": "/workspace/eval/expression_study/results_rev5_transfer/study/BabelStream_SYCL2020_double_init_arrays_even_odd_fission/original/kernel.objdump.txt",
+            "object": "/workspace/eval/expression_study/results_rev5_transfer/study/BabelStream_SYCL2020_double_init_arrays_even_odd_fission/original/kernel.o",
+            "source": "/workspace/eval/expression_study/results_rev5_transfer/study/BabelStream_SYCL2020_double_init_arrays_even_odd_fission/original/kernel.cpp"
+          },
+          "attributions": [],
+          "compiler": "Clang",
+          "effects": [],
+          "flags": [
+            "-O3",
+            "-mavx2",
+            "-std=c++17",
+            "-ffp-contract=off",
+            "-gline-tables-only"
+          ],
+          "function": "kernel",
+          "llvm_ir_sha256": "5a6a1196cb7dec9fa09c8f56b61788f14a3d78ceb54effa6bd15045ab4f56ca1",
+          "object_sha256": "a3f7284734ca8b88617f3b8fec2f7fd2e8b13c3fe13b8bf948131613b1efcdc0",
+          "scope": "supported flat loops; source -> optimized LLVM IR -> hashed ELF object; no runtime-path or speedup claim",
+          "source_sha256": "58f00468578d7eed0ecc6072647d12cc02deec7c409ac6bb76762913c903f8d5",
+          "status": "completed",
+          "unsupported_loops": [
+            {
+              "loop_id": "kernel.cpp:4:1",
+              "reason": "unsupported_loop_shape_or_expression"
+            }
+          ]
+        }
+      },
+      "role": "fresh_transfer",
+      "source_sha256": {
+        "candidate": "4aa854c3669215887f4d1e6f1edaf8798310bc6ca30ea9bad6a6acf35ce3affe",
+        "original": "58f00468578d7eed0ecc6072647d12cc02deec7c409ac6bb76762913c903f8d5"
+      },
+      "summary": {
+        "analysis_infrastructure_errors": 1,
+        "certificate_status": "unknown",
+        "correctness_and_traced_simd_same_pair": false,
+        "expression_status": null,
+        "independently_replayed_verified": false,
+        "native_infrastructure_errors": 4,
+        "native_mismatches": 0,
+        "simd_gained_same_pair": false,
+        "speedup_measured": false,
+        "traced_expression_ids": [],
+        "traced_transitions": {}
+      },
+      "upstream_provenance": {
+        "adaptation": "The byte-exact PAGEFAULT host loop is wrapped in a free kernel with T=double and std::size_t. No device queue or SYCL runtime is part of this isolated correctness experiment.",
+        "adapter_prelude": "#include <cstddef>\nusing std::size_t;\n",
+        "adapter_sha256": "a12e3ca9979232185ceaf3856c02c5d59ab4ce2ddf416cd3676890665e08d026",
+        "adapter_signature": "std::size_t array_size, double* a, double* b, double* c, double initA, double initB, double initC",
+        "alias_profiles": [
+          {
+            "kind": "exact",
+            "relation": "b==c",
+            "sizes": [
+              1,
+              8,
+              33
+            ]
+          }
+        ],
+        "commit": "e01b4a41c98c09c5dfba486efe09cf2e8cd138b8",
+        "compile_contract": "C++17; no fast-math, FMA contraction or restrict added.",
+        "end_byte": 5193,
+        "end_line": 200,
+        "function": "init_arrays",
+        "license": "BabelStream custom redistribution/publication license in LICENSE",
+        "license_path": "eval/hpc_corpus/sources_rev5/BabelStream/e01b4a41c98c09c5dfba486efe09cf2e8cd138b8/LICENSE",
+        "license_sha256": "7d2e4e8166d0656f6648ad495dc44c1176667ed1aa0473c177397a54d35a9112",
+        "loop_sha256": "ab37177eb3815a8a22748a78d7b02abfb6468ff6cec49650977faa4916d564dc",
+        "native_comparison": "Exact bitwise array hashes plus explicit observable values; no timing.",
+        "native_driver": "\n#include <cstddef>\n#include <cstdint>\n#include <cstring>\n#include <iomanip>\n#include <iostream>\n#include <sstream>\n#include <string>\n#include <vector>\nstatic uint64_t mix(uint64_t left, uint64_t right) {\n  return (left ^ right) * UINT64_C(1099511628211);\n}\ntemplate <typename T> static uint64_t exact_bits(const T& value) {\n  uint64_t bits = 0;\n  static_assert(sizeof(T) <= sizeof(bits), \"unexpected scalar size\");\n  std::memcpy(&bits, &value, sizeof(T));\n  return bits;\n}\ntemplate <typename T>\nstatic void hash_cells(uint64_t& hash, const T* values, std::size_t count) {\n  for (std::size_t index = 0; index < count; ++index)\n    hash = mix(hash, exact_bits(values[index]));\n}\nstatic int input_value(int slot, int index) {\n  return (index * 37 + slot * 61 + 19) % 257 - 128;\n}\n\nusing Scalar = double;\nvoid kernel(std::size_t, Scalar*, Scalar*, Scalar*, Scalar, Scalar, Scalar);\nstatic std::string run_case(std::size_t n, bool alias_b_c, const std::string& name) {\n  std::vector<Scalar> a(n + 1), b(n + 1), c(n + 1);\n  for (std::size_t index = 0; index < n + 1; ++index) {\n    a[index] = static_cast<Scalar>(input_value(0, static_cast<int>(index))) / 7;\n    b[index] = static_cast<Scalar>(input_value(1, static_cast<int>(index))) / 7;\n    c[index] = static_cast<Scalar>(input_value(2, static_cast<int>(index))) / 7;\n  }\n  Scalar* c_pointer = alias_b_c ? b.data() : c.data();\n  kernel(n, a.data(), b.data(), c_pointer,\n         static_cast<Scalar>(1.25), static_cast<Scalar>(-2.5), static_cast<Scalar>(3.75));\n  uint64_t hash = UINT64_C(1469598103934665603);\n  hash_cells(hash, a.data(), n);\n  hash_cells(hash, b.data(), n);\n  hash_cells(hash, c_pointer, n);\n  const uint64_t observed_b = n ? exact_bits(b[0]) : 0;\n  const uint64_t observed_c = n ? exact_bits(c_pointer[0]) : 0;\n  std::ostringstream output;\n  output << name << \" \" << std::hex << std::setw(16) << std::setfill('0') << hash\n         << \";b=\" << observed_b << \";c=\" << observed_c;\n  return output.str();\n}\nint main() {\n  for (std::size_t n : {0, 1, 2, 3, 7, 8, 31, 32, 33, 1024})\n    std::cout << run_case(n, false, \"size_\" + std::to_string(n)) << \"\\n\";\n  for (std::size_t n : {1, 8, 33})\n    std::cout << run_case(n, true, \"alias_b_c_\" + std::to_string(n)) << \"\\n\";\n  return 0;\n}\n",
+        "native_driver_sha256": "3a0e5ec3d48e7bf1cde091f2fa3ee4bc78378f99ef53f6bf049c26b3b97d306b",
+        "native_sizes": [
+          0,
+          1,
+          2,
+          3,
+          7,
+          8,
+          31,
+          32,
+          33,
+          1024
+        ],
+        "path": "src/sycl2020-usm/SYCLStream2020.cpp",
+        "project": "BabelStream",
+        "repository": "https://github.com/UoB-HPC/BabelStream",
+        "selection_rank_sha256": "e6d0a3be3192561a786f8b9eb04924e708e64cc6d7a1699fb5fb369e41bab52d",
+        "snapshot_path": "eval/hpc_corpus/sources_rev5/BabelStream/e01b4a41c98c09c5dfba486efe09cf2e8cd138b8/src/sycl2020-usm/SYCLStream2020.cpp",
+        "snapshot_sha256": "6d36fb3a0d1213d92377a5a0af226dba4e2f76997c33fb99f1012b9101009c48",
+        "start_byte": 5094,
+        "start_line": 196,
+        "transformation": {
+          "candidate_loop_count": 2,
+          "cloned_pure_prefix_statements": [],
+          "fp_expressions_changed": false,
+          "groups": [
+            [
+              0,
+              2
+            ],
+            [
+              1
+            ]
+          ],
+          "iteration_domains_changed": false,
+          "kind": "mechanical_loop_fission",
+          "loop_header": "for (size_t i = 0; i < array_size; i++)",
+          "restrict_added": false
+        },
+        "upstream_element_types": "double in the adapter; upstream loop is templated and retains size_t induction",
+        "upstream_loop_byte_exact": true
+      }
+    }
+  ],
+  "corpus_path": "/workspace/eval/expression_study/results_rev5_transfer/corpus.json",
+  "corpus_sha256": "5a27ed72eccde8d787534c5ebdffaf2efde21a2134865ad50407f8b18095115c",
+  "environment": {
+    "clang": "Debian clang version 14.0.6",
+    "gcc": "g++ (Debian 12.2.0-14+deb12u1) 12.2.0",
+    "network": "none",
+    "objdump": "GNU objdump (GNU Binutils for Debian) 2.40",
+    "platform": "Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.36",
+    "python": "3.11.16"
+  },
+  "implementation_files": {
+    "Backend/verification/certificate_verifier.py": "da69b094bf7238ee42c612b98f9da92c44baed8637835af8380192238172804a",
+    "Backend/verification/effect_ir.py": "4c5c7d8f06223b5aae98860c123cc561b26c9c806fad9e3e8c74d2600b73be42",
+    "Backend/verification/expression_provenance.py": "aa767b2d4abbc375ab812641a790554efa94de3c8c1b4828f75dec1aa41b44a1",
+    "Backend/verification/fission_certificate.py": "e1a718ff008dbda07175a674b21494a745e71eb407b8136772a3b68b45f8b055",
+    "Backend/verification/integer_reduction.py": "8408cdafd2a0b0f5cdab3a2de30668af7461c39dee702bad7f5b30968c2c5a20",
+    "Backend/verification/integer_reduction_replay.py": "86aea823863d2b132e5664920c800758aa43480a7a2f25386321abfdb04e203f",
+    "Backend/verification/loop_split.py": "91d1a9df12712de98e2001bbc6a8db0f8c0738fe4b8ae49ba44a182d3c9320b3",
+    "Backend/verification/source_fission.py": "cf2ff7b75439c7c85ac40e351621d74bdbcc0f5e94d77cf63f12a2b619dcc9ec",
+    "eval/expression_study/integer_reduction_study.py": "7fbe8a03d30ef82e060035f0f2293e62ce338b3a00e4051ec17fde1c258022d5"
+  },
+  "implementation_sha256": "6d6d07ddea0616283d379693865db2440d6c50aa08700f6e307fb0661f7bf0d9",
+  "limitations": [
+    "This runner evaluates an already selected corpus; freshness is defined by its corpus protocol.",
+    "Native differential inputs are bounded by the frozen adapter contract.",
+    "Emitted SIMD is tied to concrete ExpressionIDs and hashed ELF objects.",
+    "No runtime-path or speedup claim is made."
+  ],
+  "protocol": "isac-integer-scalar-reduction-native-v1",
+  "report_sha256": "3dd8b8d4e372a8b43fde294c3364fa68fec06c375a0e3fd16531aa1049aceb04",
+  "summary": {
+    "analysis_infrastructure_errors": 4,
+    "certificate_outcomes": {
+      "unknown": 4
+    },
+    "correctness_and_traced_simd_pairs": 0,
+    "independent_outcomes": {
+      "unknown": 4
+    },
+    "independently_replayed": 0,
+    "independently_replayed_verified": 0,
+    "native_infrastructure_errors": 16,
+    "native_mismatches": 0,
+    "selected_cases": 4,
+    "selection_shortfall": 4,
+    "simd_gained_pairs": 0,
+    "speedup_measured": false,
+    "target_pairs": 8,
+    "traced_simd_pairs": 0,
+    "traced_transition_counts": {}
+  }
+}

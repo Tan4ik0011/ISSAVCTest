@@ -163,6 +163,7 @@ def test_result_from_dict_round_trip() -> None:
             severity="LOW", recommendation="fix it",
         )],
         metrics=[HPCMetric(name="m", value="v", description="d", line=1, context="ctx")],
+        expression_provenance={"status": "unknown", "functions": {}},
     )
     d = result.to_dict()
     restored = _result_from_dict(d)
@@ -170,6 +171,8 @@ def test_result_from_dict_round_trip() -> None:
     assert len(restored.issues) == 1
     assert restored.issues[0].line == 10
     assert len(restored.metrics) == 1
+    assert restored.expression_provenance == {"status": "unknown", "functions": {}}
+    assert "expression_provenance" not in AnalysisResult().to_dict()
 
 
 def test_sqlite_persists_across_instances(tmp_path) -> None:

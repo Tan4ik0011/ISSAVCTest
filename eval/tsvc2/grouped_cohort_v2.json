@@ -1,0 +1,181 @@
+{
+  "schema_version": 2,
+  "source": "work/tsvc2-source/src/tsvc.c",
+  "source_sha256": "65da5843203915198426573d9465b8f5a59661cdb47dc9480d62b27bf20c8aa7",
+  "profile": "work/tsvc2-profile-fiveclass-20260927.json",
+  "profile_sha256": "ef2cd963af59d038d16c810f3b69b9bb126e29cce06aa9f301139f6efb01475a",
+  "selection_rule": "computational loop with explicit missed remark from GCC and Clang and no vectorized remark at its header",
+  "diagnostic_scope": "exact AST loop header line; missing remark remains unresolved",
+  "compiler_runs": [
+    {
+      "compiler": "GCC",
+      "version": "gcc (Debian 12.2.0-14+deb12u1) 12.2.0",
+      "flags": [
+        "-fopt-info-vec-all",
+        "-O3",
+        "-march=native",
+        "-std=c99"
+      ],
+      "compile_ok": true,
+      "error": ""
+    },
+    {
+      "compiler": "Clang",
+      "version": "Debian clang version 14.0.6",
+      "flags": [
+        "-Rpass=loop-vectorize",
+        "-Rpass-missed=loop-vectorize",
+        "-Rpass-analysis=loop-vectorize",
+        "-O3",
+        "-march=native",
+        "-std=c99"
+      ],
+      "compile_ok": true,
+      "error": ""
+    }
+  ],
+  "totals": {
+    "all_loops": 300,
+    "driver_loops": 138,
+    "computational_loops": 162,
+    "target_loops": 50,
+    "target_functions": 50,
+    "by_evaluation_role": {
+      "compiler_disagreement_or_partial_report": 28,
+      "control_both_vectorized": 58,
+      "excluded_driver": 138,
+      "target_both_explicit_miss": 50,
+      "unresolved_without_two_explicit_misses": 26
+    },
+    "target_splits": {
+      "dev": 9,
+      "test": 11,
+      "train": 30
+    }
+  },
+  "groups": [
+    {
+      "group": "H00_driver",
+      "description": "Outer repetition and measurement loops; never a direct vectorization target",
+      "all_loops": 138,
+      "target_loops": 0,
+      "target_examples": []
+    },
+    {
+      "group": "G01_fixed_element",
+      "description": "Write a[i] while reading a fixed element of the same array",
+      "all_loops": 3,
+      "target_loops": 2,
+      "target_examples": [
+        "tsvc_s1113_182",
+        "tsvc_s293_2164"
+      ]
+    },
+    {
+      "group": "G02_reduction",
+      "description": "Scalar reduction candidate, including conditional reductions",
+      "all_loops": 14,
+      "target_loops": 9,
+      "target_examples": [
+        "tsvc_s141_643",
+        "tsvc_s312_2323",
+        "tsvc_s314_2370",
+        "tsvc_s315_2401",
+        "tsvc_s316_2429",
+        "tsvc_s317_2456"
+      ]
+    },
+    {
+      "group": "G03_branch",
+      "description": "Branching without a detected reduction or recurrence",
+      "all_loops": 21,
+      "target_loops": 2,
+      "target_examples": [
+        "tsvc_s258_1626",
+        "tsvc_s277_1854"
+      ]
+    },
+    {
+      "group": "G04_call",
+      "description": "Function call within a computational loop",
+      "all_loops": 7,
+      "target_loops": 3,
+      "target_examples": [
+        "tsvc_s318_2487",
+        "tsvc_s3113_2663",
+        "tsvc_s451_3270"
+      ]
+    },
+    {
+      "group": "G05_recurrence",
+      "description": "Detected loop-carried recurrence",
+      "all_loops": 37,
+      "target_loops": 22,
+      "target_examples": [
+        "tsvc_s116_274",
+        "tsvc_s126_513",
+        "tsvc_s211_962",
+        "tsvc_s212_985",
+        "tsvc_s1213_1006",
+        "tsvc_s221_1029"
+      ]
+    },
+    {
+      "group": "G06_nested",
+      "description": "Nested computational loop requiring joint dependence review",
+      "all_loops": 24,
+      "target_loops": 0,
+      "target_examples": []
+    },
+    {
+      "group": "G07_mixed_recurrence_branch",
+      "description": "Recurrence combined with branching",
+      "all_loops": 6,
+      "target_loops": 4,
+      "target_examples": [
+        "tsvc_s123_428",
+        "tsvc_s341_2820",
+        "tsvc_s342_2848",
+        "tsvc_s343_2877"
+      ]
+    },
+    {
+      "group": "G08_indirect",
+      "description": "Indirect or non-affine indexing",
+      "all_loops": 7,
+      "target_loops": 0,
+      "target_examples": []
+    },
+    {
+      "group": "G09_stride",
+      "description": "Strided access or non-unit iteration step",
+      "all_loops": 4,
+      "target_loops": 0,
+      "target_examples": []
+    },
+    {
+      "group": "G10_switch",
+      "description": "Switch-based control flow",
+      "all_loops": 1,
+      "target_loops": 1,
+      "target_examples": [
+        "tsvc_s442_3197"
+      ]
+    },
+    {
+      "group": "G90_unclassified",
+      "description": "No listed structural marker; requires source-level diagnosis",
+      "all_loops": 38,
+      "target_loops": 7,
+      "target_examples": [
+        "tsvc_s114_206",
+        "tsvc_s118_301",
+        "tsvc_s2251_1425",
+        "tsvc_s255_1552",
+        "tsvc_s281_2063",
+        "tsvc_s291_2113"
+      ]
+    }
+  ],
+  "review_policy": "group and class labels are screening hypotheses, not gold causes or transformation safety proofs"
+}

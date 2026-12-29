@@ -1,0 +1,54 @@
+"""Conservative streaming plans for callable, externally sized row regions."""
+from __future__ import annotations
+import math
+from .numeric_harness import scalar_kind,PRIMITIVE_KINDS
+from .row_kernel_ir import evaluate
+from .row_portfolio_harness import llc_size_bytes
+
+
+def streaming_row_profile(exp,case,output_bytes,calibration):
+    if not case or exp.fn.get('program_harness'):
+        return None,{'reason':'no_proved_streaming_input_for_whole_program'}
+    roles=exp.fn['bound_parameter_roles'];values={}
+    allocation=0;d=max(case['n'],1);capacity=max(64,(d+4)**2)
+    for p in exp.fn['parameters']:
+        kind=scalar_kind(p);name=p['name']
+        if kind in PRIMITIVE_KINDS:
+            values[name]=0 if p['usr'] in roles.get('lower',[]) and p['usr'] not in roles.get('upper',[]) else 1 if p['usr'] in roles.get('step',[]) and p['usr'] not in roles.get('upper',[]) else case['n'] if kind not in ('FLOAT','DOUBLE','BOOL') else .5
+        elif p['kind']=='POINTER' and not p['dimensions'] and p['element_type'].replace('const','').strip() in ('double','float'):
+            allocation+=(capacity+8)*(8 if 'double' in p['element_type'] else 4)
+        else:
+            return None,{'reason':'streaming_allocation_or_container_extent_not_proved'}
+    llc=llc_size_bytes();plans=[]
+    for region in exp.row_regions:
+        if region['function_usr']!=exp.fn['usr']:continue
+        shape=region['shape'];ir=shape.kernel_ir
+        try:
+            if shape.gamma not in values:continue
+            rows=evaluate(dict(shape.role_expressions)['rows'],values)
+            lo=evaluate(ir.reduction_start,values);hi=evaluate(ir.reduction_end,values)
+            us=evaluate(ir.update_start,values);ue=evaluate(ir.update_end,values)
+            rs=evaluate(ir.matrix.row_stride,values);cs=evaluate(ir.matrix.column_stride,values)
+            vs=evaluate(ir.vector.column_stride,values);off=evaluate(ir.matrix.offset,values);vo=evaluate(ir.vector.offset,values)
+        except (KeyError,TypeError):continue
+        end=max(hi,ue);width=8 if shape.scalar_type=='float' else 4
+        if ir.matrix.layout!='flat' or not (2<=rows<=1024 and 0<=lo<hi<=1048576 and hi-lo>=2*width and 0<=us<=ue<=1048576 and cs>0 and vs>0 and off>=0 and vo>=0):continue
+        if not (rs>=(end-1)*cs+1 or rs==1 and cs>=rows):continue
+        if off+(rows-1)*rs+(end-1)*cs+case['offset']>=capacity+8 or vo+(end-1)*vs+case['offset']>=capacity+8:continue
+        union=(hi-lo)+(ue-us)-max(0,min(hi,ue)-max(lo,us))
+        touched=(rows+1)*union*(4 if shape.scalar_type=='float' else 8)
+        if touched<=0:continue
+        count=max(2,math.ceil(4*llc/touched),calibration.get('batch_count',1))
+        if count>32768 or allocation*(count+1)>512*1024**2:continue
+        chunk=max(1,min(count,4*1024**2//max(1,output_bytes)))
+        plans.append((touched,{'batch_count':count,'observation_chunk_count':chunk,'llc_bytes':llc,
+            'max_batch_count':32768,'allocation_budget_bytes':512*1024**2,
+            'touched_bytes_per_input_lower_bound':touched,'touched_bytes_lower_bound':touched*count,
+            'allocated_bytes_lower_bound':allocation*count,'streaming_target_bytes':4*llc,
+            'geometry':{'rows':rows,'n':hi,'start':lo,'row_stride':rs,'column_stride':cs,'vector_stride':vs},
+            'region_offset':shape.loop_offset,'cache_regime':'beyond_llc','independent_inputs':True,
+            'captured_scalar_values':values,
+            'hardware_cache_misses_measured':False,'qualification':'every bank compared natively between complete original and candidate functions; all caller storage, return and FP environment'}))
+    if not plans:return None,{'reason':'no_proved_streaming_row_geometry','llc_bytes':llc}
+    _,plan=max(plans,key=lambda p:p[0])
+    return {**case,**plan},plan

@@ -1,0 +1,963 @@
+{
+  "corpus_sha256": "6ba86c57cb90417864375e43c72e6126d83374206a438d3c047ce5dba8278575",
+  "corpus_version": "expression-fission-corpus-v3",
+  "ground_truth_evaluation": {
+    "all": {
+      "cases": 7,
+      "certificate_outcomes": {
+        "unknown": 7
+      },
+      "decisive_accuracy": null,
+      "decisive_coverage": 0.0,
+      "end_to_end_accuracy": 0.0,
+      "false_rejected": 0,
+      "false_verified": 0,
+      "labels": {
+        "equivalent": 2,
+        "non_equivalent": 5
+      },
+      "missed_verified": 2,
+      "verified_rate": 0.0
+    },
+    "blinded": {
+      "cases": 7,
+      "certificate_outcomes": {
+        "unknown": 7
+      },
+      "decisive_accuracy": null,
+      "decisive_coverage": 0.0,
+      "end_to_end_accuracy": 0.0,
+      "false_rejected": 0,
+      "false_verified": 0,
+      "labels": {
+        "equivalent": 2,
+        "non_equivalent": 5
+      },
+      "missed_verified": 2,
+      "verified_rate": 0.0
+    }
+  },
+  "implementation_sha256": "78f71bafa41429d748196814f5aafa089fa960e1bc4911db39d182a5310c09f5",
+  "leakage_checks": {
+    "disjoint_all_source_revisions": true,
+    "disjoint_candidate_sources": true,
+    "disjoint_case_ids": true,
+    "disjoint_families": true,
+    "disjoint_original_sources": true,
+    "split_selected_before_certificates": true
+  },
+  "limitations": [
+    "Source labels are a single-agent semantics review, not human annotation.",
+    "All seven upstream HPC cases have labels authored before the v3 runs.",
+    "The seven-case corpus and three projects do not support corpus-scale statistical claims or broad HPC coverage claims.",
+    "Correctness, emitted SIMD and measured speedup are separate evidence classes.",
+    "Native SIMD rows remain unknown when the Clang/ELF toolchain is unavailable.",
+    "Templates and upstream types use explicit shared compile shims/adapters; these are execution context, not modifications to the extracted originals.",
+    "Decisive v3 rows use narrow zero-store, alias-reordering or loop-carried-scalar proofs; arbitrary FP fission still fails closed to unknown and no general C++ equivalence is claimed."
+  ],
+  "native": {
+    "requested": true,
+    "scope": "Compile-only source/LLVM/ELF evidence; no execution or speedup",
+    "status": "available"
+  },
+  "protocol": "fission-expression-matrix-v1",
+  "protocol_revision": "legacy-certificate-relative-ablations-v1",
+  "records": [
+    {
+      "arms": {
+        "ablation_without_dependence_order": "unknown",
+        "ablation_without_fp_trace": "unknown",
+        "fp_trace_only_baseline": "unknown",
+        "full_certificate": "unknown",
+        "order_only_baseline": "unknown"
+      },
+      "candidate_sha256": "b74a4b0df347c9b200f9d4bc762e9aa1a7bab6edbe9a00163c326a4bf308243b",
+      "case_id": "minife_fused_waxpby_split_reversed",
+      "certificate": {
+        "assumptions": [
+          "Source and candidate bytes are bound by SHA-256.",
+          "Exact FP and no additional FMA/fast-math contract for FP proofs.",
+          "No aliasing restriction is invented; declared restrict is part of the source.",
+          "SIMD evidence is emitted-code evidence, not a runtime-path or speedup claim.",
+          "A certificate with formal_proof=false is bounded evidence, not a mechanized proof."
+        ],
+        "candidate_sha256": "dfda23da7de52efd7c9adbba8db9759b1f30043efe4ad341e00b2b1a184a77e9",
+        "certificate_schema": "isac.fission-certificate.v3",
+        "evidence_records": {
+          "expression_bindings": true,
+          "fission": false,
+          "fp_certificate": true,
+          "simd_evidence": true,
+          "source_schedule": true
+        },
+        "evidence_sha256": "2bfb75cfb587fa0f9da9c501d28b42b61e96ead66290fd29173ffeb623e1f18d",
+        "expression_bindings": [],
+        "expression_status": "unknown",
+        "formal_proof": false,
+        "fp_certificate": {
+          "decision": "needs_review",
+          "formal_proof": false,
+          "reason": "FP certificate unavailable: Unsupported function signature. Supported forms:\nvoid <name>(double*, double*, int, int)\nvoid <name>(double*, double*, int)\nvoid <name>(double*, double*, int, int, int)\nvoid <name>(float*, float*, int, int)\nvoid <name>(float*, float*, int)\nvoid <name>(int*, int*, int)\nvoid <name>(int*, int*, int, int)\ndouble <name>(double*, int)\ndouble <name>(float*, int)\nvoid <name>(double*, double*, double*, int, int, int)\n<type> <name>(<type>*, …) — any ptr type, 1-4 pointers, up to 4 ints, 0-2 doubles"
+        },
+        "function": "fused_waxpby",
+        "policy": "fission_expression_certificate_v3",
+        "proof_rule_id": "bounded.fail-closed.v1",
+        "reason": "recognized_fission_requires_general_fp_proof",
+        "scope": "Bounded source-level fission/FP certificate with optional expression SIMD evidence; native execution and measured speedup are separate",
+        "simd_evidence": {
+          "after_object_sha256": "361e8ad0d9b4594a132ce9ed5fe1dab8fdfdcbbbb8398d38f748415820876332",
+          "before_object_sha256": "9df1a88699e26cd5355610ea1c7274d18e782ffe15ac40c3f0ede6a7a0b7641e",
+          "evidence_scope": "Stable ExpressionID SIMD evidence only; fission correctness remains unknown",
+          "reason": "paired_expression_provenance",
+          "scope": "Emitted SIMD only; no runtime-path or speedup claim",
+          "status": "completed",
+          "transitions": {}
+        },
+        "source_schedule": {
+          "candidate_loop_ids": [
+            "candidate.cpp:45:3",
+            "candidate.cpp:48:1"
+          ],
+          "candidate_statement_counts": [
+            1,
+            1
+          ],
+          "cloned_prefix_statements": [],
+          "groups": [
+            [
+              1
+            ],
+            [
+              0
+            ]
+          ],
+          "loop_header": "for ( int i = 0 ; i < n ; ++ i )",
+          "original_loop_id": "original.cpp:45:3",
+          "reason": "recognized_fission_requires_general_fp_proof",
+          "recognized": true,
+          "status": "unknown"
+        },
+        "source_sha256": "e9453c473e66864eb766769b25d840b28f342fccb64e7cb46ba6135aefb62cf0",
+        "status": "unknown",
+        "supported_grammar": {
+          "domains": "identical normalized loop headers; no changed iteration domain",
+          "excluded": [
+            "volatile zero-store proof",
+            "user-defined conversion in zero-store proof",
+            "changed loop domains or surrounding tokens",
+            "unresolved aliasing and loop-carried scalar recurrence",
+            "general C++ interprocedural equivalence"
+          ],
+          "language": "C++17 subset; complete supported fission only",
+          "statements": "pure nonvolatile arithmetic zero stores, or separately audited pointwise fission with stable Effect IR ExpressionIDs"
+        }
+      },
+      "family": "minife_fused_waxpby",
+      "ground_truth": {
+        "blinded": true,
+        "label": "non_equivalent",
+        "method": "source_semantics_review_before_v3_certificate",
+        "rationale": "The upstream signature has no restrict or non-aliasing contract. The candidate runs the w2 pass before the w pass. If w aliases x2/y2, the original w2 expression observes the same-iteration w update, while the reversed candidate reads the old x2/y2 values.",
+        "reviewer": "single_agent_source_review_not_human"
+      },
+      "native_error": "",
+      "original_sha256": "9e1461e6aea844699c4929e4b670e8358062d6ac2fa2a69ff2fed70943ebc3e3",
+      "split": "development",
+      "upstream": {
+        "commit": "c79e0f7f7afdd6c8191936efce7a668316159cc3",
+        "function": "fused_waxpby",
+        "license": "LGPL-2.1-or-later (upstream source notice)",
+        "path": "ref/src/Vector_functions.hpp",
+        "project": "miniFE",
+        "repository": "https://github.com/Mantevo/miniFE"
+      }
+    },
+    {
+      "arms": {
+        "ablation_without_dependence_order": "unknown",
+        "ablation_without_fp_trace": "unknown",
+        "fp_trace_only_baseline": "unknown",
+        "full_certificate": "unknown",
+        "order_only_baseline": "unknown"
+      },
+      "candidate_sha256": "b77e588f279c8ab182ed53312f7a34eb4460260e8e81f2fcd946302b60decf27",
+      "case_id": "hecbench_cross_kernel_output_fission",
+      "certificate": {
+        "assumptions": [
+          "Source and candidate bytes are bound by SHA-256.",
+          "Exact FP and no additional FMA/fast-math contract for FP proofs.",
+          "No aliasing restriction is invented; declared restrict is part of the source.",
+          "SIMD evidence is emitted-code evidence, not a runtime-path or speedup claim.",
+          "A certificate with formal_proof=false is bounded evidence, not a mechanized proof."
+        ],
+        "candidate_sha256": "ed8363f981669f2a4d80be467ce0220f33d515481523201336f29f22a8fb0800",
+        "certificate_schema": "isac.fission-certificate.v3",
+        "evidence_records": {
+          "expression_bindings": true,
+          "fission": false,
+          "fp_certificate": true,
+          "simd_evidence": true,
+          "source_schedule": false
+        },
+        "evidence_sha256": "786a5ef97e202228d84c0ea93849ab608f97f37b20693b460a1bab41996ba235",
+        "expression_bindings": [],
+        "expression_status": "unknown",
+        "formal_proof": false,
+        "fp_certificate": {
+          "decision": "needs_review",
+          "formal_proof": false,
+          "reason": "FP certificate unavailable: Unsupported function signature. Supported forms:\nvoid <name>(double*, double*, int, int)\nvoid <name>(double*, double*, int)\nvoid <name>(double*, double*, int, int, int)\nvoid <name>(float*, float*, int, int)\nvoid <name>(float*, float*, int)\nvoid <name>(int*, int*, int)\nvoid <name>(int*, int*, int, int)\ndouble <name>(double*, int)\ndouble <name>(float*, int)\nvoid <name>(double*, double*, double*, int, int, int)\n<type> <name>(<type>*, …) — any ptr type, 1-4 pointers, up to 4 ints, 0-2 doubles"
+        },
+        "function": "cross_kernel",
+        "policy": "fission_expression_certificate_v3",
+        "proof_rule_id": "bounded.fail-closed.v1",
+        "reason": "fission_not_recognized",
+        "scope": "Bounded source-level fission/FP certificate with optional expression SIMD evidence; native execution and measured speedup are separate",
+        "simd_evidence": {
+          "after_object_sha256": "0273236484536edcce5b955169a51ee0c6f7ffe169193bdb86ee453d1a565bd2",
+          "before_object_sha256": "7ab8aea7ac5f52a61da31486656ebcca0c3db1e3e40de30154010b58e14c4fdf",
+          "evidence_scope": "Stable ExpressionID SIMD evidence only; fission correctness remains unknown",
+          "reason": "paired_expression_provenance",
+          "scope": "Emitted SIMD only; no runtime-path or speedup claim",
+          "status": "completed",
+          "transitions": {}
+        },
+        "source_sha256": "d633307e3926e10b982e97b941f96f81ff36cc1f246936ba3c9127ebd598db16",
+        "status": "unknown",
+        "supported_grammar": {
+          "domains": "identical normalized loop headers; no changed iteration domain",
+          "excluded": [
+            "volatile zero-store proof",
+            "user-defined conversion in zero-store proof",
+            "changed loop domains or surrounding tokens",
+            "unresolved aliasing and loop-carried scalar recurrence",
+            "general C++ interprocedural equivalence"
+          ],
+          "language": "C++17 subset; complete supported fission only",
+          "statements": "pure nonvolatile arithmetic zero stores, or separately audited pointwise fission with stable Effect IR ExpressionIDs"
+        }
+      },
+      "family": "hecbench_cross_kernel",
+      "ground_truth": {
+        "blinded": true,
+        "label": "non_equivalent",
+        "method": "source_semantics_review_before_v3_certificate",
+        "rationale": "out may alias x1/x2. The original computes all three components before any component store. Separate passes re-read source values after earlier component stores, so an out==x1 input distinguishes them.",
+        "reviewer": "single_agent_source_review_not_human"
+      },
+      "native_error": "",
+      "original_sha256": "8a1f3b21457d0b4d06a55bf927c84ca3c49b264299144cde694b2da759eb7598",
+      "split": "development",
+      "upstream": {
+        "commit": "15fdcde284b70fa965eec1eb587a34e881267a8c",
+        "function": "cross_kernel",
+        "license": "BSD-3-Clause (HeCBench root LICENSE)",
+        "path": "src/cross-omp/main.cpp",
+        "project": "HeCBench",
+        "repository": "https://github.com/zjin-lcf/HeCBench"
+      }
+    },
+    {
+      "arms": {
+        "ablation_without_dependence_order": "unknown",
+        "ablation_without_fp_trace": "unknown",
+        "fp_trace_only_baseline": "unknown",
+        "full_certificate": "unknown",
+        "order_only_baseline": "unknown"
+      },
+      "candidate_sha256": "cfaa75037f5b2cba72fc1ac48e38ed7e8000aa536601caf8507670d4f5925422",
+      "case_id": "hecbench_cross2_kernel_output_fission",
+      "certificate": {
+        "assumptions": [
+          "Source and candidate bytes are bound by SHA-256.",
+          "Exact FP and no additional FMA/fast-math contract for FP proofs.",
+          "No aliasing restriction is invented; declared restrict is part of the source.",
+          "SIMD evidence is emitted-code evidence, not a runtime-path or speedup claim.",
+          "A certificate with formal_proof=false is bounded evidence, not a mechanized proof."
+        ],
+        "candidate_sha256": "bb00f78077e32faa667b414ab31e0605b8f739c1277f0e0c924c963a5b412ff1",
+        "certificate_schema": "isac.fission-certificate.v3",
+        "evidence_records": {
+          "expression_bindings": true,
+          "fission": false,
+          "fp_certificate": true,
+          "simd_evidence": true,
+          "source_schedule": false
+        },
+        "evidence_sha256": "f0e757806bab3549d963e25bde8d33ad3388c90c049e852fa6aa41afe72a2b80",
+        "expression_bindings": [],
+        "expression_status": "unknown",
+        "formal_proof": false,
+        "fp_certificate": {
+          "decision": "needs_review",
+          "formal_proof": false,
+          "reason": "FP certificate unavailable: Unsupported function signature. Supported forms:\nvoid <name>(double*, double*, int, int)\nvoid <name>(double*, double*, int)\nvoid <name>(double*, double*, int, int, int)\nvoid <name>(float*, float*, int, int)\nvoid <name>(float*, float*, int)\nvoid <name>(int*, int*, int)\nvoid <name>(int*, int*, int, int)\ndouble <name>(double*, int)\ndouble <name>(float*, int)\nvoid <name>(double*, double*, double*, int, int, int)\n<type> <name>(<type>*, …) — any ptr type, 1-4 pointers, up to 4 ints, 0-2 doubles"
+        },
+        "function": "cross2_kernel",
+        "policy": "fission_expression_certificate_v3",
+        "proof_rule_id": "bounded.fail-closed.v1",
+        "reason": "fission_not_recognized",
+        "scope": "Bounded source-level fission/FP certificate with optional expression SIMD evidence; native execution and measured speedup are separate",
+        "simd_evidence": {
+          "after_object_sha256": "949de84d7a122c2f7128120585caaeb2e8810043ca65616eb29987a60d0cab7b",
+          "before_object_sha256": "aa376ba167e8bfaface9f88e8c48176b970c0a75d105113521eae7dd8aa0c51f",
+          "evidence_scope": "Stable ExpressionID SIMD evidence only; fission correctness remains unknown",
+          "reason": "paired_expression_provenance",
+          "scope": "Emitted SIMD only; no runtime-path or speedup claim",
+          "status": "completed",
+          "transitions": {}
+        },
+        "source_sha256": "bc8ae18023f7b9f71baab708112ee7bb2e4e63a6f7102a3f3909d5f6ac1cb0c3",
+        "status": "unknown",
+        "supported_grammar": {
+          "domains": "identical normalized loop headers; no changed iteration domain",
+          "excluded": [
+            "volatile zero-store proof",
+            "user-defined conversion in zero-store proof",
+            "changed loop domains or surrounding tokens",
+            "unresolved aliasing and loop-carried scalar recurrence",
+            "general C++ interprocedural equivalence"
+          ],
+          "language": "C++17 subset; complete supported fission only",
+          "statements": "pure nonvolatile arithmetic zero stores, or separately audited pointwise fission with stable Effect IR ExpressionIDs"
+        }
+      },
+      "family": "hecbench_cross2_kernel",
+      "ground_truth": {
+        "blinded": true,
+        "label": "non_equivalent",
+        "method": "source_semantics_review_before_v3_certificate",
+        "rationale": "out may alias x1/x2. The original computes all three components before any component store. Separate passes re-read source values after earlier component stores, so an out==x1 input distinguishes them.",
+        "reviewer": "single_agent_source_review_not_human"
+      },
+      "native_error": "",
+      "original_sha256": "bfd46bb8b7fbcdfd6af0fa96dbcff96d9556be3c749b91368761aeb6bb9c83cc",
+      "split": "development",
+      "upstream": {
+        "commit": "15fdcde284b70fa965eec1eb587a34e881267a8c",
+        "function": "cross2_kernel",
+        "license": "BSD-3-Clause (HeCBench root LICENSE)",
+        "path": "src/cross-omp/main.cpp",
+        "project": "HeCBench",
+        "repository": "https://github.com/zjin-lcf/HeCBench"
+      }
+    },
+    {
+      "arms": {
+        "ablation_without_dependence_order": "unknown",
+        "ablation_without_fp_trace": "unknown",
+        "fp_trace_only_baseline": "unknown",
+        "full_certificate": "unknown",
+        "order_only_baseline": "unknown"
+      },
+      "candidate_sha256": "228ab525e81d9e029a6f8f46fa13bd1670c1e08246a23585d1055526dd31bdfd",
+      "case_id": "hecbench_cross3_kernel_output_fission",
+      "certificate": {
+        "assumptions": [
+          "Source and candidate bytes are bound by SHA-256.",
+          "Exact FP and no additional FMA/fast-math contract for FP proofs.",
+          "No aliasing restriction is invented; declared restrict is part of the source.",
+          "SIMD evidence is emitted-code evidence, not a runtime-path or speedup claim.",
+          "A certificate with formal_proof=false is bounded evidence, not a mechanized proof."
+        ],
+        "candidate_sha256": "01506ebc6ded0606920cfede53a31b87f576e9e6ab37c45ade7a32e75bf7a850",
+        "certificate_schema": "isac.fission-certificate.v3",
+        "evidence_records": {
+          "expression_bindings": true,
+          "fission": false,
+          "fp_certificate": true,
+          "simd_evidence": true,
+          "source_schedule": false
+        },
+        "evidence_sha256": "6561ad544ca3e25b0a43589eddfe62cbbca3942656aaab8d2131324394509be7",
+        "expression_bindings": [],
+        "expression_status": "unknown",
+        "formal_proof": false,
+        "fp_certificate": {
+          "decision": "needs_review",
+          "formal_proof": false,
+          "reason": "FP certificate unavailable: Unsupported function signature. Supported forms:\nvoid <name>(double*, double*, int, int)\nvoid <name>(double*, double*, int)\nvoid <name>(double*, double*, int, int, int)\nvoid <name>(float*, float*, int, int)\nvoid <name>(float*, float*, int)\nvoid <name>(int*, int*, int)\nvoid <name>(int*, int*, int, int)\ndouble <name>(double*, int)\ndouble <name>(float*, int)\nvoid <name>(double*, double*, double*, int, int, int)\n<type> <name>(<type>*, …) — any ptr type, 1-4 pointers, up to 4 ints, 0-2 doubles"
+        },
+        "function": "cross3_kernel",
+        "policy": "fission_expression_certificate_v3",
+        "proof_rule_id": "bounded.fail-closed.v1",
+        "reason": "fission_not_recognized",
+        "scope": "Bounded source-level fission/FP certificate with optional expression SIMD evidence; native execution and measured speedup are separate",
+        "simd_evidence": {
+          "after_object_sha256": "5fc064f9d5b759b9b42342c5ce4bbf84e7543e96ae7825a243115160b463f5d5",
+          "before_object_sha256": "69bac7ee36f060ad6262e7db7bea75c3ea874903563771f926e2812e91ed4aea",
+          "evidence_scope": "Stable ExpressionID SIMD evidence only; fission correctness remains unknown",
+          "reason": "paired_expression_provenance",
+          "scope": "Emitted SIMD only; no runtime-path or speedup claim",
+          "status": "completed",
+          "transitions": {}
+        },
+        "source_sha256": "fa6c4c48124be23b1ca8171aff88d71db7252e84933a6969f54937ace9445c8f",
+        "status": "unknown",
+        "supported_grammar": {
+          "domains": "identical normalized loop headers; no changed iteration domain",
+          "excluded": [
+            "volatile zero-store proof",
+            "user-defined conversion in zero-store proof",
+            "changed loop domains or surrounding tokens",
+            "unresolved aliasing and loop-carried scalar recurrence",
+            "general C++ interprocedural equivalence"
+          ],
+          "language": "C++17 subset; complete supported fission only",
+          "statements": "pure nonvolatile arithmetic zero stores, or separately audited pointwise fission with stable Effect IR ExpressionIDs"
+        }
+      },
+      "family": "hecbench_cross3_kernel",
+      "ground_truth": {
+        "blinded": true,
+        "label": "non_equivalent",
+        "method": "source_semantics_review_before_v3_certificate",
+        "rationale": "out may alias x1/x2. The original computes all three components before any component store. Separate passes re-read source values after earlier component stores, so an out==x1 input distinguishes them.",
+        "reviewer": "single_agent_source_review_not_human"
+      },
+      "native_error": "",
+      "original_sha256": "607c976a89ac75b480037437cee0ae3a73ee1ea3c07fe37858324267802148c8",
+      "split": "development",
+      "upstream": {
+        "commit": "15fdcde284b70fa965eec1eb587a34e881267a8c",
+        "function": "cross3_kernel",
+        "license": "BSD-3-Clause (HeCBench root LICENSE)",
+        "path": "src/cross-omp/main.cpp",
+        "project": "HeCBench",
+        "repository": "https://github.com/zjin-lcf/HeCBench"
+      }
+    },
+    {
+      "arms": {
+        "ablation_without_dependence_order": "unknown",
+        "ablation_without_fp_trace": "unknown",
+        "fp_trace_only_baseline": "unknown",
+        "full_certificate": "unknown",
+        "order_only_baseline": "unknown"
+      },
+      "candidate_sha256": "200a8ff729189603a97109d41a672c7f70488d4e4ea898d456d2394e7775dd69",
+      "case_id": "lulesh_calc_elem_node_normals_pfx_then_pfy_pfz",
+      "certificate": {
+        "assumptions": [
+          "Source and candidate bytes are bound by SHA-256.",
+          "Exact FP and no additional FMA/fast-math contract for FP proofs.",
+          "No aliasing restriction is invented; declared restrict is part of the source.",
+          "SIMD evidence is emitted-code evidence, not a runtime-path or speedup claim.",
+          "A certificate with formal_proof=false is bounded evidence, not a mechanized proof."
+        ],
+        "candidate_sha256": "5c99cf202b5fb55bfe9145f1ea810cf196ca53d5c4fb14a11131c380fa84e506",
+        "certificate_schema": "isac.fission-certificate.v3",
+        "evidence_records": {
+          "expression_bindings": true,
+          "fission": false,
+          "fp_certificate": true,
+          "simd_evidence": true,
+          "source_schedule": true
+        },
+        "evidence_sha256": "4a0a21113bbe07d871fd90005b823ba1d77ba58144fb738460f12886aafb4fec",
+        "expression_bindings": [],
+        "expression_status": "unknown",
+        "formal_proof": false,
+        "fp_certificate": {
+          "decision": "needs_review",
+          "formal_proof": false,
+          "reason": "FP certificate unavailable: Unsupported function signature. Supported forms:\nvoid <name>(double*, double*, int, int)\nvoid <name>(double*, double*, int)\nvoid <name>(double*, double*, int, int, int)\nvoid <name>(float*, float*, int, int)\nvoid <name>(float*, float*, int)\nvoid <name>(int*, int*, int)\nvoid <name>(int*, int*, int, int)\ndouble <name>(double*, int)\ndouble <name>(float*, int)\nvoid <name>(double*, double*, double*, int, int, int)\n<type> <name>(<type>*, …) — any ptr type, 1-4 pointers, up to 4 ints, 0-2 doubles"
+        },
+        "function": "CalcElemNodeNormals",
+        "policy": "fission_expression_certificate_v3",
+        "proof_rule_id": "bounded.fail-closed.v1",
+        "reason": "recognized_fission_requires_general_fp_proof",
+        "scope": "Bounded source-level fission/FP certificate with optional expression SIMD evidence; native execution and measured speedup are separate",
+        "simd_evidence": {
+          "after_object_sha256": "32b5f2156b900364457513328b6406ceddea4740ff2334dda35a40ab8f1165cf",
+          "before_object_sha256": "1b77defbedf298af253a2d411883db1d986ae4797aed024c630f020915cd5e16",
+          "evidence_scope": "Stable ExpressionID SIMD evidence only; fission correctness remains unknown",
+          "reason": "paired_expression_provenance",
+          "scope": "Emitted SIMD only; no runtime-path or speedup claim",
+          "status": "completed",
+          "transitions": {}
+        },
+        "source_schedule": {
+          "candidate_loop_ids": [
+            "candidate.cpp:46:4",
+            "candidate.cpp:49:1"
+          ],
+          "candidate_statement_counts": [
+            1,
+            2
+          ],
+          "cloned_prefix_statements": [],
+          "groups": [
+            [
+              0
+            ],
+            [
+              1,
+              2
+            ]
+          ],
+          "loop_header": "for ( Index_t i = 0 ; i < 8 ; ++ i )",
+          "original_loop_id": "original.cpp:46:4",
+          "reason": "recognized_fission_requires_general_fp_proof",
+          "recognized": true,
+          "status": "unknown"
+        },
+        "source_sha256": "88b07a64b10e0bad38393f96612a0876e419d797f04fa3937c04dc6521ae4ae9",
+        "status": "unknown",
+        "supported_grammar": {
+          "domains": "identical normalized loop headers; no changed iteration domain",
+          "excluded": [
+            "volatile zero-store proof",
+            "user-defined conversion in zero-store proof",
+            "changed loop domains or surrounding tokens",
+            "unresolved aliasing and loop-carried scalar recurrence",
+            "general C++ interprocedural equivalence"
+          ],
+          "language": "C++17 subset; complete supported fission only",
+          "statements": "pure nonvolatile arithmetic zero stores, or separately audited pointwise fission with stable Effect IR ExpressionIDs"
+        }
+      },
+      "family": "lulesh_calc_elem_node_normals_initialization",
+      "ground_truth": {
+        "blinded": true,
+        "label": "equivalent",
+        "method": "source_semantics_review_before_v3_certificate",
+        "rationale": "The distributed loop only zeroes pfx/pfy/pfz and performs no reads. After all split passes, the complete array state before the unchanged six face updates is identical, including under pointer aliasing.",
+        "reviewer": "single_agent_source_review_not_human"
+      },
+      "native_error": "",
+      "original_sha256": "c00ebd54d4abb485968a82ee592da49cee19f732c2b6f069636a6a476fac1dcb",
+      "split": "holdout",
+      "upstream": {
+        "commit": "3e01c40b3281aadb7f996525cdd4a3354f6d3801",
+        "function": "CalcElemNodeNormals",
+        "license": "BSD-3-Clause with additional LLNL/DOE notices in lulesh.cc",
+        "path": "lulesh.cc",
+        "project": "LULESH",
+        "repository": "https://github.com/LLNL/LULESH"
+      }
+    },
+    {
+      "arms": {
+        "ablation_without_dependence_order": "unknown",
+        "ablation_without_fp_trace": "unknown",
+        "fp_trace_only_baseline": "unknown",
+        "full_certificate": "unknown",
+        "order_only_baseline": "unknown"
+      },
+      "candidate_sha256": "5b5393f483d545317ddf99c4b41912038f1adadeec046bc8d3e2044c3310df0e",
+      "case_id": "lulesh_calc_elem_node_normals_pfx_pfy_then_pfz",
+      "certificate": {
+        "assumptions": [
+          "Source and candidate bytes are bound by SHA-256.",
+          "Exact FP and no additional FMA/fast-math contract for FP proofs.",
+          "No aliasing restriction is invented; declared restrict is part of the source.",
+          "SIMD evidence is emitted-code evidence, not a runtime-path or speedup claim.",
+          "A certificate with formal_proof=false is bounded evidence, not a mechanized proof."
+        ],
+        "candidate_sha256": "22af78c85a7d8344dd4ef50757f3603cb8dd8b5154314b71b5859861b8e1273a",
+        "certificate_schema": "isac.fission-certificate.v3",
+        "evidence_records": {
+          "expression_bindings": true,
+          "fission": false,
+          "fp_certificate": true,
+          "simd_evidence": true,
+          "source_schedule": true
+        },
+        "evidence_sha256": "d23ad6cd2e807b6f1c0d9c0cf976cadc4053cffa0f567f752548c0fae41977c4",
+        "expression_bindings": [],
+        "expression_status": "unknown",
+        "formal_proof": false,
+        "fp_certificate": {
+          "decision": "needs_review",
+          "formal_proof": false,
+          "reason": "FP certificate unavailable: Unsupported function signature. Supported forms:\nvoid <name>(double*, double*, int, int)\nvoid <name>(double*, double*, int)\nvoid <name>(double*, double*, int, int, int)\nvoid <name>(float*, float*, int, int)\nvoid <name>(float*, float*, int)\nvoid <name>(int*, int*, int)\nvoid <name>(int*, int*, int, int)\ndouble <name>(double*, int)\ndouble <name>(float*, int)\nvoid <name>(double*, double*, double*, int, int, int)\n<type> <name>(<type>*, …) — any ptr type, 1-4 pointers, up to 4 ints, 0-2 doubles"
+        },
+        "function": "CalcElemNodeNormals",
+        "policy": "fission_expression_certificate_v3",
+        "proof_rule_id": "bounded.fail-closed.v1",
+        "reason": "recognized_fission_requires_general_fp_proof",
+        "scope": "Bounded source-level fission/FP certificate with optional expression SIMD evidence; native execution and measured speedup are separate",
+        "simd_evidence": {
+          "after_object_sha256": "5add4c97be822c266a835d40ff3b5e5bb6b8827b118241d8e59fe0168d3d935b",
+          "before_object_sha256": "4394da6a0d7af48420fab9c3458c57861cd6e7cf4803ab0dfbecbe2ba4a541bb",
+          "evidence_scope": "Stable ExpressionID SIMD evidence only; fission correctness remains unknown",
+          "reason": "paired_expression_provenance",
+          "scope": "Emitted SIMD only; no runtime-path or speedup claim",
+          "status": "completed",
+          "transitions": {}
+        },
+        "source_schedule": {
+          "candidate_loop_ids": [
+            "candidate.cpp:46:4",
+            "candidate.cpp:50:1"
+          ],
+          "candidate_statement_counts": [
+            2,
+            1
+          ],
+          "cloned_prefix_statements": [],
+          "groups": [
+            [
+              0,
+              1
+            ],
+            [
+              2
+            ]
+          ],
+          "loop_header": "for ( Index_t i = 0 ; i < 8 ; ++ i )",
+          "original_loop_id": "original.cpp:46:4",
+          "reason": "recognized_fission_requires_general_fp_proof",
+          "recognized": true,
+          "status": "unknown"
+        },
+        "source_sha256": "88b07a64b10e0bad38393f96612a0876e419d797f04fa3937c04dc6521ae4ae9",
+        "status": "unknown",
+        "supported_grammar": {
+          "domains": "identical normalized loop headers; no changed iteration domain",
+          "excluded": [
+            "volatile zero-store proof",
+            "user-defined conversion in zero-store proof",
+            "changed loop domains or surrounding tokens",
+            "unresolved aliasing and loop-carried scalar recurrence",
+            "general C++ interprocedural equivalence"
+          ],
+          "language": "C++17 subset; complete supported fission only",
+          "statements": "pure nonvolatile arithmetic zero stores, or separately audited pointwise fission with stable Effect IR ExpressionIDs"
+        }
+      },
+      "family": "lulesh_calc_elem_node_normals_initialization",
+      "ground_truth": {
+        "blinded": true,
+        "label": "equivalent",
+        "method": "source_semantics_review_before_v3_certificate",
+        "rationale": "The distributed loop only zeroes pfx/pfy/pfz and performs no reads. After all split passes, the complete array state before the unchanged six face updates is identical, including under pointer aliasing.",
+        "reviewer": "single_agent_source_review_not_human"
+      },
+      "native_error": "",
+      "original_sha256": "c00ebd54d4abb485968a82ee592da49cee19f732c2b6f069636a6a476fac1dcb",
+      "split": "holdout",
+      "upstream": {
+        "commit": "3e01c40b3281aadb7f996525cdd4a3354f6d3801",
+        "function": "CalcElemNodeNormals",
+        "license": "BSD-3-Clause with additional LLNL/DOE notices in lulesh.cc",
+        "path": "lulesh.cc",
+        "project": "LULESH",
+        "repository": "https://github.com/LLNL/LULESH"
+      }
+    },
+    {
+      "arms": {
+        "ablation_without_dependence_order": "unknown",
+        "ablation_without_fp_trace": "unknown",
+        "fp_trace_only_baseline": "unknown",
+        "full_certificate": "unknown",
+        "order_only_baseline": "unknown"
+      },
+      "candidate_sha256": "ce70089eeaf09500242be10156f6b01d7b1877af8dde37e4bc5df1f06b64d8ae",
+      "case_id": "hecbench_resize_inner_index_fission",
+      "certificate": {
+        "assumptions": [
+          "Source and candidate bytes are bound by SHA-256.",
+          "Exact FP and no additional FMA/fast-math contract for FP proofs.",
+          "No aliasing restriction is invented; declared restrict is part of the source.",
+          "SIMD evidence is emitted-code evidence, not a runtime-path or speedup claim.",
+          "A certificate with formal_proof=false is bounded evidence, not a mechanized proof."
+        ],
+        "candidate_sha256": "7dd886130eb3c2ca32c243c4a166c279d1c67a18a1912a2d799e70b1bff94565",
+        "certificate_schema": "isac.fission-certificate.v3",
+        "evidence_records": {
+          "expression_bindings": true,
+          "fission": false,
+          "fp_certificate": true,
+          "simd_evidence": true,
+          "source_schedule": false
+        },
+        "evidence_sha256": "d27c3e29952d1c9ee30882018531d25424c568e6222d40e0991168d2aced3815",
+        "expression_bindings": [],
+        "expression_status": "unknown",
+        "formal_proof": false,
+        "fp_certificate": {
+          "decision": "needs_review",
+          "formal_proof": false,
+          "reason": "FP certificate unavailable: Unsupported function signature. Supported forms:\nvoid <name>(double*, double*, int, int)\nvoid <name>(double*, double*, int)\nvoid <name>(double*, double*, int, int, int)\nvoid <name>(float*, float*, int, int)\nvoid <name>(float*, float*, int)\nvoid <name>(int*, int*, int)\nvoid <name>(int*, int*, int, int)\ndouble <name>(double*, int)\ndouble <name>(float*, int)\nvoid <name>(double*, double*, double*, int, int, int)\n<type> <name>(<type>*, …) — any ptr type, 1-4 pointers, up to 4 ints, 0-2 doubles"
+        },
+        "function": "resize",
+        "policy": "fission_expression_certificate_v3",
+        "proof_rule_id": "bounded.fail-closed.v1",
+        "reason": "fission_not_recognized",
+        "scope": "Bounded source-level fission/FP certificate with optional expression SIMD evidence; native execution and measured speedup are separate",
+        "simd_evidence": {
+          "after_object_sha256": "851f0540ec50778221e644361fb72ece021f6531a4505aff204ab97aa864ef53",
+          "before_object_sha256": "aad8385e2291b567f5c76e5a56467565e44e57d04f3296833928a962ba250862",
+          "evidence_scope": "Stable ExpressionID SIMD evidence only; fission correctness remains unknown",
+          "reason": "paired_expression_provenance",
+          "scope": "Emitted SIMD only; no runtime-path or speedup claim",
+          "status": "completed",
+          "transitions": {}
+        },
+        "source_sha256": "4836b0858e0763adefa43b2299232e83dbeab98e66299675246147e340d29953",
+        "status": "unknown",
+        "supported_grammar": {
+          "domains": "identical normalized loop headers; no changed iteration domain",
+          "excluded": [
+            "volatile zero-store proof",
+            "user-defined conversion in zero-store proof",
+            "changed loop domains or surrounding tokens",
+            "unresolved aliasing and loop-carried scalar recurrence",
+            "general C++ interprocedural equivalence"
+          ],
+          "language": "C++17 subset; complete supported fission only",
+          "statements": "pure nonvolatile arithmetic zero stores, or separately audited pointwise fission with stable Effect IR ExpressionIDs"
+        }
+      },
+      "family": "hecbench_resize_inner_indices",
+      "ground_truth": {
+        "blinded": true,
+        "label": "non_equivalent",
+        "method": "source_semantics_review_before_v3_certificate",
+        "rationale": "For CHANNELS_PER_ITER=4, output uses in_idx/out_idx before their updates in the original iteration. In the candidate all output stores occur before either index-update pass, so they repeatedly use the initial indices.",
+        "reviewer": "single_agent_source_review_not_human"
+      },
+      "native_error": "",
+      "original_sha256": "db8eabf945ed1b606e32ca84b05c358c56104c00ed6f3aa01a1b7daccc0e16f1",
+      "split": "holdout",
+      "upstream": {
+        "commit": "15fdcde284b70fa965eec1eb587a34e881267a8c",
+        "function": "resize",
+        "license": "Apache-2.0 (resize-omp directory LICENSE)",
+        "path": "src/resize-omp/main.cpp",
+        "project": "HeCBench",
+        "repository": "https://github.com/zjin-lcf/HeCBench"
+      }
+    }
+  ],
+  "report_sha256": "4dc052cb91d21c12d4e0b40effb36ff0584ad445e8f84b6bb228b174b6354e08",
+  "split": {
+    "families": {
+      "development": [
+        "hecbench_cross2_kernel",
+        "hecbench_cross3_kernel",
+        "hecbench_cross_kernel",
+        "minife_fused_waxpby"
+      ],
+      "holdout": [
+        "hecbench_resize_inner_indices",
+        "lulesh_calc_elem_node_normals_initialization"
+      ]
+    },
+    "family_hashes": {
+      "hecbench_cross2_kernel": "8892e601a9c348466d203d9cfdc3647cc520faa6206f2b374a16397bd6e99f47",
+      "hecbench_cross3_kernel": "92b449b12148ed624b309150e973b3d79709ca576e84ddfbdba51f43e9cc556b",
+      "hecbench_cross_kernel": "8d02b7502124763f3dde893495bb031ce6c51be7e4e4e218b967ac8b6361231a",
+      "hecbench_resize_inner_indices": "4e326c44adab5e7e92e49936dba18a281dfc49529f90a4c1a0de1a7eb4c37b9c",
+      "lulesh_calc_elem_node_normals_initialization": "2430ad8abe6a8b7d7629b0da24d03c6ddd26b365b246ddfaa87a79687bbac4c5",
+      "minife_fused_waxpby": "d0588e3d0a981c8ca8c15bb29369de330077f10509439800403109a981452152"
+    },
+    "group_hashes": {
+      "hecbench_cross2_kernel": "8892e601a9c348466d203d9cfdc3647cc520faa6206f2b374a16397bd6e99f47",
+      "hecbench_cross3_kernel": "92b449b12148ed624b309150e973b3d79709ca576e84ddfbdba51f43e9cc556b",
+      "hecbench_cross_kernel": "8d02b7502124763f3dde893495bb031ce6c51be7e4e4e218b967ac8b6361231a",
+      "hecbench_resize_inner_indices": "4e326c44adab5e7e92e49936dba18a281dfc49529f90a4c1a0de1a7eb4c37b9c",
+      "lulesh_calc_elem_node_normals_initialization": "2430ad8abe6a8b7d7629b0da24d03c6ddd26b365b246ddfaa87a79687bbac4c5",
+      "minife_fused_waxpby": "d0588e3d0a981c8ca8c15bb29369de330077f10509439800403109a981452152"
+    },
+    "groups": {
+      "development": [
+        [
+          "hecbench_cross2_kernel"
+        ],
+        [
+          "hecbench_cross3_kernel"
+        ],
+        [
+          "hecbench_cross_kernel"
+        ],
+        [
+          "minife_fused_waxpby"
+        ]
+      ],
+      "holdout": [
+        [
+          "hecbench_resize_inner_indices"
+        ],
+        [
+          "lulesh_calc_elem_node_normals_initialization"
+        ]
+      ]
+    },
+    "holdout_fraction": 0.25,
+    "seed": "isac-expression-v1",
+    "selection": "lowest SHA-256 of seed and connected family/source group; labels not consulted"
+  },
+  "summary": {
+    "development": {
+      "arms": {
+        "ablation_without_dependence_order": {
+          "agreement_with_certificate": 1.0,
+          "cases": 4,
+          "false_verified": 0,
+          "missed_verified": 0,
+          "rejected": 0,
+          "unknown": 4,
+          "unknown_rate": 1.0,
+          "verified": 0,
+          "verified_rate": 0.0
+        },
+        "ablation_without_fp_trace": {
+          "agreement_with_certificate": 1.0,
+          "cases": 4,
+          "false_verified": 0,
+          "missed_verified": 0,
+          "rejected": 0,
+          "unknown": 4,
+          "unknown_rate": 1.0,
+          "verified": 0,
+          "verified_rate": 0.0
+        },
+        "fp_trace_only_baseline": {
+          "agreement_with_certificate": 1.0,
+          "cases": 4,
+          "false_verified": 0,
+          "missed_verified": 0,
+          "rejected": 0,
+          "unknown": 4,
+          "unknown_rate": 1.0,
+          "verified": 0,
+          "verified_rate": 0.0
+        },
+        "full_certificate": {
+          "agreement_with_certificate": 1.0,
+          "cases": 4,
+          "false_verified": 0,
+          "missed_verified": 0,
+          "rejected": 0,
+          "unknown": 4,
+          "unknown_rate": 1.0,
+          "verified": 0,
+          "verified_rate": 0.0
+        },
+        "order_only_baseline": {
+          "agreement_with_certificate": 1.0,
+          "cases": 4,
+          "false_verified": 0,
+          "missed_verified": 0,
+          "rejected": 0,
+          "unknown": 4,
+          "unknown_rate": 1.0,
+          "verified": 0,
+          "verified_rate": 0.0
+        }
+      },
+      "cases": 4,
+      "certificate_labels": {
+        "unknown": 4
+      },
+      "ground_truth_evaluation": {
+        "cases": 4,
+        "certificate_outcomes": {
+          "unknown": 4
+        },
+        "decisive_accuracy": null,
+        "decisive_coverage": 0.0,
+        "end_to_end_accuracy": 0.0,
+        "false_rejected": 0,
+        "false_verified": 0,
+        "labels": {
+          "non_equivalent": 4
+        },
+        "missed_verified": 0,
+        "verified_rate": 0.0
+      },
+      "simd_evidence_statuses": {
+        "completed": 4
+      },
+      "simd_transitions": {}
+    },
+    "holdout": {
+      "arms": {
+        "ablation_without_dependence_order": {
+          "agreement_with_certificate": 1.0,
+          "cases": 3,
+          "false_verified": 0,
+          "missed_verified": 0,
+          "rejected": 0,
+          "unknown": 3,
+          "unknown_rate": 1.0,
+          "verified": 0,
+          "verified_rate": 0.0
+        },
+        "ablation_without_fp_trace": {
+          "agreement_with_certificate": 1.0,
+          "cases": 3,
+          "false_verified": 0,
+          "missed_verified": 0,
+          "rejected": 0,
+          "unknown": 3,
+          "unknown_rate": 1.0,
+          "verified": 0,
+          "verified_rate": 0.0
+        },
+        "fp_trace_only_baseline": {
+          "agreement_with_certificate": 1.0,
+          "cases": 3,
+          "false_verified": 0,
+          "missed_verified": 0,
+          "rejected": 0,
+          "unknown": 3,
+          "unknown_rate": 1.0,
+          "verified": 0,
+          "verified_rate": 0.0
+        },
+        "full_certificate": {
+          "agreement_with_certificate": 1.0,
+          "cases": 3,
+          "false_verified": 0,
+          "missed_verified": 0,
+          "rejected": 0,
+          "unknown": 3,
+          "unknown_rate": 1.0,
+          "verified": 0,
+          "verified_rate": 0.0
+        },
+        "order_only_baseline": {
+          "agreement_with_certificate": 1.0,
+          "cases": 3,
+          "false_verified": 0,
+          "missed_verified": 0,
+          "rejected": 0,
+          "unknown": 3,
+          "unknown_rate": 1.0,
+          "verified": 0,
+          "verified_rate": 0.0
+        }
+      },
+      "cases": 3,
+      "certificate_labels": {
+        "unknown": 3
+      },
+      "ground_truth_evaluation": {
+        "cases": 3,
+        "certificate_outcomes": {
+          "unknown": 3
+        },
+        "decisive_accuracy": null,
+        "decisive_coverage": 0.0,
+        "end_to_end_accuracy": 0.0,
+        "false_rejected": 0,
+        "false_verified": 0,
+        "labels": {
+          "equivalent": 2,
+          "non_equivalent": 1
+        },
+        "missed_verified": 2,
+        "verified_rate": 0.0
+      },
+      "simd_evidence_statuses": {
+        "completed": 3
+      },
+      "simd_transitions": {}
+    }
+  }
+}

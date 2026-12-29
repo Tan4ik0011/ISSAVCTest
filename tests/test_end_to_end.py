@@ -145,18 +145,18 @@ class TestRewriteAll:
         )
         _assert_balanced_braces(result)
 
-    def test_auto_safe_applies_in_rewrite(self):
-        """In rewrite mode (not rewrite_all), auto_safe=True applies but unsafe doesn't."""
+    def test_dependency_promises_stay_review_only_in_safe_rewrite(self):
+        """SIMD/parallel pragmas are not applied without runtime verification."""
         code = """void process(double* a, double* b, int n) {
     for (int i = 0; i < 8; ++i) {
         a[i] = b[i] * 2.0;
     }
 }"""
         result = _analyze(code, mode="rewrite", levels={1})
-        # At least one auto_safe=True pragma should be applied
-        assert _has_actual_pragma(result, "#pragma"), (
-            "An auto_safe pragma should be applied in rewrite mode"
+        assert not _has_actual_pragma(result, "#pragma"), (
+            "Compiler dependency promises must not be auto-applied in safe mode"
         )
+        assert "HPC Analyzer" in result
         # __restrict (auto_safe=False) should NOT be applied in non-rewrite_all mode
         # But PERF01 has its own fragment (function sig), so if it doesn't apply
         # it becomes an annotation

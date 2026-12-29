@@ -1,0 +1,10 @@
+{
+  "changed_after_assessment": true,
+  "recorded_at": "2026-10-02T18:17:19.638298+00:00",
+  "path": "Backend/checked_typed_projection.py",
+  "old_sha256": "6c36dafd91c32c75e372da3f8a61186e6511b27ada6ba3c9128294a016238478",
+  "new_sha256": "5ca8fb56336afd813b456e33daaa88b84592e61c65c9e00a3a04c45b974ed304",
+  "reason": "Column induction was misclassified as invariant FP value; generated fast branch referenced an out-of-scope variable. Reject induction-dependent FP values until lane-wise lowering is supported.",
+  "counterexample": "work/induction-invariance-counterexample-20261002.json",
+  "historical_replay": "Overlay the archived typed module when replaying initial typed/corpus freezes. Preserve earlier artifacts; revalidate emitted candidate bytes separately."
+}

@@ -4,14 +4,17 @@ from __future__ import annotations
 
 import logging
 import inspect
-from dataclasses import dataclass
+from dataclasses import asdict, dataclass, replace
 
 from .benchmark_queue import BenchmarkQueueClient, BenchmarkQueueError
 from .vector_verification_matrix import (
+    FloatingPointPolicy,
+    default_vector_verification_matrix,
     verification_matrix_for_plan,
     verification_matrix_to_dict,
 )
 from .vectorization_ir import MemoryVectorPlan
+from .checked_transformations import ALIAS_VERSIONING, TransformationPlan
 
 
 logger = logging.getLogger(__name__)
@@ -37,6 +40,7 @@ class CandidateVerifier:
         candidate: str,
         *,
         plan: MemoryVectorPlan | None = None,
+        checked_plan: TransformationPlan | None = None,
     ) -> CandidateVerification:
         if self.client is None:
             return CandidateVerification(
@@ -45,16 +49,32 @@ class CandidateVerifier:
                 detail="Изолированный benchmark-runner не настроен",
             )
         matrix_supported = self._supports_verification_matrix()
+        if checked_plan is not None and not self._supports_checked_plan():
+            return CandidateVerification(
+                status="unsupported", stage="queue",
+                detail="Изолированный runner не поддерживает проверяемые планы",
+            )
+        checked_matrix = default_vector_verification_matrix(
+                floating_point_policy=FloatingPointPolicy.EXACT,
+                max_ulp=None,
+            )
+        if checked_plan is not None and checked_plan.template_id == ALIAS_VERSIONING:
+            checked_matrix = replace(checked_matrix, inputs=tuple(
+                replace(item, expected_path="fallback") if item.size == 0 else item
+                for item in checked_matrix.inputs
+            ))
         matrix_payload = verification_matrix_to_dict(
-            verification_matrix_for_plan(plan)
+            checked_matrix if checked_plan is not None else verification_matrix_for_plan(plan)
         )
         try:
             if matrix_supported:
-                result = self.client.run(
-                    original,
-                    candidate,
-                    verification_matrix=matrix_payload,
-                )
+                arguments: dict[str, object] = {"verification_matrix": matrix_payload}
+                if checked_plan is not None:
+                    transmitted = asdict(checked_plan)
+                    if checked_plan.template_id != ALIAS_VERSIONING:
+                        transmitted.pop("guarded_sources")
+                    arguments["checked_plan"] = transmitted
+                result = self.client.run(original, candidate, **arguments)
             else:
                 # Совместимость с простыми тестовыми и внешними клиентами,
                 # созданными до появления матричного контракта.
@@ -163,6 +183,12 @@ class CandidateVerifier:
         )
 
     def _supports_verification_matrix(self) -> bool:
+        return self._supports_keyword("verification_matrix")
+
+    def _supports_checked_plan(self) -> bool:
+        return self._supports_keyword("checked_plan") and self._supports_verification_matrix()
+
+    def _supports_keyword(self, name: str) -> bool:
         if self.client is None:
             return False
         try:
@@ -170,7 +196,7 @@ class CandidateVerifier:
         except (TypeError, ValueError):
             return False
         return any(
-            item.name == "verification_matrix"
+            item.name == name
             or item.kind is inspect.Parameter.VAR_KEYWORD
             for item in parameters
         )

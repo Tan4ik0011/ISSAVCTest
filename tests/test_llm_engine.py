@@ -157,48 +157,6 @@ def _make_engine() -> LLMEngine:
     return LLMEngine()
 
 
-def test_extract_code_from_cpp_fence() -> None:
-    engine = _make_engine()
-    response = "```cpp\nint x = 1;\n```"
-    code = engine._extract_code(response)
-    assert code == "int x = 1;"
-
-
-def test_extract_code_from_plain_fence() -> None:
-    engine = _make_engine()
-    response = "```\nint x = 1;\n```"
-    code = engine._extract_code(response)
-    assert code == "int x = 1;"
-
-
-def test_extract_code_with_language_tag() -> None:
-    engine = _make_engine()
-    response = "```c++\nint x = 1;\n```"
-    code = engine._extract_code(response)
-    assert code == "int x = 1;"
-
-
-def test_extract_code_no_fence() -> None:
-    engine = _make_engine()
-    response = "int x = 1;"
-    code = engine._extract_code(response)
-    assert code == "int x = 1;"
-
-
-def test_extract_code_no_code_keywords() -> None:
-    engine = _make_engine()
-    response = "Here is my suggestion."
-    code = engine._extract_code(response)
-    assert code is None
-
-
-def test_extract_code_multi_fence() -> None:
-    engine = _make_engine()
-    response = "First:\n```cpp\nint a = 1;\n```\nSecond:\n```cpp\nint b = 2;\n```"
-    code = engine._extract_code(response)
-    assert code == "int a = 1;"  # first match
-
-
 # ── _check_simd_correctness ──────────────────────────────────────────────
 
 
@@ -1032,29 +990,11 @@ def test_p3_exposes_only_fastest_verified_candidate() -> None:
     )
 
     exposed = [item for item in issues if item.suggested_rewrite]
-    assert len(exposed) == 1
-    assert exposed[0].suggested_rewrite == "candidate-two"
-    assert "1.410x" in exposed[0].detail
+    assert [item.suggested_rewrite for item in exposed] == [
+        "candidate-one", "candidate-two",
+    ]
+    selected = next(item for item in exposed if "selected=true" in item.extra_info)
+    assert selected.suggested_rewrite == "candidate-two"
+    assert "1.410x" in selected.detail
     assert any("более быстрый" in item.detail for item in issues)
     assert any("outputs differ" in item.detail for item in issues)
-
-
-# ── Trusted-only verifier feedback ────────────────────────────────────
-
-
-def test_trusted_generator_failure_is_never_repaired_by_model() -> None:
-    engine = LLMEngine()
-    for status in (
-        VerificationStatus.COMPILE_FAILED,
-        VerificationStatus.MISMATCH,
-        VerificationStatus.UNSAFE,
-        VerificationStatus.VERIFIED,
-    ):
-        suggestion = LLMSuggestion(
-            "old", "generated", "trusted plan", status is VerificationStatus.VERIFIED,
-            strategy="trusted.avx2.elementwise",
-            verification_status=status,
-            benchmark_result={"success": False},
-        )
-        assert engine._should_repair(suggestion) is False
-

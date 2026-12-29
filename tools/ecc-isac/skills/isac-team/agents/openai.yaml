@@ -1,0 +1,4 @@
+interface:
+  display_name: "ISAC agent team"
+  short_description: "Coordinate ISAC explorer, developer, and reviewer"
+  default_prompt: "Use $isac-team to complete this ISAC task with scoped agents and verification."

@@ -12,6 +12,7 @@ from .inference.fact_base import Fact
 from .knowledge_base.loader import load_knowledge_base
 from .models import AnalysisIssue, AnalysisResult, AlignmentProperty, HPCMetric
 from .optimizer import OptimizerEngine
+from .verification.expression_provenance import build_clang_provenance
 
 _RULES_DIR = os.path.join(os.path.dirname(__file__), "knowledge_base", "rules")
 logger = logging.getLogger(__name__)
@@ -26,7 +27,7 @@ class AnalysisPipeline:
 
     def analyze(self, source_path, *, annotate=True, mode="annotate",
                 collect_fact_report=False, collect_rule_report=False,
-                levels: set[int] | None = None):
+                collect_expression_provenance=False, levels: set[int] | None = None):
         source_path = Path(source_path).resolve()
         original_text = source_path.read_text(encoding="utf-8")
         extractor = LoopIRExtractor(source_path)
@@ -131,6 +132,10 @@ class AnalysisPipeline:
 
         # ── Rewrite verification (Item 7) ──────────────────────────────────
         verification = self._verify_rewrite(original_text, ac, source_path)
+        expression_provenance = (
+            self._collect_expression_provenance(original_text, loop_ir)
+            if collect_expression_provenance else None
+        )
 
         return AnalysisResult(issues=si, llm_suggestions=llm, metrics=all_m,
                               alignment_properties=all_a,
@@ -139,9 +144,47 @@ class AnalysisPipeline:
                               facts_per_loop=facts_per_loop,
                               rules_per_loop=rules_per_loop,
                               analyzed_loop_count=analyzed_loop_count,
-                              llm_runs=llm_runs)
+                              llm_runs=llm_runs,
+                              expression_provenance=expression_provenance)
 
-    def _verify_rewrite(self, original_text, rewritten_text, source_path):
+    def _collect_expression_provenance(self, source, loop_ir):
+        """Collect optional native evidence without invalidating static analysis."""
+        reports = {}
+        for function_name, function_ir in loop_ir.functions.items():
+            if not function_ir.loops:
+                continue
+            try:
+                reports[function_name] = build_clang_provenance(source, function_name)
+            except Exception as exc:
+                logger.exception("Expression provenance failed for %s", function_name)
+                reports[function_name] = {
+                    "compiler": "Clang",
+                    "function": function_name,
+                    "status": "unknown",
+                    "reason": "native_provenance_unavailable",
+                    "detail": str(exc),
+                    "effects": [],
+                    "attributions": [],
+                    "scope": "No native evidence or speedup claim",
+                }
+        statuses = {report["status"] for report in reports.values()}
+        status = (
+            "completed" if statuses == {"completed"}
+            else "partial" if "completed" in statuses else "unknown"
+        )
+        return {
+            "compiler": "Clang",
+            "status": status,
+            "functions": reports,
+            "scope": (
+                "Opt-in source -> optimized LLVM IR -> hashed ELF object evidence; "
+                "correctness and measured speedup are separate"
+            ),
+        }
+
+    def _verify_rewrite(
+        self, original_text, rewritten_text, source_path, *, helper_definitions="",
+    ):
         """Verify that the rewrite preserves semantics via AST/DFG diff."""
         from .models import VerificationResult, VerificationDiff
         try:
@@ -168,6 +211,7 @@ class AnalysisPipeline:
                 from .ast.data_flow import DataFlowAnalyzer
                 from .verification.ast_compare import ASTComparator
                 from .verification.dfg_compare import DataFlowComparator
+                from .verification.split_simd import split_compiler_evidence
 
                 # Original LoopIR
                 orig_ext = LoopIRExtractor(source_path)
@@ -185,6 +229,7 @@ class AnalysisPipeline:
                     )
 
                 all_diffs = []
+                split_matches = []
                 ast_equivalent = True
                 dfg_equivalent = True
                 max_similarity = 1.0
@@ -206,7 +251,10 @@ class AnalysisPipeline:
 
                     # AST comparison
                     ast_comp = ASTComparator()
-                    ast_result = ast_comp.compare(orig_func, rew_func)
+                    ast_result = ast_comp.compare(
+                        orig_func, rew_func, helper_definitions=helper_definitions,
+                    )
+                    split_matches.extend((fname, match) for match in ast_result.loop_splits)
                     if not ast_result.equivalent:
                         ast_equivalent = False
                     for d in ast_result.diffs:
@@ -240,6 +288,9 @@ class AnalysisPipeline:
                     ast_equivalent=ast_equivalent,
                     dfg_equivalent=dfg_equivalent,
                     diffs=tuple(all_diffs),
+                    loop_splits=tuple(split_compiler_evidence(
+                        split_matches, original_text, rewritten_text, orig_ir, rew_ir,
+                    )),
                     similarity=max_similarity,
                     runtime_passed=None,
                     explanation=self._build_verification_summary(
@@ -306,7 +357,7 @@ class AnalysisPipeline:
     @staticmethod
     def _build_verification_summary(ast_ok, dfg_ok, n_diffs, similarity):
         if ast_ok and dfg_ok:
-            return "✓ AST и DFG не изменились — семантика сохранена"
+            return "AST и DFG совпадают; корректность исполнения ещё не проверена"
         parts = []
         if not ast_ok:
             parts.append("AST изменился")
@@ -844,8 +895,12 @@ class AnalysisPipeline:
                 orig = indentation + loop_source.lstrip() if loop_source else loop_source
                 indented_loop = indentation + loop_source.lstrip() if loop_source else ""
                 suggested = indentation + p + "\n" + indented_loop if loop_source else indentation + p
+                # Vectorization/parallelization pragmas are promises to the
+                # compiler, not semantics-neutral edits.  Without runtime
+                # verification they must stay review-only: a missed alias can
+                # turn e.g. ``omp simd`` into a wrong-code transformation.
                 return [AnalysisIssue(line=line, category_id=ir.rule_id, title=rname, detail=ir.summary,
-                                      severity="LOW", recommendation=p, fix_type="pragma", auto_safe=True,
+                                      severity="LOW", recommendation=p, fix_type="pragma", auto_safe=False,
                                       original_fragment=orig, suggested_rewrite=suggested if loop_source else None)]
         elif ir.action_type == "add_annotation":
             msg = ir.action_params.get("message", ir.summary)

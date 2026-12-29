@@ -1,0 +1,32 @@
+{
+  "upstream": "https://github.com/affaan-m/ECC",
+  "release": "v2.2.3",
+  "commit": "c05b2d6614f62f6db0047669aa4eefb223d478f9",
+  "localVersion": "2.2.3-isac.2",
+  "installedOn": "2026-10-13",
+  "license": "MIT",
+  "adaptedSkills": [
+    "tdd-workflow",
+    "security-review"
+  ],
+  "localSkills": [
+    "isac-verification",
+    "isac-team"
+  ],
+  "fileHashes": {
+    "skills/security-review/cloud-infrastructure-security.md": "7d9a83852475a9396e04c59c73df84ac24ee0f41322016de7c11c62138c2a8ca",
+    "skills/isac-verification/agents/openai.yaml": "da9f512df44fcd62730dc9cfa2b60b695cfcda57e58389207abeb4c2e0964b0c",
+    "skills/docker-patterns/SKILL.md": "2a880cf2f6401874151daa9bcc0eacd10cf79f5f48b97f98e93a877a8f3fd12b",
+    "skills/isac-team/SKILL.md": "ca0c4f14fb9fe1028e91daa3a6ebfb7d3376c98efb42d697393cedc0766036af",
+    "skills/isac-verification/SKILL.md": "616b0f14ab98328512af9c5aa9cc4614d365e78011d34064d39f085e1adb096c",
+    "skills/cpp-testing/SKILL.md": "a92fb5da9b7e3cd1b4dee185b3eb9d0a55352af6396bf996d2eef72d683784df",
+    "skills/isac-team/agents/openai.yaml": "784d1dbc396013c946a3ac4d81e8e33d074008b2f94ccb0608ed2468a1675c5b",
+    "skills/api-design/SKILL.md": "250e464413a13c0eb93cc73447b423df1f9aa8e4f80e5e68c41f895b2c33e352",
+    "skills/tdd-workflow/references/ecc-tdd.md": "8887afa786ef30de834e7567115d3df71934b343c3d9d849714f8ea43f979ee0",
+    "skills/cpp-coding-standards/SKILL.md": "f870b47d3493b0ad0b6e3808a679ac3c429b60f03193af6c9dc0e0d9e6981436",
+    "skills/security-review/SKILL.md": "890dcf148d81c0a1cf623bf92fb46b2992e0d68a46930ba94e51f1d569e8acbf",
+    "skills/tdd-workflow/SKILL.md": "42eb665a510b1acc224a78af456e56d9fbbb602c06de5947dbe44a62707efa92",
+    "skills/python-testing/SKILL.md": "b9f7a158dae3b6c06c9c75ffe84e27a1edc86092d2afdcb39e96fc2569902eb7",
+    "skills/python-patterns/SKILL.md": "103e0130dac33a49d26705fc5a2df804980fcab6a0138d65bc7f370a987d49f6"
+  }
+}

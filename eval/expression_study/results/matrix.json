@@ -1,0 +1,4743 @@
+{
+  "corpus_sha256": "c3d2eaa5dad9d2fda373d903f1a00c27abbf27b71075512bca122c21a95ff39b",
+  "corpus_version": "expression-fission-corpus-v1",
+  "implementation_sha256": "5f4d560d090b298524538cfdd4c866993d43a276abb7272dc90e568c9dd88022",
+  "leakage_checks": {
+    "disjoint_all_source_revisions": true,
+    "disjoint_candidate_sources": true,
+    "disjoint_case_ids": true,
+    "disjoint_families": true,
+    "disjoint_original_sources": true,
+    "split_selected_before_certificates": true
+  },
+  "limitations": [
+    "Reference labels are automatic full-certificate outputs, not human ground truth.",
+    "Synthetic smoke corpus; no claim of corpus-scale statistical significance.",
+    "Correctness, emitted SIMD and measured speedup are separate evidence classes.",
+    "Native SIMD rows remain unknown when the Clang/ELF toolchain is unavailable."
+  ],
+  "native": {
+    "requested": true,
+    "scope": "Compile-only source/LLVM/ELF evidence; no execution or speedup",
+    "status": "available"
+  },
+  "protocol": "fission-expression-matrix-v1",
+  "records": [
+    {
+      "arms": {
+        "ablation_without_dependence_order": "verified",
+        "ablation_without_fp_trace": "verified",
+        "fp_trace_only_baseline": "verified",
+        "full_certificate": "verified",
+        "order_only_baseline": "verified"
+      },
+      "candidate_sha256": "708e61008ed5d7c4ec727767b7abfd93aff9aaeca904f7e86aa66489fd5a28d2",
+      "case_id": "restrict_independent_a",
+      "certificate": {
+        "candidate_sha256": "708e61008ed5d7c4ec727767b7abfd93aff9aaeca904f7e86aa66489fd5a28d2",
+        "expression_bindings": [
+          {
+            "candidate_expression_id": "expr_d2360f68da23cf458f90",
+            "candidate_loop_id": "candidate.cpp:2:3",
+            "destination": "a",
+            "original_expression_id": "expr_d2360f68da23cf458f90",
+            "original_loop_id": "original.cpp:2:3",
+            "reason": "stable_semantic_expression_identity",
+            "semantic_key": "kernel\u001fint@=0;@<n;++@\u001f\u001fa\u001f=a[@]+c[@]",
+            "status": "matched"
+          },
+          {
+            "candidate_expression_id": "expr_64b2c645ade8a54b5d6e",
+            "candidate_loop_id": "candidate.cpp:5:3",
+            "destination": "b",
+            "original_expression_id": "expr_64b2c645ade8a54b5d6e",
+            "original_loop_id": "original.cpp:2:3",
+            "reason": "stable_semantic_expression_identity",
+            "semantic_key": "kernel\u001fint@=0;@<n;++@\u001f\u001fb\u001f=b[@]*c[@]",
+            "status": "matched"
+          }
+        ],
+        "expression_status": "matched",
+        "fission": {
+          "order_analysis": {
+            "assumption": "Disjoint named arrays, valid accesses, ordinary nonvolatile memory, invariant external inputs and no intervening mutations; iteration ranges must overlap.",
+            "dependences": [],
+            "pass_order": [
+              "a",
+              "b"
+            ],
+            "scope": "Array access order between the matched updates",
+            "status": "preserved"
+          },
+          "original_loop_id": "original.cpp:2:3",
+          "updates": {
+            "a": "candidate.cpp:2:3",
+            "b": "candidate.cpp:5:3"
+          }
+        },
+        "formal_proof": false,
+        "fp_certificate": {
+          "candidate_sha256": "708e61008ed5d7c4ec727767b7abfd93aff9aaeca904f7e86aa66489fd5a28d2",
+          "checks": [
+            "All scalar phases cover exactly [0,n) with overflow-safe int induction.",
+            "Per-element typed FP expressions and ordered stores match the source.",
+            "Per-element read/write schedules match without added memory accesses.",
+            "Only independent pointwise elements are reordered across phases; source allocation/restrict promises establish independence.",
+            "Setup, observations and return are unchanged."
+          ],
+          "decision": "accepted",
+          "extra_model_calls": 0,
+          "family": "pointwise_fission",
+          "formal_proof": false,
+          "lane_width": 1,
+          "numerical_contract_sha256": "660d9e72430e00d6360290f89ef375bd2320b6f5bf9f353c0b51938857069b2d",
+          "policy": "scalar_family_trace_v42",
+          "scope": "Exact source traces in the bound harness domain; SIMD emission and speed are separate checks.",
+          "source_sha256": "120a29df98d7ad651f03aeebe22d4ae4fffc9171dd1fc5a89c5bd6cd2dd18136"
+        },
+        "fp_status": "verified",
+        "function": "kernel",
+        "policy": "fission_expression_certificate_v1",
+        "reason": "fp_trace_order_and_expression_ids_verified",
+        "scope": "Bounded source-level fission/FP certificate with optional expression SIMD evidence; native execution and measured speedup are separate",
+        "simd_evidence": {
+          "after_object_sha256": "50f9934252dfdb4f7683e0228b6be861f27082cbb7ec71f2d37e8c412f8666d6",
+          "before_object_sha256": "22ef7e1243b3c37256c749f51dd6d04f2888a22ab361290b44eba4d1d1564ab3",
+          "reason": "unresolved_simd_transition",
+          "scope": "Emitted SIMD only; no runtime-path or speedup claim",
+          "status": "unknown",
+          "transitions": {
+            "expr_64b2c645ade8a54b5d6e": {
+              "after": {
+                "destination": "b",
+                "expression_id": "expr_64b2c645ade8a54b5d6e",
+                "ir_instructions": [
+                  {
+                    "family": "mul",
+                    "function": "_Z6kernelPfS_S_i",
+                    "location": {
+                      "column": 17,
+                      "file": "kernel.cpp",
+                      "inlined": false,
+                      "line": 6
+                    },
+                    "opcode": "fmul",
+                    "result": "%83",
+                    "text": "%83 = fmul <8 x float> %61, %73, !dbg !33",
+                    "vector_width": 8
+                  },
+                  {
+                    "family": "mul",
+                    "function": "_Z6kernelPfS_S_i",
+                    "location": {
+                      "column": 17,
+                      "file": "kernel.cpp",
+                      "inlined": false,
+                      "line": 6
+                    },
+                    "opcode": "fmul",
+                    "result": "%84",
+                    "text": "%84 = fmul <8 x float> %64, %76, !dbg !33",
+                    "vector_width": 8
+                  },
+                  {
+                    "family": "mul",
+                    "function": "_Z6kernelPfS_S_i",
+                    "location": {
+                      "column": 17,
+                      "file": "kernel.cpp",
+                      "inlined": false,
+                      "line": 6
+                    },
+                    "opcode": "fmul",
+                    "result": "%85",
+                    "text": "%85 = fmul <8 x float> %67, %79, !dbg !33",
+                    "vector_width": 8
+                  },
+                  {
+                    "family": "mul",
+                    "function": "_Z6kernelPfS_S_i",
+                    "location": {
+                      "column": 17,
+                      "file": "kernel.cpp",
+                      "inlined": false,
+                      "line": 6
+                    },
+                    "opcode": "fmul",
+                    "result": "%86",
+                    "text": "%86 = fmul <8 x float> %70, %82, !dbg !33",
+                    "vector_width": 8
+                  },
+                  {
+                    "family": "mul",
+                    "function": "_Z6kernelPfS_S_i",
+                    "location": {
+                      "column": 17,
+                      "file": "kernel.cpp",
+                      "inlined": false,
+                      "line": 6
+                    },
+                    "opcode": "fmul",
+                    "result": "%113",
+                    "text": "%113 = fmul float %110, %112, !dbg !33",
+                    "vector_width": 1
+                  }
+                ],
+                "machine_instructions": [
+                  {
+                    "address": "0xe7",
+                    "family": "mul",
+                    "function": "kernel(float*, float*, float*, int)",
+                    "location": {
+                      "column": 0,
+                      "file": "/tmp/isac-provenance-u9wxy_fw/kernel.cpp",
+                      "inlined": false,
+                      "line": 6
+                    },
+                    "mnemonic": "vmulps",
+                    "text": "e7:\tc5 fc 59 04 3a       \tvmulps (%rdx,%rdi,1),%ymm0,%ymm0",
+                    "vectorized": true
+                  },
+                  {
+                    "address": "0xec",
+                    "family": "mul",
+                    "function": "kernel(float*, float*, float*, int)",
+                    "location": {
+                      "column": 0,
+                      "file": "/tmp/isac-provenance-u9wxy_fw/kernel.cpp",
+                      "inlined": false,
+                      "line": 6
+                    },
+                    "mnemonic": "vmulps",
+                    "text": "ec:\tc5 f4 59 4c 3a 20    \tvmulps 0x20(%rdx,%rdi,1),%ymm1,%ymm1",
+                    "vectorized": true
+                  },
+                  {
+                    "address": "0xf2",
+                    "family": "mul",
+                    "function": "kernel(float*, float*, float*, int)",
+                    "location": {
+                      "column": 0,
+                      "file": "/tmp/isac-provenance-u9wxy_fw/kernel.cpp",
+                      "inlined": false,
+                      "line": 6
+                    },
+                    "mnemonic": "vmulps",
+                    "text": "f2:\tc5 ec 59 54 3a 40    \tvmulps 0x40(%rdx,%rdi,1),%ymm2,%ymm2",
+                    "vectorized": true
+                  },
+                  {
+                    "address": "0xf8",
+                    "family": "mul",
+                    "function": "kernel(float*, float*, float*, int)",
+                    "location": {
+                      "column": 0,
+                      "file": "/tmp/isac-provenance-u9wxy_fw/kernel.cpp",
+                      "inlined": false,
+                      "line": 6
+                    },
+                    "mnemonic": "vmulps",
+                    "text": "f8:\tc5 e4 59 5c 3a 60    \tvmulps 0x60(%rdx,%rdi,1),%ymm3,%ymm3",
+                    "vectorized": true
+                  },
+                  {
+                    "address": "0x135",
+                    "family": "mul",
+                    "function": "kernel(float*, float*, float*, int)",
+                    "location": {
+                      "column": 0,
+                      "file": "/tmp/isac-provenance-u9wxy_fw/kernel.cpp",
+                      "inlined": false,
+                      "line": 6
+                    },
+                    "mnemonic": "vmulss",
+                    "text": "135:\tc5 fa 59 04 82       \tvmulss (%rdx,%rax,4),%xmm0,%xmm0",
+                    "vectorized": false
+                  }
+                ],
+                "reason": "mixed_scalar_vector_provenance",
+                "semantic_key": "kernel\u001fint@=0;@<n;++@\u001f\u001fb\u001f=b[@]*c[@]",
+                "source": {
+                  "column_end": 23,
+                  "column_start": 5,
+                  "line": 6,
+                  "path": "kernel.cpp"
+                },
+                "status": "unknown",
+                "vectorized": null
+              },
+              "before": {
+                "destination": "b",
+                "expression_id": "expr_64b2c645ade8a54b5d6e",
+                "ir_instructions": [
+                  {
+                    "family": "mul",
+                    "function": "_Z6kernelPfS_S_i",
+                    "location": {
+                      "column": 17,
+                      "file": "kernel.cpp",
+                      "inlined": false,
+                      "line": 4
+                    },
+                    "opcode": "fmul",
+                    "result": "%35",
+                    "text": "%35 = fmul <8 x float> %21, %31, !dbg !25",
+                    "vector_width": 8
+                  },
+                  {
+                    "family": "mul",
+                    "function": "_Z6kernelPfS_S_i",
+                    "location": {
+                      "column": 17,
+                      "file": "kernel.cpp",
+                      "inlined": false,
+                      "line": 4
+                    },
+                    "opcode": "fmul",
+                    "result": "%36",
+                    "text": "%36 = fmul <8 x float> %24, %34, !dbg !25",
+                    "vector_width": 8
+                  },
+                  {
+                    "family": "mul",
+                    "function": "_Z6kernelPfS_S_i",
+                    "location": {
+                      "column": 17,
+                      "file": "kernel.cpp",
+                      "inlined": false,
+                      "line": 4
+                    },
+                    "opcode": "fmul",
+                    "result": "%55",
+                    "text": "%55 = fmul float %51, %54, !dbg !25",
+                    "vector_width": 1
+                  }
+                ],
+                "machine_instructions": [
+                  {
+                    "address": "0x51",
+                    "family": "mul",
+                    "function": "kernel(float*, float*, float*, int)",
+                    "location": {
+                      "column": 0,
+                      "file": "/tmp/isac-provenance-01hh_0o3/kernel.cpp",
+                      "inlined": false,
+                      "line": 4
+                    },
+                    "mnemonic": "vmulps",
+                    "text": "51:\tc5 fc 59 04 06       \tvmulps (%rsi,%rax,1),%ymm0,%ymm0",
+                    "vectorized": true
+                  },
+                  {
+                    "address": "0x56",
+                    "family": "mul",
+                    "function": "kernel(float*, float*, float*, int)",
+                    "location": {
+                      "column": 0,
+                      "file": "/tmp/isac-provenance-01hh_0o3/kernel.cpp",
+                      "inlined": false,
+                      "line": 4
+                    },
+                    "mnemonic": "vmulps",
+                    "text": "56:\tc5 f4 59 4c 06 20    \tvmulps 0x20(%rsi,%rax,1),%ymm1,%ymm1",
+                    "vectorized": true
+                  },
+                  {
+                    "address": "0x8a",
+                    "family": "mul",
+                    "function": "kernel(float*, float*, float*, int)",
+                    "location": {
+                      "column": 0,
+                      "file": "/tmp/isac-provenance-01hh_0o3/kernel.cpp",
+                      "inlined": false,
+                      "line": 4
+                    },
+                    "mnemonic": "vmulss",
+                    "text": "8a:\tc5 fa 59 04 8e       \tvmulss (%rsi,%rcx,4),%xmm0,%xmm0",
+                    "vectorized": false
+                  }
+                ],
+                "reason": "mixed_scalar_vector_provenance",
+                "semantic_key": "kernel\u001fint@=0;@<n;++@\u001f\u001fb\u001f=b[@]*c[@]",
+                "source": {
+                  "column_end": 23,
+                  "column_start": 5,
+                  "line": 4,
+                  "path": "kernel.cpp"
+                },
+                "status": "unknown",
+                "vectorized": null
+              },
+              "destination": "b",
+              "transition": "unknown"
+            },
+            "expr_d2360f68da23cf458f90": {
+              "after": {
+                "destination": "a",
+                "expression_id": "expr_d2360f68da23cf458f90",
+                "ir_instructions": [
+                  {
+                    "family": "add",
+                    "function": "_Z6kernelPfS_S_i",
+                    "location": {
+                      "column": 17,
+                      "file": "kernel.cpp",
+                      "inlined": false,
+                      "line": 3
+                    },
+                    "opcode": "fadd",
+                    "result": "%37",
+                    "text": "%37 = fadd <8 x float> %15, %27, !dbg !22",
+                    "vector_width": 8
+                  },
+                  {
+                    "family": "add",
+                    "function": "_Z6kernelPfS_S_i",
+                    "location": {
+                      "column": 17,
+                      "file": "kernel.cpp",
+                      "inlined": false,
+                      "line": 3
+                    },
+                    "opcode": "fadd",
+                    "result": "%38",
+                    "text": "%38 = fadd <8 x float> %18, %30, !dbg !22",
+                    "vector_width": 8
+                  },
+                  {
+                    "family": "add",
+                    "function": "_Z6kernelPfS_S_i",
+                    "location": {
+                      "column": 17,
+                      "file": "kernel.cpp",
+                      "inlined": false,
+                      "line": 3
+                    },
+                    "opcode": "fadd",
+                    "result": "%39",
+                    "text": "%39 = fadd <8 x float> %21, %33, !dbg !22",
+                    "vector_width": 8
+                  },
+                  {
+                    "family": "add",
+                    "function": "_Z6kernelPfS_S_i",
+                    "location": {
+                      "column": 17,
+                      "file": "kernel.cpp",
+                      "inlined": false,
+                      "line": 3
+                    },
+                    "opcode": "fadd",
+                    "result": "%40",
+                    "text": "%40 = fadd <8 x float> %24, %36, !dbg !22",
+                    "vector_width": 8
+                  },
+                  {
+                    "family": "add",
+                    "function": "_Z6kernelPfS_S_i",
+                    "location": {
+                      "column": 17,
+                      "file": "kernel.cpp",
+                      "inlined": false,
+                      "line": 3
+                    },
+                    "opcode": "fadd",
+                    "result": "%103",
+                    "text": "%103 = fadd float %100, %102, !dbg !22",
+                    "vector_width": 1
+                  }
+                ],
+                "machine_instructions": [
+                  {
+                    "address": "0x47",
+                    "family": "add",
+                    "function": "kernel(float*, float*, float*, int)",
+                    "location": {
+                      "column": 0,
+                      "file": "/tmp/isac-provenance-u9wxy_fw/kernel.cpp",
+                      "inlined": false,
+                      "line": 3
+                    },
+                    "mnemonic": "vaddps",
+                    "text": "47:\tc5 fc 58 04 02       \tvaddps (%rdx,%rax,1),%ymm0,%ymm0",
+                    "vectorized": true
+                  },
+                  {
+                    "address": "0x4c",
+                    "family": "add",
+                    "function": "kernel(float*, float*, float*, int)",
+                    "location": {
+                      "column": 0,
+                      "file": "/tmp/isac-provenance-u9wxy_fw/kernel.cpp",
+                      "inlined": false,
+                      "line": 3
+                    },
+                    "mnemonic": "vaddps",
+                    "text": "4c:\tc5 f4 58 4c 02 20    \tvaddps 0x20(%rdx,%rax,1),%ymm1,%ymm1",
+                    "vectorized": true
+                  },
+                  {
+                    "address": "0x52",
+                    "family": "add",
+                    "function": "kernel(float*, float*, float*, int)",
+                    "location": {
+                      "column": 0,
+                      "file": "/tmp/isac-provenance-u9wxy_fw/kernel.cpp",
+                      "inlined": false,
+                      "line": 3
+                    },
+                    "mnemonic": "vaddps",
+                    "text": "52:\tc5 ec 58 54 02 40    \tvaddps 0x40(%rdx,%rax,1),%ymm2,%ymm2",
+                    "vectorized": true
+                  },
+                  {
+                    "address": "0x58",
+                    "family": "add",
+                    "function": "kernel(float*, float*, float*, int)",
+                    "location": {
+                      "column": 0,
+                      "file": "/tmp/isac-provenance-u9wxy_fw/kernel.cpp",
+                      "inlined": false,
+                      "line": 3
+                    },
+                    "mnemonic": "vaddps",
+                    "text": "58:\tc5 e4 58 5c 02 60    \tvaddps 0x60(%rdx,%rax,1),%ymm3,%ymm3",
+                    "vectorized": true
+                  },
+                  {
+                    "address": "0x96",
+                    "family": "add",
+                    "function": "kernel(float*, float*, float*, int)",
+                    "location": {
+                      "column": 0,
+                      "file": "/tmp/isac-provenance-u9wxy_fw/kernel.cpp",
+                      "inlined": false,
+                      "line": 3
+                    },
+                    "mnemonic": "vaddss",
+                    "text": "96:\tc4 a1 7a 58 04 92    \tvaddss (%rdx,%r10,4),%xmm0,%xmm0",
+                    "vectorized": false
+                  }
+                ],
+                "reason": "mixed_scalar_vector_provenance",
+                "semantic_key": "kernel\u001fint@=0;@<n;++@\u001f\u001fa\u001f=a[@]+c[@]",
+                "source": {
+                  "column_end": 23,
+                  "column_start": 5,
+                  "line": 3,
+                  "path": "kernel.cpp"
+                },
+                "status": "unknown",
+                "vectorized": null
+              },
+              "before": {
+                "destination": "a",
+                "expression_id": "expr_d2360f68da23cf458f90",
+                "ir_instructions": [
+                  {
+                    "family": "add",
+                    "function": "_Z6kernelPfS_S_i",
+                    "location": {
+                      "column": 17,
+                      "file": "kernel.cpp",
+                      "inlined": false,
+                      "line": 3
+                    },
+                    "opcode": "fadd",
+                    "result": "%25",
+                    "text": "%25 = fadd <8 x float> %15, %21, !dbg !22",
+                    "vector_width": 8
+                  },
+                  {
+                    "family": "add",
+                    "function": "_Z6kernelPfS_S_i",
+                    "location": {
+                      "column": 17,
+                      "file": "kernel.cpp",
+                      "inlined": false,
+                      "line": 3
+                    },
+                    "opcode": "fadd",
+                    "result": "%26",
+                    "text": "%26 = fadd <8 x float> %18, %24, !dbg !22",
+                    "vector_width": 8
+                  },
+                  {
+                    "family": "add",
+                    "function": "_Z6kernelPfS_S_i",
+                    "location": {
+                      "column": 17,
+                      "file": "kernel.cpp",
+                      "inlined": false,
+                      "line": 3
+                    },
+                    "opcode": "fadd",
+                    "result": "%52",
+                    "text": "%52 = fadd float %49, %51, !dbg !22",
+                    "vector_width": 1
+                  }
+                ],
+                "machine_instructions": [
+                  {
+                    "address": "0x3b",
+                    "family": "add",
+                    "function": "kernel(float*, float*, float*, int)",
+                    "location": {
+                      "column": 0,
+                      "file": "/tmp/isac-provenance-01hh_0o3/kernel.cpp",
+                      "inlined": false,
+                      "line": 3
+                    },
+                    "mnemonic": "vaddps",
+                    "text": "3b:\tc5 fc 58 14 07       \tvaddps (%rdi,%rax,1),%ymm0,%ymm2",
+                    "vectorized": true
+                  },
+                  {
+                    "address": "0x40",
+                    "family": "add",
+                    "function": "kernel(float*, float*, float*, int)",
+                    "location": {
+                      "column": 0,
+                      "file": "/tmp/isac-provenance-01hh_0o3/kernel.cpp",
+                      "inlined": false,
+                      "line": 3
+                    },
+                    "mnemonic": "vaddps",
+                    "text": "40:\tc5 f4 58 5c 07 20    \tvaddps 0x20(%rdi,%rax,1),%ymm1,%ymm3",
+                    "vectorized": true
+                  },
+                  {
+                    "address": "0x85",
+                    "family": "add",
+                    "function": "kernel(float*, float*, float*, int)",
+                    "location": {
+                      "column": 0,
+                      "file": "/tmp/isac-provenance-01hh_0o3/kernel.cpp",
+                      "inlined": false,
+                      "line": 3
+                    },
+                    "mnemonic": "vaddss",
+                    "text": "85:\tc5 fa 58 0c 8f       \tvaddss (%rdi,%rcx,4),%xmm0,%xmm1",
+                    "vectorized": false
+                  }
+                ],
+                "reason": "mixed_scalar_vector_provenance",
+                "semantic_key": "kernel\u001fint@=0;@<n;++@\u001f\u001fa\u001f=a[@]+c[@]",
+                "source": {
+                  "column_end": 23,
+                  "column_start": 5,
+                  "line": 3,
+                  "path": "kernel.cpp"
+                },
+                "status": "unknown",
+                "vectorized": null
+              },
+              "destination": "a",
+              "transition": "unknown"
+            }
+          }
+        },
+        "source_sha256": "120a29df98d7ad651f03aeebe22d4ae4fffc9171dd1fc5a89c5bd6cd2dd18136",
+        "status": "verified",
+        "unsupported_loops": []
+      },
+      "family": "independent_memory",
+      "native_error": "",
+      "original_sha256": "120a29df98d7ad651f03aeebe22d4ae4fffc9171dd1fc5a89c5bd6cd2dd18136",
+      "split": "development"
+    },
+    {
+      "arms": {
+        "ablation_without_dependence_order": "verified",
+        "ablation_without_fp_trace": "verified",
+        "fp_trace_only_baseline": "verified",
+        "full_certificate": "verified",
+        "order_only_baseline": "verified"
+      },
+      "candidate_sha256": "fc8dbed86f838d754560e712ed3bc6c855447c6abe52d88e7fc7a7a9d34d1725",
+      "case_id": "restrict_independent_b",
+      "certificate": {
+        "candidate_sha256": "fc8dbed86f838d754560e712ed3bc6c855447c6abe52d88e7fc7a7a9d34d1725",
+        "expression_bindings": [
+          {
+            "candidate_expression_id": "expr_43c13b8a1fcf0be1d143",
+            "candidate_loop_id": "candidate.cpp:2:3",
+            "destination": "a",
+            "original_expression_id": "expr_43c13b8a1fcf0be1d143",
+            "original_loop_id": "original.cpp:2:3",
+            "reason": "stable_semantic_expression_identity",
+            "semantic_key": "kernel\u001fint@=0;@<n;++@\u001f\u001fa\u001f=c[@]+a[@]",
+            "status": "matched"
+          },
+          {
+            "candidate_expression_id": "expr_e25aece9eb9a78e774ca",
+            "candidate_loop_id": "candidate.cpp:5:3",
+            "destination": "b",
+            "original_expression_id": "expr_e25aece9eb9a78e774ca",
+            "original_loop_id": "original.cpp:2:3",
+            "reason": "stable_semantic_expression_identity",
+            "semantic_key": "kernel\u001fint@=0;@<n;++@\u001f\u001fb\u001f=c[@]*b[@]",
+            "status": "matched"
+          }
+        ],
+        "expression_status": "matched",
+        "fission": {
+          "order_analysis": {
+            "assumption": "Disjoint named arrays, valid accesses, ordinary nonvolatile memory, invariant external inputs and no intervening mutations; iteration ranges must overlap.",
+            "dependences": [],
+            "pass_order": [
+              "a",
+              "b"
+            ],
+            "scope": "Array access order between the matched updates",
+            "status": "preserved"
+          },
+          "original_loop_id": "original.cpp:2:3",
+          "updates": {
+            "a": "candidate.cpp:2:3",
+            "b": "candidate.cpp:5:3"
+          }
+        },
+        "formal_proof": false,
+        "fp_certificate": {
+          "candidate_sha256": "fc8dbed86f838d754560e712ed3bc6c855447c6abe52d88e7fc7a7a9d34d1725",
+          "checks": [
+            "All scalar phases cover exactly [0,n) with overflow-safe int induction.",
+            "Per-element typed FP expressions and ordered stores match the source.",
+            "Per-element read/write schedules match without added memory accesses.",
+            "Only independent pointwise elements are reordered across phases; source allocation/restrict promises establish independence.",
+            "Setup, observations and return are unchanged."
+          ],
+          "decision": "accepted",
+          "extra_model_calls": 0,
+          "family": "pointwise_fission",
+          "formal_proof": false,
+          "lane_width": 1,
+          "numerical_contract_sha256": "660d9e72430e00d6360290f89ef375bd2320b6f5bf9f353c0b51938857069b2d",
+          "policy": "scalar_family_trace_v42",
+          "scope": "Exact source traces in the bound harness domain; SIMD emission and speed are separate checks.",
+          "source_sha256": "5c59bead8d51e6b8e5009056781e6f7da05de241548874a1d12dd87200781d82"
+        },
+        "fp_status": "verified",
+        "function": "kernel",
+        "policy": "fission_expression_certificate_v1",
+        "reason": "fp_trace_order_and_expression_ids_verified",
+        "scope": "Bounded source-level fission/FP certificate with optional expression SIMD evidence; native execution and measured speedup are separate",
+        "simd_evidence": {
+          "after_object_sha256": "1d1e5ea9b9d9299b936670687c74d300f263846807244e91c43bad9f7bf6882a",
+          "before_object_sha256": "abf335184a4062a2ada9ac07684627373ed8f1629089966d3c7d5b5791465601",
+          "reason": "unresolved_simd_transition",
+          "scope": "Emitted SIMD only; no runtime-path or speedup claim",
+          "status": "unknown",
+          "transitions": {
+            "expr_43c13b8a1fcf0be1d143": {
+              "after": {
+                "destination": "a",
+                "expression_id": "expr_43c13b8a1fcf0be1d143",
+                "ir_instructions": [
+                  {
+                    "family": "add",
+                    "function": "_Z6kernelPfS_S_i",
+                    "location": {
+                      "column": 17,
+                      "file": "kernel.cpp",
+                      "inlined": false,
+                      "line": 3
+                    },
+                    "opcode": "fadd",
+                    "result": "%37",
+                    "text": "%37 = fadd <8 x float> %15, %27, !dbg !22",
+                    "vector_width": 8
+                  },
+                  {
+                    "family": "add",
+                    "function": "_Z6kernelPfS_S_i",
+                    "location": {
+                      "column": 17,
+                      "file": "kernel.cpp",
+                      "inlined": false,
+                      "line": 3
+                    },
+                    "opcode": "fadd",
+                    "result": "%38",
+                    "text": "%38 = fadd <8 x float> %18, %30, !dbg !22",
+                    "vector_width": 8
+                  },
+                  {
+                    "family": "add",
+                    "function": "_Z6kernelPfS_S_i",
+                    "location": {
+                      "column": 17,
+                      "file": "kernel.cpp",
+                      "inlined": false,
+                      "line": 3
+                    },
+                    "opcode": "fadd",
+                    "result": "%39",
+                    "text": "%39 = fadd <8 x float> %21, %33, !dbg !22",
+                    "vector_width": 8
+                  },
+                  {
+                    "family": "add",
+                    "function": "_Z6kernelPfS_S_i",
+                    "location": {
+                      "column": 17,
+                      "file": "kernel.cpp",
+                      "inlined": false,
+                      "line": 3
+                    },
+                    "opcode": "fadd",
+                    "result": "%40",
+                    "text": "%40 = fadd <8 x float> %24, %36, !dbg !22",
+                    "vector_width": 8
+                  },
+                  {
+                    "family": "add",
+                    "function": "_Z6kernelPfS_S_i",
+                    "location": {
+                      "column": 17,
+                      "file": "kernel.cpp",
+                      "inlined": false,
+                      "line": 3
+                    },
+                    "opcode": "fadd",
+                    "result": "%103",
+                    "text": "%103 = fadd float %100, %102, !dbg !22",
+                    "vector_width": 1
+                  }
+                ],
+                "machine_instructions": [
+                  {
+                    "address": "0x47",
+                    "family": "add",
+                    "function": "kernel(float*, float*, float*, int)",
+                    "location": {
+                      "column": 0,
+                      "file": "/tmp/isac-provenance-y2nlmpjn/kernel.cpp",
+                      "inlined": false,
+                      "line": 3
+                    },
+                    "mnemonic": "vaddps",
+                    "text": "47:\tc5 fc 58 04 07       \tvaddps (%rdi,%rax,1),%ymm0,%ymm0",
+                    "vectorized": true
+                  },
+                  {
+                    "address": "0x4c",
+                    "family": "add",
+                    "function": "kernel(float*, float*, float*, int)",
+                    "location": {
+                      "column": 0,
+                      "file": "/tmp/isac-provenance-y2nlmpjn/kernel.cpp",
+                      "inlined": false,
+                      "line": 3
+                    },
+                    "mnemonic": "vaddps",
+                    "text": "4c:\tc5 f4 58 4c 07 20    \tvaddps 0x20(%rdi,%rax,1),%ymm1,%ymm1",
+                    "vectorized": true
+                  },
+                  {
+                    "address": "0x52",
+                    "family": "add",
+                    "function": "kernel(float*, float*, float*, int)",
+                    "location": {
+                      "column": 0,
+                      "file": "/tmp/isac-provenance-y2nlmpjn/kernel.cpp",
+                      "inlined": false,
+                      "line": 3
+                    },
+                    "mnemonic": "vaddps",
+                    "text": "52:\tc5 ec 58 54 07 40    \tvaddps 0x40(%rdi,%rax,1),%ymm2,%ymm2",
+                    "vectorized": true
+                  },
+                  {
+                    "address": "0x58",
+                    "family": "add",
+                    "function": "kernel(float*, float*, float*, int)",
+                    "location": {
+                      "column": 0,
+                      "file": "/tmp/isac-provenance-y2nlmpjn/kernel.cpp",
+                      "inlined": false,
+                      "line": 3
+                    },
+                    "mnemonic": "vaddps",
+                    "text": "58:\tc5 e4 58 5c 07 60    \tvaddps 0x60(%rdi,%rax,1),%ymm3,%ymm3",
+                    "vectorized": true
+                  },
+                  {
+                    "address": "0x96",
+                    "family": "add",
+                    "function": "kernel(float*, float*, float*, int)",
+                    "location": {
+                      "column": 0,
+                      "file": "/tmp/isac-provenance-y2nlmpjn/kernel.cpp",
+                      "inlined": false,
+                      "line": 3
+                    },
+                    "mnemonic": "vaddss",
+                    "text": "96:\tc4 a1 7a 58 04 97    \tvaddss (%rdi,%r10,4),%xmm0,%xmm0",
+                    "vectorized": false
+                  }
+                ],
+                "reason": "mixed_scalar_vector_provenance",
+                "semantic_key": "kernel\u001fint@=0;@<n;++@\u001f\u001fa\u001f=c[@]+a[@]",
+                "source": {
+                  "column_end": 23,
+                  "column_start": 5,
+                  "line": 3,
+                  "path": "kernel.cpp"
+                },
+                "status": "unknown",
+                "vectorized": null
+              },
+              "before": {
+                "destination": "a",
+                "expression_id": "expr_43c13b8a1fcf0be1d143",
+                "ir_instructions": [
+                  {
+                    "family": "add",
+                    "function": "_Z6kernelPfS_S_i",
+                    "location": {
+                      "column": 17,
+                      "file": "kernel.cpp",
+                      "inlined": false,
+                      "line": 3
+                    },
+                    "opcode": "fadd",
+                    "result": "%25",
+                    "text": "%25 = fadd <8 x float> %15, %21, !dbg !22",
+                    "vector_width": 8
+                  },
+                  {
+                    "family": "add",
+                    "function": "_Z6kernelPfS_S_i",
+                    "location": {
+                      "column": 17,
+                      "file": "kernel.cpp",
+                      "inlined": false,
+                      "line": 3
+                    },
+                    "opcode": "fadd",
+                    "result": "%26",
+                    "text": "%26 = fadd <8 x float> %18, %24, !dbg !22",
+                    "vector_width": 8
+                  },
+                  {
+                    "family": "add",
+                    "function": "_Z6kernelPfS_S_i",
+                    "location": {
+                      "column": 17,
+                      "file": "kernel.cpp",
+                      "inlined": false,
+                      "line": 3
+                    },
+                    "opcode": "fadd",
+                    "result": "%52",
+                    "text": "%52 = fadd float %49, %51, !dbg !22",
+                    "vector_width": 1
+                  }
+                ],
+                "machine_instructions": [
+                  {
+                    "address": "0x3b",
+                    "family": "add",
+                    "function": "kernel(float*, float*, float*, int)",
+                    "location": {
+                      "column": 0,
+                      "file": "/tmp/isac-provenance-y4ttk9z7/kernel.cpp",
+                      "inlined": false,
+                      "line": 3
+                    },
+                    "mnemonic": "vaddps",
+                    "text": "3b:\tc5 fc 58 14 07       \tvaddps (%rdi,%rax,1),%ymm0,%ymm2",
+                    "vectorized": true
+                  },
+                  {
+                    "address": "0x40",
+                    "family": "add",
+                    "function": "kernel(float*, float*, float*, int)",
+                    "location": {
+                      "column": 0,
+                      "file": "/tmp/isac-provenance-y4ttk9z7/kernel.cpp",
+                      "inlined": false,
+                      "line": 3
+                    },
+                    "mnemonic": "vaddps",
+                    "text": "40:\tc5 f4 58 5c 07 20    \tvaddps 0x20(%rdi,%rax,1),%ymm1,%ymm3",
+                    "vectorized": true
+                  },
+                  {
+                    "address": "0x85",
+                    "family": "add",
+                    "function": "kernel(float*, float*, float*, int)",
+                    "location": {
+                      "column": 0,
+                      "file": "/tmp/isac-provenance-y4ttk9z7/kernel.cpp",
+                      "inlined": false,
+                      "line": 3
+                    },
+                    "mnemonic": "vaddss",
+                    "text": "85:\tc5 fa 58 0c 8f       \tvaddss (%rdi,%rcx,4),%xmm0,%xmm1",
+                    "vectorized": false
+                  }
+                ],
+                "reason": "mixed_scalar_vector_provenance",
+                "semantic_key": "kernel\u001fint@=0;@<n;++@\u001f\u001fa\u001f=c[@]+a[@]",
+                "source": {
+                  "column_end": 23,
+                  "column_start": 5,
+                  "line": 3,
+                  "path": "kernel.cpp"
+                },
+                "status": "unknown",
+                "vectorized": null
+              },
+              "destination": "a",
+              "transition": "unknown"
+            },
+            "expr_e25aece9eb9a78e774ca": {
+              "after": {
+                "destination": "b",
+                "expression_id": "expr_e25aece9eb9a78e774ca",
+                "ir_instructions": [
+                  {
+                    "family": "mul",
+                    "function": "_Z6kernelPfS_S_i",
+                    "location": {
+                      "column": 17,
+                      "file": "kernel.cpp",
+                      "inlined": false,
+                      "line": 6
+                    },
+                    "opcode": "fmul",
+                    "result": "%83",
+                    "text": "%83 = fmul <8 x float> %61, %73, !dbg !33",
+                    "vector_width": 8
+                  },
+                  {
+                    "family": "mul",
+                    "function": "_Z6kernelPfS_S_i",
+                    "location": {
+                      "column": 17,
+                      "file": "kernel.cpp",
+                      "inlined": false,
+                      "line": 6
+                    },
+                    "opcode": "fmul",
+                    "result": "%84",
+                    "text": "%84 = fmul <8 x float> %64, %76, !dbg !33",
+                    "vector_width": 8
+                  },
+                  {
+                    "family": "mul",
+                    "function": "_Z6kernelPfS_S_i",
+                    "location": {
+                      "column": 17,
+                      "file": "kernel.cpp",
+                      "inlined": false,
+                      "line": 6
+                    },
+                    "opcode": "fmul",
+                    "result": "%85",
+                    "text": "%85 = fmul <8 x float> %67, %79, !dbg !33",
+                    "vector_width": 8
+                  },
+                  {
+                    "family": "mul",
+                    "function": "_Z6kernelPfS_S_i",
+                    "location": {
+                      "column": 17,
+                      "file": "kernel.cpp",
+                      "inlined": false,
+                      "line": 6
+                    },
+                    "opcode": "fmul",
+                    "result": "%86",
+                    "text": "%86 = fmul <8 x float> %70, %82, !dbg !33",
+                    "vector_width": 8
+                  },
+                  {
+                    "family": "mul",
+                    "function": "_Z6kernelPfS_S_i",
+                    "location": {
+                      "column": 17,
+                      "file": "kernel.cpp",
+                      "inlined": false,
+                      "line": 6
+                    },
+                    "opcode": "fmul",
+                    "result": "%113",
+                    "text": "%113 = fmul float %110, %112, !dbg !33",
+                    "vector_width": 1
+                  }
+                ],
+                "machine_instructions": [
+                  {
+                    "address": "0xe7",
+                    "family": "mul",
+                    "function": "kernel(float*, float*, float*, int)",
+                    "location": {
+                      "column": 0,
+                      "file": "/tmp/isac-provenance-y2nlmpjn/kernel.cpp",
+                      "inlined": false,
+                      "line": 6
+                    },
+                    "mnemonic": "vmulps",
+                    "text": "e7:\tc5 fc 59 04 3e       \tvmulps (%rsi,%rdi,1),%ymm0,%ymm0",
+                    "vectorized": true
+                  },
+                  {
+                    "address": "0xec",
+                    "family": "mul",
+                    "function": "kernel(float*, float*, float*, int)",
+                    "location": {
+                      "column": 0,
+                      "file": "/tmp/isac-provenance-y2nlmpjn/kernel.cpp",
+                      "inlined": false,
+                      "line": 6
+                    },
+                    "mnemonic": "vmulps",
+                    "text": "ec:\tc5 f4 59 4c 3e 20    \tvmulps 0x20(%rsi,%rdi,1),%ymm1,%ymm1",
+                    "vectorized": true
+                  },
+                  {
+                    "address": "0xf2",
+                    "family": "mul",
+                    "function": "kernel(float*, float*, float*, int)",
+                    "location": {
+                      "column": 0,
+                      "file": "/tmp/isac-provenance-y2nlmpjn/kernel.cpp",
+                      "inlined": false,
+                      "line": 6
+                    },
+                    "mnemonic": "vmulps",
+                    "text": "f2:\tc5 ec 59 54 3e 40    \tvmulps 0x40(%rsi,%rdi,1),%ymm2,%ymm2",
+                    "vectorized": true
+                  },
+                  {
+                    "address": "0xf8",
+                    "family": "mul",
+                    "function": "kernel(float*, float*, float*, int)",
+                    "location": {
+                      "column": 0,
+                      "file": "/tmp/isac-provenance-y2nlmpjn/kernel.cpp",
+                      "inlined": false,
+                      "line": 6
+                    },
+                    "mnemonic": "vmulps",
+                    "text": "f8:\tc5 e4 59 5c 3e 60    \tvmulps 0x60(%rsi,%rdi,1),%ymm3,%ymm3",
+                    "vectorized": true
+                  },
+                  {
+                    "address": "0x135",
+                    "family": "mul",
+                    "function": "kernel(float*, float*, float*, int)",
+                    "location": {
+                      "column": 0,
+                      "file": "/tmp/isac-provenance-y2nlmpjn/kernel.cpp",
+                      "inlined": false,
+                      "line": 6
+                    },
+                    "mnemonic": "vmulss",
+                    "text": "135:\tc5 fa 59 04 86       \tvmulss (%rsi,%rax,4),%xmm0,%xmm0",
+                    "vectorized": false
+                  }
+                ],
+                "reason": "mixed_scalar_vector_provenance",
+                "semantic_key": "kernel\u001fint@=0;@<n;++@\u001f\u001fb\u001f=c[@]*b[@]",
+                "source": {
+                  "column_end": 23,
+                  "column_start": 5,
+                  "line": 6,
+                  "path": "kernel.cpp"
+                },
+                "status": "unknown",
+                "vectorized": null
+              },
+              "before": {
+                "destination": "b",
+                "expression_id": "expr_e25aece9eb9a78e774ca",
+                "ir_instructions": [
+                  {
+                    "family": "mul",
+                    "function": "_Z6kernelPfS_S_i",
+                    "location": {
+                      "column": 17,
+                      "file": "kernel.cpp",
+                      "inlined": false,
+                      "line": 4
+                    },
+                    "opcode": "fmul",
+                    "result": "%35",
+                    "text": "%35 = fmul <8 x float> %15, %31, !dbg !25",
+                    "vector_width": 8
+                  },
+                  {
+                    "family": "mul",
+                    "function": "_Z6kernelPfS_S_i",
+                    "location": {
+                      "column": 17,
+                      "file": "kernel.cpp",
+                      "inlined": false,
+                      "line": 4
+                    },
+                    "opcode": "fmul",
+                    "result": "%36",
+                    "text": "%36 = fmul <8 x float> %18, %34, !dbg !25",
+                    "vector_width": 8
+                  },
+                  {
+                    "family": "mul",
+                    "function": "_Z6kernelPfS_S_i",
+                    "location": {
+                      "column": 17,
+                      "file": "kernel.cpp",
+                      "inlined": false,
+                      "line": 4
+                    },
+                    "opcode": "fmul",
+                    "result": "%55",
+                    "text": "%55 = fmul float %49, %54, !dbg !25",
+                    "vector_width": 1
+                  }
+                ],
+                "machine_instructions": [
+                  {
+                    "address": "0x51",
+                    "family": "mul",
+                    "function": "kernel(float*, float*, float*, int)",
+                    "location": {
+                      "column": 0,
+                      "file": "/tmp/isac-provenance-y4ttk9z7/kernel.cpp",
+                      "inlined": false,
+                      "line": 4
+                    },
+                    "mnemonic": "vmulps",
+                    "text": "51:\tc5 fc 59 04 06       \tvmulps (%rsi,%rax,1),%ymm0,%ymm0",
+                    "vectorized": true
+                  },
+                  {
+                    "address": "0x56",
+                    "family": "mul",
+                    "function": "kernel(float*, float*, float*, int)",
+                    "location": {
+                      "column": 0,
+                      "file": "/tmp/isac-provenance-y4ttk9z7/kernel.cpp",
+                      "inlined": false,
+                      "line": 4
+                    },
+                    "mnemonic": "vmulps",
+                    "text": "56:\tc5 f4 59 4c 06 20    \tvmulps 0x20(%rsi,%rax,1),%ymm1,%ymm1",
+                    "vectorized": true
+                  },
+                  {
+                    "address": "0x8a",
+                    "family": "mul",
+                    "function": "kernel(float*, float*, float*, int)",
+                    "location": {
+                      "column": 0,
+                      "file": "/tmp/isac-provenance-y4ttk9z7/kernel.cpp",
+                      "inlined": false,
+                      "line": 4
+                    },
+                    "mnemonic": "vmulss",
+                    "text": "8a:\tc5 fa 59 04 8e       \tvmulss (%rsi,%rcx,4),%xmm0,%xmm0",
+                    "vectorized": false
+                  }
+                ],
+                "reason": "mixed_scalar_vector_provenance",
+                "semantic_key": "kernel\u001fint@=0;@<n;++@\u001f\u001fb\u001f=c[@]*b[@]",
+                "source": {
+                  "column_end": 23,
+                  "column_start": 5,
+                  "line": 4,
+                  "path": "kernel.cpp"
+                },
+                "status": "unknown",
+                "vectorized": null
+              },
+              "destination": "b",
+              "transition": "unknown"
+            }
+          }
+        },
+        "source_sha256": "5c59bead8d51e6b8e5009056781e6f7da05de241548874a1d12dd87200781d82",
+        "status": "verified",
+        "unsupported_loops": []
+      },
+      "family": "independent_memory",
+      "native_error": "",
+      "original_sha256": "5c59bead8d51e6b8e5009056781e6f7da05de241548874a1d12dd87200781d82",
+      "split": "development"
+    },
+    {
+      "arms": {
+        "ablation_without_dependence_order": "verified",
+        "ablation_without_fp_trace": "verified",
+        "fp_trace_only_baseline": "verified",
+        "full_certificate": "verified",
+        "order_only_baseline": "verified"
+      },
+      "candidate_sha256": "166b6fa496caa8ec333af51ef7264d10ec7385e1fa17a5beabd574d232e291ee",
+      "case_id": "restrict_read_after_write",
+      "certificate": {
+        "candidate_sha256": "166b6fa496caa8ec333af51ef7264d10ec7385e1fa17a5beabd574d232e291ee",
+        "expression_bindings": [
+          {
+            "candidate_expression_id": "expr_83780bc617ec582fd11e",
+            "candidate_loop_id": "candidate.cpp:2:3",
+            "destination": "a",
+            "original_expression_id": "expr_83780bc617ec582fd11e",
+            "original_loop_id": "original.cpp:2:3",
+            "reason": "stable_semantic_expression_identity",
+            "semantic_key": "kernel\u001fint@=0;@<n;++@\u001f\u001fa\u001f=a[@]+b[@]",
+            "status": "matched"
+          },
+          {
+            "candidate_expression_id": "expr_9c5770eab4bc4a3e3ad5",
+            "candidate_loop_id": "candidate.cpp:5:3",
+            "destination": "b",
+            "original_expression_id": "expr_9c5770eab4bc4a3e3ad5",
+            "original_loop_id": "original.cpp:2:3",
+            "reason": "stable_semantic_expression_identity",
+            "semantic_key": "kernel\u001fint@=0;@<n;++@\u001f\u001fb\u001f=a[@]*c[@]",
+            "status": "matched"
+          }
+        ],
+        "expression_status": "matched",
+        "fission": {
+          "order_analysis": {
+            "assumption": "Disjoint named arrays, valid accesses, ordinary nonvolatile memory, invariant external inputs and no intervening mutations; iteration ranges must overlap.",
+            "dependences": [
+              {
+                "array": "b",
+                "min_iterations": 1,
+                "original_order": "read_before_write",
+                "preserved": true,
+                "read_offset": 0,
+                "reader_update": "a",
+                "split_order": "read_before_write"
+              },
+              {
+                "array": "a",
+                "min_iterations": 1,
+                "original_order": "write_before_read",
+                "preserved": true,
+                "read_offset": 0,
+                "reader_update": "b",
+                "split_order": "write_before_read"
+              }
+            ],
+            "pass_order": [
+              "a",
+              "b"
+            ],
+            "scope": "Array access order between the matched updates",
+            "status": "preserved"
+          },
+          "original_loop_id": "original.cpp:2:3",
+          "updates": {
+            "a": "candidate.cpp:2:3",
+            "b": "candidate.cpp:5:3"
+          }
+        },
+        "formal_proof": false,
+        "fp_certificate": {
+          "candidate_sha256": "166b6fa496caa8ec333af51ef7264d10ec7385e1fa17a5beabd574d232e291ee",
+          "checks": [
+            "All scalar phases cover exactly [0,n) with overflow-safe int induction.",
+            "Per-element typed FP expressions and ordered stores match the source.",
+            "Per-element read/write schedules match without added memory accesses.",
+            "Only independent pointwise elements are reordered across phases; source allocation/restrict promises establish independence.",
+            "Setup, observations and return are unchanged."
+          ],
+          "decision": "accepted",
+          "extra_model_calls": 0,
+          "family": "pointwise_fission",
+          "formal_proof": false,
+          "lane_width": 1,
+          "numerical_contract_sha256": "660d9e72430e00d6360290f89ef375bd2320b6f5bf9f353c0b51938857069b2d",
+          "policy": "scalar_family_trace_v42",
+          "scope": "Exact source traces in the bound harness domain; SIMD emission and speed are separate checks.",
+          "source_sha256": "d0850d90d9aa4c1befc411f7da1b96653a2ef2c5f01e34274c542c3c192849aa"
+        },
+        "fp_status": "verified",
+        "function": "kernel",
+        "policy": "fission_expression_certificate_v1",
+        "reason": "fp_trace_order_and_expression_ids_verified",
+        "scope": "Bounded source-level fission/FP certificate with optional expression SIMD evidence; native execution and measured speedup are separate",
+        "simd_evidence": {
+          "after_object_sha256": "feb1a9639fe6c77358cf9cac425ec2f31abde8a950d089f89923789f1229a6b2",
+          "before_object_sha256": "70940c240a0b248307e43974c56e5c449e673a505d9c241c754afa95abbdfe86",
+          "reason": "unresolved_simd_transition",
+          "scope": "Emitted SIMD only; no runtime-path or speedup claim",
+          "status": "unknown",
+          "transitions": {
+            "expr_83780bc617ec582fd11e": {
+              "after": {
+                "destination": "a",
+                "expression_id": "expr_83780bc617ec582fd11e",
+                "ir_instructions": [
+                  {
+                    "family": "add",
+                    "function": "_Z6kernelPfS_S_i",
+                    "location": {
+                      "column": 17,
+                      "file": "kernel.cpp",
+                      "inlined": false,
+                      "line": 3
+                    },
+                    "opcode": "fadd",
+                    "result": "%37",
+                    "text": "%37 = fadd <8 x float> %15, %27, !dbg !22",
+                    "vector_width": 8
+                  },
+                  {
+                    "family": "add",
+                    "function": "_Z6kernelPfS_S_i",
+                    "location": {
+                      "column": 17,
+                      "file": "kernel.cpp",
+                      "inlined": false,
+                      "line": 3
+                    },
+                    "opcode": "fadd",
+                    "result": "%38",
+                    "text": "%38 = fadd <8 x float> %18, %30, !dbg !22",
+                    "vector_width": 8
+                  },
+                  {
+                    "family": "add",
+                    "function": "_Z6kernelPfS_S_i",
+                    "location": {
+                      "column": 17,
+                      "file": "kernel.cpp",
+                      "inlined": false,
+                      "line": 3
+                    },
+                    "opcode": "fadd",
+                    "result": "%39",
+                    "text": "%39 = fadd <8 x float> %21, %33, !dbg !22",
+                    "vector_width": 8
+                  },
+                  {
+                    "family": "add",
+                    "function": "_Z6kernelPfS_S_i",
+                    "location": {
+                      "column": 17,
+                      "file": "kernel.cpp",
+                      "inlined": false,
+                      "line": 3
+                    },
+                    "opcode": "fadd",
+                    "result": "%40",
+                    "text": "%40 = fadd <8 x float> %24, %36, !dbg !22",
+                    "vector_width": 8
+                  },
+                  {
+                    "family": "add",
+                    "function": "_Z6kernelPfS_S_i",
+                    "location": {
+                      "column": 17,
+                      "file": "kernel.cpp",
+                      "inlined": false,
+                      "line": 3
+                    },
+                    "opcode": "fadd",
+                    "result": "%107",
+                    "text": "%107 = fadd float %104, %106, !dbg !22",
+                    "vector_width": 1
+                  }
+                ],
+                "machine_instructions": [
+                  {
+                    "address": "0x47",
+                    "family": "add",
+                    "function": "kernel(float*, float*, float*, int)",
+                    "location": {
+                      "column": 0,
+                      "file": "/tmp/isac-provenance-ety3_480/kernel.cpp",
+                      "inlined": false,
+                      "line": 3
+                    },
+                    "mnemonic": "vaddps",
+                    "text": "47:\tc5 fc 58 04 06       \tvaddps (%rsi,%rax,1),%ymm0,%ymm0",
+                    "vectorized": true
+                  },
+                  {
+                    "address": "0x4c",
+                    "family": "add",
+                    "function": "kernel(float*, float*, float*, int)",
+                    "location": {
+                      "column": 0,
+                      "file": "/tmp/isac-provenance-ety3_480/kernel.cpp",
+                      "inlined": false,
+                      "line": 3
+                    },
+                    "mnemonic": "vaddps",
+                    "text": "4c:\tc5 f4 58 4c 06 20    \tvaddps 0x20(%rsi,%rax,1),%ymm1,%ymm1",
+                    "vectorized": true
+                  },
+                  {
+                    "address": "0x52",
+                    "family": "add",
+                    "function": "kernel(float*, float*, float*, int)",
+                    "location": {
+                      "column": 0,
+                      "file": "/tmp/isac-provenance-ety3_480/kernel.cpp",
+                      "inlined": false,
+                      "line": 3
+                    },
+                    "mnemonic": "vaddps",
+                    "text": "52:\tc5 ec 58 54 06 40    \tvaddps 0x40(%rsi,%rax,1),%ymm2,%ymm2",
+                    "vectorized": true
+                  },
+                  {
+                    "address": "0x58",
+                    "family": "add",
+                    "function": "kernel(float*, float*, float*, int)",
+                    "location": {
+                      "column": 0,
+                      "file": "/tmp/isac-provenance-ety3_480/kernel.cpp",
+                      "inlined": false,
+                      "line": 3
+                    },
+                    "mnemonic": "vaddps",
+                    "text": "58:\tc5 e4 58 5c 06 60    \tvaddps 0x60(%rsi,%rax,1),%ymm3,%ymm3",
+                    "vectorized": true
+                  },
+                  {
+                    "address": "0x96",
+                    "family": "add",
+                    "function": "kernel(float*, float*, float*, int)",
+                    "location": {
+                      "column": 0,
+                      "file": "/tmp/isac-provenance-ety3_480/kernel.cpp",
+                      "inlined": false,
+                      "line": 3
+                    },
+                    "mnemonic": "vaddss",
+                    "text": "96:\tc4 a1 7a 58 04 96    \tvaddss (%rsi,%r10,4),%xmm0,%xmm0",
+                    "vectorized": false
+                  }
+                ],
+                "reason": "mixed_scalar_vector_provenance",
+                "semantic_key": "kernel\u001fint@=0;@<n;++@\u001f\u001fa\u001f=a[@]+b[@]",
+                "source": {
+                  "column_end": 23,
+                  "column_start": 5,
+                  "line": 3,
+                  "path": "kernel.cpp"
+                },
+                "status": "unknown",
+                "vectorized": null
+              },
+              "before": {
+                "destination": "a",
+                "expression_id": "expr_83780bc617ec582fd11e",
+                "ir_instructions": [
+                  {
+                    "family": "add",
+                    "function": "_Z6kernelPfS_S_i",
+                    "location": {
+                      "column": 17,
+                      "file": "kernel.cpp",
+                      "inlined": false,
+                      "line": 3
+                    },
+                    "opcode": "fadd",
+                    "result": "%25",
+                    "text": "%25 = fadd <8 x float> %15, %21, !dbg !22",
+                    "vector_width": 8
+                  },
+                  {
+                    "family": "add",
+                    "function": "_Z6kernelPfS_S_i",
+                    "location": {
+                      "column": 17,
+                      "file": "kernel.cpp",
+                      "inlined": false,
+                      "line": 3
+                    },
+                    "opcode": "fadd",
+                    "result": "%26",
+                    "text": "%26 = fadd <8 x float> %18, %24, !dbg !22",
+                    "vector_width": 8
+                  },
+                  {
+                    "family": "add",
+                    "function": "_Z6kernelPfS_S_i",
+                    "location": {
+                      "column": 17,
+                      "file": "kernel.cpp",
+                      "inlined": false,
+                      "line": 3
+                    },
+                    "opcode": "fadd",
+                    "result": "%52",
+                    "text": "%52 = fadd float %49, %51, !dbg !22",
+                    "vector_width": 1
+                  }
+                ],
+                "machine_instructions": [
+                  {
+                    "address": "0x3b",
+                    "family": "add",
+                    "function": "kernel(float*, float*, float*, int)",
+                    "location": {
+                      "column": 0,
+                      "file": "/tmp/isac-provenance-1ub40q6r/kernel.cpp",
+                      "inlined": false,
+                      "line": 3
+                    },
+                    "mnemonic": "vaddps",
+                    "text": "3b:\tc5 fc 58 04 06       \tvaddps (%rsi,%rax,1),%ymm0,%ymm0",
+                    "vectorized": true
+                  },
+                  {
+                    "address": "0x40",
+                    "family": "add",
+                    "function": "kernel(float*, float*, float*, int)",
+                    "location": {
+                      "column": 0,
+                      "file": "/tmp/isac-provenance-1ub40q6r/kernel.cpp",
+                      "inlined": false,
+                      "line": 3
+                    },
+                    "mnemonic": "vaddps",
+                    "text": "40:\tc5 f4 58 4c 06 20    \tvaddps 0x20(%rsi,%rax,1),%ymm1,%ymm1",
+                    "vectorized": true
+                  },
+                  {
+                    "address": "0x85",
+                    "family": "add",
+                    "function": "kernel(float*, float*, float*, int)",
+                    "location": {
+                      "column": 0,
+                      "file": "/tmp/isac-provenance-1ub40q6r/kernel.cpp",
+                      "inlined": false,
+                      "line": 3
+                    },
+                    "mnemonic": "vaddss",
+                    "text": "85:\tc5 fa 58 04 8e       \tvaddss (%rsi,%rcx,4),%xmm0,%xmm0",
+                    "vectorized": false
+                  }
+                ],
+                "reason": "mixed_scalar_vector_provenance",
+                "semantic_key": "kernel\u001fint@=0;@<n;++@\u001f\u001fa\u001f=a[@]+b[@]",
+                "source": {
+                  "column_end": 23,
+                  "column_start": 5,
+                  "line": 3,
+                  "path": "kernel.cpp"
+                },
+                "status": "unknown",
+                "vectorized": null
+              },
+              "destination": "a",
+              "transition": "unknown"
+            },
+            "expr_9c5770eab4bc4a3e3ad5": {
+              "after": {
+                "destination": "b",
+                "expression_id": "expr_9c5770eab4bc4a3e3ad5",
+                "ir_instructions": [
+                  {
+                    "family": "mul",
+                    "function": "_Z6kernelPfS_S_i",
+                    "location": {
+                      "column": 17,
+                      "file": "kernel.cpp",
+                      "inlined": false,
+                      "line": 6
+                    },
+                    "opcode": "fmul",
+                    "result": "%83",
+                    "text": "%83 = fmul <8 x float> %61, %73, !dbg !33",
+                    "vector_width": 8
+                  },
+                  {
+                    "family": "mul",
+                    "function": "_Z6kernelPfS_S_i",
+                    "location": {
+                      "column": 17,
+                      "file": "kernel.cpp",
+                      "inlined": false,
+                      "line": 6
+                    },
+                    "opcode": "fmul",
+                    "result": "%84",
+                    "text": "%84 = fmul <8 x float> %64, %76, !dbg !33",
+                    "vector_width": 8
+                  },
+                  {
+                    "family": "mul",
+                    "function": "_Z6kernelPfS_S_i",
+                    "location": {
+                      "column": 17,
+                      "file": "kernel.cpp",
+                      "inlined": false,
+                      "line": 6
+                    },
+                    "opcode": "fmul",
+                    "result": "%85",
+                    "text": "%85 = fmul <8 x float> %67, %79, !dbg !33",
+                    "vector_width": 8
+                  },
+                  {
+                    "family": "mul",
+                    "function": "_Z6kernelPfS_S_i",
+                    "location": {
+                      "column": 17,
+                      "file": "kernel.cpp",
+                      "inlined": false,
+                      "line": 6
+                    },
+                    "opcode": "fmul",
+                    "result": "%86",
+                    "text": "%86 = fmul <8 x float> %70, %82, !dbg !33",
+                    "vector_width": 8
+                  },
+                  {
+                    "family": "mul",
+                    "function": "_Z6kernelPfS_S_i",
+                    "location": {
+                      "column": 17,
+                      "file": "kernel.cpp",
+                      "inlined": false,
+                      "line": 6
+                    },
+                    "opcode": "fmul",
+                    "result": "%117",
+                    "text": "%117 = fmul float %114, %116, !dbg !33",
+                    "vector_width": 1
+                  }
+                ],
+                "machine_instructions": [
+                  {
+                    "address": "0xe7",
+                    "family": "mul",
+                    "function": "kernel(float*, float*, float*, int)",
+                    "location": {
+                      "column": 0,
+                      "file": "/tmp/isac-provenance-ety3_480/kernel.cpp",
+                      "inlined": false,
+                      "line": 6
+                    },
+                    "mnemonic": "vmulps",
+                    "text": "e7:\tc5 fc 59 04 0a       \tvmulps (%rdx,%rcx,1),%ymm0,%ymm0",
+                    "vectorized": true
+                  },
+                  {
+                    "address": "0xec",
+                    "family": "mul",
+                    "function": "kernel(float*, float*, float*, int)",
+                    "location": {
+                      "column": 0,
+                      "file": "/tmp/isac-provenance-ety3_480/kernel.cpp",
+                      "inlined": false,
+                      "line": 6
+                    },
+                    "mnemonic": "vmulps",
+                    "text": "ec:\tc5 f4 59 4c 0a 20    \tvmulps 0x20(%rdx,%rcx,1),%ymm1,%ymm1",
+                    "vectorized": true
+                  },
+                  {
+                    "address": "0xf2",
+                    "family": "mul",
+                    "function": "kernel(float*, float*, float*, int)",
+                    "location": {
+                      "column": 0,
+                      "file": "/tmp/isac-provenance-ety3_480/kernel.cpp",
+                      "inlined": false,
+                      "line": 6
+                    },
+                    "mnemonic": "vmulps",
+                    "text": "f2:\tc5 ec 59 54 0a 40    \tvmulps 0x40(%rdx,%rcx,1),%ymm2,%ymm2",
+                    "vectorized": true
+                  },
+                  {
+                    "address": "0xf8",
+                    "family": "mul",
+                    "function": "kernel(float*, float*, float*, int)",
+                    "location": {
+                      "column": 0,
+                      "file": "/tmp/isac-provenance-ety3_480/kernel.cpp",
+                      "inlined": false,
+                      "line": 6
+                    },
+                    "mnemonic": "vmulps",
+                    "text": "f8:\tc5 e4 59 5c 0a 60    \tvmulps 0x60(%rdx,%rcx,1),%ymm3,%ymm3",
+                    "vectorized": true
+                  },
+                  {
+                    "address": "0x135",
+                    "family": "mul",
+                    "function": "kernel(float*, float*, float*, int)",
+                    "location": {
+                      "column": 0,
+                      "file": "/tmp/isac-provenance-ety3_480/kernel.cpp",
+                      "inlined": false,
+                      "line": 6
+                    },
+                    "mnemonic": "vmulss",
+                    "text": "135:\tc5 fa 59 04 82       \tvmulss (%rdx,%rax,4),%xmm0,%xmm0",
+                    "vectorized": false
+                  }
+                ],
+                "reason": "mixed_scalar_vector_provenance",
+                "semantic_key": "kernel\u001fint@=0;@<n;++@\u001f\u001fb\u001f=a[@]*c[@]",
+                "source": {
+                  "column_end": 23,
+                  "column_start": 5,
+                  "line": 6,
+                  "path": "kernel.cpp"
+                },
+                "status": "unknown",
+                "vectorized": null
+              },
+              "before": {
+                "destination": "b",
+                "expression_id": "expr_9c5770eab4bc4a3e3ad5",
+                "ir_instructions": [
+                  {
+                    "family": "mul",
+                    "function": "_Z6kernelPfS_S_i",
+                    "location": {
+                      "column": 17,
+                      "file": "kernel.cpp",
+                      "inlined": false,
+                      "line": 4
+                    },
+                    "opcode": "fmul",
+                    "result": "%35",
+                    "text": "%35 = fmul <8 x float> %25, %31, !dbg !25",
+                    "vector_width": 8
+                  },
+                  {
+                    "family": "mul",
+                    "function": "_Z6kernelPfS_S_i",
+                    "location": {
+                      "column": 17,
+                      "file": "kernel.cpp",
+                      "inlined": false,
+                      "line": 4
+                    },
+                    "opcode": "fmul",
+                    "result": "%36",
+                    "text": "%36 = fmul <8 x float> %26, %34, !dbg !25",
+                    "vector_width": 8
+                  },
+                  {
+                    "family": "mul",
+                    "function": "_Z6kernelPfS_S_i",
+                    "location": {
+                      "column": 17,
+                      "file": "kernel.cpp",
+                      "inlined": false,
+                      "line": 4
+                    },
+                    "opcode": "fmul",
+                    "result": "%55",
+                    "text": "%55 = fmul float %52, %54, !dbg !25",
+                    "vector_width": 1
+                  }
+                ],
+                "machine_instructions": [
+                  {
+                    "address": "0x51",
+                    "family": "mul",
+                    "function": "kernel(float*, float*, float*, int)",
+                    "location": {
+                      "column": 0,
+                      "file": "/tmp/isac-provenance-1ub40q6r/kernel.cpp",
+                      "inlined": false,
+                      "line": 4
+                    },
+                    "mnemonic": "vmulps",
+                    "text": "51:\tc5 fc 59 04 02       \tvmulps (%rdx,%rax,1),%ymm0,%ymm0",
+                    "vectorized": true
+                  },
+                  {
+                    "address": "0x56",
+                    "family": "mul",
+                    "function": "kernel(float*, float*, float*, int)",
+                    "location": {
+                      "column": 0,
+                      "file": "/tmp/isac-provenance-1ub40q6r/kernel.cpp",
+                      "inlined": false,
+                      "line": 4
+                    },
+                    "mnemonic": "vmulps",
+                    "text": "56:\tc5 f4 59 4c 02 20    \tvmulps 0x20(%rdx,%rax,1),%ymm1,%ymm1",
+                    "vectorized": true
+                  },
+                  {
+                    "address": "0x8a",
+                    "family": "mul",
+                    "function": "kernel(float*, float*, float*, int)",
+                    "location": {
+                      "column": 0,
+                      "file": "/tmp/isac-provenance-1ub40q6r/kernel.cpp",
+                      "inlined": false,
+                      "line": 4
+                    },
+                    "mnemonic": "vmulss",
+                    "text": "8a:\tc5 fa 59 0c 8a       \tvmulss (%rdx,%rcx,4),%xmm0,%xmm1",
+                    "vectorized": false
+                  }
+                ],
+                "reason": "mixed_scalar_vector_provenance",
+                "semantic_key": "kernel\u001fint@=0;@<n;++@\u001f\u001fb\u001f=a[@]*c[@]",
+                "source": {
+                  "column_end": 23,
+                  "column_start": 5,
+                  "line": 4,
+                  "path": "kernel.cpp"
+                },
+                "status": "unknown",
+                "vectorized": null
+              },
+              "destination": "b",
+              "transition": "unknown"
+            }
+          }
+        },
+        "source_sha256": "d0850d90d9aa4c1befc411f7da1b96653a2ef2c5f01e34274c542c3c192849aa",
+        "status": "verified",
+        "unsupported_loops": []
+      },
+      "family": "read_after_write",
+      "native_error": "",
+      "original_sha256": "d0850d90d9aa4c1befc411f7da1b96653a2ef2c5f01e34274c542c3c192849aa",
+      "split": "development"
+    },
+    {
+      "arms": {
+        "ablation_without_dependence_order": "unknown",
+        "ablation_without_fp_trace": "verified",
+        "fp_trace_only_baseline": "unknown",
+        "full_certificate": "unknown",
+        "order_only_baseline": "verified"
+      },
+      "candidate_sha256": "d5ee681c6d97e2963993b937a578c260d7ad901a86d6a443b916acd82fe50685",
+      "case_id": "alias_read_after_write",
+      "certificate": {
+        "candidate_sha256": "d5ee681c6d97e2963993b937a578c260d7ad901a86d6a443b916acd82fe50685",
+        "expression_bindings": [
+          {
+            "candidate_expression_id": "expr_83780bc617ec582fd11e",
+            "candidate_loop_id": "candidate.cpp:2:3",
+            "destination": "a",
+            "original_expression_id": "expr_83780bc617ec582fd11e",
+            "original_loop_id": "original.cpp:2:3",
+            "reason": "stable_semantic_expression_identity",
+            "semantic_key": "kernel\u001fint@=0;@<n;++@\u001f\u001fa\u001f=a[@]+b[@]",
+            "status": "matched"
+          },
+          {
+            "candidate_expression_id": "expr_9c5770eab4bc4a3e3ad5",
+            "candidate_loop_id": "candidate.cpp:5:3",
+            "destination": "b",
+            "original_expression_id": "expr_9c5770eab4bc4a3e3ad5",
+            "original_loop_id": "original.cpp:2:3",
+            "reason": "stable_semantic_expression_identity",
+            "semantic_key": "kernel\u001fint@=0;@<n;++@\u001f\u001fb\u001f=a[@]*c[@]",
+            "status": "matched"
+          }
+        ],
+        "expression_status": "matched",
+        "fission": {
+          "order_analysis": {
+            "assumption": "Disjoint named arrays, valid accesses, ordinary nonvolatile memory, invariant external inputs and no intervening mutations; iteration ranges must overlap.",
+            "dependences": [
+              {
+                "array": "b",
+                "min_iterations": 1,
+                "original_order": "read_before_write",
+                "preserved": true,
+                "read_offset": 0,
+                "reader_update": "a",
+                "split_order": "read_before_write"
+              },
+              {
+                "array": "a",
+                "min_iterations": 1,
+                "original_order": "write_before_read",
+                "preserved": true,
+                "read_offset": 0,
+                "reader_update": "b",
+                "split_order": "write_before_read"
+              }
+            ],
+            "pass_order": [
+              "a",
+              "b"
+            ],
+            "scope": "Array access order between the matched updates",
+            "status": "preserved"
+          },
+          "original_loop_id": "original.cpp:2:3",
+          "updates": {
+            "a": "candidate.cpp:2:3",
+            "b": "candidate.cpp:5:3"
+          }
+        },
+        "formal_proof": false,
+        "fp_certificate": {
+          "candidate_sha256": "d5ee681c6d97e2963993b937a578c260d7ad901a86d6a443b916acd82fe50685",
+          "decision": "needs_review",
+          "extra_model_calls": 0,
+          "formal_proof": false,
+          "numerical_contract_sha256": "660d9e72430e00d6360290f89ef375bd2320b6f5bf9f353c0b51938857069b2d",
+          "policy": "pointwise_trace_v1",
+          "reason": "Fission requires a bound source allocation/alias contract",
+          "source_sha256": "30e6a604ceb9ba95e2a629bd19f3d714aa5896b18f483cc8793d6c8c86001e29"
+        },
+        "fp_status": "unknown",
+        "function": "kernel",
+        "policy": "fission_expression_certificate_v1",
+        "reason": "independent_fp_trace_not_verified",
+        "scope": "Bounded source-level fission/FP certificate with optional expression SIMD evidence; native execution and measured speedup are separate",
+        "simd_evidence": {
+          "after_object_sha256": "a775e2a68833b05245898560f597eff5b8db5c6ba53554c2edeef5d6890f9a7d",
+          "before_object_sha256": "f8c19f8e7906fbe4c6bce3bd9b97863faf0efd68a3e7fa77822cd4206da08179",
+          "reason": "unresolved_simd_transition",
+          "scope": "Emitted SIMD only; no runtime-path or speedup claim",
+          "status": "unknown",
+          "transitions": {
+            "expr_83780bc617ec582fd11e": {
+              "after": {
+                "destination": "a",
+                "expression_id": "expr_83780bc617ec582fd11e",
+                "ir_instructions": [
+                  {
+                    "family": "add",
+                    "function": "_Z6kernelPfS_S_i",
+                    "location": {
+                      "column": 17,
+                      "file": "kernel.cpp",
+                      "inlined": false,
+                      "line": 3
+                    },
+                    "opcode": "fadd",
+                    "result": "%43",
+                    "text": "%43 = fadd <8 x float> %21, %33, !dbg !27",
+                    "vector_width": 8
+                  },
+                  {
+                    "family": "add",
+                    "function": "_Z6kernelPfS_S_i",
+                    "location": {
+                      "column": 17,
+                      "file": "kernel.cpp",
+                      "inlined": false,
+                      "line": 3
+                    },
+                    "opcode": "fadd",
+                    "result": "%44",
+                    "text": "%44 = fadd <8 x float> %24, %36, !dbg !27",
+                    "vector_width": 8
+                  },
+                  {
+                    "family": "add",
+                    "function": "_Z6kernelPfS_S_i",
+                    "location": {
+                      "column": 17,
+                      "file": "kernel.cpp",
+                      "inlined": false,
+                      "line": 3
+                    },
+                    "opcode": "fadd",
+                    "result": "%45",
+                    "text": "%45 = fadd <8 x float> %27, %39, !dbg !27",
+                    "vector_width": 8
+                  },
+                  {
+                    "family": "add",
+                    "function": "_Z6kernelPfS_S_i",
+                    "location": {
+                      "column": 17,
+                      "file": "kernel.cpp",
+                      "inlined": false,
+                      "line": 3
+                    },
+                    "opcode": "fadd",
+                    "result": "%46",
+                    "text": "%46 = fadd <8 x float> %30, %42, !dbg !27",
+                    "vector_width": 8
+                  },
+                  {
+                    "family": "add",
+                    "function": "_Z6kernelPfS_S_i",
+                    "location": {
+                      "column": 17,
+                      "file": "kernel.cpp",
+                      "inlined": false,
+                      "line": 3
+                    },
+                    "opcode": "fadd",
+                    "result": "%68",
+                    "text": "%68 = fadd float %65, %67, !dbg !27",
+                    "vector_width": 1
+                  },
+                  {
+                    "family": "add",
+                    "function": "_Z6kernelPfS_S_i",
+                    "location": {
+                      "column": 17,
+                      "file": "kernel.cpp",
+                      "inlined": false,
+                      "line": 3
+                    },
+                    "opcode": "fadd",
+                    "result": "%161",
+                    "text": "%161 = fadd float %158, %160, !dbg !27",
+                    "vector_width": 1
+                  },
+                  {
+                    "family": "add",
+                    "function": "_Z6kernelPfS_S_i",
+                    "location": {
+                      "column": 17,
+                      "file": "kernel.cpp",
+                      "inlined": false,
+                      "line": 3
+                    },
+                    "opcode": "fadd",
+                    "result": "%167",
+                    "text": "%167 = fadd float %164, %166, !dbg !27",
+                    "vector_width": 1
+                  },
+                  {
+                    "family": "add",
+                    "function": "_Z6kernelPfS_S_i",
+                    "location": {
+                      "column": 17,
+                      "file": "kernel.cpp",
+                      "inlined": false,
+                      "line": 3
+                    },
+                    "opcode": "fadd",
+                    "result": "%173",
+                    "text": "%173 = fadd float %170, %172, !dbg !27",
+                    "vector_width": 1
+                  },
+                  {
+                    "family": "add",
+                    "function": "_Z6kernelPfS_S_i",
+                    "location": {
+                      "column": 17,
+                      "file": "kernel.cpp",
+                      "inlined": false,
+                      "line": 3
+                    },
+                    "opcode": "fadd",
+                    "result": "%179",
+                    "text": "%179 = fadd float %176, %178, !dbg !27",
+                    "vector_width": 1
+                  }
+                ],
+                "machine_instructions": [
+                  {
+                    "address": "0x45",
+                    "family": "add",
+                    "function": "kernel(float*, float*, float*, int)",
+                    "location": {
+                      "column": 0,
+                      "file": "/tmp/isac-provenance-03ta2z22/kernel.cpp",
+                      "inlined": false,
+                      "line": 3
+                    },
+                    "mnemonic": "vaddss",
+                    "text": "45:\tc5 fa 58 04 86       \tvaddss (%rsi,%rax,4),%xmm0,%xmm0",
+                    "vectorized": false
+                  },
+                  {
+                    "address": "0x75",
+                    "family": "add",
+                    "function": "kernel(float*, float*, float*, int)",
+                    "location": {
+                      "column": 0,
+                      "file": "/tmp/isac-provenance-03ta2z22/kernel.cpp",
+                      "inlined": false,
+                      "line": 3
+                    },
+                    "mnemonic": "vaddss",
+                    "text": "75:\tc5 fa 58 04 86       \tvaddss (%rsi,%rax,4),%xmm0,%xmm0",
+                    "vectorized": false
+                  },
+                  {
+                    "address": "0x85",
+                    "family": "add",
+                    "function": "kernel(float*, float*, float*, int)",
+                    "location": {
+                      "column": 0,
+                      "file": "/tmp/isac-provenance-03ta2z22/kernel.cpp",
+                      "inlined": false,
+                      "line": 3
+                    },
+                    "mnemonic": "vaddss",
+                    "text": "85:\tc5 f2 58 44 86 04    \tvaddss 0x4(%rsi,%rax,4),%xmm1,%xmm0",
+                    "vectorized": false
+                  },
+                  {
+                    "address": "0x97",
+                    "family": "add",
+                    "function": "kernel(float*, float*, float*, int)",
+                    "location": {
+                      "column": 0,
+                      "file": "/tmp/isac-provenance-03ta2z22/kernel.cpp",
+                      "inlined": false,
+                      "line": 3
+                    },
+                    "mnemonic": "vaddss",
+                    "text": "97:\tc5 fa 58 44 86 08    \tvaddss 0x8(%rsi,%rax,4),%xmm0,%xmm0",
+                    "vectorized": false
+                  },
+                  {
+                    "address": "0xa9",
+                    "family": "add",
+                    "function": "kernel(float*, float*, float*, int)",
+                    "location": {
+                      "column": 0,
+                      "file": "/tmp/isac-provenance-03ta2z22/kernel.cpp",
+                      "inlined": false,
+                      "line": 3
+                    },
+                    "mnemonic": "vaddss",
+                    "text": "a9:\tc5 fa 58 44 86 0c    \tvaddss 0xc(%rsi,%rax,4),%xmm0,%xmm0",
+                    "vectorized": false
+                  },
+                  {
+                    "address": "0xfb",
+                    "family": "add",
+                    "function": "kernel(float*, float*, float*, int)",
+                    "location": {
+                      "column": 0,
+                      "file": "/tmp/isac-provenance-03ta2z22/kernel.cpp",
+                      "inlined": false,
+                      "line": 3
+                    },
+                    "mnemonic": "vaddps",
+                    "text": "fb:\tc4 a1 7c 58 04 16    \tvaddps (%rsi,%r10,1),%ymm0,%ymm0",
+                    "vectorized": true
+                  },
+                  {
+                    "address": "0x101",
+                    "family": "add",
+                    "function": "kernel(float*, float*, float*, int)",
+                    "location": {
+                      "column": 0,
+                      "file": "/tmp/isac-provenance-03ta2z22/kernel.cpp",
+                      "inlined": false,
+                      "line": 3
+                    },
+                    "mnemonic": "vaddps",
+                    "text": "101:\tc4 a1 74 58 4c 16 20 \tvaddps 0x20(%rsi,%r10,1),%ymm1,%ymm1",
+                    "vectorized": true
+                  },
+                  {
+                    "address": "0x108",
+                    "family": "add",
+                    "function": "kernel(float*, float*, float*, int)",
+                    "location": {
+                      "column": 0,
+                      "file": "/tmp/isac-provenance-03ta2z22/kernel.cpp",
+                      "inlined": false,
+                      "line": 3
+                    },
+                    "mnemonic": "vaddps",
+                    "text": "108:\tc4 a1 6c 58 54 16 40 \tvaddps 0x40(%rsi,%r10,1),%ymm2,%ymm2",
+                    "vectorized": true
+                  },
+                  {
+                    "address": "0x10f",
+                    "family": "add",
+                    "function": "kernel(float*, float*, float*, int)",
+                    "location": {
+                      "column": 0,
+                      "file": "/tmp/isac-provenance-03ta2z22/kernel.cpp",
+                      "inlined": false,
+                      "line": 3
+                    },
+                    "mnemonic": "vaddps",
+                    "text": "10f:\tc4 a1 64 58 5c 16 60 \tvaddps 0x60(%rsi,%r10,1),%ymm3,%ymm3",
+                    "vectorized": true
+                  }
+                ],
+                "reason": "mixed_scalar_vector_provenance",
+                "semantic_key": "kernel\u001fint@=0;@<n;++@\u001f\u001fa\u001f=a[@]+b[@]",
+                "source": {
+                  "column_end": 23,
+                  "column_start": 5,
+                  "line": 3,
+                  "path": "kernel.cpp"
+                },
+                "status": "unknown",
+                "vectorized": null
+              },
+              "before": {
+                "destination": "a",
+                "expression_id": "expr_83780bc617ec582fd11e",
+                "ir_instructions": [
+                  {
+                    "family": "add",
+                    "function": "_Z6kernelPfS_S_i",
+                    "location": {
+                      "column": 17,
+                      "file": "kernel.cpp",
+                      "inlined": false,
+                      "line": 3
+                    },
+                    "opcode": "fadd",
+                    "result": "%40",
+                    "text": "%40 = fadd <8 x float> %30, %36, !dbg !30",
+                    "vector_width": 8
+                  },
+                  {
+                    "family": "add",
+                    "function": "_Z6kernelPfS_S_i",
+                    "location": {
+                      "column": 17,
+                      "file": "kernel.cpp",
+                      "inlined": false,
+                      "line": 3
+                    },
+                    "opcode": "fadd",
+                    "result": "%41",
+                    "text": "%41 = fadd <8 x float> %33, %39, !dbg !30",
+                    "vector_width": 8
+                  },
+                  {
+                    "family": "add",
+                    "function": "_Z6kernelPfS_S_i",
+                    "location": {
+                      "column": 17,
+                      "file": "kernel.cpp",
+                      "inlined": false,
+                      "line": 3
+                    },
+                    "opcode": "fadd",
+                    "result": "%68",
+                    "text": "%68 = fadd float %65, %67, !dbg !30",
+                    "vector_width": 1
+                  },
+                  {
+                    "family": "add",
+                    "function": "_Z6kernelPfS_S_i",
+                    "location": {
+                      "column": 17,
+                      "file": "kernel.cpp",
+                      "inlined": false,
+                      "line": 3
+                    },
+                    "opcode": "fadd",
+                    "result": "%84",
+                    "text": "%84 = fadd float %81, %83, !dbg !30",
+                    "vector_width": 1
+                  },
+                  {
+                    "family": "add",
+                    "function": "_Z6kernelPfS_S_i",
+                    "location": {
+                      "column": 17,
+                      "file": "kernel.cpp",
+                      "inlined": false,
+                      "line": 3
+                    },
+                    "opcode": "fadd",
+                    "result": "%93",
+                    "text": "%93 = fadd float %90, %92, !dbg !30",
+                    "vector_width": 1
+                  }
+                ],
+                "machine_instructions": [
+                  {
+                    "address": "0x8b",
+                    "family": "add",
+                    "function": "kernel(float*, float*, float*, int)",
+                    "location": {
+                      "column": 0,
+                      "file": "/tmp/isac-provenance-y91_ce3q/kernel.cpp",
+                      "inlined": false,
+                      "line": 3
+                    },
+                    "mnemonic": "vaddps",
+                    "text": "8b:\tc5 fc 58 04 06       \tvaddps (%rsi,%rax,1),%ymm0,%ymm0",
+                    "vectorized": true
+                  },
+                  {
+                    "address": "0x90",
+                    "family": "add",
+                    "function": "kernel(float*, float*, float*, int)",
+                    "location": {
+                      "column": 0,
+                      "file": "/tmp/isac-provenance-y91_ce3q/kernel.cpp",
+                      "inlined": false,
+                      "line": 3
+                    },
+                    "mnemonic": "vaddps",
+                    "text": "90:\tc5 f4 58 4c 06 20    \tvaddps 0x20(%rsi,%rax,1),%ymm1,%ymm1",
+                    "vectorized": true
+                  },
+                  {
+                    "address": "0xd6",
+                    "family": "add",
+                    "function": "kernel(float*, float*, float*, int)",
+                    "location": {
+                      "column": 0,
+                      "file": "/tmp/isac-provenance-y91_ce3q/kernel.cpp",
+                      "inlined": false,
+                      "line": 3
+                    },
+                    "mnemonic": "vaddss",
+                    "text": "d6:\tc5 fa 58 04 8e       \tvaddss (%rsi,%rcx,4),%xmm0,%xmm0",
+                    "vectorized": false
+                  },
+                  {
+                    "address": "0x105",
+                    "family": "add",
+                    "function": "kernel(float*, float*, float*, int)",
+                    "location": {
+                      "column": 0,
+                      "file": "/tmp/isac-provenance-y91_ce3q/kernel.cpp",
+                      "inlined": false,
+                      "line": 3
+                    },
+                    "mnemonic": "vaddss",
+                    "text": "105:\tc5 fa 58 04 8e       \tvaddss (%rsi,%rcx,4),%xmm0,%xmm0",
+                    "vectorized": false
+                  },
+                  {
+                    "address": "0x11f",
+                    "family": "add",
+                    "function": "kernel(float*, float*, float*, int)",
+                    "location": {
+                      "column": 0,
+                      "file": "/tmp/isac-provenance-y91_ce3q/kernel.cpp",
+                      "inlined": false,
+                      "line": 3
+                    },
+                    "mnemonic": "vaddss",
+                    "text": "11f:\tc5 fa 58 44 8e 04    \tvaddss 0x4(%rsi,%rcx,4),%xmm0,%xmm0",
+                    "vectorized": false
+                  }
+                ],
+                "reason": "mixed_scalar_vector_provenance",
+                "semantic_key": "kernel\u001fint@=0;@<n;++@\u001f\u001fa\u001f=a[@]+b[@]",
+                "source": {
+                  "column_end": 23,
+                  "column_start": 5,
+                  "line": 3,
+                  "path": "kernel.cpp"
+                },
+                "status": "unknown",
+                "vectorized": null
+              },
+              "destination": "a",
+              "transition": "unknown"
+            },
+            "expr_9c5770eab4bc4a3e3ad5": {
+              "after": {
+                "destination": "b",
+                "expression_id": "expr_9c5770eab4bc4a3e3ad5",
+                "ir_instructions": [
+                  {
+                    "family": "mul",
+                    "function": "_Z6kernelPfS_S_i",
+                    "location": {
+                      "column": 17,
+                      "file": "kernel.cpp",
+                      "inlined": false,
+                      "line": 6
+                    },
+                    "opcode": "fmul",
+                    "result": "%118",
+                    "text": "%118 = fmul <8 x float> %96, %108, !dbg !45",
+                    "vector_width": 8
+                  },
+                  {
+                    "family": "mul",
+                    "function": "_Z6kernelPfS_S_i",
+                    "location": {
+                      "column": 17,
+                      "file": "kernel.cpp",
+                      "inlined": false,
+                      "line": 6
+                    },
+                    "opcode": "fmul",
+                    "result": "%119",
+                    "text": "%119 = fmul <8 x float> %99, %111, !dbg !45",
+                    "vector_width": 8
+                  },
+                  {
+                    "family": "mul",
+                    "function": "_Z6kernelPfS_S_i",
+                    "location": {
+                      "column": 17,
+                      "file": "kernel.cpp",
+                      "inlined": false,
+                      "line": 6
+                    },
+                    "opcode": "fmul",
+                    "result": "%120",
+                    "text": "%120 = fmul <8 x float> %102, %114, !dbg !45",
+                    "vector_width": 8
+                  },
+                  {
+                    "family": "mul",
+                    "function": "_Z6kernelPfS_S_i",
+                    "location": {
+                      "column": 17,
+                      "file": "kernel.cpp",
+                      "inlined": false,
+                      "line": 6
+                    },
+                    "opcode": "fmul",
+                    "result": "%121",
+                    "text": "%121 = fmul <8 x float> %105, %117, !dbg !45",
+                    "vector_width": 8
+                  },
+                  {
+                    "family": "mul",
+                    "function": "_Z6kernelPfS_S_i",
+                    "location": {
+                      "column": 17,
+                      "file": "kernel.cpp",
+                      "inlined": false,
+                      "line": 6
+                    },
+                    "opcode": "fmul",
+                    "result": "%147",
+                    "text": "%147 = fmul float %144, %146, !dbg !45",
+                    "vector_width": 1
+                  },
+                  {
+                    "family": "mul",
+                    "function": "_Z6kernelPfS_S_i",
+                    "location": {
+                      "column": 17,
+                      "file": "kernel.cpp",
+                      "inlined": false,
+                      "line": 6
+                    },
+                    "opcode": "fmul",
+                    "result": "%189",
+                    "text": "%189 = fmul float %186, %188, !dbg !45",
+                    "vector_width": 1
+                  },
+                  {
+                    "family": "mul",
+                    "function": "_Z6kernelPfS_S_i",
+                    "location": {
+                      "column": 17,
+                      "file": "kernel.cpp",
+                      "inlined": false,
+                      "line": 6
+                    },
+                    "opcode": "fmul",
+                    "result": "%196",
+                    "text": "%196 = fmul float %193, %195, !dbg !45",
+                    "vector_width": 1
+                  },
+                  {
+                    "family": "mul",
+                    "function": "_Z6kernelPfS_S_i",
+                    "location": {
+                      "column": 17,
+                      "file": "kernel.cpp",
+                      "inlined": false,
+                      "line": 6
+                    },
+                    "opcode": "fmul",
+                    "result": "%203",
+                    "text": "%203 = fmul float %200, %202, !dbg !45",
+                    "vector_width": 1
+                  },
+                  {
+                    "family": "mul",
+                    "function": "_Z6kernelPfS_S_i",
+                    "location": {
+                      "column": 17,
+                      "file": "kernel.cpp",
+                      "inlined": false,
+                      "line": 6
+                    },
+                    "opcode": "fmul",
+                    "result": "%210",
+                    "text": "%210 = fmul float %207, %209, !dbg !45",
+                    "vector_width": 1
+                  }
+                ],
+                "machine_instructions": [
+                  {
+                    "address": "0x1b7",
+                    "family": "mul",
+                    "function": "kernel(float*, float*, float*, int)",
+                    "location": {
+                      "column": 0,
+                      "file": "/tmp/isac-provenance-03ta2z22/kernel.cpp",
+                      "inlined": false,
+                      "line": 6
+                    },
+                    "mnemonic": "vmulps",
+                    "text": "1b7:\tc5 fc 59 04 02       \tvmulps (%rdx,%rax,1),%ymm0,%ymm0",
+                    "vectorized": true
+                  },
+                  {
+                    "address": "0x1bc",
+                    "family": "mul",
+                    "function": "kernel(float*, float*, float*, int)",
+                    "location": {
+                      "column": 0,
+                      "file": "/tmp/isac-provenance-03ta2z22/kernel.cpp",
+                      "inlined": false,
+                      "line": 6
+                    },
+                    "mnemonic": "vmulps",
+                    "text": "1bc:\tc5 f4 59 4c 02 20    \tvmulps 0x20(%rdx,%rax,1),%ymm1,%ymm1",
+                    "vectorized": true
+                  },
+                  {
+                    "address": "0x1c2",
+                    "family": "mul",
+                    "function": "kernel(float*, float*, float*, int)",
+                    "location": {
+                      "column": 0,
+                      "file": "/tmp/isac-provenance-03ta2z22/kernel.cpp",
+                      "inlined": false,
+                      "line": 6
+                    },
+                    "mnemonic": "vmulps",
+                    "text": "1c2:\tc5 ec 59 54 02 40    \tvmulps 0x40(%rdx,%rax,1),%ymm2,%ymm2",
+                    "vectorized": true
+                  },
+                  {
+                    "address": "0x1c8",
+                    "family": "mul",
+                    "function": "kernel(float*, float*, float*, int)",
+                    "location": {
+                      "column": 0,
+                      "file": "/tmp/isac-provenance-03ta2z22/kernel.cpp",
+                      "inlined": false,
+                      "line": 6
+                    },
+                    "mnemonic": "vmulps",
+                    "text": "1c8:\tc5 e4 59 5c 02 60    \tvmulps 0x60(%rdx,%rax,1),%ymm3,%ymm3",
+                    "vectorized": true
+                  },
+                  {
+                    "address": "0x215",
+                    "family": "mul",
+                    "function": "kernel(float*, float*, float*, int)",
+                    "location": {
+                      "column": 0,
+                      "file": "/tmp/isac-provenance-03ta2z22/kernel.cpp",
+                      "inlined": false,
+                      "line": 6
+                    },
+                    "mnemonic": "vmulss",
+                    "text": "215:\tc5 fa 59 04 8a       \tvmulss (%rdx,%rcx,4),%xmm0,%xmm0",
+                    "vectorized": false
+                  },
+                  {
+                    "address": "0x235",
+                    "family": "mul",
+                    "function": "kernel(float*, float*, float*, int)",
+                    "location": {
+                      "column": 0,
+                      "file": "/tmp/isac-provenance-03ta2z22/kernel.cpp",
+                      "inlined": false,
+                      "line": 6
+                    },
+                    "mnemonic": "vmulss",
+                    "text": "235:\tc5 fa 59 04 8a       \tvmulss (%rdx,%rcx,4),%xmm0,%xmm0",
+                    "vectorized": false
+                  },
+                  {
+                    "address": "0x245",
+                    "family": "mul",
+                    "function": "kernel(float*, float*, float*, int)",
+                    "location": {
+                      "column": 0,
+                      "file": "/tmp/isac-provenance-03ta2z22/kernel.cpp",
+                      "inlined": false,
+                      "line": 6
+                    },
+                    "mnemonic": "vmulss",
+                    "text": "245:\tc5 fa 59 44 8a 04    \tvmulss 0x4(%rdx,%rcx,4),%xmm0,%xmm0",
+                    "vectorized": false
+                  },
+                  {
+                    "address": "0x257",
+                    "family": "mul",
+                    "function": "kernel(float*, float*, float*, int)",
+                    "location": {
+                      "column": 0,
+                      "file": "/tmp/isac-provenance-03ta2z22/kernel.cpp",
+                      "inlined": false,
+                      "line": 6
+                    },
+                    "mnemonic": "vmulss",
+                    "text": "257:\tc5 fa 59 44 8a 08    \tvmulss 0x8(%rdx,%rcx,4),%xmm0,%xmm0",
+                    "vectorized": false
+                  },
+                  {
+                    "address": "0x269",
+                    "family": "mul",
+                    "function": "kernel(float*, float*, float*, int)",
+                    "location": {
+                      "column": 0,
+                      "file": "/tmp/isac-provenance-03ta2z22/kernel.cpp",
+                      "inlined": false,
+                      "line": 6
+                    },
+                    "mnemonic": "vmulss",
+                    "text": "269:\tc5 fa 59 44 8a 0c    \tvmulss 0xc(%rdx,%rcx,4),%xmm0,%xmm0",
+                    "vectorized": false
+                  }
+                ],
+                "reason": "mixed_scalar_vector_provenance",
+                "semantic_key": "kernel\u001fint@=0;@<n;++@\u001f\u001fb\u001f=a[@]*c[@]",
+                "source": {
+                  "column_end": 23,
+                  "column_start": 5,
+                  "line": 6,
+                  "path": "kernel.cpp"
+                },
+                "status": "unknown",
+                "vectorized": null
+              },
+              "before": {
+                "destination": "b",
+                "expression_id": "expr_9c5770eab4bc4a3e3ad5",
+                "ir_instructions": [
+                  {
+                    "family": "mul",
+                    "function": "_Z6kernelPfS_S_i",
+                    "location": {
+                      "column": 17,
+                      "file": "kernel.cpp",
+                      "inlined": false,
+                      "line": 4
+                    },
+                    "opcode": "fmul",
+                    "result": "%50",
+                    "text": "%50 = fmul <8 x float> %40, %46, !dbg !33",
+                    "vector_width": 8
+                  },
+                  {
+                    "family": "mul",
+                    "function": "_Z6kernelPfS_S_i",
+                    "location": {
+                      "column": 17,
+                      "file": "kernel.cpp",
+                      "inlined": false,
+                      "line": 4
+                    },
+                    "opcode": "fmul",
+                    "result": "%51",
+                    "text": "%51 = fmul <8 x float> %41, %49, !dbg !33",
+                    "vector_width": 8
+                  },
+                  {
+                    "family": "mul",
+                    "function": "_Z6kernelPfS_S_i",
+                    "location": {
+                      "column": 17,
+                      "file": "kernel.cpp",
+                      "inlined": false,
+                      "line": 4
+                    },
+                    "opcode": "fmul",
+                    "result": "%71",
+                    "text": "%71 = fmul float %68, %70, !dbg !33",
+                    "vector_width": 1
+                  },
+                  {
+                    "family": "mul",
+                    "function": "_Z6kernelPfS_S_i",
+                    "location": {
+                      "column": 17,
+                      "file": "kernel.cpp",
+                      "inlined": false,
+                      "line": 4
+                    },
+                    "opcode": "fmul",
+                    "result": "%87",
+                    "text": "%87 = fmul float %84, %86, !dbg !33",
+                    "vector_width": 1
+                  },
+                  {
+                    "family": "mul",
+                    "function": "_Z6kernelPfS_S_i",
+                    "location": {
+                      "column": 17,
+                      "file": "kernel.cpp",
+                      "inlined": false,
+                      "line": 4
+                    },
+                    "opcode": "fmul",
+                    "result": "%96",
+                    "text": "%96 = fmul float %93, %95, !dbg !33",
+                    "vector_width": 1
+                  }
+                ],
+                "machine_instructions": [
+                  {
+                    "address": "0xa1",
+                    "family": "mul",
+                    "function": "kernel(float*, float*, float*, int)",
+                    "location": {
+                      "column": 0,
+                      "file": "/tmp/isac-provenance-y91_ce3q/kernel.cpp",
+                      "inlined": false,
+                      "line": 4
+                    },
+                    "mnemonic": "vmulps",
+                    "text": "a1:\tc5 fc 59 04 02       \tvmulps (%rdx,%rax,1),%ymm0,%ymm0",
+                    "vectorized": true
+                  },
+                  {
+                    "address": "0xa6",
+                    "family": "mul",
+                    "function": "kernel(float*, float*, float*, int)",
+                    "location": {
+                      "column": 0,
+                      "file": "/tmp/isac-provenance-y91_ce3q/kernel.cpp",
+                      "inlined": false,
+                      "line": 4
+                    },
+                    "mnemonic": "vmulps",
+                    "text": "a6:\tc5 f4 59 4c 02 20    \tvmulps 0x20(%rdx,%rax,1),%ymm1,%ymm1",
+                    "vectorized": true
+                  },
+                  {
+                    "address": "0xe0",
+                    "family": "mul",
+                    "function": "kernel(float*, float*, float*, int)",
+                    "location": {
+                      "column": 0,
+                      "file": "/tmp/isac-provenance-y91_ce3q/kernel.cpp",
+                      "inlined": false,
+                      "line": 4
+                    },
+                    "mnemonic": "vmulss",
+                    "text": "e0:\tc5 fa 59 04 8a       \tvmulss (%rdx,%rcx,4),%xmm0,%xmm0",
+                    "vectorized": false
+                  },
+                  {
+                    "address": "0x10f",
+                    "family": "mul",
+                    "function": "kernel(float*, float*, float*, int)",
+                    "location": {
+                      "column": 0,
+                      "file": "/tmp/isac-provenance-y91_ce3q/kernel.cpp",
+                      "inlined": false,
+                      "line": 4
+                    },
+                    "mnemonic": "vmulss",
+                    "text": "10f:\tc5 fa 59 04 8a       \tvmulss (%rdx,%rcx,4),%xmm0,%xmm0",
+                    "vectorized": false
+                  },
+                  {
+                    "address": "0x12b",
+                    "family": "mul",
+                    "function": "kernel(float*, float*, float*, int)",
+                    "location": {
+                      "column": 0,
+                      "file": "/tmp/isac-provenance-y91_ce3q/kernel.cpp",
+                      "inlined": false,
+                      "line": 4
+                    },
+                    "mnemonic": "vmulss",
+                    "text": "12b:\tc5 fa 59 44 8a 04    \tvmulss 0x4(%rdx,%rcx,4),%xmm0,%xmm0",
+                    "vectorized": false
+                  }
+                ],
+                "reason": "mixed_scalar_vector_provenance",
+                "semantic_key": "kernel\u001fint@=0;@<n;++@\u001f\u001fb\u001f=a[@]*c[@]",
+                "source": {
+                  "column_end": 23,
+                  "column_start": 5,
+                  "line": 4,
+                  "path": "kernel.cpp"
+                },
+                "status": "unknown",
+                "vectorized": null
+              },
+              "destination": "b",
+              "transition": "unknown"
+            }
+          }
+        },
+        "source_sha256": "30e6a604ceb9ba95e2a629bd19f3d714aa5896b18f483cc8793d6c8c86001e29",
+        "status": "unknown",
+        "unsupported_loops": []
+      },
+      "family": "unproven_alias_read_after_write",
+      "native_error": "",
+      "original_sha256": "30e6a604ceb9ba95e2a629bd19f3d714aa5896b18f483cc8793d6c8c86001e29",
+      "split": "development"
+    },
+    {
+      "arms": {
+        "ablation_without_dependence_order": "unknown",
+        "ablation_without_fp_trace": "rejected",
+        "fp_trace_only_baseline": "unknown",
+        "full_certificate": "rejected",
+        "order_only_baseline": "rejected"
+      },
+      "candidate_sha256": "d92d7b46634ea550878f59b3ad610e02cd4f06289d2d1dcb86cfe5a0b610795f",
+      "case_id": "reordered_read_after_write",
+      "certificate": {
+        "candidate_sha256": "d92d7b46634ea550878f59b3ad610e02cd4f06289d2d1dcb86cfe5a0b610795f",
+        "expression_bindings": [
+          {
+            "candidate_expression_id": "expr_9c5770eab4bc4a3e3ad5",
+            "candidate_loop_id": "candidate.cpp:2:3",
+            "destination": "b",
+            "original_expression_id": "expr_9c5770eab4bc4a3e3ad5",
+            "original_loop_id": "original.cpp:2:3",
+            "reason": "stable_semantic_expression_identity",
+            "semantic_key": "kernel\u001fint@=0;@<n;++@\u001f\u001fb\u001f=a[@]*c[@]",
+            "status": "matched"
+          },
+          {
+            "candidate_expression_id": "expr_83780bc617ec582fd11e",
+            "candidate_loop_id": "candidate.cpp:5:3",
+            "destination": "a",
+            "original_expression_id": "expr_83780bc617ec582fd11e",
+            "original_loop_id": "original.cpp:2:3",
+            "reason": "stable_semantic_expression_identity",
+            "semantic_key": "kernel\u001fint@=0;@<n;++@\u001f\u001fa\u001f=a[@]+b[@]",
+            "status": "matched"
+          }
+        ],
+        "expression_status": "matched",
+        "fission": {
+          "order_analysis": {
+            "assumption": "Disjoint named arrays, valid accesses, ordinary nonvolatile memory, invariant external inputs and no intervening mutations; iteration ranges must overlap.",
+            "dependences": [
+              {
+                "array": "b",
+                "min_iterations": 1,
+                "original_order": "read_before_write",
+                "preserved": false,
+                "read_offset": 0,
+                "reader_update": "a",
+                "split_order": "write_before_read"
+              },
+              {
+                "array": "a",
+                "min_iterations": 1,
+                "original_order": "write_before_read",
+                "preserved": false,
+                "read_offset": 0,
+                "reader_update": "b",
+                "split_order": "read_before_write"
+              }
+            ],
+            "pass_order": [
+              "b",
+              "a"
+            ],
+            "scope": "Array access order between the matched updates",
+            "status": "violated"
+          },
+          "original_loop_id": "original.cpp:2:3",
+          "updates": {
+            "a": "candidate.cpp:5:3",
+            "b": "candidate.cpp:2:3"
+          }
+        },
+        "formal_proof": false,
+        "fp_certificate": {
+          "candidate_sha256": "d92d7b46634ea550878f59b3ad610e02cd4f06289d2d1dcb86cfe5a0b610795f",
+          "decision": "needs_review",
+          "extra_model_calls": 0,
+          "formal_proof": false,
+          "numerical_contract_sha256": "660d9e72430e00d6360290f89ef375bd2320b6f5bf9f353c0b51938857069b2d",
+          "policy": "pointwise_trace_v1",
+          "reason": "Fission changes the per-element read/write schedule",
+          "source_sha256": "d0850d90d9aa4c1befc411f7da1b96653a2ef2c5f01e34274c542c3c192849aa"
+        },
+        "fp_status": "unknown",
+        "function": "kernel",
+        "policy": "fission_expression_certificate_v1",
+        "reason": "dependence_order_changed",
+        "scope": "Bounded source-level fission/FP certificate with optional expression SIMD evidence; native execution and measured speedup are separate",
+        "simd_evidence": {
+          "after_object_sha256": "d04499eafd7a8c0c9a7ea1334f8200ee16e50962319ce4b6fba1286ec3b869e3",
+          "before_object_sha256": "1047aa483867fb2280d7a59f1d7389380bd3ae9fd9fdd5928aece8967d446f97",
+          "reason": "unresolved_simd_transition",
+          "scope": "Emitted SIMD only; no runtime-path or speedup claim",
+          "status": "unknown",
+          "transitions": {
+            "expr_83780bc617ec582fd11e": {
+              "after": {
+                "destination": "a",
+                "expression_id": "expr_83780bc617ec582fd11e",
+                "ir_instructions": [
+                  {
+                    "family": "add",
+                    "function": "_Z6kernelPfS_S_i",
+                    "location": {
+                      "column": 17,
+                      "file": "kernel.cpp",
+                      "inlined": false,
+                      "line": 6
+                    },
+                    "opcode": "fadd",
+                    "result": "%87",
+                    "text": "%87 = fadd <8 x float> %65, %77, !dbg !33",
+                    "vector_width": 8
+                  },
+                  {
+                    "family": "add",
+                    "function": "_Z6kernelPfS_S_i",
+                    "location": {
+                      "column": 17,
+                      "file": "kernel.cpp",
+                      "inlined": false,
+                      "line": 6
+                    },
+                    "opcode": "fadd",
+                    "result": "%88",
+                    "text": "%88 = fadd <8 x float> %68, %80, !dbg !33",
+                    "vector_width": 8
+                  },
+                  {
+                    "family": "add",
+                    "function": "_Z6kernelPfS_S_i",
+                    "location": {
+                      "column": 17,
+                      "file": "kernel.cpp",
+                      "inlined": false,
+                      "line": 6
+                    },
+                    "opcode": "fadd",
+                    "result": "%89",
+                    "text": "%89 = fadd <8 x float> %71, %83, !dbg !33",
+                    "vector_width": 8
+                  },
+                  {
+                    "family": "add",
+                    "function": "_Z6kernelPfS_S_i",
+                    "location": {
+                      "column": 17,
+                      "file": "kernel.cpp",
+                      "inlined": false,
+                      "line": 6
+                    },
+                    "opcode": "fadd",
+                    "result": "%90",
+                    "text": "%90 = fadd <8 x float> %74, %86, !dbg !33",
+                    "vector_width": 8
+                  },
+                  {
+                    "family": "add",
+                    "function": "_Z6kernelPfS_S_i",
+                    "location": {
+                      "column": 17,
+                      "file": "kernel.cpp",
+                      "inlined": false,
+                      "line": 6
+                    },
+                    "opcode": "fadd",
+                    "result": "%118",
+                    "text": "%118 = fadd float %115, %117, !dbg !33",
+                    "vector_width": 1
+                  }
+                ],
+                "machine_instructions": [
+                  {
+                    "address": "0xe7",
+                    "family": "add",
+                    "function": "kernel(float*, float*, float*, int)",
+                    "location": {
+                      "column": 0,
+                      "file": "/tmp/isac-provenance-lheo17cp/kernel.cpp",
+                      "inlined": false,
+                      "line": 6
+                    },
+                    "mnemonic": "vaddps",
+                    "text": "e7:\tc5 fc 58 04 16       \tvaddps (%rsi,%rdx,1),%ymm0,%ymm0",
+                    "vectorized": true
+                  },
+                  {
+                    "address": "0xec",
+                    "family": "add",
+                    "function": "kernel(float*, float*, float*, int)",
+                    "location": {
+                      "column": 0,
+                      "file": "/tmp/isac-provenance-lheo17cp/kernel.cpp",
+                      "inlined": false,
+                      "line": 6
+                    },
+                    "mnemonic": "vaddps",
+                    "text": "ec:\tc5 f4 58 4c 16 20    \tvaddps 0x20(%rsi,%rdx,1),%ymm1,%ymm1",
+                    "vectorized": true
+                  },
+                  {
+                    "address": "0xf2",
+                    "family": "add",
+                    "function": "kernel(float*, float*, float*, int)",
+                    "location": {
+                      "column": 0,
+                      "file": "/tmp/isac-provenance-lheo17cp/kernel.cpp",
+                      "inlined": false,
+                      "line": 6
+                    },
+                    "mnemonic": "vaddps",
+                    "text": "f2:\tc5 ec 58 54 16 40    \tvaddps 0x40(%rsi,%rdx,1),%ymm2,%ymm2",
+                    "vectorized": true
+                  },
+                  {
+                    "address": "0xf8",
+                    "family": "add",
+                    "function": "kernel(float*, float*, float*, int)",
+                    "location": {
+                      "column": 0,
+                      "file": "/tmp/isac-provenance-lheo17cp/kernel.cpp",
+                      "inlined": false,
+                      "line": 6
+                    },
+                    "mnemonic": "vaddps",
+                    "text": "f8:\tc5 e4 58 5c 16 60    \tvaddps 0x60(%rsi,%rdx,1),%ymm3,%ymm3",
+                    "vectorized": true
+                  },
+                  {
+                    "address": "0x135",
+                    "family": "add",
+                    "function": "kernel(float*, float*, float*, int)",
+                    "location": {
+                      "column": 0,
+                      "file": "/tmp/isac-provenance-lheo17cp/kernel.cpp",
+                      "inlined": false,
+                      "line": 6
+                    },
+                    "mnemonic": "vaddss",
+                    "text": "135:\tc5 fa 58 04 86       \tvaddss (%rsi,%rax,4),%xmm0,%xmm0",
+                    "vectorized": false
+                  }
+                ],
+                "reason": "mixed_scalar_vector_provenance",
+                "semantic_key": "kernel\u001fint@=0;@<n;++@\u001f\u001fa\u001f=a[@]+b[@]",
+                "source": {
+                  "column_end": 23,
+                  "column_start": 5,
+                  "line": 6,
+                  "path": "kernel.cpp"
+                },
+                "status": "unknown",
+                "vectorized": null
+              },
+              "before": {
+                "destination": "a",
+                "expression_id": "expr_83780bc617ec582fd11e",
+                "ir_instructions": [
+                  {
+                    "family": "add",
+                    "function": "_Z6kernelPfS_S_i",
+                    "location": {
+                      "column": 17,
+                      "file": "kernel.cpp",
+                      "inlined": false,
+                      "line": 3
+                    },
+                    "opcode": "fadd",
+                    "result": "%25",
+                    "text": "%25 = fadd <8 x float> %15, %21, !dbg !22",
+                    "vector_width": 8
+                  },
+                  {
+                    "family": "add",
+                    "function": "_Z6kernelPfS_S_i",
+                    "location": {
+                      "column": 17,
+                      "file": "kernel.cpp",
+                      "inlined": false,
+                      "line": 3
+                    },
+                    "opcode": "fadd",
+                    "result": "%26",
+                    "text": "%26 = fadd <8 x float> %18, %24, !dbg !22",
+                    "vector_width": 8
+                  },
+                  {
+                    "family": "add",
+                    "function": "_Z6kernelPfS_S_i",
+                    "location": {
+                      "column": 17,
+                      "file": "kernel.cpp",
+                      "inlined": false,
+                      "line": 3
+                    },
+                    "opcode": "fadd",
+                    "result": "%52",
+                    "text": "%52 = fadd float %49, %51, !dbg !22",
+                    "vector_width": 1
+                  }
+                ],
+                "machine_instructions": [
+                  {
+                    "address": "0x3b",
+                    "family": "add",
+                    "function": "kernel(float*, float*, float*, int)",
+                    "location": {
+                      "column": 0,
+                      "file": "/tmp/isac-provenance-1xl399gp/kernel.cpp",
+                      "inlined": false,
+                      "line": 3
+                    },
+                    "mnemonic": "vaddps",
+                    "text": "3b:\tc5 fc 58 04 06       \tvaddps (%rsi,%rax,1),%ymm0,%ymm0",
+                    "vectorized": true
+                  },
+                  {
+                    "address": "0x40",
+                    "family": "add",
+                    "function": "kernel(float*, float*, float*, int)",
+                    "location": {
+                      "column": 0,
+                      "file": "/tmp/isac-provenance-1xl399gp/kernel.cpp",
+                      "inlined": false,
+                      "line": 3
+                    },
+                    "mnemonic": "vaddps",
+                    "text": "40:\tc5 f4 58 4c 06 20    \tvaddps 0x20(%rsi,%rax,1),%ymm1,%ymm1",
+                    "vectorized": true
+                  },
+                  {
+                    "address": "0x85",
+                    "family": "add",
+                    "function": "kernel(float*, float*, float*, int)",
+                    "location": {
+                      "column": 0,
+                      "file": "/tmp/isac-provenance-1xl399gp/kernel.cpp",
+                      "inlined": false,
+                      "line": 3
+                    },
+                    "mnemonic": "vaddss",
+                    "text": "85:\tc5 fa 58 04 8e       \tvaddss (%rsi,%rcx,4),%xmm0,%xmm0",
+                    "vectorized": false
+                  }
+                ],
+                "reason": "mixed_scalar_vector_provenance",
+                "semantic_key": "kernel\u001fint@=0;@<n;++@\u001f\u001fa\u001f=a[@]+b[@]",
+                "source": {
+                  "column_end": 23,
+                  "column_start": 5,
+                  "line": 3,
+                  "path": "kernel.cpp"
+                },
+                "status": "unknown",
+                "vectorized": null
+              },
+              "destination": "a",
+              "transition": "unknown"
+            },
+            "expr_9c5770eab4bc4a3e3ad5": {
+              "after": {
+                "destination": "b",
+                "expression_id": "expr_9c5770eab4bc4a3e3ad5",
+                "ir_instructions": [
+                  {
+                    "family": "mul",
+                    "function": "_Z6kernelPfS_S_i",
+                    "location": {
+                      "column": 17,
+                      "file": "kernel.cpp",
+                      "inlined": false,
+                      "line": 3
+                    },
+                    "opcode": "fmul",
+                    "result": "%37",
+                    "text": "%37 = fmul <8 x float> %15, %27, !dbg !22",
+                    "vector_width": 8
+                  },
+                  {
+                    "family": "mul",
+                    "function": "_Z6kernelPfS_S_i",
+                    "location": {
+                      "column": 17,
+                      "file": "kernel.cpp",
+                      "inlined": false,
+                      "line": 3
+                    },
+                    "opcode": "fmul",
+                    "result": "%38",
+                    "text": "%38 = fmul <8 x float> %18, %30, !dbg !22",
+                    "vector_width": 8
+                  },
+                  {
+                    "family": "mul",
+                    "function": "_Z6kernelPfS_S_i",
+                    "location": {
+                      "column": 17,
+                      "file": "kernel.cpp",
+                      "inlined": false,
+                      "line": 3
+                    },
+                    "opcode": "fmul",
+                    "result": "%39",
+                    "text": "%39 = fmul <8 x float> %21, %33, !dbg !22",
+                    "vector_width": 8
+                  },
+                  {
+                    "family": "mul",
+                    "function": "_Z6kernelPfS_S_i",
+                    "location": {
+                      "column": 17,
+                      "file": "kernel.cpp",
+                      "inlined": false,
+                      "line": 3
+                    },
+                    "opcode": "fmul",
+                    "result": "%40",
+                    "text": "%40 = fmul <8 x float> %24, %36, !dbg !22",
+                    "vector_width": 8
+                  },
+                  {
+                    "family": "mul",
+                    "function": "_Z6kernelPfS_S_i",
+                    "location": {
+                      "column": 17,
+                      "file": "kernel.cpp",
+                      "inlined": false,
+                      "line": 3
+                    },
+                    "opcode": "fmul",
+                    "result": "%107",
+                    "text": "%107 = fmul float %104, %106, !dbg !22",
+                    "vector_width": 1
+                  }
+                ],
+                "machine_instructions": [
+                  {
+                    "address": "0x47",
+                    "family": "mul",
+                    "function": "kernel(float*, float*, float*, int)",
+                    "location": {
+                      "column": 0,
+                      "file": "/tmp/isac-provenance-lheo17cp/kernel.cpp",
+                      "inlined": false,
+                      "line": 3
+                    },
+                    "mnemonic": "vmulps",
+                    "text": "47:\tc5 fc 59 04 02       \tvmulps (%rdx,%rax,1),%ymm0,%ymm0",
+                    "vectorized": true
+                  },
+                  {
+                    "address": "0x4c",
+                    "family": "mul",
+                    "function": "kernel(float*, float*, float*, int)",
+                    "location": {
+                      "column": 0,
+                      "file": "/tmp/isac-provenance-lheo17cp/kernel.cpp",
+                      "inlined": false,
+                      "line": 3
+                    },
+                    "mnemonic": "vmulps",
+                    "text": "4c:\tc5 f4 59 4c 02 20    \tvmulps 0x20(%rdx,%rax,1),%ymm1,%ymm1",
+                    "vectorized": true
+                  },
+                  {
+                    "address": "0x52",
+                    "family": "mul",
+                    "function": "kernel(float*, float*, float*, int)",
+                    "location": {
+                      "column": 0,
+                      "file": "/tmp/isac-provenance-lheo17cp/kernel.cpp",
+                      "inlined": false,
+                      "line": 3
+                    },
+                    "mnemonic": "vmulps",
+                    "text": "52:\tc5 ec 59 54 02 40    \tvmulps 0x40(%rdx,%rax,1),%ymm2,%ymm2",
+                    "vectorized": true
+                  },
+                  {
+                    "address": "0x58",
+                    "family": "mul",
+                    "function": "kernel(float*, float*, float*, int)",
+                    "location": {
+                      "column": 0,
+                      "file": "/tmp/isac-provenance-lheo17cp/kernel.cpp",
+                      "inlined": false,
+                      "line": 3
+                    },
+                    "mnemonic": "vmulps",
+                    "text": "58:\tc5 e4 59 5c 02 60    \tvmulps 0x60(%rdx,%rax,1),%ymm3,%ymm3",
+                    "vectorized": true
+                  },
+                  {
+                    "address": "0x96",
+                    "family": "mul",
+                    "function": "kernel(float*, float*, float*, int)",
+                    "location": {
+                      "column": 0,
+                      "file": "/tmp/isac-provenance-lheo17cp/kernel.cpp",
+                      "inlined": false,
+                      "line": 3
+                    },
+                    "mnemonic": "vmulss",
+                    "text": "96:\tc4 a1 7a 59 04 92    \tvmulss (%rdx,%r10,4),%xmm0,%xmm0",
+                    "vectorized": false
+                  }
+                ],
+                "reason": "mixed_scalar_vector_provenance",
+                "semantic_key": "kernel\u001fint@=0;@<n;++@\u001f\u001fb\u001f=a[@]*c[@]",
+                "source": {
+                  "column_end": 23,
+                  "column_start": 5,
+                  "line": 3,
+                  "path": "kernel.cpp"
+                },
+                "status": "unknown",
+                "vectorized": null
+              },
+              "before": {
+                "destination": "b",
+                "expression_id": "expr_9c5770eab4bc4a3e3ad5",
+                "ir_instructions": [
+                  {
+                    "family": "mul",
+                    "function": "_Z6kernelPfS_S_i",
+                    "location": {
+                      "column": 17,
+                      "file": "kernel.cpp",
+                      "inlined": false,
+                      "line": 4
+                    },
+                    "opcode": "fmul",
+                    "result": "%35",
+                    "text": "%35 = fmul <8 x float> %25, %31, !dbg !25",
+                    "vector_width": 8
+                  },
+                  {
+                    "family": "mul",
+                    "function": "_Z6kernelPfS_S_i",
+                    "location": {
+                      "column": 17,
+                      "file": "kernel.cpp",
+                      "inlined": false,
+                      "line": 4
+                    },
+                    "opcode": "fmul",
+                    "result": "%36",
+                    "text": "%36 = fmul <8 x float> %26, %34, !dbg !25",
+                    "vector_width": 8
+                  },
+                  {
+                    "family": "mul",
+                    "function": "_Z6kernelPfS_S_i",
+                    "location": {
+                      "column": 17,
+                      "file": "kernel.cpp",
+                      "inlined": false,
+                      "line": 4
+                    },
+                    "opcode": "fmul",
+                    "result": "%55",
+                    "text": "%55 = fmul float %52, %54, !dbg !25",
+                    "vector_width": 1
+                  }
+                ],
+                "machine_instructions": [
+                  {
+                    "address": "0x51",
+                    "family": "mul",
+                    "function": "kernel(float*, float*, float*, int)",
+                    "location": {
+                      "column": 0,
+                      "file": "/tmp/isac-provenance-1xl399gp/kernel.cpp",
+                      "inlined": false,
+                      "line": 4
+                    },
+                    "mnemonic": "vmulps",
+                    "text": "51:\tc5 fc 59 04 02       \tvmulps (%rdx,%rax,1),%ymm0,%ymm0",
+                    "vectorized": true
+                  },
+                  {
+                    "address": "0x56",
+                    "family": "mul",
+                    "function": "kernel(float*, float*, float*, int)",
+                    "location": {
+                      "column": 0,
+                      "file": "/tmp/isac-provenance-1xl399gp/kernel.cpp",
+                      "inlined": false,
+                      "line": 4
+                    },
+                    "mnemonic": "vmulps",
+                    "text": "56:\tc5 f4 59 4c 02 20    \tvmulps 0x20(%rdx,%rax,1),%ymm1,%ymm1",
+                    "vectorized": true
+                  },
+                  {
+                    "address": "0x8a",
+                    "family": "mul",
+                    "function": "kernel(float*, float*, float*, int)",
+                    "location": {
+                      "column": 0,
+                      "file": "/tmp/isac-provenance-1xl399gp/kernel.cpp",
+                      "inlined": false,
+                      "line": 4
+                    },
+                    "mnemonic": "vmulss",
+                    "text": "8a:\tc5 fa 59 0c 8a       \tvmulss (%rdx,%rcx,4),%xmm0,%xmm1",
+                    "vectorized": false
+                  }
+                ],
+                "reason": "mixed_scalar_vector_provenance",
+                "semantic_key": "kernel\u001fint@=0;@<n;++@\u001f\u001fb\u001f=a[@]*c[@]",
+                "source": {
+                  "column_end": 23,
+                  "column_start": 5,
+                  "line": 4,
+                  "path": "kernel.cpp"
+                },
+                "status": "unknown",
+                "vectorized": null
+              },
+              "destination": "b",
+              "transition": "unknown"
+            }
+          }
+        },
+        "source_sha256": "d0850d90d9aa4c1befc411f7da1b96653a2ef2c5f01e34274c542c3c192849aa",
+        "status": "rejected",
+        "unsupported_loops": []
+      },
+      "family": "reordered_dependence",
+      "native_error": "",
+      "original_sha256": "d0850d90d9aa4c1befc411f7da1b96653a2ef2c5f01e34274c542c3c192849aa",
+      "split": "development"
+    },
+    {
+      "arms": {
+        "ablation_without_dependence_order": "unknown",
+        "ablation_without_fp_trace": "unknown",
+        "fp_trace_only_baseline": "unknown",
+        "full_certificate": "unknown",
+        "order_only_baseline": "unknown"
+      },
+      "candidate_sha256": "144d2c983efcd7a5144132278ea69c0dbd2547004d24b6876a9072bbc0111212",
+      "case_id": "changed_iteration_domain",
+      "certificate": {
+        "candidate_sha256": "144d2c983efcd7a5144132278ea69c0dbd2547004d24b6876a9072bbc0111212",
+        "expression_bindings": [],
+        "formal_proof": false,
+        "fp_certificate": {
+          "candidate_sha256": "144d2c983efcd7a5144132278ea69c0dbd2547004d24b6876a9072bbc0111212",
+          "decision": "needs_review",
+          "extra_model_calls": 0,
+          "formal_proof": false,
+          "numerical_contract_sha256": "660d9e72430e00d6360290f89ef375bd2320b6f5bf9f353c0b51938857069b2d",
+          "policy": "pointwise_trace_v1",
+          "reason": "Family loop must cover its exact scalar iteration range",
+          "source_sha256": "120a29df98d7ad651f03aeebe22d4ae4fffc9171dd1fc5a89c5bd6cd2dd18136"
+        },
+        "policy": "fission_expression_certificate_v1",
+        "reason": "fission_not_recognized",
+        "scope": "Bounded source-level fission/FP certificate with optional expression SIMD evidence; native execution and measured speedup are separate",
+        "simd_evidence": {
+          "status": "not_requested",
+          "transitions": {}
+        },
+        "source_sha256": "120a29df98d7ad651f03aeebe22d4ae4fffc9171dd1fc5a89c5bd6cd2dd18136",
+        "status": "unknown"
+      },
+      "family": "changed_domain",
+      "native_error": "",
+      "original_sha256": "120a29df98d7ad651f03aeebe22d4ae4fffc9171dd1fc5a89c5bd6cd2dd18136",
+      "split": "development"
+    },
+    {
+      "arms": {
+        "ablation_without_dependence_order": "unknown",
+        "ablation_without_fp_trace": "unknown",
+        "fp_trace_only_baseline": "unknown",
+        "full_certificate": "unknown",
+        "order_only_baseline": "unknown"
+      },
+      "candidate_sha256": "59564cceebcfbff91dd76431415e84f4e1d5a705b183233234f2c799c542d383",
+      "case_id": "changed_fp_expression",
+      "certificate": {
+        "candidate_sha256": "59564cceebcfbff91dd76431415e84f4e1d5a705b183233234f2c799c542d383",
+        "expression_bindings": [],
+        "formal_proof": false,
+        "fp_certificate": {
+          "candidate_sha256": "59564cceebcfbff91dd76431415e84f4e1d5a705b183233234f2c799c542d383",
+          "decision": "needs_review",
+          "extra_model_calls": 0,
+          "formal_proof": false,
+          "numerical_contract_sha256": "660d9e72430e00d6360290f89ef375bd2320b6f5bf9f353c0b51938857069b2d",
+          "policy": "pointwise_trace_v1",
+          "reason": "Fission changes the per-element read/write schedule",
+          "source_sha256": "120a29df98d7ad651f03aeebe22d4ae4fffc9171dd1fc5a89c5bd6cd2dd18136"
+        },
+        "policy": "fission_expression_certificate_v1",
+        "reason": "fission_not_recognized",
+        "scope": "Bounded source-level fission/FP certificate with optional expression SIMD evidence; native execution and measured speedup are separate",
+        "simd_evidence": {
+          "status": "not_requested",
+          "transitions": {}
+        },
+        "source_sha256": "120a29df98d7ad651f03aeebe22d4ae4fffc9171dd1fc5a89c5bd6cd2dd18136",
+        "status": "unknown"
+      },
+      "family": "changed_expression",
+      "native_error": "",
+      "original_sha256": "120a29df98d7ad651f03aeebe22d4ae4fffc9171dd1fc5a89c5bd6cd2dd18136",
+      "split": "development"
+    },
+    {
+      "arms": {
+        "ablation_without_dependence_order": "unknown",
+        "ablation_without_fp_trace": "verified",
+        "fp_trace_only_baseline": "unknown",
+        "full_certificate": "unknown",
+        "order_only_baseline": "verified"
+      },
+      "candidate_sha256": "498a24d6176debdf05bdfdbbe2df53e051c2a90131889ee2aa414cc191e52fec",
+      "case_id": "alias_independent",
+      "certificate": {
+        "candidate_sha256": "498a24d6176debdf05bdfdbbe2df53e051c2a90131889ee2aa414cc191e52fec",
+        "expression_bindings": [
+          {
+            "candidate_expression_id": "expr_d2360f68da23cf458f90",
+            "candidate_loop_id": "candidate.cpp:2:3",
+            "destination": "a",
+            "original_expression_id": "expr_d2360f68da23cf458f90",
+            "original_loop_id": "original.cpp:2:3",
+            "reason": "stable_semantic_expression_identity",
+            "semantic_key": "kernel\u001fint@=0;@<n;++@\u001f\u001fa\u001f=a[@]+c[@]",
+            "status": "matched"
+          },
+          {
+            "candidate_expression_id": "expr_64b2c645ade8a54b5d6e",
+            "candidate_loop_id": "candidate.cpp:5:3",
+            "destination": "b",
+            "original_expression_id": "expr_64b2c645ade8a54b5d6e",
+            "original_loop_id": "original.cpp:2:3",
+            "reason": "stable_semantic_expression_identity",
+            "semantic_key": "kernel\u001fint@=0;@<n;++@\u001f\u001fb\u001f=b[@]*c[@]",
+            "status": "matched"
+          }
+        ],
+        "expression_status": "matched",
+        "fission": {
+          "order_analysis": {
+            "assumption": "Disjoint named arrays, valid accesses, ordinary nonvolatile memory, invariant external inputs and no intervening mutations; iteration ranges must overlap.",
+            "dependences": [],
+            "pass_order": [
+              "a",
+              "b"
+            ],
+            "scope": "Array access order between the matched updates",
+            "status": "preserved"
+          },
+          "original_loop_id": "original.cpp:2:3",
+          "updates": {
+            "a": "candidate.cpp:2:3",
+            "b": "candidate.cpp:5:3"
+          }
+        },
+        "formal_proof": false,
+        "fp_certificate": {
+          "candidate_sha256": "498a24d6176debdf05bdfdbbe2df53e051c2a90131889ee2aa414cc191e52fec",
+          "decision": "needs_review",
+          "extra_model_calls": 0,
+          "formal_proof": false,
+          "numerical_contract_sha256": "660d9e72430e00d6360290f89ef375bd2320b6f5bf9f353c0b51938857069b2d",
+          "policy": "pointwise_trace_v1",
+          "reason": "Fission requires a bound source allocation/alias contract",
+          "source_sha256": "ff21b23afdbf1bb054ad81c31c1171f254bcb01a140acab645e478b9c9db5d14"
+        },
+        "fp_status": "unknown",
+        "function": "kernel",
+        "policy": "fission_expression_certificate_v1",
+        "reason": "independent_fp_trace_not_verified",
+        "scope": "Bounded source-level fission/FP certificate with optional expression SIMD evidence; native execution and measured speedup are separate",
+        "simd_evidence": {
+          "after_object_sha256": "e805f2b96ba81171cbee8c92d862149861c47922e2d23fe0f860eb989be501fa",
+          "before_object_sha256": "5ca77a9ab2dbf02563bc851fdd8bf58e1b91d0b1e7f61b6b51783ac995e34341",
+          "reason": "unresolved_simd_transition",
+          "scope": "Emitted SIMD only; no runtime-path or speedup claim",
+          "status": "unknown",
+          "transitions": {
+            "expr_64b2c645ade8a54b5d6e": {
+              "after": {
+                "destination": "b",
+                "expression_id": "expr_64b2c645ade8a54b5d6e",
+                "ir_instructions": [
+                  {
+                    "family": "mul",
+                    "function": "_Z6kernelPfS_S_i",
+                    "location": {
+                      "column": 17,
+                      "file": "kernel.cpp",
+                      "inlined": false,
+                      "line": 6
+                    },
+                    "opcode": "fmul",
+                    "result": "%113",
+                    "text": "%113 = fmul <8 x float> %91, %103, !dbg !45",
+                    "vector_width": 8
+                  },
+                  {
+                    "family": "mul",
+                    "function": "_Z6kernelPfS_S_i",
+                    "location": {
+                      "column": 17,
+                      "file": "kernel.cpp",
+                      "inlined": false,
+                      "line": 6
+                    },
+                    "opcode": "fmul",
+                    "result": "%114",
+                    "text": "%114 = fmul <8 x float> %94, %106, !dbg !45",
+                    "vector_width": 8
+                  },
+                  {
+                    "family": "mul",
+                    "function": "_Z6kernelPfS_S_i",
+                    "location": {
+                      "column": 17,
+                      "file": "kernel.cpp",
+                      "inlined": false,
+                      "line": 6
+                    },
+                    "opcode": "fmul",
+                    "result": "%115",
+                    "text": "%115 = fmul <8 x float> %97, %109, !dbg !45",
+                    "vector_width": 8
+                  },
+                  {
+                    "family": "mul",
+                    "function": "_Z6kernelPfS_S_i",
+                    "location": {
+                      "column": 17,
+                      "file": "kernel.cpp",
+                      "inlined": false,
+                      "line": 6
+                    },
+                    "opcode": "fmul",
+                    "result": "%116",
+                    "text": "%116 = fmul <8 x float> %100, %112, !dbg !45",
+                    "vector_width": 8
+                  },
+                  {
+                    "family": "mul",
+                    "function": "_Z6kernelPfS_S_i",
+                    "location": {
+                      "column": 17,
+                      "file": "kernel.cpp",
+                      "inlined": false,
+                      "line": 6
+                    },
+                    "opcode": "fmul",
+                    "result": "%138",
+                    "text": "%138 = fmul float %135, %137, !dbg !45",
+                    "vector_width": 1
+                  },
+                  {
+                    "family": "mul",
+                    "function": "_Z6kernelPfS_S_i",
+                    "location": {
+                      "column": 17,
+                      "file": "kernel.cpp",
+                      "inlined": false,
+                      "line": 6
+                    },
+                    "opcode": "fmul",
+                    "result": "%179",
+                    "text": "%179 = fmul float %176, %178, !dbg !45",
+                    "vector_width": 1
+                  },
+                  {
+                    "family": "mul",
+                    "function": "_Z6kernelPfS_S_i",
+                    "location": {
+                      "column": 17,
+                      "file": "kernel.cpp",
+                      "inlined": false,
+                      "line": 6
+                    },
+                    "opcode": "fmul",
+                    "result": "%185",
+                    "text": "%185 = fmul float %182, %184, !dbg !45",
+                    "vector_width": 1
+                  },
+                  {
+                    "family": "mul",
+                    "function": "_Z6kernelPfS_S_i",
+                    "location": {
+                      "column": 17,
+                      "file": "kernel.cpp",
+                      "inlined": false,
+                      "line": 6
+                    },
+                    "opcode": "fmul",
+                    "result": "%191",
+                    "text": "%191 = fmul float %188, %190, !dbg !45",
+                    "vector_width": 1
+                  },
+                  {
+                    "family": "mul",
+                    "function": "_Z6kernelPfS_S_i",
+                    "location": {
+                      "column": 17,
+                      "file": "kernel.cpp",
+                      "inlined": false,
+                      "line": 6
+                    },
+                    "opcode": "fmul",
+                    "result": "%197",
+                    "text": "%197 = fmul float %194, %196, !dbg !45",
+                    "vector_width": 1
+                  }
+                ],
+                "machine_instructions": [
+                  {
+                    "address": "0x185",
+                    "family": "mul",
+                    "function": "kernel(float*, float*, float*, int)",
+                    "location": {
+                      "column": 0,
+                      "file": "/tmp/isac-provenance-41eceer_/kernel.cpp",
+                      "inlined": false,
+                      "line": 6
+                    },
+                    "mnemonic": "vmulss",
+                    "text": "185:\tc5 fa 59 04 82       \tvmulss (%rdx,%rax,4),%xmm0,%xmm0",
+                    "vectorized": false
+                  },
+                  {
+                    "address": "0x1b5",
+                    "family": "mul",
+                    "function": "kernel(float*, float*, float*, int)",
+                    "location": {
+                      "column": 0,
+                      "file": "/tmp/isac-provenance-41eceer_/kernel.cpp",
+                      "inlined": false,
+                      "line": 6
+                    },
+                    "mnemonic": "vmulss",
+                    "text": "1b5:\tc5 fa 59 04 82       \tvmulss (%rdx,%rax,4),%xmm0,%xmm0",
+                    "vectorized": false
+                  },
+                  {
+                    "address": "0x1c5",
+                    "family": "mul",
+                    "function": "kernel(float*, float*, float*, int)",
+                    "location": {
+                      "column": 0,
+                      "file": "/tmp/isac-provenance-41eceer_/kernel.cpp",
+                      "inlined": false,
+                      "line": 6
+                    },
+                    "mnemonic": "vmulss",
+                    "text": "1c5:\tc5 f2 59 44 82 04    \tvmulss 0x4(%rdx,%rax,4),%xmm1,%xmm0",
+                    "vectorized": false
+                  },
+                  {
+                    "address": "0x1d7",
+                    "family": "mul",
+                    "function": "kernel(float*, float*, float*, int)",
+                    "location": {
+                      "column": 0,
+                      "file": "/tmp/isac-provenance-41eceer_/kernel.cpp",
+                      "inlined": false,
+                      "line": 6
+                    },
+                    "mnemonic": "vmulss",
+                    "text": "1d7:\tc5 fa 59 44 82 08    \tvmulss 0x8(%rdx,%rax,4),%xmm0,%xmm0",
+                    "vectorized": false
+                  },
+                  {
+                    "address": "0x1e9",
+                    "family": "mul",
+                    "function": "kernel(float*, float*, float*, int)",
+                    "location": {
+                      "column": 0,
+                      "file": "/tmp/isac-provenance-41eceer_/kernel.cpp",
+                      "inlined": false,
+                      "line": 6
+                    },
+                    "mnemonic": "vmulss",
+                    "text": "1e9:\tc5 fa 59 44 82 0c    \tvmulss 0xc(%rdx,%rax,4),%xmm0,%xmm0",
+                    "vectorized": false
+                  },
+                  {
+                    "address": "0x237",
+                    "family": "mul",
+                    "function": "kernel(float*, float*, float*, int)",
+                    "location": {
+                      "column": 0,
+                      "file": "/tmp/isac-provenance-41eceer_/kernel.cpp",
+                      "inlined": false,
+                      "line": 6
+                    },
+                    "mnemonic": "vmulps",
+                    "text": "237:\tc5 fc 59 04 3a       \tvmulps (%rdx,%rdi,1),%ymm0,%ymm0",
+                    "vectorized": true
+                  },
+                  {
+                    "address": "0x23c",
+                    "family": "mul",
+                    "function": "kernel(float*, float*, float*, int)",
+                    "location": {
+                      "column": 0,
+                      "file": "/tmp/isac-provenance-41eceer_/kernel.cpp",
+                      "inlined": false,
+                      "line": 6
+                    },
+                    "mnemonic": "vmulps",
+                    "text": "23c:\tc5 f4 59 4c 3a 20    \tvmulps 0x20(%rdx,%rdi,1),%ymm1,%ymm1",
+                    "vectorized": true
+                  },
+                  {
+                    "address": "0x242",
+                    "family": "mul",
+                    "function": "kernel(float*, float*, float*, int)",
+                    "location": {
+                      "column": 0,
+                      "file": "/tmp/isac-provenance-41eceer_/kernel.cpp",
+                      "inlined": false,
+                      "line": 6
+                    },
+                    "mnemonic": "vmulps",
+                    "text": "242:\tc5 ec 59 54 3a 40    \tvmulps 0x40(%rdx,%rdi,1),%ymm2,%ymm2",
+                    "vectorized": true
+                  },
+                  {
+                    "address": "0x248",
+                    "family": "mul",
+                    "function": "kernel(float*, float*, float*, int)",
+                    "location": {
+                      "column": 0,
+                      "file": "/tmp/isac-provenance-41eceer_/kernel.cpp",
+                      "inlined": false,
+                      "line": 6
+                    },
+                    "mnemonic": "vmulps",
+                    "text": "248:\tc5 e4 59 5c 3a 60    \tvmulps 0x60(%rdx,%rdi,1),%ymm3,%ymm3",
+                    "vectorized": true
+                  }
+                ],
+                "reason": "mixed_scalar_vector_provenance",
+                "semantic_key": "kernel\u001fint@=0;@<n;++@\u001f\u001fb\u001f=b[@]*c[@]",
+                "source": {
+                  "column_end": 23,
+                  "column_start": 5,
+                  "line": 6,
+                  "path": "kernel.cpp"
+                },
+                "status": "unknown",
+                "vectorized": null
+              },
+              "before": {
+                "destination": "b",
+                "expression_id": "expr_64b2c645ade8a54b5d6e",
+                "ir_instructions": [
+                  {
+                    "family": "mul",
+                    "function": "_Z6kernelPfS_S_i",
+                    "location": {
+                      "column": 17,
+                      "file": "kernel.cpp",
+                      "inlined": false,
+                      "line": 4
+                    },
+                    "opcode": "fmul",
+                    "result": "%54",
+                    "text": "%54 = fmul <8 x float> %46, %51, !dbg !34",
+                    "vector_width": 8
+                  },
+                  {
+                    "family": "mul",
+                    "function": "_Z6kernelPfS_S_i",
+                    "location": {
+                      "column": 17,
+                      "file": "kernel.cpp",
+                      "inlined": false,
+                      "line": 4
+                    },
+                    "opcode": "fmul",
+                    "result": "%55",
+                    "text": "%55 = fmul <8 x float> %49, %53, !dbg !34",
+                    "vector_width": 8
+                  },
+                  {
+                    "family": "mul",
+                    "function": "_Z6kernelPfS_S_i",
+                    "location": {
+                      "column": 17,
+                      "file": "kernel.cpp",
+                      "inlined": false,
+                      "line": 4
+                    },
+                    "opcode": "fmul",
+                    "result": "%76",
+                    "text": "%76 = fmul float %74, %75, !dbg !34",
+                    "vector_width": 1
+                  },
+                  {
+                    "family": "mul",
+                    "function": "_Z6kernelPfS_S_i",
+                    "location": {
+                      "column": 17,
+                      "file": "kernel.cpp",
+                      "inlined": false,
+                      "line": 4
+                    },
+                    "opcode": "fmul",
+                    "result": "%93",
+                    "text": "%93 = fmul float %91, %92, !dbg !34",
+                    "vector_width": 1
+                  },
+                  {
+                    "family": "mul",
+                    "function": "_Z6kernelPfS_S_i",
+                    "location": {
+                      "column": 17,
+                      "file": "kernel.cpp",
+                      "inlined": false,
+                      "line": 4
+                    },
+                    "opcode": "fmul",
+                    "result": "%103",
+                    "text": "%103 = fmul float %101, %102, !dbg !34",
+                    "vector_width": 1
+                  }
+                ],
+                "machine_instructions": [
+                  {
+                    "address": "0xac",
+                    "family": "mul",
+                    "function": "kernel(float*, float*, float*, int)",
+                    "location": {
+                      "column": 0,
+                      "file": "/tmp/isac-provenance-du3ne5cp/kernel.cpp",
+                      "inlined": false,
+                      "line": 4
+                    },
+                    "mnemonic": "vmulps",
+                    "text": "ac:\tc5 fc 59 04 02       \tvmulps (%rdx,%rax,1),%ymm0,%ymm0",
+                    "vectorized": true
+                  },
+                  {
+                    "address": "0xb1",
+                    "family": "mul",
+                    "function": "kernel(float*, float*, float*, int)",
+                    "location": {
+                      "column": 0,
+                      "file": "/tmp/isac-provenance-du3ne5cp/kernel.cpp",
+                      "inlined": false,
+                      "line": 4
+                    },
+                    "mnemonic": "vmulps",
+                    "text": "b1:\tc5 f4 59 4c 02 20    \tvmulps 0x20(%rdx,%rax,1),%ymm1,%ymm1",
+                    "vectorized": true
+                  },
+                  {
+                    "address": "0xf4",
+                    "family": "mul",
+                    "function": "kernel(float*, float*, float*, int)",
+                    "location": {
+                      "column": 0,
+                      "file": "/tmp/isac-provenance-du3ne5cp/kernel.cpp",
+                      "inlined": false,
+                      "line": 4
+                    },
+                    "mnemonic": "vmulss",
+                    "text": "f4:\tc5 fa 59 04 8a       \tvmulss (%rdx,%rcx,4),%xmm0,%xmm0",
+                    "vectorized": false
+                  },
+                  {
+                    "address": "0x124",
+                    "family": "mul",
+                    "function": "kernel(float*, float*, float*, int)",
+                    "location": {
+                      "column": 0,
+                      "file": "/tmp/isac-provenance-du3ne5cp/kernel.cpp",
+                      "inlined": false,
+                      "line": 4
+                    },
+                    "mnemonic": "vmulss",
+                    "text": "124:\tc5 fa 59 04 8a       \tvmulss (%rdx,%rcx,4),%xmm0,%xmm0",
+                    "vectorized": false
+                  },
+                  {
+                    "address": "0x146",
+                    "family": "mul",
+                    "function": "kernel(float*, float*, float*, int)",
+                    "location": {
+                      "column": 0,
+                      "file": "/tmp/isac-provenance-du3ne5cp/kernel.cpp",
+                      "inlined": false,
+                      "line": 4
+                    },
+                    "mnemonic": "vmulss",
+                    "text": "146:\tc5 fa 59 44 8a 04    \tvmulss 0x4(%rdx,%rcx,4),%xmm0,%xmm0",
+                    "vectorized": false
+                  }
+                ],
+                "reason": "mixed_scalar_vector_provenance",
+                "semantic_key": "kernel\u001fint@=0;@<n;++@\u001f\u001fb\u001f=b[@]*c[@]",
+                "source": {
+                  "column_end": 23,
+                  "column_start": 5,
+                  "line": 4,
+                  "path": "kernel.cpp"
+                },
+                "status": "unknown",
+                "vectorized": null
+              },
+              "destination": "b",
+              "transition": "unknown"
+            },
+            "expr_d2360f68da23cf458f90": {
+              "after": {
+                "destination": "a",
+                "expression_id": "expr_d2360f68da23cf458f90",
+                "ir_instructions": [
+                  {
+                    "family": "add",
+                    "function": "_Z6kernelPfS_S_i",
+                    "location": {
+                      "column": 17,
+                      "file": "kernel.cpp",
+                      "inlined": false,
+                      "line": 3
+                    },
+                    "opcode": "fadd",
+                    "result": "%43",
+                    "text": "%43 = fadd <8 x float> %21, %33, !dbg !27",
+                    "vector_width": 8
+                  },
+                  {
+                    "family": "add",
+                    "function": "_Z6kernelPfS_S_i",
+                    "location": {
+                      "column": 17,
+                      "file": "kernel.cpp",
+                      "inlined": false,
+                      "line": 3
+                    },
+                    "opcode": "fadd",
+                    "result": "%44",
+                    "text": "%44 = fadd <8 x float> %24, %36, !dbg !27",
+                    "vector_width": 8
+                  },
+                  {
+                    "family": "add",
+                    "function": "_Z6kernelPfS_S_i",
+                    "location": {
+                      "column": 17,
+                      "file": "kernel.cpp",
+                      "inlined": false,
+                      "line": 3
+                    },
+                    "opcode": "fadd",
+                    "result": "%45",
+                    "text": "%45 = fadd <8 x float> %27, %39, !dbg !27",
+                    "vector_width": 8
+                  },
+                  {
+                    "family": "add",
+                    "function": "_Z6kernelPfS_S_i",
+                    "location": {
+                      "column": 17,
+                      "file": "kernel.cpp",
+                      "inlined": false,
+                      "line": 3
+                    },
+                    "opcode": "fadd",
+                    "result": "%46",
+                    "text": "%46 = fadd <8 x float> %30, %42, !dbg !27",
+                    "vector_width": 8
+                  },
+                  {
+                    "family": "add",
+                    "function": "_Z6kernelPfS_S_i",
+                    "location": {
+                      "column": 17,
+                      "file": "kernel.cpp",
+                      "inlined": false,
+                      "line": 3
+                    },
+                    "opcode": "fadd",
+                    "result": "%68",
+                    "text": "%68 = fadd float %65, %67, !dbg !27",
+                    "vector_width": 1
+                  },
+                  {
+                    "family": "add",
+                    "function": "_Z6kernelPfS_S_i",
+                    "location": {
+                      "column": 17,
+                      "file": "kernel.cpp",
+                      "inlined": false,
+                      "line": 3
+                    },
+                    "opcode": "fadd",
+                    "result": "%151",
+                    "text": "%151 = fadd float %148, %150, !dbg !27",
+                    "vector_width": 1
+                  },
+                  {
+                    "family": "add",
+                    "function": "_Z6kernelPfS_S_i",
+                    "location": {
+                      "column": 17,
+                      "file": "kernel.cpp",
+                      "inlined": false,
+                      "line": 3
+                    },
+                    "opcode": "fadd",
+                    "result": "%157",
+                    "text": "%157 = fadd float %154, %156, !dbg !27",
+                    "vector_width": 1
+                  },
+                  {
+                    "family": "add",
+                    "function": "_Z6kernelPfS_S_i",
+                    "location": {
+                      "column": 17,
+                      "file": "kernel.cpp",
+                      "inlined": false,
+                      "line": 3
+                    },
+                    "opcode": "fadd",
+                    "result": "%163",
+                    "text": "%163 = fadd float %160, %162, !dbg !27",
+                    "vector_width": 1
+                  },
+                  {
+                    "family": "add",
+                    "function": "_Z6kernelPfS_S_i",
+                    "location": {
+                      "column": 17,
+                      "file": "kernel.cpp",
+                      "inlined": false,
+                      "line": 3
+                    },
+                    "opcode": "fadd",
+                    "result": "%169",
+                    "text": "%169 = fadd float %166, %168, !dbg !27",
+                    "vector_width": 1
+                  }
+                ],
+                "machine_instructions": [
+                  {
+                    "address": "0x45",
+                    "family": "add",
+                    "function": "kernel(float*, float*, float*, int)",
+                    "location": {
+                      "column": 0,
+                      "file": "/tmp/isac-provenance-41eceer_/kernel.cpp",
+                      "inlined": false,
+                      "line": 3
+                    },
+                    "mnemonic": "vaddss",
+                    "text": "45:\tc5 fa 58 04 82       \tvaddss (%rdx,%rax,4),%xmm0,%xmm0",
+                    "vectorized": false
+                  },
+                  {
+                    "address": "0x75",
+                    "family": "add",
+                    "function": "kernel(float*, float*, float*, int)",
+                    "location": {
+                      "column": 0,
+                      "file": "/tmp/isac-provenance-41eceer_/kernel.cpp",
+                      "inlined": false,
+                      "line": 3
+                    },
+                    "mnemonic": "vaddss",
+                    "text": "75:\tc5 fa 58 04 82       \tvaddss (%rdx,%rax,4),%xmm0,%xmm0",
+                    "vectorized": false
+                  },
+                  {
+                    "address": "0x85",
+                    "family": "add",
+                    "function": "kernel(float*, float*, float*, int)",
+                    "location": {
+                      "column": 0,
+                      "file": "/tmp/isac-provenance-41eceer_/kernel.cpp",
+                      "inlined": false,
+                      "line": 3
+                    },
+                    "mnemonic": "vaddss",
+                    "text": "85:\tc5 f2 58 44 82 04    \tvaddss 0x4(%rdx,%rax,4),%xmm1,%xmm0",
+                    "vectorized": false
+                  },
+                  {
+                    "address": "0x97",
+                    "family": "add",
+                    "function": "kernel(float*, float*, float*, int)",
+                    "location": {
+                      "column": 0,
+                      "file": "/tmp/isac-provenance-41eceer_/kernel.cpp",
+                      "inlined": false,
+                      "line": 3
+                    },
+                    "mnemonic": "vaddss",
+                    "text": "97:\tc5 fa 58 44 82 08    \tvaddss 0x8(%rdx,%rax,4),%xmm0,%xmm0",
+                    "vectorized": false
+                  },
+                  {
+                    "address": "0xa9",
+                    "family": "add",
+                    "function": "kernel(float*, float*, float*, int)",
+                    "location": {
+                      "column": 0,
+                      "file": "/tmp/isac-provenance-41eceer_/kernel.cpp",
+                      "inlined": false,
+                      "line": 3
+                    },
+                    "mnemonic": "vaddss",
+                    "text": "a9:\tc5 fa 58 44 82 0c    \tvaddss 0xc(%rdx,%rax,4),%xmm0,%xmm0",
+                    "vectorized": false
+                  },
+                  {
+                    "address": "0xfb",
+                    "family": "add",
+                    "function": "kernel(float*, float*, float*, int)",
+                    "location": {
+                      "column": 0,
+                      "file": "/tmp/isac-provenance-41eceer_/kernel.cpp",
+                      "inlined": false,
+                      "line": 3
+                    },
+                    "mnemonic": "vaddps",
+                    "text": "fb:\tc4 a1 7c 58 04 12    \tvaddps (%rdx,%r10,1),%ymm0,%ymm0",
+                    "vectorized": true
+                  },
+                  {
+                    "address": "0x101",
+                    "family": "add",
+                    "function": "kernel(float*, float*, float*, int)",
+                    "location": {
+                      "column": 0,
+                      "file": "/tmp/isac-provenance-41eceer_/kernel.cpp",
+                      "inlined": false,
+                      "line": 3
+                    },
+                    "mnemonic": "vaddps",
+                    "text": "101:\tc4 a1 74 58 4c 12 20 \tvaddps 0x20(%rdx,%r10,1),%ymm1,%ymm1",
+                    "vectorized": true
+                  },
+                  {
+                    "address": "0x108",
+                    "family": "add",
+                    "function": "kernel(float*, float*, float*, int)",
+                    "location": {
+                      "column": 0,
+                      "file": "/tmp/isac-provenance-41eceer_/kernel.cpp",
+                      "inlined": false,
+                      "line": 3
+                    },
+                    "mnemonic": "vaddps",
+                    "text": "108:\tc4 a1 6c 58 54 12 40 \tvaddps 0x40(%rdx,%r10,1),%ymm2,%ymm2",
+                    "vectorized": true
+                  },
+                  {
+                    "address": "0x10f",
+                    "family": "add",
+                    "function": "kernel(float*, float*, float*, int)",
+                    "location": {
+                      "column": 0,
+                      "file": "/tmp/isac-provenance-41eceer_/kernel.cpp",
+                      "inlined": false,
+                      "line": 3
+                    },
+                    "mnemonic": "vaddps",
+                    "text": "10f:\tc4 a1 64 58 5c 12 60 \tvaddps 0x60(%rdx,%r10,1),%ymm3,%ymm3",
+                    "vectorized": true
+                  }
+                ],
+                "reason": "mixed_scalar_vector_provenance",
+                "semantic_key": "kernel\u001fint@=0;@<n;++@\u001f\u001fa\u001f=a[@]+c[@]",
+                "source": {
+                  "column_end": 23,
+                  "column_start": 5,
+                  "line": 3,
+                  "path": "kernel.cpp"
+                },
+                "status": "unknown",
+                "vectorized": null
+              },
+              "before": {
+                "destination": "a",
+                "expression_id": "expr_d2360f68da23cf458f90",
+                "ir_instructions": [
+                  {
+                    "family": "add",
+                    "function": "_Z6kernelPfS_S_i",
+                    "location": {
+                      "column": 17,
+                      "file": "kernel.cpp",
+                      "inlined": false,
+                      "line": 3
+                    },
+                    "opcode": "fadd",
+                    "result": "%40",
+                    "text": "%40 = fadd <8 x float> %30, %36, !dbg !29",
+                    "vector_width": 8
+                  },
+                  {
+                    "family": "add",
+                    "function": "_Z6kernelPfS_S_i",
+                    "location": {
+                      "column": 17,
+                      "file": "kernel.cpp",
+                      "inlined": false,
+                      "line": 3
+                    },
+                    "opcode": "fadd",
+                    "result": "%41",
+                    "text": "%41 = fadd <8 x float> %33, %39, !dbg !29",
+                    "vector_width": 8
+                  },
+                  {
+                    "family": "add",
+                    "function": "_Z6kernelPfS_S_i",
+                    "location": {
+                      "column": 17,
+                      "file": "kernel.cpp",
+                      "inlined": false,
+                      "line": 3
+                    },
+                    "opcode": "fadd",
+                    "result": "%72",
+                    "text": "%72 = fadd float %69, %71, !dbg !29",
+                    "vector_width": 1
+                  },
+                  {
+                    "family": "add",
+                    "function": "_Z6kernelPfS_S_i",
+                    "location": {
+                      "column": 17,
+                      "file": "kernel.cpp",
+                      "inlined": false,
+                      "line": 3
+                    },
+                    "opcode": "fadd",
+                    "result": "%89",
+                    "text": "%89 = fadd float %86, %88, !dbg !29",
+                    "vector_width": 1
+                  },
+                  {
+                    "family": "add",
+                    "function": "_Z6kernelPfS_S_i",
+                    "location": {
+                      "column": 17,
+                      "file": "kernel.cpp",
+                      "inlined": false,
+                      "line": 3
+                    },
+                    "opcode": "fadd",
+                    "result": "%99",
+                    "text": "%99 = fadd float %96, %98, !dbg !29",
+                    "vector_width": 1
+                  }
+                ],
+                "machine_instructions": [
+                  {
+                    "address": "0x8b",
+                    "family": "add",
+                    "function": "kernel(float*, float*, float*, int)",
+                    "location": {
+                      "column": 0,
+                      "file": "/tmp/isac-provenance-du3ne5cp/kernel.cpp",
+                      "inlined": false,
+                      "line": 3
+                    },
+                    "mnemonic": "vaddps",
+                    "text": "8b:\tc5 fc 58 04 02       \tvaddps (%rdx,%rax,1),%ymm0,%ymm0",
+                    "vectorized": true
+                  },
+                  {
+                    "address": "0x90",
+                    "family": "add",
+                    "function": "kernel(float*, float*, float*, int)",
+                    "location": {
+                      "column": 0,
+                      "file": "/tmp/isac-provenance-du3ne5cp/kernel.cpp",
+                      "inlined": false,
+                      "line": 3
+                    },
+                    "mnemonic": "vaddps",
+                    "text": "90:\tc5 f4 58 4c 02 20    \tvaddps 0x20(%rdx,%rax,1),%ymm1,%ymm1",
+                    "vectorized": true
+                  },
+                  {
+                    "address": "0xe5",
+                    "family": "add",
+                    "function": "kernel(float*, float*, float*, int)",
+                    "location": {
+                      "column": 0,
+                      "file": "/tmp/isac-provenance-du3ne5cp/kernel.cpp",
+                      "inlined": false,
+                      "line": 3
+                    },
+                    "mnemonic": "vaddss",
+                    "text": "e5:\tc5 fa 58 04 8a       \tvaddss (%rdx,%rcx,4),%xmm0,%xmm0",
+                    "vectorized": false
+                  },
+                  {
+                    "address": "0x115",
+                    "family": "add",
+                    "function": "kernel(float*, float*, float*, int)",
+                    "location": {
+                      "column": 0,
+                      "file": "/tmp/isac-provenance-du3ne5cp/kernel.cpp",
+                      "inlined": false,
+                      "line": 3
+                    },
+                    "mnemonic": "vaddss",
+                    "text": "115:\tc5 fa 58 04 8a       \tvaddss (%rdx,%rcx,4),%xmm0,%xmm0",
+                    "vectorized": false
+                  },
+                  {
+                    "address": "0x134",
+                    "family": "add",
+                    "function": "kernel(float*, float*, float*, int)",
+                    "location": {
+                      "column": 0,
+                      "file": "/tmp/isac-provenance-du3ne5cp/kernel.cpp",
+                      "inlined": false,
+                      "line": 3
+                    },
+                    "mnemonic": "vaddss",
+                    "text": "134:\tc5 fa 58 44 8a 04    \tvaddss 0x4(%rdx,%rcx,4),%xmm0,%xmm0",
+                    "vectorized": false
+                  }
+                ],
+                "reason": "mixed_scalar_vector_provenance",
+                "semantic_key": "kernel\u001fint@=0;@<n;++@\u001f\u001fa\u001f=a[@]+c[@]",
+                "source": {
+                  "column_end": 23,
+                  "column_start": 5,
+                  "line": 3,
+                  "path": "kernel.cpp"
+                },
+                "status": "unknown",
+                "vectorized": null
+              },
+              "destination": "a",
+              "transition": "unknown"
+            }
+          }
+        },
+        "source_sha256": "ff21b23afdbf1bb054ad81c31c1171f254bcb01a140acab645e478b9c9db5d14",
+        "status": "unknown",
+        "unsupported_loops": []
+      },
+      "family": "unproven_alias_independent",
+      "native_error": "",
+      "original_sha256": "ff21b23afdbf1bb054ad81c31c1171f254bcb01a140acab645e478b9c9db5d14",
+      "split": "holdout"
+    }
+  ],
+  "report_sha256": "f4f53078cb9324d7cc2487e3364575b0ff5cedcaba5afe593aeea785cc23f0eb",
+  "split": {
+    "families": {
+      "development": [
+        "changed_domain",
+        "changed_expression",
+        "independent_memory",
+        "read_after_write",
+        "reordered_dependence",
+        "unproven_alias_read_after_write"
+      ],
+      "holdout": [
+        "unproven_alias_independent"
+      ]
+    },
+    "family_hashes": {
+      "changed_domain": "510591d511fe5f54a41df2eba32d4c707746f6c27a4c30457eb5b276b5263f27",
+      "changed_expression": "8965083cabc5016975a1b7c58b2dda62a259529c887e020fc2141313dd353198",
+      "independent_memory": "a06d38601569312094064338bd015f3c05d357221dc0f6a9674c5b8c0f3c1bc6",
+      "read_after_write": "a4723c68478a95c6b0cd1dffddded4dcc57bb8e13e048534aa1d570cfae4978f",
+      "reordered_dependence": "38b9c5a455aeb8a7ade590bdf46701c262a46293fed3c45d12a612bfd3b18a57",
+      "unproven_alias_independent": "5cfc21f8df3efd9b2dc61144f2179e4761ea114bcac42729ad95bbb01faebfa1",
+      "unproven_alias_read_after_write": "b3456cfd2778c32a319be1dc9802356220335579ca532251bd172a9380d22f13"
+    },
+    "group_hashes": {
+      "changed_domain\u0000changed_expression\u0000independent_memory": "9b695469bfbc38477a6eb6a13ff3a451925c43fa319e9cf8d3dec2b0c7e7cd21",
+      "read_after_write\u0000reordered_dependence": "8165fbc83b84c8a51cbefdcb9efc2ed4234b19186fc128bb16b0682ddf40911f",
+      "unproven_alias_independent": "5cfc21f8df3efd9b2dc61144f2179e4761ea114bcac42729ad95bbb01faebfa1",
+      "unproven_alias_read_after_write": "b3456cfd2778c32a319be1dc9802356220335579ca532251bd172a9380d22f13"
+    },
+    "groups": {
+      "development": [
+        [
+          "changed_domain",
+          "changed_expression",
+          "independent_memory"
+        ],
+        [
+          "read_after_write",
+          "reordered_dependence"
+        ],
+        [
+          "unproven_alias_read_after_write"
+        ]
+      ],
+      "holdout": [
+        [
+          "unproven_alias_independent"
+        ]
+      ]
+    },
+    "holdout_fraction": 0.25,
+    "seed": "isac-expression-v1",
+    "selection": "lowest SHA-256 of seed and connected family/source group; labels not consulted"
+  },
+  "summary": {
+    "development": {
+      "arms": {
+        "ablation_without_dependence_order": {
+          "agreement_with_certificate": 0.8571428571428571,
+          "cases": 7,
+          "false_verified": 0,
+          "missed_verified": 0,
+          "rejected": 0,
+          "unknown": 4,
+          "unknown_rate": 0.5714285714285714,
+          "verified": 3,
+          "verified_rate": 0.42857142857142855
+        },
+        "ablation_without_fp_trace": {
+          "agreement_with_certificate": 0.8571428571428571,
+          "cases": 7,
+          "false_verified": 1,
+          "missed_verified": 0,
+          "rejected": 1,
+          "unknown": 2,
+          "unknown_rate": 0.2857142857142857,
+          "verified": 4,
+          "verified_rate": 0.5714285714285714
+        },
+        "fp_trace_only_baseline": {
+          "agreement_with_certificate": 0.8571428571428571,
+          "cases": 7,
+          "false_verified": 0,
+          "missed_verified": 0,
+          "rejected": 0,
+          "unknown": 4,
+          "unknown_rate": 0.5714285714285714,
+          "verified": 3,
+          "verified_rate": 0.42857142857142855
+        },
+        "full_certificate": {
+          "agreement_with_certificate": 1.0,
+          "cases": 7,
+          "false_verified": 0,
+          "missed_verified": 0,
+          "rejected": 1,
+          "unknown": 3,
+          "unknown_rate": 0.42857142857142855,
+          "verified": 3,
+          "verified_rate": 0.42857142857142855
+        },
+        "order_only_baseline": {
+          "agreement_with_certificate": 0.8571428571428571,
+          "cases": 7,
+          "false_verified": 1,
+          "missed_verified": 0,
+          "rejected": 1,
+          "unknown": 2,
+          "unknown_rate": 0.2857142857142857,
+          "verified": 4,
+          "verified_rate": 0.5714285714285714
+        }
+      },
+      "cases": 7,
+      "certificate_labels": {
+        "rejected": 1,
+        "unknown": 3,
+        "verified": 3
+      },
+      "simd_evidence_statuses": {
+        "not_requested": 2,
+        "unknown": 5
+      },
+      "simd_transitions": {
+        "unknown": 10
+      }
+    },
+    "holdout": {
+      "arms": {
+        "ablation_without_dependence_order": {
+          "agreement_with_certificate": 1.0,
+          "cases": 1,
+          "false_verified": 0,
+          "missed_verified": 0,
+          "rejected": 0,
+          "unknown": 1,
+          "unknown_rate": 1.0,
+          "verified": 0,
+          "verified_rate": 0.0
+        },
+        "ablation_without_fp_trace": {
+          "agreement_with_certificate": 0.0,
+          "cases": 1,
+          "false_verified": 1,
+          "missed_verified": 0,
+          "rejected": 0,
+          "unknown": 0,
+          "unknown_rate": 0.0,
+          "verified": 1,
+          "verified_rate": 1.0
+        },
+        "fp_trace_only_baseline": {
+          "agreement_with_certificate": 1.0,
+          "cases": 1,
+          "false_verified": 0,
+          "missed_verified": 0,
+          "rejected": 0,
+          "unknown": 1,
+          "unknown_rate": 1.0,
+          "verified": 0,
+          "verified_rate": 0.0
+        },
+        "full_certificate": {
+          "agreement_with_certificate": 1.0,
+          "cases": 1,
+          "false_verified": 0,
+          "missed_verified": 0,
+          "rejected": 0,
+          "unknown": 1,
+          "unknown_rate": 1.0,
+          "verified": 0,
+          "verified_rate": 0.0
+        },
+        "order_only_baseline": {
+          "agreement_with_certificate": 0.0,
+          "cases": 1,
+          "false_verified": 1,
+          "missed_verified": 0,
+          "rejected": 0,
+          "unknown": 0,
+          "unknown_rate": 0.0,
+          "verified": 1,
+          "verified_rate": 1.0
+        }
+      },
+      "cases": 1,
+      "certificate_labels": {
+        "unknown": 1
+      },
+      "simd_evidence_statuses": {
+        "unknown": 1
+      },
+      "simd_transitions": {
+        "unknown": 2
+      }
+    }
+  }
+}

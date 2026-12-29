@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "description": "Small local pilot corpus; related variants are not independent algorithms. Comments are stripped before preparation.",
+  "cases": [
+    {"id":"copy","source":"examples/e01_copy.cpp","split":"development","family":"copy","prior_qwen":true},
+    {"id":"blend","source":"examples/e06_blend_branch.cpp","split":"development","family":"branch","prior_qwen":true},
+    {"id":"column_double","source":"examples/e47_column_major_rows.cpp","split":"development","family":"matrix_projection","prior_qwen":true},
+    {"id":"daxpy_double","source":"examples/e02_daxpy.cpp","split":"evaluation","family":"axpy","prior_qwen":false},
+    {"id":"daxpy_float","source":"examples/e29_float_type.cpp","split":"evaluation","family":"axpy","prior_qwen":false},
+    {"id":"dot_exact","source":"examples/e15_dot_product.cpp","split":"evaluation","family":"ordered_reduction","prior_qwen":false},
+    {"id":"positive_sum","source":"examples/e37_conditional_reduction.cpp","split":"evaluation","family":"ordered_reduction","prior_qwen":false},
+    {"id":"recurrence_dist2","source":"examples/e19_recurrence_dist2.cpp","split":"evaluation","family":"recurrence","prior_qwen":false},
+    {"id":"find_first","source":"examples/e30_break_early.cpp","split":"evaluation","family":"early_exit","prior_qwen":false},
+    {"id":"rows_double","source":"examples/e41_leading_vectors.cpp","split":"evaluation","family":"matrix_projection","prior_qwen":false},
+    {"id":"rows_float","source":"examples/e44_float_rows.cpp","split":"evaluation","family":"matrix_projection","prior_qwen":false},
+    {"id":"column_float","source":"eval/evidence_study/column_float.cpp","split":"evaluation","family":"matrix_projection","prior_qwen":false}
+  ]
+}

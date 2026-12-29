@@ -1,0 +1,87 @@
+{
+  "download_errors": [
+    {
+      "archive_url": "https://github.com/Mantevo/miniGhost/archive/c2102b521568a74862fa5abb0741fc222.tar.gz",
+      "commit": "c2102b521568a74862fa5abb0741fc222",
+      "error": "<HTTPError 404: 'Not Found'>",
+      "project": "miniGhost",
+      "repository": "https://github.com/Mantevo/miniGhost",
+      "source_substituted": false
+    },
+    {
+      "archive_url": "https://github.com/zjin-lcf/HeCBench/archive/15fdcde284b70fa965eec1eb587a34e881267a8c.tar.gz",
+      "commit": "15fdcde284b70fa965eec1eb587a34e881267a8c",
+      "error": "FileExistsError(17, 'Невозможно создать файл, так как он уже существует')",
+      "project": "HeCBench",
+      "repository": "https://github.com/zjin-lcf/HeCBench",
+      "source_substituted": false
+    }
+  ],
+  "protocol": "isac-rev5-fresh-source-transfer-v1",
+  "snapshots": [
+    {
+      "archive_bytes": 352903,
+      "archive_sha256": "3b237af0e07bd95baa671a0061845b2bb8df8b495dd05b4a2dc8a189c2dc6e41",
+      "archive_url": "https://github.com/Mantevo/miniMD/archive/2662065eb2b2264a673bda780a23d296f05a2c87.tar.gz",
+      "commit": "2662065eb2b2264a673bda780a23d296f05a2c87",
+      "project": "miniMD",
+      "repository": "https://github.com/Mantevo/miniMD",
+      "snapshot": "eval/hpc_corpus/sources_rev5/miniMD/2662065eb2b2264a673bda780a23d296f05a2c87"
+    },
+    {
+      "archive_bytes": 80718,
+      "archive_sha256": "8dc84f305a90e82249fb7cb9641c11603ba8374b0483f76fb89bf8bfe8a71798",
+      "archive_url": "https://github.com/Mantevo/miniXyce/archive/ef1acf2645bcafc701d714564517eb4227483a21.tar.gz",
+      "commit": "ef1acf2645bcafc701d714564517eb4227483a21",
+      "project": "miniXyce",
+      "repository": "https://github.com/Mantevo/miniXyce",
+      "snapshot": "eval/hpc_corpus/sources_rev5/miniXyce/ef1acf2645bcafc701d714564517eb4227483a21"
+    },
+    {
+      "archive_bytes": 118534,
+      "archive_sha256": "5ba90ed80511f2a49ebb8f7ab085e33829b18f3a373c143140fd192404762e74",
+      "archive_url": "https://github.com/Mantevo/miniTri/archive/9771c71f3d25023fc50bc6e84a905d6d50e81151.tar.gz",
+      "commit": "9771c71f3d25023fc50bc6e84a905d6d50e81151",
+      "project": "miniTri",
+      "repository": "https://github.com/Mantevo/miniTri",
+      "snapshot": "eval/hpc_corpus/sources_rev5/miniTri/9771c71f3d25023fc50bc6e84a905d6d50e81151"
+    },
+    {
+      "archive_bytes": 160902,
+      "archive_sha256": "9ced50eef3ccb3ce7a02b11af0bb4f95587671f8254ae857ba31a1b681979846",
+      "archive_url": "https://github.com/Mantevo/miniSMAC/archive/f90446714226eeef650b78bce06ca4967792e74d.tar.gz",
+      "commit": "f90446714226eeef650b78bce06ca4967792e74d",
+      "project": "miniSMAC",
+      "repository": "https://github.com/Mantevo/miniSMAC",
+      "snapshot": "eval/hpc_corpus/sources_rev5/miniSMAC/f90446714226eeef650b78bce06ca4967792e74d"
+    },
+    {
+      "archive_bytes": 1603674,
+      "archive_sha256": "d93cbb077f50f1969769b05ba72f6993be0e86d851b4a959dd3e384ac66f58c7",
+      "archive_url": "https://github.com/UoB-HPC/BabelStream/archive/e01b4a41c98c09c5dfba486efe09cf2e8cd138b8.tar.gz",
+      "commit": "e01b4a41c98c09c5dfba486efe09cf2e8cd138b8",
+      "project": "BabelStream",
+      "repository": "https://github.com/UoB-HPC/BabelStream",
+      "snapshot": "eval/hpc_corpus/sources_rev5/BabelStream/e01b4a41c98c09c5dfba486efe09cf2e8cd138b8"
+    },
+    {
+      "archive_bytes": 35116631,
+      "archive_sha256": "5a24663d101873a376fdae03126e7778f361cddd5b65b4bc124414a8839d8543",
+      "archive_url": "https://github.com/UoB-HPC/miniBUDE/archive/2b23c27e80792f48fdf12a3ed232620160979e4c.tar.gz",
+      "commit": "2b23c27e80792f48fdf12a3ed232620160979e4c",
+      "project": "miniBUDE",
+      "repository": "https://github.com/UoB-HPC/miniBUDE",
+      "snapshot": "eval/hpc_corpus/sources_rev5/miniBUDE/2b23c27e80792f48fdf12a3ed232620160979e4c"
+    },
+    {
+      "archive_bytes": 131773,
+      "archive_sha256": "2df6600eebda0d880fbb65b1e79f92414f2defb32c704c55064233e3b62f3500",
+      "archive_url": "https://github.com/UoB-HPC/TeaLeaf/archive/883b811fbd17888c5071e951776ede1ab8783542.tar.gz",
+      "commit": "883b811fbd17888c5071e951776ede1ab8783542",
+      "project": "TeaLeaf",
+      "repository": "https://github.com/UoB-HPC/TeaLeaf",
+      "snapshot": "eval/hpc_corpus/sources_rev5/TeaLeaf/883b811fbd17888c5071e951776ede1ab8783542"
+    }
+  ],
+  "source_review_performed": false
+}

@@ -1,0 +1,324 @@
+{
+  "original": "extern float *a,*b,*c,*d,tsvc_observed_scalar;\nfloat s212(int n, void* arg_info) {\nfor (int i = 0; i < n-1; i++) {\n            a[i] *= c[i];\n            b[i] += a[i + 1] * d[i];\n        }\ntsvc_observed_scalar = 0.;\nreturn 0.;\n}\n",
+  "compiler": "Debian clang version 14.0.6",
+  "flags": [
+    "-std=c++17",
+    "-O3",
+    "-march=native",
+    "-ffp-contract=off"
+  ],
+  "results": {
+    "a_then_b": {
+      "source": "extern float *a,*b,*c,*d,tsvc_observed_scalar;\nfloat s212(int n, void* arg_info) {\nfor (int i = 0; i < n-1; i++) {\n    a[i] *= c[i];\n}\nfor (int i = 0; i < n-1; i++) {\n    b[i] += a[i + 1] * d[i];\n}\ntsvc_observed_scalar = 0.;\nreturn 0.;\n}\n",
+      "verification": {
+        "ast_equivalent": false,
+        "dfg_equivalent": false,
+        "diffs": [
+          {
+            "path": "source.cpp:3:1",
+            "property_name": "loop_split",
+            "original_value": "source.cpp:3:1",
+            "optimized_value": "tmpm3x0fqeg.cpp:3:1, tmpm3x0fqeg.cpp:6:1",
+            "severity": "error",
+            "explanation": "Обнаружено разделение цикла (a → b). Порядок зависимых обращений к памяти нарушен. Даже при раздельных массивах результат может измениться."
+          },
+          {
+            "path": "dependences",
+            "property_name": "count",
+            "original_value": "3",
+            "optimized_value": "2",
+            "severity": "warning",
+            "explanation": "Количество зависимостей изменилось"
+          },
+          {
+            "path": "dependences",
+            "property_name": "removed_dep",
+            "original_value": "('FLOW', '', '1')",
+            "optimized_value": "(none)",
+            "severity": "error",
+            "explanation": "Зависимость удалена — возможна потеря семантики"
+          }
+        ],
+        "similarity": 0.6000000000000001,
+        "runtime_passed": null,
+        "explanation": "⚠ AST изменился + DFG изменился (3 различий, similarity=0.60)",
+        "loop_splits": [
+          {
+            "function": "s212",
+            "original_loop_id": "source.cpp:3:1",
+            "scope": "fused_loop_to_single_update_loop_compiler_remarks",
+            "order_analysis": {
+              "status": "violated",
+              "assumption": "Disjoint named arrays, valid accesses, ordinary nonvolatile memory and no intervening mutations; iteration ranges must overlap.",
+              "pass_order": [
+                "a",
+                "b"
+              ],
+              "dependences": [
+                {
+                  "array": "a",
+                  "reader_update": "b",
+                  "read_offset": 1,
+                  "min_iterations": 2,
+                  "original_order": "read_before_write",
+                  "split_order": "write_before_read",
+                  "preserved": false
+                }
+              ]
+            },
+            "updates": {
+              "a": {
+                "edited_loop_id": "tmpm3x0fqeg.cpp:3:1",
+                "compilers": {
+                  "GCC": {
+                    "before": "not_vectorized",
+                    "after": "vectorized",
+                    "transition": "gained"
+                  },
+                  "Clang": {
+                    "before": "not_vectorized",
+                    "after": "vectorized",
+                    "transition": "gained"
+                  }
+                }
+              },
+              "b": {
+                "edited_loop_id": "tmpm3x0fqeg.cpp:6:1",
+                "compilers": {
+                  "GCC": {
+                    "before": "not_vectorized",
+                    "after": "vectorized",
+                    "transition": "gained"
+                  },
+                  "Clang": {
+                    "before": "not_vectorized",
+                    "after": "vectorized",
+                    "transition": "gained"
+                  }
+                }
+              }
+            }
+          }
+        ]
+      },
+      "cases": [
+        {
+          "n": 0,
+          "equal": true,
+          "reference_b0": 0,
+          "candidate_b0": 0
+        },
+        {
+          "n": 1,
+          "equal": true,
+          "reference_b0": 0,
+          "candidate_b0": 0
+        },
+        {
+          "n": 2,
+          "equal": true,
+          "reference_b0": 2,
+          "candidate_b0": 2
+        },
+        {
+          "n": 3,
+          "equal": false,
+          "reference_b0": 2,
+          "candidate_b0": 4
+        },
+        {
+          "n": 4,
+          "equal": false,
+          "reference_b0": 2,
+          "candidate_b0": 4
+        },
+        {
+          "n": 8,
+          "equal": false,
+          "reference_b0": 2,
+          "candidate_b0": 4
+        },
+        {
+          "n": 17,
+          "equal": false,
+          "reference_b0": 2,
+          "candidate_b0": 4
+        },
+        {
+          "n": 32,
+          "equal": false,
+          "reference_b0": 2,
+          "candidate_b0": 4
+        },
+        {
+          "n": 65,
+          "equal": false,
+          "reference_b0": 2,
+          "candidate_b0": 4
+        },
+        {
+          "n": 129,
+          "equal": false,
+          "reference_b0": 2,
+          "candidate_b0": 4
+        }
+      ]
+    },
+    "b_then_a": {
+      "source": "extern float *a,*b,*c,*d,tsvc_observed_scalar;\nfloat s212(int n, void* arg_info) {\nfor (int i = 0; i < n-1; i++) {\n    b[i] += a[i + 1] * d[i];\n}\nfor (int i = 0; i < n-1; i++) {\n    a[i] *= c[i];\n}\ntsvc_observed_scalar = 0.;\nreturn 0.;\n}\n",
+      "verification": {
+        "ast_equivalent": false,
+        "dfg_equivalent": false,
+        "diffs": [
+          {
+            "path": "source.cpp:3:1",
+            "property_name": "loop_split",
+            "original_value": "source.cpp:3:1",
+            "optimized_value": "tmpz8i67gse.cpp:3:1, tmpz8i67gse.cpp:6:1",
+            "severity": "error",
+            "explanation": "Обнаружено разделение цикла (b → a). При раздельных массивах порядок учтённых зависимых обращений сохранён."
+          },
+          {
+            "path": "dependences",
+            "property_name": "count",
+            "original_value": "3",
+            "optimized_value": "2",
+            "severity": "warning",
+            "explanation": "Количество зависимостей изменилось"
+          },
+          {
+            "path": "dependences",
+            "property_name": "removed_dep",
+            "original_value": "('FLOW', '', '1')",
+            "optimized_value": "(none)",
+            "severity": "error",
+            "explanation": "Зависимость удалена — возможна потеря семантики"
+          }
+        ],
+        "similarity": 0.6000000000000001,
+        "runtime_passed": null,
+        "explanation": "⚠ AST изменился + DFG изменился (3 различий, similarity=0.60)",
+        "loop_splits": [
+          {
+            "function": "s212",
+            "original_loop_id": "source.cpp:3:1",
+            "scope": "fused_loop_to_single_update_loop_compiler_remarks",
+            "order_analysis": {
+              "status": "preserved",
+              "assumption": "Disjoint named arrays, valid accesses, ordinary nonvolatile memory and no intervening mutations; iteration ranges must overlap.",
+              "pass_order": [
+                "b",
+                "a"
+              ],
+              "dependences": [
+                {
+                  "array": "a",
+                  "reader_update": "b",
+                  "read_offset": 1,
+                  "min_iterations": 2,
+                  "original_order": "read_before_write",
+                  "split_order": "read_before_write",
+                  "preserved": true
+                }
+              ]
+            },
+            "updates": {
+              "b": {
+                "edited_loop_id": "tmpz8i67gse.cpp:3:1",
+                "compilers": {
+                  "GCC": {
+                    "before": "not_vectorized",
+                    "after": "vectorized",
+                    "transition": "gained"
+                  },
+                  "Clang": {
+                    "before": "not_vectorized",
+                    "after": "vectorized",
+                    "transition": "gained"
+                  }
+                }
+              },
+              "a": {
+                "edited_loop_id": "tmpz8i67gse.cpp:6:1",
+                "compilers": {
+                  "GCC": {
+                    "before": "not_vectorized",
+                    "after": "vectorized",
+                    "transition": "gained"
+                  },
+                  "Clang": {
+                    "before": "not_vectorized",
+                    "after": "vectorized",
+                    "transition": "gained"
+                  }
+                }
+              }
+            }
+          }
+        ]
+      },
+      "cases": [
+        {
+          "n": 0,
+          "equal": true,
+          "reference_b0": 0,
+          "candidate_b0": 0
+        },
+        {
+          "n": 1,
+          "equal": true,
+          "reference_b0": 0,
+          "candidate_b0": 0
+        },
+        {
+          "n": 2,
+          "equal": true,
+          "reference_b0": 2,
+          "candidate_b0": 2
+        },
+        {
+          "n": 3,
+          "equal": true,
+          "reference_b0": 2,
+          "candidate_b0": 2
+        },
+        {
+          "n": 4,
+          "equal": true,
+          "reference_b0": 2,
+          "candidate_b0": 2
+        },
+        {
+          "n": 8,
+          "equal": true,
+          "reference_b0": 2,
+          "candidate_b0": 2
+        },
+        {
+          "n": 17,
+          "equal": true,
+          "reference_b0": 2,
+          "candidate_b0": 2
+        },
+        {
+          "n": 32,
+          "equal": true,
+          "reference_b0": 2,
+          "candidate_b0": 2
+        },
+        {
+          "n": 65,
+          "equal": true,
+          "reference_b0": 2,
+          "candidate_b0": 2
+        },
+        {
+          "n": 129,
+          "equal": true,
+          "reference_b0": 2,
+          "candidate_b0": 2
+        }
+      ]
+    }
+  }
+}

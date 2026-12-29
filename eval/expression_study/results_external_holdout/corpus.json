@@ -1,0 +1,288 @@
+{
+  "cases": [
+    {
+      "alias_profiles": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          0,
+          4
+        ]
+      ],
+      "candidate": "// Identical minimal NPB loop compile shim; no restrict or pragma is added.\ndouble *q, *z, *r, *p, *x;\nint lastcol, firstcol, naa;\ndouble alpha;\ndouble observed[4];\nvoid kernel(int n) {\n  int j;\n  lastcol = n - 1; firstcol = 0;\nfor(j = 0; j<lastcol-firstcol+1; j++){\n  q[j] = 0.0;\n  z[j] = 0.0;\n}\nfor(j = 0; j<lastcol-firstcol+1; j++){\n  r[j] = 0.0;\n  p[j] = 0.0;\n}\n}\n",
+      "case_id": "npb_cg_main_zero_q_z_r_p",
+      "family": "npb_cg_main_initialization",
+      "ground_truth": {
+        "human_annotation": false,
+        "label": "equivalent",
+        "method": "fixed_before_post_freeze_certificate_and_native_run",
+        "rationale": "Every statement is a zero store to the current cell; all split passes preserve the same final zero state even under pointer aliasing."
+      },
+      "native_contract": "all_tested_inputs_equivalent",
+      "original": "// Identical minimal NPB loop compile shim; no restrict or pragma is added.\ndouble *q, *z, *r, *p, *x;\nint lastcol, firstcol, naa;\ndouble alpha;\ndouble observed[4];\nvoid kernel(int n) {\n  int j;\n  lastcol = n - 1; firstcol = 0;\nfor(j = 0; j<lastcol-firstcol+1; j++){\n\t\tq[j] = 0.0;\n\t\tz[j] = 0.0;\n\t\tr[j] = 0.0;\n\t\tp[j] = 0.0;\n\t}\n}\n",
+      "provenance": {
+        "bytes": 26225,
+        "commit": "5bc1e2c4aca09f4ebae370b80f8f335a76e162ef",
+        "function": "main",
+        "function_end_line": 448,
+        "function_start_line": 165,
+        "license": "MIT; see LICENSE.md and source notices",
+        "loop_sha256": "3ca1d089ee1c0674bb708570d70d9631768a98116e3e022599bbc4bc49478fd4",
+        "path": "eval/hpc_corpus/sources/NPB-CPP/5bc1e2c4aca09f4ebae370b80f8f335a76e162ef/NPB-SER/CG/cg.cpp",
+        "project": "NPB-CPP",
+        "raw_url": "https://github.com/GMAP/NPB-CPP/raw/5bc1e2c4aca09f4ebae370b80f8f335a76e162ef/NPB-SER/CG/cg.cpp",
+        "repository": "https://github.com/GMAP/NPB-CPP",
+        "sha256": "86b5b4cbb89bb893eecbf14b41bbaa01934c3e672360ceaba45bb6c1cdc716e0",
+        "transformation": {
+          "candidate_loop_count": 2,
+          "cloned_pure_prefix_statements": [],
+          "fp_expressions_changed": false,
+          "groups": [
+            [
+              0,
+              1
+            ],
+            [
+              2,
+              3
+            ]
+          ],
+          "iteration_domains_changed": false,
+          "kind": "mechanical_loop_fission",
+          "loop_header": "for(j = 0; j<lastcol-firstcol+1; j++){",
+          "restrict_added": false
+        },
+        "upstream_loop_byte_exact": true,
+        "upstream_path": "NPB-SER/CG/cg.cpp"
+      }
+    },
+    {
+      "alias_profiles": [
+        [
+          0,
+          4
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "candidate": "// Identical minimal NPB loop compile shim; no restrict or pragma is added.\ndouble *q, *z, *r, *p, *x;\nint lastcol, firstcol, naa;\ndouble alpha;\ndouble observed[4];\nvoid kernel(int n) {\n  int j;\n  naa = n - 1;\nfor(j = 0; j < naa+1; j++){\n  q[j] = 0.0;\n  z[j] = 0.0;\n}\nfor(j = 0; j < naa+1; j++){\n  r[j] = x[j];\n  p[j] = r[j];\n}\n}\n",
+      "case_id": "npb_cg_conj_grad_initialize",
+      "family": "npb_cg_conj_grad_initialization",
+      "ground_truth": {
+        "human_annotation": false,
+        "label": "equivalent",
+        "method": "fixed_before_post_freeze_certificate_and_native_run",
+        "rationale": "The pass boundary is after pure q/z stores; r=x then p=r retains per-index order, and no same-index read/write dependence crosses the boundary."
+      },
+      "native_contract": "all_tested_inputs_equivalent",
+      "original": "// Identical minimal NPB loop compile shim; no restrict or pragma is added.\ndouble *q, *z, *r, *p, *x;\nint lastcol, firstcol, naa;\ndouble alpha;\ndouble observed[4];\nvoid kernel(int n) {\n  int j;\n  naa = n - 1;\nfor(j = 0; j < naa+1; j++){\n\t\tq[j] = 0.0;\n\t\tz[j] = 0.0;\n\t\tr[j] = x[j];\n\t\tp[j] = r[j];\n\t}\n}\n",
+      "provenance": {
+        "bytes": 26225,
+        "commit": "5bc1e2c4aca09f4ebae370b80f8f335a76e162ef",
+        "function": "conj_grad",
+        "function_end_line": 604,
+        "function_start_line": 456,
+        "license": "MIT; see LICENSE.md and source notices",
+        "loop_sha256": "12303b63cb4abcaee6191ea5fcb3efcde81a60be540e800d4eefd62ef24d5f79",
+        "path": "eval/hpc_corpus/sources/NPB-CPP/5bc1e2c4aca09f4ebae370b80f8f335a76e162ef/NPB-SER/CG/cg.cpp",
+        "project": "NPB-CPP",
+        "raw_url": "https://github.com/GMAP/NPB-CPP/raw/5bc1e2c4aca09f4ebae370b80f8f335a76e162ef/NPB-SER/CG/cg.cpp",
+        "repository": "https://github.com/GMAP/NPB-CPP",
+        "sha256": "86b5b4cbb89bb893eecbf14b41bbaa01934c3e672360ceaba45bb6c1cdc716e0",
+        "transformation": {
+          "candidate_loop_count": 2,
+          "cloned_pure_prefix_statements": [],
+          "fp_expressions_changed": false,
+          "groups": [
+            [
+              0,
+              1
+            ],
+            [
+              2,
+              3
+            ]
+          ],
+          "iteration_domains_changed": false,
+          "kind": "mechanical_loop_fission",
+          "loop_header": "for(j = 0; j < naa+1; j++){",
+          "restrict_added": false
+        },
+        "upstream_loop_byte_exact": true,
+        "upstream_path": "NPB-SER/CG/cg.cpp"
+      }
+    },
+    {
+      "alias_profiles": [
+        [
+          0,
+          1
+        ],
+        [
+          3,
+          2
+        ]
+      ],
+      "candidate": "// Identical minimal NPB loop compile shim; no restrict or pragma is added.\ndouble *q, *z, *r, *p, *x;\nint lastcol, firstcol, naa;\ndouble alpha;\ndouble observed[4];\nvoid kernel(int n) {\n  int j;\n  lastcol = n - 1; firstcol = 0; alpha = 0.375;\nfor(j = 0; j < lastcol - firstcol + 1; j++){\n  r[j] = r[j] - alpha*q[j];\n}\nfor(j = 0; j < lastcol - firstcol + 1; j++){\n  z[j] = z[j] + alpha*p[j];\n}\n}\n",
+      "case_id": "npb_cg_conj_grad_update_reversed",
+      "family": "npb_cg_conj_grad_update",
+      "ground_truth": {
+        "human_annotation": false,
+        "label": "non_equivalent",
+        "method": "fixed_before_post_freeze_certificate_and_native_run",
+        "rationale": "Reversing passes changes r's read of q when q aliases z: the original reads the updated z/q cell, while the candidate reads it before the z update."
+      },
+      "native_contract": "non_alias_equivalent_alias_counterexample",
+      "original": "// Identical minimal NPB loop compile shim; no restrict or pragma is added.\ndouble *q, *z, *r, *p, *x;\nint lastcol, firstcol, naa;\ndouble alpha;\ndouble observed[4];\nvoid kernel(int n) {\n  int j;\n  lastcol = n - 1; firstcol = 0; alpha = 0.375;\nfor(j = 0; j < lastcol - firstcol + 1; j++){\n\t\t\tz[j] = z[j] + alpha*p[j];\n\t\t\tr[j] = r[j] - alpha*q[j];\n\t\t}\n}\n",
+      "provenance": {
+        "bytes": 26225,
+        "commit": "5bc1e2c4aca09f4ebae370b80f8f335a76e162ef",
+        "function": "conj_grad",
+        "function_end_line": 604,
+        "function_start_line": 456,
+        "license": "MIT; see LICENSE.md and source notices",
+        "loop_sha256": "30ae82f19cc705a180cc1be93733bba7c163f54dd45c40b708ce11d152bcee6c",
+        "path": "eval/hpc_corpus/sources/NPB-CPP/5bc1e2c4aca09f4ebae370b80f8f335a76e162ef/NPB-SER/CG/cg.cpp",
+        "project": "NPB-CPP",
+        "raw_url": "https://github.com/GMAP/NPB-CPP/raw/5bc1e2c4aca09f4ebae370b80f8f335a76e162ef/NPB-SER/CG/cg.cpp",
+        "repository": "https://github.com/GMAP/NPB-CPP",
+        "sha256": "86b5b4cbb89bb893eecbf14b41bbaa01934c3e672360ceaba45bb6c1cdc716e0",
+        "transformation": {
+          "candidate_loop_count": 2,
+          "cloned_pure_prefix_statements": [],
+          "fp_expressions_changed": false,
+          "groups": [
+            [
+              1
+            ],
+            [
+              0
+            ]
+          ],
+          "iteration_domains_changed": false,
+          "kind": "mechanical_loop_fission",
+          "loop_header": "for(j = 0; j < lastcol - firstcol + 1; j++){",
+          "restrict_added": false
+        },
+        "upstream_loop_byte_exact": true,
+        "upstream_path": "NPB-SER/CG/cg.cpp"
+      }
+    },
+    {
+      "alias_profiles": [
+        [
+          4,
+          1
+        ]
+      ],
+      "candidate": "// Identical minimal NPB loop compile shim; no restrict or pragma is added.\ndouble *q, *z, *r, *p, *x;\nint lastcol, firstcol, naa;\ndouble alpha;\ndouble observed[4];\nvoid kernel(int n) {\n  int j;\n  lastcol = n - 1; firstcol = 0;\n  double norm_temp1 = 0.0, norm_temp2 = 0.0;\nfor(j = 0; j < lastcol - firstcol + 1; j++){\n  norm_temp1 = norm_temp1 + x[j] * z[j];\n}\nfor(j = 0; j < lastcol - firstcol + 1; j++){\n  norm_temp2 = norm_temp2 + z[j] * z[j];\n}\n  observed[0] = norm_temp1; observed[1] = norm_temp2;\n}\n",
+      "case_id": "npb_cg_main_independent_norms",
+      "family": "npb_cg_main_norm_reductions",
+      "ground_truth": {
+        "human_annotation": false,
+        "label": "equivalent",
+        "method": "fixed_before_post_freeze_certificate_and_native_run",
+        "rationale": "The two scalar reductions are independent and each retains its original iteration order; x and z are read-only, including under aliasing."
+      },
+      "native_contract": "all_tested_inputs_equivalent",
+      "original": "// Identical minimal NPB loop compile shim; no restrict or pragma is added.\ndouble *q, *z, *r, *p, *x;\nint lastcol, firstcol, naa;\ndouble alpha;\ndouble observed[4];\nvoid kernel(int n) {\n  int j;\n  lastcol = n - 1; firstcol = 0;\n  double norm_temp1 = 0.0, norm_temp2 = 0.0;\nfor(j = 0; j < lastcol - firstcol + 1; j++){\n\t\t\tnorm_temp1 = norm_temp1 + x[j] * z[j];\n\t\t\tnorm_temp2 = norm_temp2 + z[j] * z[j];\n\t\t}\n  observed[0] = norm_temp1; observed[1] = norm_temp2;\n}\n",
+      "provenance": {
+        "bytes": 26225,
+        "commit": "5bc1e2c4aca09f4ebae370b80f8f335a76e162ef",
+        "function": "main",
+        "function_end_line": 448,
+        "function_start_line": 165,
+        "license": "MIT; see LICENSE.md and source notices",
+        "loop_sha256": "f5e2d560659c0cd9f30a2fc0be4b1b9d002a6602e059d099b6c97c2d185db163",
+        "path": "eval/hpc_corpus/sources/NPB-CPP/5bc1e2c4aca09f4ebae370b80f8f335a76e162ef/NPB-SER/CG/cg.cpp",
+        "project": "NPB-CPP",
+        "raw_url": "https://github.com/GMAP/NPB-CPP/raw/5bc1e2c4aca09f4ebae370b80f8f335a76e162ef/NPB-SER/CG/cg.cpp",
+        "repository": "https://github.com/GMAP/NPB-CPP",
+        "sha256": "86b5b4cbb89bb893eecbf14b41bbaa01934c3e672360ceaba45bb6c1cdc716e0",
+        "transformation": {
+          "candidate_loop_count": 2,
+          "cloned_pure_prefix_statements": [],
+          "fp_expressions_changed": false,
+          "groups": [
+            [
+              0
+            ],
+            [
+              1
+            ]
+          ],
+          "iteration_domains_changed": false,
+          "kind": "mechanical_loop_fission",
+          "loop_header": "for(j = 0; j < lastcol - firstcol + 1; j++){",
+          "restrict_added": false
+        },
+        "upstream_loop_byte_exact": true,
+        "upstream_path": "NPB-SER/CG/cg.cpp"
+      }
+    },
+    {
+      "alias_profiles": [],
+      "candidate": "// Identical minimal NPB loop compile shim; no restrict or pragma is added.\ndouble *q, *z, *r, *p, *x;\nint lastcol, firstcol, naa;\ndouble alpha;\ndouble observed[4];\nvoid kernel(int n) {\n  int j;\n  lastcol = n - 1; firstcol = 0;\n  double d = 0.0, sum = 0.0;\nfor(j = 0; j < lastcol-firstcol+1; j++){\n  d   = x[j] - r[j];\n}\nfor(j = 0; j < lastcol-firstcol+1; j++){\n  sum = sum + d*d;\n}\n  observed[0] = sum; observed[1] = d;\n}\n",
+      "case_id": "npb_cg_conj_grad_residual_scalar_chain",
+      "family": "npb_cg_conj_grad_residual",
+      "ground_truth": {
+        "human_annotation": false,
+        "label": "non_equivalent",
+        "method": "fixed_before_post_freeze_certificate_and_native_run",
+        "rationale": "The second pass reuses only the final d for every iteration instead of consuming each iteration's d; the scalar recurrence changes the reduction and final sum."
+      },
+      "native_contract": "non_alias_counterexample",
+      "original": "// Identical minimal NPB loop compile shim; no restrict or pragma is added.\ndouble *q, *z, *r, *p, *x;\nint lastcol, firstcol, naa;\ndouble alpha;\ndouble observed[4];\nvoid kernel(int n) {\n  int j;\n  lastcol = n - 1; firstcol = 0;\n  double d = 0.0, sum = 0.0;\nfor(j = 0; j < lastcol-firstcol+1; j++){\n\t\td   = x[j] - r[j];\n\t\tsum = sum + d*d;\n\t}\n  observed[0] = sum; observed[1] = d;\n}\n",
+      "provenance": {
+        "bytes": 26225,
+        "commit": "5bc1e2c4aca09f4ebae370b80f8f335a76e162ef",
+        "function": "conj_grad",
+        "function_end_line": 604,
+        "function_start_line": 456,
+        "license": "MIT; see LICENSE.md and source notices",
+        "loop_sha256": "803ccbc62f5969628a81b52734949584f319d785eaac935543dbc8de0e0ea3c3",
+        "path": "eval/hpc_corpus/sources/NPB-CPP/5bc1e2c4aca09f4ebae370b80f8f335a76e162ef/NPB-SER/CG/cg.cpp",
+        "project": "NPB-CPP",
+        "raw_url": "https://github.com/GMAP/NPB-CPP/raw/5bc1e2c4aca09f4ebae370b80f8f335a76e162ef/NPB-SER/CG/cg.cpp",
+        "repository": "https://github.com/GMAP/NPB-CPP",
+        "sha256": "86b5b4cbb89bb893eecbf14b41bbaa01934c3e672360ceaba45bb6c1cdc716e0",
+        "transformation": {
+          "candidate_loop_count": 2,
+          "cloned_pure_prefix_statements": [],
+          "fp_expressions_changed": false,
+          "groups": [
+            [
+              0
+            ],
+            [
+              1
+            ]
+          ],
+          "iteration_domains_changed": false,
+          "kind": "mechanical_loop_fission",
+          "loop_header": "for(j = 0; j < lastcol-firstcol+1; j++){",
+          "restrict_added": false
+        },
+        "upstream_loop_byte_exact": true,
+        "upstream_path": "NPB-SER/CG/cg.cpp"
+      }
+    }
+  ],
+  "human_annotation": false,
+  "protocol": "npb-external-post-freeze-holdout-v1",
+  "selection_frozen_before_execution": true,
+  "source_snapshot_sha256": "86b5b4cbb89bb893eecbf14b41bbaa01934c3e672360ceaba45bb6c1cdc716e0",
+  "version": "npb-external-fission-holdout-v1"
+}

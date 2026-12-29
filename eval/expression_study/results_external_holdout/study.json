@@ -1,0 +1,772 @@
+{
+  "certificates": [
+    {
+      "case_id": "npb_cg_main_zero_q_z_r_p",
+      "certificate": {
+        "assumptions": [
+          "Source and candidate bytes are bound by SHA-256.",
+          "Exact FP and no additional FMA/fast-math contract for FP proofs.",
+          "No aliasing restriction is invented; declared restrict is part of the source.",
+          "SIMD evidence is emitted-code evidence, not a runtime-path or speedup claim.",
+          "A certificate with formal_proof=false is bounded evidence, not a mechanized proof."
+        ],
+        "candidate_sha256": "8a0895fe4e0c32c8e4065a13007ef6fb85558e7587539c59c60c0de40e6179c0",
+        "certificate_schema": "isac.fission-certificate.v3",
+        "evidence_records": {
+          "expression_bindings": true,
+          "fission": false,
+          "fp_certificate": true,
+          "simd_evidence": true,
+          "source_schedule": true
+        },
+        "evidence_sha256": "f29d261b02180522f7d005c783e24069e578eaccef0e0f0a166a10a44e4f90af",
+        "expression_bindings": [],
+        "formal_proof": false,
+        "fp_certificate": {
+          "decision": "needs_review",
+          "formal_proof": false,
+          "reason": "FP certificate unavailable: Unsupported function signature. Supported forms:\nvoid <name>(double*, double*, int, int)\nvoid <name>(double*, double*, int)\nvoid <name>(double*, double*, int, int, int)\nvoid <name>(float*, float*, int, int)\nvoid <name>(float*, float*, int)\nvoid <name>(int*, int*, int)\nvoid <name>(int*, int*, int, int)\ndouble <name>(double*, int)\ndouble <name>(float*, int)\nvoid <name>(double*, double*, double*, int, int, int)\n<type> <name>(<type>*, \u2026) \u2014 any ptr type, 1-4 pointers, up to 4 ints, 0-2 doubles"
+        },
+        "function": "kernel",
+        "policy": "fission_expression_certificate_v3",
+        "proof_rule_id": "bounded.fail-closed.v1",
+        "reason": "fission_not_recognized",
+        "scope": "Bounded source-level fission/FP certificate with optional expression SIMD evidence; native execution and measured speedup are separate",
+        "simd_evidence": {
+          "status": "not_requested",
+          "transitions": {}
+        },
+        "source_schedule": {
+          "candidate_loop_ids": [
+            "candidate.cpp:9:1",
+            "candidate.cpp:13:1"
+          ],
+          "candidate_statement_counts": [
+            2,
+            2
+          ],
+          "cloned_prefix_statements": [],
+          "groups": [
+            [
+              0,
+              1
+            ],
+            [
+              2,
+              3
+            ]
+          ],
+          "loop_header": "for ( j = 0 ; j < lastcol - firstcol + 1 ; j ++ )",
+          "original_loop_id": "original.cpp:9:1",
+          "reason": "recognized_fission_requires_general_fp_proof",
+          "recognized": true,
+          "status": "unknown"
+        },
+        "source_sha256": "93f2234a016b3d099df29bb842682ad55ff6069fd9b9620d28e1fc440c85b73e",
+        "status": "unknown",
+        "supported_grammar": {
+          "domains": "identical normalized loop headers; no changed iteration domain",
+          "excluded": [
+            "volatile zero-store proof",
+            "user-defined conversion in zero-store proof",
+            "changed loop domains or surrounding tokens",
+            "unresolved aliasing and loop-carried scalar recurrence",
+            "general C++ interprocedural equivalence"
+          ],
+          "language": "C++17 subset; complete supported fission only",
+          "statements": "pure nonvolatile arithmetic zero stores, or separately audited pointwise fission with stable Effect IR ExpressionIDs"
+        }
+      },
+      "ground_truth": "equivalent"
+    },
+    {
+      "case_id": "npb_cg_conj_grad_initialize",
+      "certificate": {
+        "assumptions": [
+          "Source and candidate bytes are bound by SHA-256.",
+          "Exact FP and no additional FMA/fast-math contract for FP proofs.",
+          "No aliasing restriction is invented; declared restrict is part of the source.",
+          "SIMD evidence is emitted-code evidence, not a runtime-path or speedup claim.",
+          "A certificate with formal_proof=false is bounded evidence, not a mechanized proof."
+        ],
+        "candidate_sha256": "b21419bfdd561e1c1270905db28da0ea11c88c99277727a5b49d91e74dbb066f",
+        "certificate_schema": "isac.fission-certificate.v3",
+        "evidence_records": {
+          "expression_bindings": true,
+          "fission": false,
+          "fp_certificate": true,
+          "simd_evidence": true,
+          "source_schedule": true
+        },
+        "evidence_sha256": "86d6f7d13aa33ced40c155986bae8d523de1cbcba777ca22112568c6cd84a1ff",
+        "expression_bindings": [],
+        "formal_proof": false,
+        "fp_certificate": {
+          "decision": "needs_review",
+          "formal_proof": false,
+          "reason": "FP certificate unavailable: Unsupported function signature. Supported forms:\nvoid <name>(double*, double*, int, int)\nvoid <name>(double*, double*, int)\nvoid <name>(double*, double*, int, int, int)\nvoid <name>(float*, float*, int, int)\nvoid <name>(float*, float*, int)\nvoid <name>(int*, int*, int)\nvoid <name>(int*, int*, int, int)\ndouble <name>(double*, int)\ndouble <name>(float*, int)\nvoid <name>(double*, double*, double*, int, int, int)\n<type> <name>(<type>*, \u2026) \u2014 any ptr type, 1-4 pointers, up to 4 ints, 0-2 doubles"
+        },
+        "function": "kernel",
+        "policy": "fission_expression_certificate_v3",
+        "proof_rule_id": "bounded.fail-closed.v1",
+        "reason": "fission_not_recognized",
+        "scope": "Bounded source-level fission/FP certificate with optional expression SIMD evidence; native execution and measured speedup are separate",
+        "simd_evidence": {
+          "status": "not_requested",
+          "transitions": {}
+        },
+        "source_schedule": {
+          "candidate_loop_ids": [
+            "candidate.cpp:9:1",
+            "candidate.cpp:13:1"
+          ],
+          "candidate_statement_counts": [
+            2,
+            2
+          ],
+          "cloned_prefix_statements": [],
+          "groups": [
+            [
+              0,
+              1
+            ],
+            [
+              2,
+              3
+            ]
+          ],
+          "loop_header": "for ( j = 0 ; j < naa + 1 ; j ++ )",
+          "original_loop_id": "original.cpp:9:1",
+          "reason": "recognized_fission_requires_general_fp_proof",
+          "recognized": true,
+          "status": "unknown"
+        },
+        "source_sha256": "ddecbb0e0df62276b50679487741491397aed6328ca76b61b568ec08a61eaa22",
+        "status": "unknown",
+        "supported_grammar": {
+          "domains": "identical normalized loop headers; no changed iteration domain",
+          "excluded": [
+            "volatile zero-store proof",
+            "user-defined conversion in zero-store proof",
+            "changed loop domains or surrounding tokens",
+            "unresolved aliasing and loop-carried scalar recurrence",
+            "general C++ interprocedural equivalence"
+          ],
+          "language": "C++17 subset; complete supported fission only",
+          "statements": "pure nonvolatile arithmetic zero stores, or separately audited pointwise fission with stable Effect IR ExpressionIDs"
+        }
+      },
+      "ground_truth": "equivalent"
+    },
+    {
+      "case_id": "npb_cg_conj_grad_update_reversed",
+      "certificate": {
+        "assumptions": [
+          "Source and candidate bytes are bound by SHA-256.",
+          "Exact FP and no additional FMA/fast-math contract for FP proofs.",
+          "No aliasing restriction is invented; declared restrict is part of the source.",
+          "SIMD evidence is emitted-code evidence, not a runtime-path or speedup claim.",
+          "A certificate with formal_proof=false is bounded evidence, not a mechanized proof."
+        ],
+        "candidate_sha256": "ce2003b91a688e602c62a896233259c831e4a539b00737a47ae450b8980f3fe9",
+        "certificate_schema": "isac.fission-certificate.v3",
+        "evidence_records": {
+          "expression_bindings": true,
+          "fission": false,
+          "fp_certificate": true,
+          "simd_evidence": true,
+          "source_schedule": true
+        },
+        "evidence_sha256": "9dd4ec426c2f0ebb0a1e3824c5efaa6b1ca501095ed3b6c79bf96ae832d73002",
+        "expression_bindings": [],
+        "formal_proof": false,
+        "fp_certificate": {
+          "decision": "needs_review",
+          "formal_proof": false,
+          "reason": "FP certificate unavailable: Unsupported function signature. Supported forms:\nvoid <name>(double*, double*, int, int)\nvoid <name>(double*, double*, int)\nvoid <name>(double*, double*, int, int, int)\nvoid <name>(float*, float*, int, int)\nvoid <name>(float*, float*, int)\nvoid <name>(int*, int*, int)\nvoid <name>(int*, int*, int, int)\ndouble <name>(double*, int)\ndouble <name>(float*, int)\nvoid <name>(double*, double*, double*, int, int, int)\n<type> <name>(<type>*, \u2026) \u2014 any ptr type, 1-4 pointers, up to 4 ints, 0-2 doubles"
+        },
+        "function": "kernel",
+        "policy": "fission_expression_certificate_v3",
+        "proof_rule_id": "bounded.fail-closed.v1",
+        "reason": "fission_not_recognized",
+        "scope": "Bounded source-level fission/FP certificate with optional expression SIMD evidence; native execution and measured speedup are separate",
+        "simd_evidence": {
+          "status": "not_requested",
+          "transitions": {}
+        },
+        "source_schedule": {
+          "candidate_loop_ids": [
+            "candidate.cpp:9:1",
+            "candidate.cpp:12:1"
+          ],
+          "candidate_statement_counts": [
+            1,
+            1
+          ],
+          "cloned_prefix_statements": [],
+          "groups": [
+            [
+              1
+            ],
+            [
+              0
+            ]
+          ],
+          "loop_header": "for ( j = 0 ; j < lastcol - firstcol + 1 ; j ++ )",
+          "original_loop_id": "original.cpp:9:1",
+          "reason": "recognized_fission_requires_general_fp_proof",
+          "recognized": true,
+          "status": "unknown"
+        },
+        "source_sha256": "b620f2acc3714e0c4a97594dfa3440655861f141ac3005f58e22e0dcbb5f6d15",
+        "status": "unknown",
+        "supported_grammar": {
+          "domains": "identical normalized loop headers; no changed iteration domain",
+          "excluded": [
+            "volatile zero-store proof",
+            "user-defined conversion in zero-store proof",
+            "changed loop domains or surrounding tokens",
+            "unresolved aliasing and loop-carried scalar recurrence",
+            "general C++ interprocedural equivalence"
+          ],
+          "language": "C++17 subset; complete supported fission only",
+          "statements": "pure nonvolatile arithmetic zero stores, or separately audited pointwise fission with stable Effect IR ExpressionIDs"
+        }
+      },
+      "ground_truth": "non_equivalent"
+    },
+    {
+      "case_id": "npb_cg_main_independent_norms",
+      "certificate": {
+        "assumptions": [
+          "Source and candidate bytes are bound by SHA-256.",
+          "Exact FP and no additional FMA/fast-math contract for FP proofs.",
+          "No aliasing restriction is invented; declared restrict is part of the source.",
+          "SIMD evidence is emitted-code evidence, not a runtime-path or speedup claim.",
+          "A certificate with formal_proof=false is bounded evidence, not a mechanized proof."
+        ],
+        "candidate_sha256": "abb20acd9d268ec7e6b2f13826219ad734a7b16a120cc65666aeaac6ad9ef3f4",
+        "certificate_schema": "isac.fission-certificate.v3",
+        "evidence_records": {
+          "expression_bindings": true,
+          "fission": false,
+          "fp_certificate": true,
+          "simd_evidence": true,
+          "source_schedule": true
+        },
+        "evidence_sha256": "912b898c0d81bf4ee1114d8ccd6592909528de91b32daebc7572be9c502944f5",
+        "expression_bindings": [],
+        "formal_proof": false,
+        "fp_certificate": {
+          "decision": "needs_review",
+          "formal_proof": false,
+          "reason": "FP certificate unavailable: Unsupported function signature. Supported forms:\nvoid <name>(double*, double*, int, int)\nvoid <name>(double*, double*, int)\nvoid <name>(double*, double*, int, int, int)\nvoid <name>(float*, float*, int, int)\nvoid <name>(float*, float*, int)\nvoid <name>(int*, int*, int)\nvoid <name>(int*, int*, int, int)\ndouble <name>(double*, int)\ndouble <name>(float*, int)\nvoid <name>(double*, double*, double*, int, int, int)\n<type> <name>(<type>*, \u2026) \u2014 any ptr type, 1-4 pointers, up to 4 ints, 0-2 doubles"
+        },
+        "function": "kernel",
+        "policy": "fission_expression_certificate_v3",
+        "proof_rule_id": "bounded.fail-closed.v1",
+        "reason": "fission_not_recognized",
+        "scope": "Bounded source-level fission/FP certificate with optional expression SIMD evidence; native execution and measured speedup are separate",
+        "simd_evidence": {
+          "status": "not_requested",
+          "transitions": {}
+        },
+        "source_schedule": {
+          "candidate_loop_ids": [
+            "candidate.cpp:10:1",
+            "candidate.cpp:13:1"
+          ],
+          "candidate_statement_counts": [
+            1,
+            1
+          ],
+          "cloned_prefix_statements": [],
+          "groups": [
+            [
+              0
+            ],
+            [
+              1
+            ]
+          ],
+          "loop_header": "for ( j = 0 ; j < lastcol - firstcol + 1 ; j ++ )",
+          "original_loop_id": "original.cpp:10:1",
+          "reason": "recognized_fission_requires_general_fp_proof",
+          "recognized": true,
+          "status": "unknown"
+        },
+        "source_sha256": "8371cf12e62606db4ceabbd390eac900a9896b04f2838806241e577b70224e41",
+        "status": "unknown",
+        "supported_grammar": {
+          "domains": "identical normalized loop headers; no changed iteration domain",
+          "excluded": [
+            "volatile zero-store proof",
+            "user-defined conversion in zero-store proof",
+            "changed loop domains or surrounding tokens",
+            "unresolved aliasing and loop-carried scalar recurrence",
+            "general C++ interprocedural equivalence"
+          ],
+          "language": "C++17 subset; complete supported fission only",
+          "statements": "pure nonvolatile arithmetic zero stores, or separately audited pointwise fission with stable Effect IR ExpressionIDs"
+        }
+      },
+      "ground_truth": "equivalent"
+    },
+    {
+      "case_id": "npb_cg_conj_grad_residual_scalar_chain",
+      "certificate": {
+        "assumptions": [
+          "Source and candidate bytes are bound by SHA-256.",
+          "Exact FP and no additional FMA/fast-math contract for FP proofs.",
+          "No aliasing restriction is invented; declared restrict is part of the source.",
+          "SIMD evidence is emitted-code evidence, not a runtime-path or speedup claim.",
+          "A certificate with formal_proof=false is bounded evidence, not a mechanized proof."
+        ],
+        "candidate_sha256": "ea8c55685942e420567cb57f8ce9fd965974b3582424949880deb524b3d5310f",
+        "certificate_schema": "isac.fission-certificate.v3",
+        "evidence_records": {
+          "expression_bindings": true,
+          "fission": false,
+          "fp_certificate": true,
+          "simd_evidence": true,
+          "source_schedule": true
+        },
+        "evidence_sha256": "3907ee69e4c5760a5ab29c20e5403b4a00f2a4863b686a31814ad3cd8e7076c2",
+        "expression_bindings": [],
+        "formal_proof": false,
+        "fp_certificate": {
+          "decision": "needs_review",
+          "formal_proof": false,
+          "reason": "FP certificate unavailable: Unsupported function signature. Supported forms:\nvoid <name>(double*, double*, int, int)\nvoid <name>(double*, double*, int)\nvoid <name>(double*, double*, int, int, int)\nvoid <name>(float*, float*, int, int)\nvoid <name>(float*, float*, int)\nvoid <name>(int*, int*, int)\nvoid <name>(int*, int*, int, int)\ndouble <name>(double*, int)\ndouble <name>(float*, int)\nvoid <name>(double*, double*, double*, int, int, int)\n<type> <name>(<type>*, \u2026) \u2014 any ptr type, 1-4 pointers, up to 4 ints, 0-2 doubles"
+        },
+        "function": "kernel",
+        "policy": "fission_expression_certificate_v3",
+        "proof_rule_id": "bounded.fail-closed.v1",
+        "reason": "fission_not_recognized",
+        "scope": "Bounded source-level fission/FP certificate with optional expression SIMD evidence; native execution and measured speedup are separate",
+        "simd_evidence": {
+          "status": "not_requested",
+          "transitions": {}
+        },
+        "source_schedule": {
+          "candidate_loop_ids": [
+            "candidate.cpp:10:1",
+            "candidate.cpp:13:1"
+          ],
+          "candidate_statement_counts": [
+            1,
+            1
+          ],
+          "cloned_prefix_statements": [],
+          "groups": [
+            [
+              0
+            ],
+            [
+              1
+            ]
+          ],
+          "loop_header": "for ( j = 0 ; j < lastcol - firstcol + 1 ; j ++ )",
+          "original_loop_id": "original.cpp:10:1",
+          "reason": "recognized_fission_requires_general_fp_proof",
+          "recognized": true,
+          "status": "unknown"
+        },
+        "source_sha256": "460cd19a72bd2d61480d1c7bad301e62816549e16b9c72a32b5e67ba240875da",
+        "status": "unknown",
+        "supported_grammar": {
+          "domains": "identical normalized loop headers; no changed iteration domain",
+          "excluded": [
+            "volatile zero-store proof",
+            "user-defined conversion in zero-store proof",
+            "changed loop domains or surrounding tokens",
+            "unresolved aliasing and loop-carried scalar recurrence",
+            "general C++ interprocedural equivalence"
+          ],
+          "language": "C++17 subset; complete supported fission only",
+          "statements": "pure nonvolatile arithmetic zero stores, or separately audited pointwise fission with stable Effect IR ExpressionIDs"
+        }
+      },
+      "ground_truth": "non_equivalent"
+    }
+  ],
+  "corpus_version": "npb-external-fission-holdout-v1",
+  "environment": {
+    "clang": "Debian clang version 14.0.6",
+    "gcc": "g++ (Debian 12.2.0-14+deb12u1) 12.2.0",
+    "network": "none",
+    "platform": "Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.36",
+    "python": "3.11.16"
+  },
+  "independent_replay": [
+    {
+      "case_id": "npb_cg_main_zero_q_z_r_p",
+      "errors": [],
+      "independent_policy": "isac-independent-bounded-replay-v1",
+      "replayed": false,
+      "scope": "Integrity plus three bounded source rules; other semantics remain unknown",
+      "status": "unknown",
+      "valid": true
+    },
+    {
+      "case_id": "npb_cg_conj_grad_initialize",
+      "errors": [],
+      "independent_policy": "isac-independent-bounded-replay-v1",
+      "replayed": false,
+      "scope": "Integrity plus three bounded source rules; other semantics remain unknown",
+      "status": "unknown",
+      "valid": true
+    },
+    {
+      "case_id": "npb_cg_conj_grad_update_reversed",
+      "errors": [],
+      "independent_policy": "isac-independent-bounded-replay-v1",
+      "replayed": false,
+      "scope": "Integrity plus three bounded source rules; other semantics remain unknown",
+      "status": "unknown",
+      "valid": true
+    },
+    {
+      "case_id": "npb_cg_main_independent_norms",
+      "errors": [],
+      "independent_policy": "isac-independent-bounded-replay-v1",
+      "replayed": false,
+      "scope": "Integrity plus three bounded source rules; other semantics remain unknown",
+      "status": "unknown",
+      "valid": true
+    },
+    {
+      "case_id": "npb_cg_conj_grad_residual_scalar_chain",
+      "errors": [],
+      "independent_policy": "isac-independent-bounded-replay-v1",
+      "replayed": false,
+      "scope": "Integrity plus three bounded source rules; other semantics remain unknown",
+      "status": "unknown",
+      "valid": true
+    }
+  ],
+  "limitations": [
+    "Five loops from one newly pinned NPB-CPP source file; no broad generalization claim.",
+    "Source labels are single-agent review fixed before execution, not independent human annotation.",
+    "Native differential tests are bounded behavioral evidence, not formal proofs.",
+    "Correctness, emitted SIMD and speedup are separate; this hold-out does not measure SIMD or speedup."
+  ],
+  "native": [
+    {
+      "alias_input_mismatches": 0,
+      "case_id": "npb_cg_main_zero_q_z_r_p",
+      "executions": [
+        {
+          "alias_input_cases": 6,
+          "alias_input_mismatches": 0,
+          "compiler": "clang++",
+          "config": "Clang -O3 exact-FP",
+          "failed_case_ids": [],
+          "valid_input_cases": 12,
+          "valid_input_mismatches": 0
+        },
+        {
+          "alias_input_cases": 6,
+          "alias_input_mismatches": 0,
+          "compiler": "g++",
+          "config": "GCC -O3 exact-FP",
+          "failed_case_ids": [],
+          "valid_input_cases": 12,
+          "valid_input_mismatches": 0
+        },
+        {
+          "alias_input_cases": 6,
+          "alias_input_mismatches": 0,
+          "compiler": "clang++",
+          "config": "ASan",
+          "failed_case_ids": [],
+          "valid_input_cases": 12,
+          "valid_input_mismatches": 0
+        },
+        {
+          "alias_input_cases": 6,
+          "alias_input_mismatches": 0,
+          "compiler": "clang++",
+          "config": "UBSan",
+          "failed_case_ids": [],
+          "valid_input_cases": 12,
+          "valid_input_mismatches": 0
+        }
+      ],
+      "ground_truth": "equivalent",
+      "native_contract": "all_tested_inputs_equivalent",
+      "status": "completed",
+      "valid_input_mismatches": 0
+    },
+    {
+      "alias_input_mismatches": 0,
+      "case_id": "npb_cg_conj_grad_initialize",
+      "executions": [
+        {
+          "alias_input_cases": 6,
+          "alias_input_mismatches": 0,
+          "compiler": "clang++",
+          "config": "Clang -O3 exact-FP",
+          "failed_case_ids": [],
+          "valid_input_cases": 12,
+          "valid_input_mismatches": 0
+        },
+        {
+          "alias_input_cases": 6,
+          "alias_input_mismatches": 0,
+          "compiler": "g++",
+          "config": "GCC -O3 exact-FP",
+          "failed_case_ids": [],
+          "valid_input_cases": 12,
+          "valid_input_mismatches": 0
+        },
+        {
+          "alias_input_cases": 6,
+          "alias_input_mismatches": 0,
+          "compiler": "clang++",
+          "config": "ASan",
+          "failed_case_ids": [],
+          "valid_input_cases": 12,
+          "valid_input_mismatches": 0
+        },
+        {
+          "alias_input_cases": 6,
+          "alias_input_mismatches": 0,
+          "compiler": "clang++",
+          "config": "UBSan",
+          "failed_case_ids": [],
+          "valid_input_cases": 12,
+          "valid_input_mismatches": 0
+        }
+      ],
+      "ground_truth": "equivalent",
+      "native_contract": "all_tested_inputs_equivalent",
+      "status": "completed",
+      "valid_input_mismatches": 0
+    },
+    {
+      "alias_input_mismatches": 16,
+      "case_id": "npb_cg_conj_grad_update_reversed",
+      "executions": [
+        {
+          "alias_input_cases": 4,
+          "alias_input_mismatches": 4,
+          "compiler": "clang++",
+          "config": "Clang -O3 exact-FP",
+          "failed_case_ids": [
+            "alias_0_33",
+            "alias_0_8",
+            "alias_1_33",
+            "alias_1_8"
+          ],
+          "valid_input_cases": 12,
+          "valid_input_mismatches": 0
+        },
+        {
+          "alias_input_cases": 4,
+          "alias_input_mismatches": 4,
+          "compiler": "g++",
+          "config": "GCC -O3 exact-FP",
+          "failed_case_ids": [
+            "alias_0_33",
+            "alias_0_8",
+            "alias_1_33",
+            "alias_1_8"
+          ],
+          "valid_input_cases": 12,
+          "valid_input_mismatches": 0
+        },
+        {
+          "alias_input_cases": 4,
+          "alias_input_mismatches": 4,
+          "compiler": "clang++",
+          "config": "ASan",
+          "failed_case_ids": [
+            "alias_0_33",
+            "alias_0_8",
+            "alias_1_33",
+            "alias_1_8"
+          ],
+          "valid_input_cases": 12,
+          "valid_input_mismatches": 0
+        },
+        {
+          "alias_input_cases": 4,
+          "alias_input_mismatches": 4,
+          "compiler": "clang++",
+          "config": "UBSan",
+          "failed_case_ids": [
+            "alias_0_33",
+            "alias_0_8",
+            "alias_1_33",
+            "alias_1_8"
+          ],
+          "valid_input_cases": 12,
+          "valid_input_mismatches": 0
+        }
+      ],
+      "ground_truth": "non_equivalent",
+      "native_contract": "non_alias_equivalent_alias_counterexample",
+      "status": "completed",
+      "valid_input_mismatches": 0
+    },
+    {
+      "alias_input_mismatches": 0,
+      "case_id": "npb_cg_main_independent_norms",
+      "executions": [
+        {
+          "alias_input_cases": 2,
+          "alias_input_mismatches": 0,
+          "compiler": "clang++",
+          "config": "Clang -O3 exact-FP",
+          "failed_case_ids": [],
+          "valid_input_cases": 12,
+          "valid_input_mismatches": 0
+        },
+        {
+          "alias_input_cases": 2,
+          "alias_input_mismatches": 0,
+          "compiler": "g++",
+          "config": "GCC -O3 exact-FP",
+          "failed_case_ids": [],
+          "valid_input_cases": 12,
+          "valid_input_mismatches": 0
+        },
+        {
+          "alias_input_cases": 2,
+          "alias_input_mismatches": 0,
+          "compiler": "clang++",
+          "config": "ASan",
+          "failed_case_ids": [],
+          "valid_input_cases": 12,
+          "valid_input_mismatches": 0
+        },
+        {
+          "alias_input_cases": 2,
+          "alias_input_mismatches": 0,
+          "compiler": "clang++",
+          "config": "UBSan",
+          "failed_case_ids": [],
+          "valid_input_cases": 12,
+          "valid_input_mismatches": 0
+        }
+      ],
+      "ground_truth": "equivalent",
+      "native_contract": "all_tested_inputs_equivalent",
+      "status": "completed",
+      "valid_input_mismatches": 0
+    },
+    {
+      "alias_input_mismatches": 0,
+      "case_id": "npb_cg_conj_grad_residual_scalar_chain",
+      "executions": [
+        {
+          "alias_input_cases": 0,
+          "alias_input_mismatches": 0,
+          "compiler": "clang++",
+          "config": "Clang -O3 exact-FP",
+          "failed_case_ids": [
+            "misaligned_33",
+            "misaligned_8",
+            "size_31",
+            "size_32",
+            "size_33",
+            "size_7",
+            "size_8",
+            "special_33",
+            "special_8"
+          ],
+          "valid_input_cases": 12,
+          "valid_input_mismatches": 9
+        },
+        {
+          "alias_input_cases": 0,
+          "alias_input_mismatches": 0,
+          "compiler": "g++",
+          "config": "GCC -O3 exact-FP",
+          "failed_case_ids": [
+            "misaligned_33",
+            "misaligned_8",
+            "size_31",
+            "size_32",
+            "size_33",
+            "size_7",
+            "size_8",
+            "special_33",
+            "special_8"
+          ],
+          "valid_input_cases": 12,
+          "valid_input_mismatches": 9
+        },
+        {
+          "alias_input_cases": 0,
+          "alias_input_mismatches": 0,
+          "compiler": "clang++",
+          "config": "ASan",
+          "failed_case_ids": [
+            "misaligned_33",
+            "misaligned_8",
+            "size_31",
+            "size_32",
+            "size_33",
+            "size_7",
+            "size_8",
+            "special_33",
+            "special_8"
+          ],
+          "valid_input_cases": 12,
+          "valid_input_mismatches": 9
+        },
+        {
+          "alias_input_cases": 0,
+          "alias_input_mismatches": 0,
+          "compiler": "clang++",
+          "config": "UBSan",
+          "failed_case_ids": [
+            "misaligned_33",
+            "misaligned_8",
+            "size_31",
+            "size_32",
+            "size_33",
+            "size_7",
+            "size_8",
+            "special_33",
+            "special_8"
+          ],
+          "valid_input_cases": 12,
+          "valid_input_mismatches": 9
+        }
+      ],
+      "ground_truth": "non_equivalent",
+      "native_contract": "non_alias_counterexample",
+      "status": "completed",
+      "valid_input_mismatches": 36
+    }
+  ],
+  "protocol": "npb-external-post-freeze-holdout-v1",
+  "runner_sha256": "7c7caeaa3d75774b5d57013d6628590777d0e60519cfb719b5973404cefcc583",
+  "summary": {
+    "cases": 5,
+    "decisive_accuracy": null,
+    "decisive_accuracy_wilson_95": [
+      null,
+      null
+    ],
+    "decisive_coverage": 0.0,
+    "equivalent": 3,
+    "false_rejected": 0,
+    "false_verified": 0,
+    "independent_replay_invalid": 0,
+    "independent_replay_valid": 5,
+    "native_alias_input_executions": 72,
+    "native_alias_input_mismatches": 16,
+    "native_infrastructure_errors": 0,
+    "native_valid_input_executions": 240,
+    "native_valid_input_mismatches": 36,
+    "non_equivalent": 2,
+    "speedup_measured": false,
+    "statuses": {
+      "unknown": 5
+    }
+  }
+}

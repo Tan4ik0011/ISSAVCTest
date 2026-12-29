@@ -260,20 +260,34 @@ class DataFlowAnalyzer:
         on_diff_line = a1.line != a2.line  # разные строки → intra-iteration ordering
         alias_reason = self._alias_reason(a1, a2)
 
-        # Редукция: a[i] += ...
+        # READ_WRITE describes one statement's load/store, not a reduction.
+        # Distinct affine elements have only an intra-iteration self edge;
+        # repeated or unproved addresses must remain a blocking dependence.
+        # Scalar reductions are classified separately from AST update facts.
         if a1 is a2 and a1.access_type == AccessType.READ_WRITE:
-            d = dist if dist is not None else 0
+            coeff = None
+            affine = a1.affine
+            if loop.induction_var:
+                if affine and affine.is_affine:
+                    try:
+                        coeff = int(affine.terms.get(loop.induction_var, "0"), 0)
+                    except (TypeError, ValueError):
+                        pass
+                if coeff is None:
+                    coeff, _ = self._affine_pair(a1, loop.induction_var)
+            unknown = coeff is None
+            carried = unknown or coeff == 0
             return DependenceInfo(
-                kind=DependenceKind.REDUCTION,
+                kind=DependenceKind.UNKNOWN if unknown else DependenceKind.FLOW,
                 source_var=a1.variable,
                 sink_var=a2.variable,
                 source_loop_id=loop.id,
                 sink_loop_id=loop.id,
-                distance=d,
-                loop_level=0,
-                is_loop_carried=d > 0,
-                reduction_op="+",
-                reason=alias_reason,
+                distance=1 if coeff == 0 else 0,
+                loop_level=loop.depth() if carried else 0,
+                is_loop_carried=carried,
+                reason=("unproved_update_index" if unknown else
+                        "repeated_location_update" if carried else "elementwise_update"),
             )
 
         # Read after Write (RAW) — flow dependence

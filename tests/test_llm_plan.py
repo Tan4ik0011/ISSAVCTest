@@ -488,27 +488,3 @@ def test_trusted_portfolio_uses_one_model_request_and_checks_every_plan(monkeypa
     assert model_calls == 1
     assert client.calls == 3
     assert {item.strategy for item in results} == set(trusted_strategies(source, evidence, 3))
-
-
-def test_repair_cannot_escape_with_unsupported() -> None:
-    case = _case("remainder")
-    _source, evidence = _evidence_for_case(case)
-    response = json.dumps({
-        "status": "unsupported",
-        "level": 3,
-        "loop_id": evidence.loop_id,
-        "strategy": "none",
-        "proposed_code": "",
-        "explanation": "I refuse to repair the candidate.",
-        "evidence_used": [],
-        "limitations": [],
-    })
-
-    with pytest.raises(StructuredLLMResponseError, match="repair response"):
-        LLMEngine._parse_structured_response(
-            response,
-            evidence_pack=evidence,
-            expected_level=3,
-            trusted_strategy_ids=frozenset({"trusted.avx2.elementwise"}),
-            is_repair=True,
-        )

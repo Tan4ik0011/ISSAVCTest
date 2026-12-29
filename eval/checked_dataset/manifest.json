@@ -1,0 +1,3270 @@
+{
+  "schema_version": 1,
+  "purpose": "diagnosis and checked-template evaluation; provisional labels are not gold causes",
+  "source_revisions": {
+    "TSVC2": "badf9adb2974867ac0937718d85a44dec6dec95a",
+    "PolyBench/C": "4.2.1"
+  },
+  "source_profiles": {
+    "TSVC2": {
+      "path": "work/tsvc2-profile-fiveclass-20260927.json",
+      "sha256": "ef2cd963af59d038d16c810f3b69b9bb126e29cce06aa9f301139f6efb01475a",
+      "compiler_runs": [
+        {
+          "compiler": "GCC",
+          "version": "gcc (Debian 12.2.0-14+deb12u1) 12.2.0",
+          "flags": [
+            "-fopt-info-vec-all",
+            "-O3",
+            "-march=native",
+            "-std=c99"
+          ],
+          "compile_ok": true,
+          "error": ""
+        },
+        {
+          "compiler": "Clang",
+          "version": "Debian clang version 14.0.6",
+          "flags": [
+            "-Rpass=loop-vectorize",
+            "-Rpass-missed=loop-vectorize",
+            "-Rpass-analysis=loop-vectorize",
+            "-O3",
+            "-march=native",
+            "-std=c99"
+          ],
+          "compile_ok": true,
+          "error": ""
+        }
+      ]
+    },
+    "PolyBench/C": {
+      "path": "work/polybench-vector-profile-20260927.json",
+      "sha256": "75a63151d5d19aaa6262fe2d526ce01c09f3f098b84ecfba667fe5928345699d"
+    }
+  },
+  "compiler_flag_experiment": {
+    "path": "eval/tsvc2/flag_sensitivity_20260928.json",
+    "sha256": "39e1b5d06085f1fdeb95cf50a8b9dab588f9e0dc771566e587cfed7970fb423f",
+    "role": "flag sensitivity; no source transformation or correctness claim"
+  },
+  "compiler_versions": {
+    "GCC": "g++ (Debian 12.2.0-14+deb12u1) 12.2.0",
+    "Clang": "Debian clang version 14.0.6"
+  },
+  "environment": {
+    "machine": "x86_64",
+    "cpu_model": "AMD Ryzen 7 7700 8-Core Processor",
+    "isa_setting": "-march=native; see each compiler's flags"
+  },
+  "counts": {
+    "total": 41,
+    "tsvc": 16,
+    "polybench": 15,
+    "checked_cpp": 10
+  },
+  "cases": [
+    {
+      "case_id": "tsvc_s000_57",
+      "track": "diagnosis_c99",
+      "corpus": "TSVC2",
+      "split": "train",
+      "source": {
+        "path": "work/tsvc2-source/src/tsvc.c",
+        "sha256": "65da5843203915198426573d9465b8f5a59661cdb47dc9480d62b27bf20c8aa7",
+        "function": "s000",
+        "line": 57,
+        "snippet": "    for (int nl = 0; nl < 2*iterations; nl++) {\n        for (int i = 0; i < LEN_1D; i++) {\n            a[i] = b[i] + 1;\n        }\n        dummy((real_t*)a, (real_t*)b, (real_t*)c, (real_t*)d, (real_t*)e, aa, bb, cc, 0.);\n    }\n\n    gettimeofday(&func_args->t2, NULL);\n    return calc_checksum(__func__);"
+      },
+      "compiler_evidence": {
+        "GCC": {
+          "status": "vectorized",
+          "remarks": [
+            {
+              "compiler": "GCC",
+              "line": 57,
+              "kind": "vectorized",
+              "reason_code": "other",
+              "blocker_code": "",
+              "message": "loop vectorized using 64 byte vectors"
+            }
+          ]
+        },
+        "Clang": {
+          "status": "vectorized",
+          "remarks": [
+            {
+              "compiler": "Clang",
+              "line": 57,
+              "kind": "vectorized",
+              "reason_code": "other",
+              "blocker_code": "",
+              "message": "vectorized loop (vectorization width: 16, interleaved count: 4) [-Rpass=loop-vectorize]"
+            },
+            {
+              "compiler": "Clang",
+              "line": 57,
+              "kind": "vectorized",
+              "reason_code": "other",
+              "blocker_code": "",
+              "message": "vectorized loop (vectorization width: 16, interleaved count: 4) [-Rpass=loop-vectorize]"
+            }
+          ]
+        }
+      },
+      "static_labels": [],
+      "reference": {
+        "candidate_class": "none",
+        "decision": "confirmed_negative",
+        "compiler": "both",
+        "evidence": "vectorized_by_both",
+        "review_note": "Independent elementwise loop is a control."
+      },
+      "checked_templates": []
+    },
+    {
+      "case_id": "tsvc_s1111_98",
+      "track": "diagnosis_c99",
+      "corpus": "TSVC2",
+      "split": "dev",
+      "source": {
+        "path": "work/tsvc2-source/src/tsvc.c",
+        "sha256": "65da5843203915198426573d9465b8f5a59661cdb47dc9480d62b27bf20c8aa7",
+        "function": "s1111",
+        "line": 98,
+        "snippet": "    for (int nl = 0; nl < 2*iterations; nl++) {\n        for (int i = 0; i < LEN_1D/2; i++) {\n            a[2*i] = c[i] * b[i] + d[i] * b[i] + c[i] * c[i] + d[i] * b[i] + d[i] * c[i];\n        }\n        dummy(a, b, c, d, e, aa, bb, cc, 0.);\n    }\n\n    gettimeofday(&func_args->t2, NULL);\n    return calc_checksum(__func__);"
+      },
+      "compiler_evidence": {
+        "GCC": {
+          "status": "vectorized",
+          "remarks": [
+            {
+              "compiler": "GCC",
+              "line": 98,
+              "kind": "vectorized",
+              "reason_code": "other",
+              "blocker_code": "",
+              "message": "loop vectorized using 64 byte vectors"
+            }
+          ]
+        },
+        "Clang": {
+          "status": "vectorized",
+          "remarks": [
+            {
+              "compiler": "Clang",
+              "line": 98,
+              "kind": "not_vectorized",
+              "reason_code": "other",
+              "blocker_code": "unknown",
+              "message": "the cost-model indicates that interleaving is not beneficial [-Rpass-analysis=loop-vectorize]"
+            },
+            {
+              "compiler": "Clang",
+              "line": 98,
+              "kind": "vectorized",
+              "reason_code": "other",
+              "blocker_code": "",
+              "message": "vectorized loop (vectorization width: 16, interleaved count: 1) [-Rpass=loop-vectorize]"
+            }
+          ]
+        }
+      },
+      "static_labels": [
+        "stride"
+      ],
+      "reference": {
+        "candidate_class": "non_contiguous_access",
+        "decision": "confirmed_negative",
+        "compiler": "both",
+        "evidence": "vectorized_by_both",
+        "review_note": "Strided store is present but both compilers vectorize this loop."
+      },
+      "checked_templates": []
+    },
+    {
+      "case_id": "tsvc_s112_120",
+      "track": "diagnosis_c99",
+      "corpus": "TSVC2",
+      "split": "train",
+      "source": {
+        "path": "work/tsvc2-source/src/tsvc.c",
+        "sha256": "65da5843203915198426573d9465b8f5a59661cdb47dc9480d62b27bf20c8aa7",
+        "function": "s112",
+        "line": 120,
+        "snippet": "    for (int nl = 0; nl < 3*iterations; nl++) {\n        for (int i = LEN_1D - 2; i >= 0; i--) {\n            a[i+1] = a[i] + b[i];\n        }\n        dummy(a, b, c, d, e, aa, bb, cc, 0.);\n    }\n\n    gettimeofday(&func_args->t2, NULL);\n    return calc_checksum(__func__);"
+      },
+      "compiler_evidence": {
+        "GCC": {
+          "status": "vectorized",
+          "remarks": [
+            {
+              "compiler": "GCC",
+              "line": 120,
+              "kind": "vectorized",
+              "reason_code": "other",
+              "blocker_code": "",
+              "message": "loop vectorized using 64 byte vectors"
+            },
+            {
+              "compiler": "GCC",
+              "line": 120,
+              "kind": "vectorized",
+              "reason_code": "other",
+              "blocker_code": "",
+              "message": "loop vectorized using 32 byte vectors"
+            }
+          ]
+        },
+        "Clang": {
+          "status": "not_vectorized",
+          "remarks": [
+            {
+              "compiler": "Clang",
+              "line": 120,
+              "kind": "not_vectorized",
+              "reason_code": "dependence",
+              "blocker_code": "unknown",
+              "message": "loop not vectorized: unsafe dependent memory operations in loop. Use #pragma loop distribute(enable) to allow loop distribution to attempt to isolate the offending operations into a separate loop [-Rp"
+            },
+            {
+              "compiler": "Clang",
+              "line": 120,
+              "kind": "not_vectorized",
+              "reason_code": "other",
+              "blocker_code": "unknown",
+              "message": "loop not vectorized [-Rpass-missed=loop-vectorize]"
+            }
+          ]
+        }
+      },
+      "static_labels": [
+        "recurrence"
+      ],
+      "reference": {
+        "candidate_class": "none",
+        "decision": "out_of_scope",
+        "compiler": "Clang",
+        "evidence": "dependent_memory_operations",
+        "review_note": "Dependence and reverse traversal are outside the five target classes."
+      },
+      "checked_templates": []
+    },
+    {
+      "case_id": "tsvc_s1113_182",
+      "track": "diagnosis_c99",
+      "corpus": "TSVC2",
+      "split": "train",
+      "source": {
+        "path": "work/tsvc2-source/src/tsvc.c",
+        "sha256": "65da5843203915198426573d9465b8f5a59661cdb47dc9480d62b27bf20c8aa7",
+        "function": "s1113",
+        "line": 182,
+        "snippet": "    for (int nl = 0; nl < 2*iterations; nl++) {\n        for (int i = 0; i < LEN_1D; i++) {\n            a[i] = a[LEN_1D/2] + b[i];\n        }\n        dummy(a, b, c, d, e, aa, bb, cc, 0.);\n    }\n\n    gettimeofday(&func_args->t2, NULL);\n    return calc_checksum(__func__);"
+      },
+      "compiler_evidence": {
+        "GCC": {
+          "status": "not_vectorized",
+          "remarks": [
+            {
+              "compiler": "GCC",
+              "line": 182,
+              "kind": "not_vectorized",
+              "reason_code": "other",
+              "blocker_code": "unknown",
+              "message": "couldn't vectorize loop"
+            }
+          ]
+        },
+        "Clang": {
+          "status": "not_vectorized",
+          "remarks": [
+            {
+              "compiler": "Clang",
+              "line": 182,
+              "kind": "not_vectorized",
+              "reason_code": "dependence",
+              "blocker_code": "unknown",
+              "message": "loop not vectorized: unsafe dependent memory operations in loop. Use #pragma loop distribute(enable) to allow loop distribution to attempt to isolate the offending operations into a separate loop [-Rp"
+            },
+            {
+              "compiler": "Clang",
+              "line": 182,
+              "kind": "not_vectorized",
+              "reason_code": "other",
+              "blocker_code": "unknown",
+              "message": "loop not vectorized [-Rpass-missed=loop-vectorize]"
+            }
+          ]
+        }
+      },
+      "static_labels": [
+        "complex_indexing"
+      ],
+      "reference": {
+        "candidate_class": "none",
+        "decision": "out_of_scope",
+        "compiler": "Clang",
+        "evidence": "dependent_memory_operations",
+        "review_note": "True loop-carried dependence is outside the five target classes."
+      },
+      "checked_templates": [],
+      "manual_research_probe": {
+        "status": "manual_paper_example_not_checked_template",
+        "report_path": "eval/tsvc2/s1113_split_probe_20260928.json",
+        "report_sha256": "0d301f2355e17c086f2807318e6c77d88cc31f3f18214855861b43ba522564c3",
+        "candidate_path": "work/tsvc2-s1113-split-candidate.c",
+        "candidate_sha256": "60d87806bac9a95cf85d776e53d24a27c604ef77c5bd63b98045118535b57bbc"
+      }
+    },
+    {
+      "case_id": "tsvc_s116_274",
+      "track": "diagnosis_c99",
+      "corpus": "TSVC2",
+      "split": "dev",
+      "source": {
+        "path": "work/tsvc2-source/src/tsvc.c",
+        "sha256": "65da5843203915198426573d9465b8f5a59661cdb47dc9480d62b27bf20c8aa7",
+        "function": "s116",
+        "line": 274,
+        "snippet": "    for (int nl = 0; nl < iterations*10; nl++) {\n        for (int i = 0; i < LEN_1D - 5; i += 5) {\n            a[i] = a[i + 1] * a[i];\n            a[i + 1] = a[i + 2] * a[i + 1];\n            a[i + 2] = a[i + 3] * a[i + 2];\n            a[i + 3] = a[i + 4] * a[i + 3];\n            a[i + 4] = a[i + 5] * a[i + 4];\n        }\n        dummy(a, b, c, d, e, aa, bb, cc, 0.);"
+      },
+      "compiler_evidence": {
+        "GCC": {
+          "status": "not_vectorized",
+          "remarks": [
+            {
+              "compiler": "GCC",
+              "line": 274,
+              "kind": "not_vectorized",
+              "reason_code": "other",
+              "blocker_code": "unknown",
+              "message": "couldn't vectorize loop"
+            }
+          ]
+        },
+        "Clang": {
+          "status": "not_vectorized",
+          "remarks": [
+            {
+              "compiler": "Clang",
+              "line": 274,
+              "kind": "not_vectorized",
+              "reason_code": "dependence",
+              "blocker_code": "unknown",
+              "message": "loop not vectorized: unsafe dependent memory operations in loop. Use #pragma loop distribute(enable) to allow loop distribution to attempt to isolate the offending operations into a separate loop [-Rp"
+            },
+            {
+              "compiler": "Clang",
+              "line": 274,
+              "kind": "not_vectorized",
+              "reason_code": "other",
+              "blocker_code": "unknown",
+              "message": "loop not vectorized [-Rpass-missed=loop-vectorize]"
+            }
+          ]
+        }
+      },
+      "static_labels": [
+        "recurrence",
+        "stride"
+      ],
+      "reference": {
+        "candidate_class": "none",
+        "decision": "out_of_scope",
+        "compiler": "Clang",
+        "evidence": "dependent_memory_operations",
+        "review_note": "Dependence across blocks must not be relabeled as non-contiguous access."
+      },
+      "checked_templates": []
+    },
+    {
+      "case_id": "tsvc_s258_1626",
+      "track": "diagnosis_c99",
+      "corpus": "TSVC2",
+      "split": "train",
+      "source": {
+        "path": "work/tsvc2-source/src/tsvc.c",
+        "sha256": "65da5843203915198426573d9465b8f5a59661cdb47dc9480d62b27bf20c8aa7",
+        "function": "s258",
+        "line": 1626,
+        "snippet": "        s = 0.;\n        for (int i = 0; i < LEN_2D; ++i) {\n            if (a[i] > 0.) {\n                s = d[i] * d[i];\n            }\n            b[i] = s * c[i] + d[i];\n            e[i] = (s + (real_t)1.) * aa[0][i];\n        }\n        dummy(a, b, c, d, e, aa, bb, cc, 0.);"
+      },
+      "compiler_evidence": {
+        "GCC": {
+          "status": "not_vectorized",
+          "remarks": [
+            {
+              "compiler": "GCC",
+              "line": 1626,
+              "kind": "not_vectorized",
+              "reason_code": "other",
+              "blocker_code": "unknown",
+              "message": "couldn't vectorize loop"
+            }
+          ]
+        },
+        "Clang": {
+          "status": "not_vectorized",
+          "remarks": [
+            {
+              "compiler": "Clang",
+              "line": 1626,
+              "kind": "not_vectorized",
+              "reason_code": "dependence",
+              "blocker_code": "reduction_not_recognized",
+              "message": "loop not vectorized: value that could not be identified as reduction is used outside the loop [-Rpass-analysis=loop-vectorize]"
+            },
+            {
+              "compiler": "Clang",
+              "line": 1626,
+              "kind": "not_vectorized",
+              "reason_code": "other",
+              "blocker_code": "unknown",
+              "message": "loop not vectorized [-Rpass-missed=loop-vectorize]"
+            }
+          ]
+        }
+      },
+      "static_labels": [
+        "branching"
+      ],
+      "reference": {
+        "candidate_class": "reduction_not_recognized",
+        "decision": "disputed",
+        "compiler": "Clang",
+        "evidence": "compiler_reduction_remark",
+        "review_note": "Compiler says reduction but source has a conditional scalar recurrence; needs independent causal review."
+      },
+      "checked_templates": []
+    },
+    {
+      "case_id": "tsvc_s275_1780",
+      "track": "diagnosis_c99",
+      "corpus": "TSVC2",
+      "split": "train",
+      "source": {
+        "path": "work/tsvc2-source/src/tsvc.c",
+        "sha256": "65da5843203915198426573d9465b8f5a59661cdb47dc9480d62b27bf20c8aa7",
+        "function": "s275",
+        "line": 1780,
+        "snippet": "    for (int nl = 0; nl < 10*(iterations/LEN_2D); nl++) {\n        for (int i = 0; i < LEN_2D; i++) {\n            if (aa[0][i] > (real_t)0.) {\n                for (int j = 1; j < LEN_2D; j++) {\n                    aa[j][i] = aa[j-1][i] + bb[j][i] * cc[j][i];\n                }\n            }\n        }\n        dummy(a, b, c, d, e, aa, bb, cc, 0.);"
+      },
+      "compiler_evidence": {
+        "GCC": {
+          "status": "not_vectorized",
+          "remarks": [
+            {
+              "compiler": "GCC",
+              "line": 1780,
+              "kind": "not_vectorized",
+              "reason_code": "other",
+              "blocker_code": "unknown",
+              "message": "couldn't vectorize loop"
+            },
+            {
+              "compiler": "GCC",
+              "line": 1780,
+              "kind": "not_vectorized",
+              "reason_code": "branching",
+              "blocker_code": "complex_control_flow",
+              "message": "not vectorized: control flow in loop."
+            }
+          ]
+        },
+        "Clang": {
+          "status": "no_scoped_remark",
+          "remarks": []
+        }
+      },
+      "static_labels": [
+        "branching"
+      ],
+      "reference": {
+        "candidate_class": "complex_control_flow",
+        "decision": "provisional_positive",
+        "compiler": "GCC",
+        "evidence": "control_flow_in_loop",
+        "review_note": "Outer loop has conditional inner loop; nested dependence must be reviewed separately."
+      },
+      "checked_templates": []
+    },
+    {
+      "case_id": "tsvc_s2102_2209",
+      "track": "diagnosis_c99",
+      "corpus": "TSVC2",
+      "split": "train",
+      "source": {
+        "path": "work/tsvc2-source/src/tsvc.c",
+        "sha256": "65da5843203915198426573d9465b8f5a59661cdb47dc9480d62b27bf20c8aa7",
+        "function": "s2102",
+        "line": 2209,
+        "snippet": "    for (int nl = 0; nl < 100*(iterations/LEN_2D); nl++) {\n        for (int i = 0; i < LEN_2D; i++) {\n            for (int j = 0; j < LEN_2D; j++) {\n                aa[j][i] = (real_t)0.;\n            }\n            aa[i][i] = (real_t)1.;\n        }\n        dummy(a, b, c, d, e, aa, bb, cc, 0.);\n    }"
+      },
+      "compiler_evidence": {
+        "GCC": {
+          "status": "not_vectorized",
+          "remarks": [
+            {
+              "compiler": "GCC",
+              "line": 2209,
+              "kind": "not_vectorized",
+              "reason_code": "other",
+              "blocker_code": "unknown",
+              "message": "couldn't vectorize loop"
+            }
+          ]
+        },
+        "Clang": {
+          "status": "no_scoped_remark",
+          "remarks": []
+        }
+      },
+      "static_labels": [
+        "stride"
+      ],
+      "reference": {
+        "candidate_class": "non_contiguous_access",
+        "decision": "disputed",
+        "compiler": "GCC",
+        "evidence": "generic_missed_remark",
+        "review_note": "Column-major stores are visible but compiler gives no specific blocker."
+      },
+      "checked_templates": []
+    },
+    {
+      "case_id": "tsvc_s311_2265",
+      "track": "diagnosis_c99",
+      "corpus": "TSVC2",
+      "split": "test",
+      "source": {
+        "path": "work/tsvc2-source/src/tsvc.c",
+        "sha256": "65da5843203915198426573d9465b8f5a59661cdb47dc9480d62b27bf20c8aa7",
+        "function": "s311",
+        "line": 2265,
+        "snippet": "        sum = (real_t)0.;\n        for (int i = 0; i < LEN_1D; i++) {\n            sum += a[i];\n        }\n        dummy(a, b, c, d, e, aa, bb, cc, sum);\n    }\n\n    gettimeofday(&func_args->t2, NULL);\n    return calc_checksum(__func__);"
+      },
+      "compiler_evidence": {
+        "GCC": {
+          "status": "vectorized",
+          "remarks": [
+            {
+              "compiler": "GCC",
+              "line": 2265,
+              "kind": "vectorized",
+              "reason_code": "other",
+              "blocker_code": "",
+              "message": "loop vectorized using 64 byte vectors"
+            }
+          ]
+        },
+        "Clang": {
+          "status": "not_vectorized",
+          "remarks": [
+            {
+              "compiler": "Clang",
+              "line": 2265,
+              "kind": "not_vectorized",
+              "reason_code": "other",
+              "blocker_code": "unknown",
+              "message": "loop not vectorized [-Rpass-missed=loop-vectorize]"
+            },
+            {
+              "compiler": "Clang",
+              "line": 2265,
+              "kind": "not_vectorized",
+              "reason_code": "other",
+              "blocker_code": "unknown",
+              "message": "loop not vectorized [-Rpass-missed=loop-vectorize]"
+            }
+          ]
+        }
+      },
+      "static_labels": [
+        "reduction",
+        "stride"
+      ],
+      "reference": {
+        "candidate_class": "reduction_not_recognized",
+        "decision": "disputed",
+        "compiler": "Clang",
+        "evidence": "generic_missed_remark",
+        "review_note": "Reduction is visible and GCC vectorizes; Clang does not state the reason."
+      },
+      "checked_templates": []
+    },
+    {
+      "case_id": "tsvc_s312_2323",
+      "track": "diagnosis_c99",
+      "corpus": "TSVC2",
+      "split": "dev",
+      "source": {
+        "path": "work/tsvc2-source/src/tsvc.c",
+        "sha256": "65da5843203915198426573d9465b8f5a59661cdb47dc9480d62b27bf20c8aa7",
+        "function": "s312",
+        "line": 2323,
+        "snippet": "        prod = (real_t)1.;\n        for (int i = 0; i < LEN_1D; i++) {\n            prod *= a[i];\n        }\n        dummy(a, b, c, d, e, aa, bb, cc, prod);\n    }\n\n    gettimeofday(&func_args->t2, NULL);\n    return prod;"
+      },
+      "compiler_evidence": {
+        "GCC": {
+          "status": "not_vectorized",
+          "remarks": [
+            {
+              "compiler": "GCC",
+              "line": 2323,
+              "kind": "not_vectorized",
+              "reason_code": "other",
+              "blocker_code": "unknown",
+              "message": "couldn't vectorize loop"
+            }
+          ]
+        },
+        "Clang": {
+          "status": "not_vectorized",
+          "remarks": [
+            {
+              "compiler": "Clang",
+              "line": 2323,
+              "kind": "not_vectorized",
+              "reason_code": "other",
+              "blocker_code": "unknown",
+              "message": "loop not vectorized [-Rpass-missed=loop-vectorize]"
+            },
+            {
+              "compiler": "Clang",
+              "line": 2323,
+              "kind": "not_vectorized",
+              "reason_code": "other",
+              "blocker_code": "unknown",
+              "message": "loop not vectorized [-Rpass-missed=loop-vectorize]"
+            }
+          ]
+        }
+      },
+      "static_labels": [
+        "reduction",
+        "stride"
+      ],
+      "reference": {
+        "candidate_class": "reduction_not_recognized",
+        "decision": "disputed",
+        "compiler": "both",
+        "evidence": "generic_missed_remark",
+        "review_note": "Product reduction is visible but neither compiler gives a specific reason."
+      },
+      "checked_templates": []
+    },
+    {
+      "case_id": "tsvc_s314_2370",
+      "track": "diagnosis_c99",
+      "corpus": "TSVC2",
+      "split": "train",
+      "source": {
+        "path": "work/tsvc2-source/src/tsvc.c",
+        "sha256": "65da5843203915198426573d9465b8f5a59661cdb47dc9480d62b27bf20c8aa7",
+        "function": "s314",
+        "line": 2370,
+        "snippet": "        x = a[0];\n        for (int i = 0; i < LEN_1D; i++) {\n            if (a[i] > x) {\n                x = a[i];\n            }\n        }\n        dummy(a, b, c, d, e, aa, bb, cc, x);\n    }\n"
+      },
+      "compiler_evidence": {
+        "GCC": {
+          "status": "not_vectorized",
+          "remarks": [
+            {
+              "compiler": "GCC",
+              "line": 2370,
+              "kind": "not_vectorized",
+              "reason_code": "other",
+              "blocker_code": "unknown",
+              "message": "couldn't vectorize loop"
+            }
+          ]
+        },
+        "Clang": {
+          "status": "not_vectorized",
+          "remarks": [
+            {
+              "compiler": "Clang",
+              "line": 2370,
+              "kind": "not_vectorized",
+              "reason_code": "dependence",
+              "blocker_code": "reduction_not_recognized",
+              "message": "loop not vectorized: value that could not be identified as reduction is used outside the loop [-Rpass-analysis=loop-vectorize]"
+            },
+            {
+              "compiler": "Clang",
+              "line": 2370,
+              "kind": "not_vectorized",
+              "reason_code": "other",
+              "blocker_code": "unknown",
+              "message": "loop not vectorized [-Rpass-missed=loop-vectorize]"
+            },
+            {
+              "compiler": "Clang",
+              "line": 2370,
+              "kind": "not_vectorized",
+              "reason_code": "dependence",
+              "blocker_code": "reduction_not_recognized",
+              "message": "loop not vectorized: value that could not be identified as reduction is used outside the loop [-Rpass-analysis=loop-vectorize]"
+            },
+            {
+              "compiler": "Clang",
+              "line": 2370,
+              "kind": "not_vectorized",
+              "reason_code": "other",
+              "blocker_code": "unknown",
+              "message": "loop not vectorized [-Rpass-missed=loop-vectorize]"
+            }
+          ]
+        }
+      },
+      "static_labels": [
+        "branching",
+        "reduction"
+      ],
+      "reference": {
+        "candidate_class": "reduction_not_recognized",
+        "decision": "provisional_positive",
+        "compiler": "Clang",
+        "evidence": "unidentified_reduction",
+        "review_note": "Conditional maximum reduction matches Clang diagnostic; floating-point policy needs separate review."
+      },
+      "checked_templates": []
+    },
+    {
+      "case_id": "tsvc_s315_2401",
+      "track": "diagnosis_c99",
+      "corpus": "TSVC2",
+      "split": "dev",
+      "source": {
+        "path": "work/tsvc2-source/src/tsvc.c",
+        "sha256": "65da5843203915198426573d9465b8f5a59661cdb47dc9480d62b27bf20c8aa7",
+        "function": "s315",
+        "line": 2401,
+        "snippet": "        index = 0;\n        for (int i = 0; i < LEN_1D; ++i) {\n            if (a[i] > x) {\n                x = a[i];\n                index = i;\n            }\n        }\n        chksum = x + (real_t) index;\n        dummy(a, b, c, d, e, aa, bb, cc, chksum);"
+      },
+      "compiler_evidence": {
+        "GCC": {
+          "status": "not_vectorized",
+          "remarks": [
+            {
+              "compiler": "GCC",
+              "line": 2401,
+              "kind": "not_vectorized",
+              "reason_code": "other",
+              "blocker_code": "unknown",
+              "message": "couldn't vectorize loop"
+            }
+          ]
+        },
+        "Clang": {
+          "status": "not_vectorized",
+          "remarks": [
+            {
+              "compiler": "Clang",
+              "line": 2401,
+              "kind": "not_vectorized",
+              "reason_code": "dependence",
+              "blocker_code": "reduction_not_recognized",
+              "message": "loop not vectorized: value that could not be identified as reduction is used outside the loop [-Rpass-analysis=loop-vectorize]"
+            },
+            {
+              "compiler": "Clang",
+              "line": 2401,
+              "kind": "not_vectorized",
+              "reason_code": "other",
+              "blocker_code": "unknown",
+              "message": "loop not vectorized [-Rpass-missed=loop-vectorize]"
+            }
+          ]
+        }
+      },
+      "static_labels": [
+        "branching",
+        "reduction"
+      ],
+      "reference": {
+        "candidate_class": "reduction_not_recognized",
+        "decision": "provisional_positive",
+        "compiler": "Clang",
+        "evidence": "unidentified_reduction",
+        "review_note": "Argmax reduction matches Clang diagnostic; tie behavior needs separate review."
+      },
+      "checked_templates": []
+    },
+    {
+      "case_id": "tsvc_s316_2429",
+      "track": "diagnosis_c99",
+      "corpus": "TSVC2",
+      "split": "test",
+      "source": {
+        "path": "work/tsvc2-source/src/tsvc.c",
+        "sha256": "65da5843203915198426573d9465b8f5a59661cdb47dc9480d62b27bf20c8aa7",
+        "function": "s316",
+        "line": 2429,
+        "snippet": "        x = a[0];\n        for (int i = 1; i < LEN_1D; ++i) {\n            if (a[i] < x) {\n                x = a[i];\n            }\n        }\n        dummy(a, b, c, d, e, aa, bb, cc, x);\n    }\n"
+      },
+      "compiler_evidence": {
+        "GCC": {
+          "status": "not_vectorized",
+          "remarks": [
+            {
+              "compiler": "GCC",
+              "line": 2429,
+              "kind": "not_vectorized",
+              "reason_code": "other",
+              "blocker_code": "unknown",
+              "message": "couldn't vectorize loop"
+            }
+          ]
+        },
+        "Clang": {
+          "status": "not_vectorized",
+          "remarks": [
+            {
+              "compiler": "Clang",
+              "line": 2429,
+              "kind": "not_vectorized",
+              "reason_code": "dependence",
+              "blocker_code": "reduction_not_recognized",
+              "message": "loop not vectorized: value that could not be identified as reduction is used outside the loop [-Rpass-analysis=loop-vectorize]"
+            },
+            {
+              "compiler": "Clang",
+              "line": 2429,
+              "kind": "not_vectorized",
+              "reason_code": "other",
+              "blocker_code": "unknown",
+              "message": "loop not vectorized [-Rpass-missed=loop-vectorize]"
+            },
+            {
+              "compiler": "Clang",
+              "line": 2429,
+              "kind": "not_vectorized",
+              "reason_code": "dependence",
+              "blocker_code": "reduction_not_recognized",
+              "message": "loop not vectorized: value that could not be identified as reduction is used outside the loop [-Rpass-analysis=loop-vectorize]"
+            },
+            {
+              "compiler": "Clang",
+              "line": 2429,
+              "kind": "not_vectorized",
+              "reason_code": "other",
+              "blocker_code": "unknown",
+              "message": "loop not vectorized [-Rpass-missed=loop-vectorize]"
+            }
+          ]
+        }
+      },
+      "static_labels": [
+        "branching",
+        "reduction"
+      ],
+      "reference": {
+        "candidate_class": "reduction_not_recognized",
+        "decision": "provisional_positive",
+        "compiler": "Clang",
+        "evidence": "unidentified_reduction",
+        "review_note": "Conditional minimum reduction matches Clang diagnostic; floating-point policy needs separate review."
+      },
+      "checked_templates": []
+    },
+    {
+      "case_id": "tsvc_s451_3270",
+      "track": "diagnosis_c99",
+      "corpus": "TSVC2",
+      "split": "train",
+      "source": {
+        "path": "work/tsvc2-source/src/tsvc.c",
+        "sha256": "65da5843203915198426573d9465b8f5a59661cdb47dc9480d62b27bf20c8aa7",
+        "function": "s451",
+        "line": 3270,
+        "snippet": "    for (int nl = 0; nl < iterations/5; nl++) {\n        for (int i = 0; i < LEN_1D; i++) {\n            a[i] = sinf(b[i]) + cosf(c[i]);\n        }\n        dummy(a, b, c, d, e, aa, bb, cc, 0.);\n    }\n\n    gettimeofday(&func_args->t2, NULL);\n    return calc_checksum(__func__);"
+      },
+      "compiler_evidence": {
+        "GCC": {
+          "status": "not_vectorized",
+          "remarks": [
+            {
+              "compiler": "GCC",
+              "line": 3270,
+              "kind": "not_vectorized",
+              "reason_code": "other",
+              "blocker_code": "unknown",
+              "message": "couldn't vectorize loop"
+            }
+          ]
+        },
+        "Clang": {
+          "status": "not_vectorized",
+          "remarks": [
+            {
+              "compiler": "Clang",
+              "line": 3270,
+              "kind": "not_vectorized",
+              "reason_code": "other",
+              "blocker_code": "unknown",
+              "message": "loop not vectorized: instruction cannot be vectorized [-Rpass-analysis=loop-vectorize]"
+            },
+            {
+              "compiler": "Clang",
+              "line": 3270,
+              "kind": "not_vectorized",
+              "reason_code": "other",
+              "blocker_code": "unknown",
+              "message": "loop not vectorized [-Rpass-missed=loop-vectorize]"
+            }
+          ]
+        }
+      },
+      "static_labels": [],
+      "reference": {
+        "candidate_class": "unsupported_call",
+        "decision": "disputed",
+        "compiler": "Clang",
+        "evidence": "generic_instruction_remark",
+        "review_note": "Source calls sinf and cosf but the diagnostic does not identify either call."
+      },
+      "checked_templates": []
+    },
+    {
+      "case_id": "tsvc_s471_3345",
+      "track": "diagnosis_c99",
+      "corpus": "TSVC2",
+      "split": "test",
+      "source": {
+        "path": "work/tsvc2-source/src/tsvc.c",
+        "sha256": "65da5843203915198426573d9465b8f5a59661cdb47dc9480d62b27bf20c8aa7",
+        "function": "s471",
+        "line": 3345,
+        "snippet": "    for (int nl = 0; nl < iterations/2; nl++) {\n        for (int i = 0; i < m; i++) {\n            x[i] = b[i] + d[i] * d[i];\n            s471s();\n            b[i] = c[i] + d[i] * e[i];\n        }\n        dummy(a, b, c, d, e, aa, bb, cc, 0.);\n    }\n"
+      },
+      "compiler_evidence": {
+        "GCC": {
+          "status": "vectorized",
+          "remarks": [
+            {
+              "compiler": "GCC",
+              "line": 3345,
+              "kind": "vectorized",
+              "reason_code": "other",
+              "blocker_code": "",
+              "message": "loop vectorized using 64 byte vectors"
+            }
+          ]
+        },
+        "Clang": {
+          "status": "vectorized",
+          "remarks": [
+            {
+              "compiler": "Clang",
+              "line": 3345,
+              "kind": "vectorized",
+              "reason_code": "other",
+              "blocker_code": "",
+              "message": "vectorized loop (vectorization width: 16, interleaved count: 2) [-Rpass=loop-vectorize]"
+            }
+          ]
+        }
+      },
+      "static_labels": [],
+      "reference": {
+        "candidate_class": "none",
+        "decision": "confirmed_negative",
+        "compiler": "both",
+        "evidence": "vectorized_by_both",
+        "review_note": "Empty call is optimized away and both compilers vectorize."
+      },
+      "checked_templates": []
+    },
+    {
+      "case_id": "tsvc_s4115_3535",
+      "track": "diagnosis_c99",
+      "corpus": "TSVC2",
+      "split": "test",
+      "source": {
+        "path": "work/tsvc2-source/src/tsvc.c",
+        "sha256": "65da5843203915198426573d9465b8f5a59661cdb47dc9480d62b27bf20c8aa7",
+        "function": "s4115",
+        "line": 3535,
+        "snippet": "        sum = 0.;\n        for (int i = 0; i < LEN_1D; i++) {\n            sum += a[i] * b[ip[i]];\n        }\n        dummy(a, b, c, d, e, aa, bb, cc, 0.);\n    }\n\n    gettimeofday(&func_args->t2, NULL);\n    return sum;"
+      },
+      "compiler_evidence": {
+        "GCC": {
+          "status": "vectorized",
+          "remarks": [
+            {
+              "compiler": "GCC",
+              "line": 3535,
+              "kind": "vectorized",
+              "reason_code": "other",
+              "blocker_code": "",
+              "message": "loop vectorized using 64 byte vectors"
+            }
+          ]
+        },
+        "Clang": {
+          "status": "not_vectorized",
+          "remarks": [
+            {
+              "compiler": "Clang",
+              "line": 3535,
+              "kind": "not_vectorized",
+              "reason_code": "other",
+              "blocker_code": "unknown",
+              "message": "loop not vectorized [-Rpass-missed=loop-vectorize]"
+            },
+            {
+              "compiler": "Clang",
+              "line": 3535,
+              "kind": "not_vectorized",
+              "reason_code": "other",
+              "blocker_code": "unknown",
+              "message": "loop not vectorized [-Rpass-missed=loop-vectorize]"
+            }
+          ]
+        }
+      },
+      "static_labels": [
+        "complex_indexing",
+        "reduction",
+        "stride"
+      ],
+      "reference": {
+        "candidate_class": "non_contiguous_access",
+        "decision": "disputed",
+        "compiler": "Clang",
+        "evidence": "generic_missed_remark",
+        "review_note": "Indirect gather is visible but GCC vectorizes and Clang gives no specific reason."
+      },
+      "checked_templates": []
+    },
+    {
+      "case_id": "stride_2mm_dot",
+      "track": "diagnosis_c99",
+      "corpus": "PolyBench/C",
+      "split": "train",
+      "source": {
+        "path": "examples/polybench/linear-algebra/kernels/2mm/2mm.c",
+        "sha256": "d0d2168c3f599965438fb28ad5ec4c635b34a140fb127b14bb8b579e919b9cfa",
+        "function": "kernel_2mm",
+        "line": 93,
+        "snippet": "\ttmp[i][j] = SCALAR_VAL(0.0);\n\tfor (k = 0; k < _PB_NK; ++k)\n\t  tmp[i][j] += alpha * A[i][k] * B[k][j];\n      }\n  for (i = 0; i < _PB_NI; i++)\n    for (j = 0; j < _PB_NL; j++)\n      {\n\tD[i][j] *= beta;\n\tfor (k = 0; k < _PB_NJ; ++k)"
+      },
+      "compiler_evidence": {
+        "GCC": {
+          "status": "not_vectorized",
+          "remarks": [
+            {
+              "line": 93,
+              "kind": "not_vectorized",
+              "message": "couldn't vectorize loop",
+              "loop_variable": "",
+              "reason": "",
+              "reason_code": "other",
+              "blocker_code": "unknown"
+            }
+          ],
+          "compile_ok": true,
+          "error": "",
+          "flags": [
+            "-std=c99",
+            "-fopt-info-vec-all",
+            "-O3",
+            "-march=native",
+            "-I",
+            "/app/examples/polybench/utilities",
+            "-c",
+            "/app/examples/polybench/linear-algebra/kernels/2mm/2mm.c",
+            "-o",
+            "/tmp/polybench-gcc.o"
+          ]
+        },
+        "Clang": {
+          "status": "not_vectorized",
+          "remarks": [
+            {
+              "line": 93,
+              "kind": "not_vectorized",
+              "message": "loop not vectorized [-Rpass-missed=loop-vectorize]",
+              "loop_variable": "",
+              "reason": "",
+              "reason_code": "other",
+              "blocker_code": "unknown"
+            }
+          ],
+          "compile_ok": true,
+          "error": "",
+          "flags": [
+            "-x",
+            "c",
+            "-std=c99",
+            "-Rpass=loop-vectorize",
+            "-Rpass-missed=loop-vectorize",
+            "-Rpass-analysis=loop-vectorize",
+            "-O3",
+            "-march=native",
+            "-I",
+            "/app/examples/polybench/utilities",
+            "-c",
+            "/app/examples/polybench/linear-algebra/kernels/2mm/2mm.c",
+            "-o",
+            "/tmp/polybench-clang.o"
+          ]
+        }
+      },
+      "static_labels": [
+        "aliasing",
+        "stride"
+      ],
+      "reference": {
+        "cohort": "stride",
+        "decision": "planned",
+        "label_quality": "planning_only"
+      },
+      "checked_templates": []
+    },
+    {
+      "case_id": "stride_mvt_transposed",
+      "track": "diagnosis_c99",
+      "corpus": "PolyBench/C",
+      "split": "train",
+      "source": {
+        "path": "examples/polybench/linear-algebra/kernels/mvt/mvt.c",
+        "sha256": "52cc3795007ae75a8f55e7812a919f6b0be1099be62ed573d6734f75936a6535",
+        "function": "kernel_mvt",
+        "line": 92,
+        "snippet": "  for (i = 0; i < _PB_N; i++)\n    for (j = 0; j < _PB_N; j++)\n      x2[i] = x2[i] + A[j][i] * y_2[j];\n#pragma endscop\n\n}\n\n\nint main(int argc, char** argv)"
+      },
+      "compiler_evidence": {
+        "GCC": {
+          "status": "not_vectorized",
+          "remarks": [
+            {
+              "line": 92,
+              "kind": "not_vectorized",
+              "message": "couldn't vectorize loop",
+              "loop_variable": "",
+              "reason": "",
+              "reason_code": "other",
+              "blocker_code": "unknown"
+            }
+          ],
+          "compile_ok": true,
+          "error": "",
+          "flags": [
+            "-std=c99",
+            "-fopt-info-vec-all",
+            "-O3",
+            "-march=native",
+            "-I",
+            "/app/examples/polybench/utilities",
+            "-c",
+            "/app/examples/polybench/linear-algebra/kernels/mvt/mvt.c",
+            "-o",
+            "/tmp/polybench-gcc.o"
+          ]
+        },
+        "Clang": {
+          "status": "not_vectorized",
+          "remarks": [
+            {
+              "line": 92,
+              "kind": "not_vectorized",
+              "message": "loop not vectorized [-Rpass-missed=loop-vectorize]",
+              "loop_variable": "",
+              "reason": "",
+              "reason_code": "other",
+              "blocker_code": "unknown"
+            }
+          ],
+          "compile_ok": true,
+          "error": "",
+          "flags": [
+            "-x",
+            "c",
+            "-std=c99",
+            "-Rpass=loop-vectorize",
+            "-Rpass-missed=loop-vectorize",
+            "-Rpass-analysis=loop-vectorize",
+            "-O3",
+            "-march=native",
+            "-I",
+            "/app/examples/polybench/utilities",
+            "-c",
+            "/app/examples/polybench/linear-algebra/kernels/mvt/mvt.c",
+            "-o",
+            "/tmp/polybench-clang.o"
+          ]
+        }
+      },
+      "static_labels": [
+        "aliasing",
+        "stride"
+      ],
+      "reference": {
+        "cohort": "stride",
+        "decision": "planned",
+        "label_quality": "planning_only"
+      },
+      "checked_templates": []
+    },
+    {
+      "case_id": "stride_covariance_dot",
+      "track": "diagnosis_c99",
+      "corpus": "PolyBench/C",
+      "split": "train",
+      "source": {
+        "path": "examples/polybench/datamining/covariance/covariance.c",
+        "sha256": "8e27ce40f3b6f2542aa1f7ea04b7d69db94154139521d26e64f9a029e35925e3",
+        "function": "kernel_covariance",
+        "line": 89,
+        "snippet": "        cov[i][j] = SCALAR_VAL(0.0);\n        for (k = 0; k < _PB_N; k++)\n\t  cov[i][j] += data[k][i] * data[k][j];\n        cov[i][j] /= (float_n - SCALAR_VAL(1.0));\n        cov[j][i] = cov[i][j];\n      }\n#pragma endscop\n\n}"
+      },
+      "compiler_evidence": {
+        "GCC": {
+          "status": "not_vectorized",
+          "remarks": [
+            {
+              "line": 89,
+              "kind": "not_vectorized",
+              "message": "couldn't vectorize loop",
+              "loop_variable": "",
+              "reason": "",
+              "reason_code": "other",
+              "blocker_code": "unknown"
+            }
+          ],
+          "compile_ok": true,
+          "error": "",
+          "flags": [
+            "-std=c99",
+            "-fopt-info-vec-all",
+            "-O3",
+            "-march=native",
+            "-I",
+            "/app/examples/polybench/utilities",
+            "-c",
+            "/app/examples/polybench/datamining/covariance/covariance.c",
+            "-o",
+            "/tmp/polybench-gcc.o"
+          ]
+        },
+        "Clang": {
+          "status": "not_vectorized",
+          "remarks": [
+            {
+              "line": 89,
+              "kind": "not_vectorized",
+              "message": "loop not vectorized [-Rpass-missed=loop-vectorize]",
+              "loop_variable": "",
+              "reason": "",
+              "reason_code": "other",
+              "blocker_code": "unknown"
+            }
+          ],
+          "compile_ok": true,
+          "error": "",
+          "flags": [
+            "-x",
+            "c",
+            "-std=c99",
+            "-Rpass=loop-vectorize",
+            "-Rpass-missed=loop-vectorize",
+            "-Rpass-analysis=loop-vectorize",
+            "-O3",
+            "-march=native",
+            "-I",
+            "/app/examples/polybench/utilities",
+            "-c",
+            "/app/examples/polybench/datamining/covariance/covariance.c",
+            "-o",
+            "/tmp/polybench-clang.o"
+          ]
+        }
+      },
+      "static_labels": [
+        "aliasing",
+        "stride"
+      ],
+      "reference": {
+        "cohort": "stride",
+        "decision": "planned",
+        "label_quality": "planning_only"
+      },
+      "checked_templates": []
+    },
+    {
+      "case_id": "stride_heat3d_plane",
+      "track": "diagnosis_c99",
+      "corpus": "PolyBench/C",
+      "split": "train",
+      "source": {
+        "path": "examples/polybench/stencils/heat-3d/heat-3d.c",
+        "sha256": "bd37c9e5a10c34025629ef0035b51f91d246d3b712aa8d2bbab25bdebafa6fc6",
+        "function": "kernel_heat_3d",
+        "line": 74,
+        "snippet": "        for (i = 1; i < _PB_N-1; i++) {\n            for (j = 1; j < _PB_N-1; j++) {\n                for (k = 1; k < _PB_N-1; k++) {\n                    B[i][j][k] =   SCALAR_VAL(0.125) * (A[i+1][j][k] - SCALAR_VAL(2.0) * A[i][j][k] + A[i-1][j][k])\n                                 + SCALAR_VAL(0.125) * (A[i][j+1][k] - SCALAR_VAL(2.0) * A[i][j][k] + A[i][j-1][k])\n                                 + SCALAR_VAL(0.125) * (A[i][j][k+1] - SCALAR_VAL(2.0) * A[i][j][k] + A[i][j][k-1])\n                                 + A[i][j][k];\n                }\n            }"
+      },
+      "compiler_evidence": {
+        "GCC": {
+          "status": "not_vectorized",
+          "remarks": [
+            {
+              "line": 74,
+              "kind": "not_vectorized",
+              "message": "couldn't vectorize loop",
+              "loop_variable": "",
+              "reason": "",
+              "reason_code": "other",
+              "blocker_code": "unknown"
+            }
+          ],
+          "compile_ok": true,
+          "error": "",
+          "flags": [
+            "-std=c99",
+            "-fopt-info-vec-all",
+            "-O3",
+            "-march=native",
+            "-I",
+            "/app/examples/polybench/utilities",
+            "-c",
+            "/app/examples/polybench/stencils/heat-3d/heat-3d.c",
+            "-o",
+            "/tmp/polybench-gcc.o"
+          ]
+        },
+        "Clang": {
+          "status": "no_scoped_remark",
+          "remarks": [],
+          "compile_ok": true,
+          "error": "",
+          "flags": [
+            "-x",
+            "c",
+            "-std=c99",
+            "-Rpass=loop-vectorize",
+            "-Rpass-missed=loop-vectorize",
+            "-Rpass-analysis=loop-vectorize",
+            "-O3",
+            "-march=native",
+            "-I",
+            "/app/examples/polybench/utilities",
+            "-c",
+            "/app/examples/polybench/stencils/heat-3d/heat-3d.c",
+            "-o",
+            "/tmp/polybench-clang.o"
+          ]
+        }
+      },
+      "static_labels": [
+        "aliasing",
+        "stride"
+      ],
+      "reference": {
+        "cohort": "stride",
+        "decision": "planned",
+        "label_quality": "planning_only"
+      },
+      "checked_templates": []
+    },
+    {
+      "case_id": "stride_correlation_dot",
+      "track": "diagnosis_c99",
+      "corpus": "PolyBench/C",
+      "split": "dev",
+      "source": {
+        "path": "examples/polybench/datamining/correlation/correlation.c",
+        "sha256": "f8036cf419b2a5effacc03b03f6551055302f7eea78cf9f241c86c1fd657950d",
+        "function": "kernel_correlation",
+        "line": 116,
+        "snippet": "          corr[i][j] = SCALAR_VAL(0.0);\n          for (k = 0; k < _PB_N; k++)\n            corr[i][j] += (data[k][i] * data[k][j]);\n          corr[j][i] = corr[i][j];\n        }\n    }\n  corr[_PB_M-1][_PB_M-1] = SCALAR_VAL(1.0);\n#pragma endscop\n"
+      },
+      "compiler_evidence": {
+        "GCC": {
+          "status": "not_vectorized",
+          "remarks": [
+            {
+              "line": 116,
+              "kind": "not_vectorized",
+              "message": "couldn't vectorize loop",
+              "loop_variable": "",
+              "reason": "",
+              "reason_code": "other",
+              "blocker_code": "unknown"
+            }
+          ],
+          "compile_ok": true,
+          "error": "",
+          "flags": [
+            "-std=c99",
+            "-fopt-info-vec-all",
+            "-O3",
+            "-march=native",
+            "-I",
+            "/app/examples/polybench/utilities",
+            "-c",
+            "/app/examples/polybench/datamining/correlation/correlation.c",
+            "-o",
+            "/tmp/polybench-gcc.o"
+          ]
+        },
+        "Clang": {
+          "status": "not_vectorized",
+          "remarks": [
+            {
+              "line": 116,
+              "kind": "not_vectorized",
+              "message": "loop not vectorized [-Rpass-missed=loop-vectorize]",
+              "loop_variable": "",
+              "reason": "",
+              "reason_code": "other",
+              "blocker_code": "unknown"
+            }
+          ],
+          "compile_ok": true,
+          "error": "",
+          "flags": [
+            "-x",
+            "c",
+            "-std=c99",
+            "-Rpass=loop-vectorize",
+            "-Rpass-missed=loop-vectorize",
+            "-Rpass-analysis=loop-vectorize",
+            "-O3",
+            "-march=native",
+            "-I",
+            "/app/examples/polybench/utilities",
+            "-c",
+            "/app/examples/polybench/datamining/correlation/correlation.c",
+            "-o",
+            "/tmp/polybench-clang.o"
+          ]
+        }
+      },
+      "static_labels": [
+        "aliasing",
+        "stride"
+      ],
+      "reference": {
+        "cohort": "stride",
+        "decision": "planned",
+        "label_quality": "planning_only"
+      },
+      "checked_templates": []
+    },
+    {
+      "case_id": "alias_jacobi_region",
+      "track": "diagnosis_c99",
+      "corpus": "PolyBench/C",
+      "split": "test",
+      "source": {
+        "path": "examples/polybench/stencils/jacobi-1d/jacobi-1d.c",
+        "sha256": "281ce343ec8810f3ac6c540414165c4ac7001fb83a29e571671cec6e57e7a052",
+        "function": "kernel_jacobi_1d",
+        "line": 72,
+        "snippet": "#pragma scop\n  for (t = 0; t < _PB_TSTEPS; t++)\n    {\n      for (i = 1; i < _PB_N - 1; i++)\n\tB[i] = 0.33333 * (A[i-1] + A[i] + A[i + 1]);\n      for (i = 1; i < _PB_N - 1; i++)\n\tA[i] = 0.33333 * (B[i-1] + B[i] + B[i + 1]);\n    }\n#pragma endscop"
+      },
+      "compiler_evidence": {
+        "GCC": {
+          "status": "not_vectorized",
+          "remarks": [
+            {
+              "line": 72,
+              "kind": "not_vectorized",
+              "message": "couldn't vectorize loop",
+              "loop_variable": "",
+              "reason": "",
+              "reason_code": "other",
+              "blocker_code": "unknown"
+            },
+            {
+              "line": 72,
+              "kind": "not_vectorized",
+              "message": "not vectorized: loop nest containing two or more consecutive inner loops cannot be vectorized",
+              "loop_variable": "",
+              "reason": "loop nest containing two or more consecutive inner loops cannot be vectorized",
+              "reason_code": "other",
+              "blocker_code": "unknown"
+            }
+          ],
+          "compile_ok": true,
+          "error": "",
+          "flags": [
+            "-std=c99",
+            "-fopt-info-vec-all",
+            "-O3",
+            "-march=native",
+            "-I",
+            "/app/examples/polybench/utilities",
+            "-c",
+            "/app/examples/polybench/stencils/jacobi-1d/jacobi-1d.c",
+            "-o",
+            "/tmp/polybench-gcc.o"
+          ]
+        },
+        "Clang": {
+          "status": "no_scoped_remark",
+          "remarks": [],
+          "compile_ok": true,
+          "error": "",
+          "flags": [
+            "-x",
+            "c",
+            "-std=c99",
+            "-Rpass=loop-vectorize",
+            "-Rpass-missed=loop-vectorize",
+            "-Rpass-analysis=loop-vectorize",
+            "-O3",
+            "-march=native",
+            "-I",
+            "/app/examples/polybench/utilities",
+            "-c",
+            "/app/examples/polybench/stencils/jacobi-1d/jacobi-1d.c",
+            "-o",
+            "/tmp/polybench-clang.o"
+          ]
+        }
+      },
+      "static_labels": [
+        "aliasing"
+      ],
+      "reference": {
+        "cohort": "aliasing",
+        "decision": "planned",
+        "label_quality": "planning_only"
+      },
+      "checked_templates": []
+    },
+    {
+      "case_id": "alias_mvt_region",
+      "track": "diagnosis_c99",
+      "corpus": "PolyBench/C",
+      "split": "train",
+      "source": {
+        "path": "examples/polybench/linear-algebra/kernels/mvt/mvt.c",
+        "sha256": "52cc3795007ae75a8f55e7812a919f6b0be1099be62ed573d6734f75936a6535",
+        "function": "kernel_mvt",
+        "line": 88,
+        "snippet": "#pragma scop\n  for (i = 0; i < _PB_N; i++)\n    for (j = 0; j < _PB_N; j++)\n      x1[i] = x1[i] + A[i][j] * y_1[j];\n  for (i = 0; i < _PB_N; i++)\n    for (j = 0; j < _PB_N; j++)\n      x2[i] = x2[i] + A[j][i] * y_2[j];\n#pragma endscop\n"
+      },
+      "compiler_evidence": {
+        "GCC": {
+          "status": "not_vectorized",
+          "remarks": [
+            {
+              "line": 88,
+              "kind": "not_vectorized",
+              "message": "couldn't vectorize loop",
+              "loop_variable": "",
+              "reason": "",
+              "reason_code": "other",
+              "blocker_code": "unknown"
+            }
+          ],
+          "compile_ok": true,
+          "error": "",
+          "flags": [
+            "-std=c99",
+            "-fopt-info-vec-all",
+            "-O3",
+            "-march=native",
+            "-I",
+            "/app/examples/polybench/utilities",
+            "-c",
+            "/app/examples/polybench/linear-algebra/kernels/mvt/mvt.c",
+            "-o",
+            "/tmp/polybench-gcc.o"
+          ]
+        },
+        "Clang": {
+          "status": "no_scoped_remark",
+          "remarks": [],
+          "compile_ok": true,
+          "error": "",
+          "flags": [
+            "-x",
+            "c",
+            "-std=c99",
+            "-Rpass=loop-vectorize",
+            "-Rpass-missed=loop-vectorize",
+            "-Rpass-analysis=loop-vectorize",
+            "-O3",
+            "-march=native",
+            "-I",
+            "/app/examples/polybench/utilities",
+            "-c",
+            "/app/examples/polybench/linear-algebra/kernels/mvt/mvt.c",
+            "-o",
+            "/tmp/polybench-clang.o"
+          ]
+        }
+      },
+      "static_labels": [
+        "aliasing"
+      ],
+      "reference": {
+        "cohort": "aliasing",
+        "decision": "planned",
+        "label_quality": "planning_only"
+      },
+      "checked_templates": []
+    },
+    {
+      "case_id": "alias_deriche_combine",
+      "track": "diagnosis_c99",
+      "corpus": "PolyBench/C",
+      "split": "train",
+      "source": {
+        "path": "examples/polybench/medley/deriche/deriche.c",
+        "sha256": "7548da0718b2bee08cf061a7d605a8ab19d5ab45e7a3ef761277aa25f883aaf7",
+        "function": "kernel_deriche",
+        "line": 118,
+        "snippet": "\n    for (i=0; i<_PB_W; i++)\n        for (j=0; j<_PB_H; j++) {\n            imgOut[i][j] = c1 * (y1[i][j] + y2[i][j]);\n        }\n\n    for (j=0; j<_PB_H; j++) {\n        tm1 = SCALAR_VAL(0.0);\n        ym1 = SCALAR_VAL(0.0);"
+      },
+      "compiler_evidence": {
+        "GCC": {
+          "status": "not_vectorized",
+          "remarks": [
+            {
+              "line": 118,
+              "kind": "not_vectorized",
+              "message": "couldn't vectorize loop",
+              "loop_variable": "",
+              "reason": "",
+              "reason_code": "other",
+              "blocker_code": "unknown"
+            }
+          ],
+          "compile_ok": true,
+          "error": "",
+          "flags": [
+            "-std=c99",
+            "-fopt-info-vec-all",
+            "-O3",
+            "-march=native",
+            "-I",
+            "/app/examples/polybench/utilities",
+            "-c",
+            "/app/examples/polybench/medley/deriche/deriche.c",
+            "-o",
+            "/tmp/polybench-gcc.o"
+          ]
+        },
+        "Clang": {
+          "status": "no_scoped_remark",
+          "remarks": [],
+          "compile_ok": true,
+          "error": "",
+          "flags": [
+            "-x",
+            "c",
+            "-std=c99",
+            "-Rpass=loop-vectorize",
+            "-Rpass-missed=loop-vectorize",
+            "-Rpass-analysis=loop-vectorize",
+            "-O3",
+            "-march=native",
+            "-I",
+            "/app/examples/polybench/utilities",
+            "-c",
+            "/app/examples/polybench/medley/deriche/deriche.c",
+            "-o",
+            "/tmp/polybench-clang.o"
+          ]
+        }
+      },
+      "static_labels": [
+        "aliasing"
+      ],
+      "reference": {
+        "cohort": "aliasing",
+        "decision": "planned",
+        "label_quality": "planning_only"
+      },
+      "checked_templates": []
+    },
+    {
+      "case_id": "reduction_gramschmidt_norm",
+      "track": "diagnosis_c99",
+      "corpus": "PolyBench/C",
+      "split": "train",
+      "source": {
+        "path": "examples/polybench/linear-algebra/solvers/gramschmidt/gramschmidt.c",
+        "sha256": "eac89a9c311e86bf362547b102a97233e1dc13393373183b6854c8d6067aee57",
+        "function": "kernel_gramschmidt",
+        "line": 92,
+        "snippet": "      nrm = SCALAR_VAL(0.0);\n      for (i = 0; i < _PB_M; i++)\n        nrm += A[i][k] * A[i][k];\n      R[k][k] = SQRT_FUN(nrm);\n      for (i = 0; i < _PB_M; i++)\n        Q[i][k] = A[i][k] / R[k][k];\n      for (j = k + 1; j < _PB_N; j++)\n\t{\n\t  R[k][j] = SCALAR_VAL(0.0);"
+      },
+      "compiler_evidence": {
+        "GCC": {
+          "status": "not_vectorized",
+          "remarks": [
+            {
+              "line": 92,
+              "kind": "not_vectorized",
+              "message": "couldn't vectorize loop",
+              "loop_variable": "",
+              "reason": "",
+              "reason_code": "other",
+              "blocker_code": "unknown"
+            }
+          ],
+          "compile_ok": true,
+          "error": "",
+          "flags": [
+            "-std=c99",
+            "-fopt-info-vec-all",
+            "-O3",
+            "-march=native",
+            "-I",
+            "/app/examples/polybench/utilities",
+            "-c",
+            "/app/examples/polybench/linear-algebra/solvers/gramschmidt/gramschmidt.c",
+            "-o",
+            "/tmp/polybench-gcc.o"
+          ]
+        },
+        "Clang": {
+          "status": "not_vectorized",
+          "remarks": [
+            {
+              "line": 92,
+              "kind": "not_vectorized",
+              "message": "loop not vectorized [-Rpass-missed=loop-vectorize]",
+              "loop_variable": "",
+              "reason": "",
+              "reason_code": "other",
+              "blocker_code": "unknown"
+            }
+          ],
+          "compile_ok": true,
+          "error": "",
+          "flags": [
+            "-x",
+            "c",
+            "-std=c99",
+            "-Rpass=loop-vectorize",
+            "-Rpass-missed=loop-vectorize",
+            "-Rpass-analysis=loop-vectorize",
+            "-O3",
+            "-march=native",
+            "-I",
+            "/app/examples/polybench/utilities",
+            "-c",
+            "/app/examples/polybench/linear-algebra/solvers/gramschmidt/gramschmidt.c",
+            "-o",
+            "/tmp/polybench-clang.o"
+          ]
+        }
+      },
+      "static_labels": [
+        "reduction",
+        "stride"
+      ],
+      "reference": {
+        "cohort": "reduction",
+        "decision": "planned",
+        "label_quality": "planning_only"
+      },
+      "checked_templates": []
+    },
+    {
+      "case_id": "reduction_durbin",
+      "track": "diagnosis_c99",
+      "corpus": "PolyBench/C",
+      "split": "dev",
+      "source": {
+        "path": "examples/polybench/linear-algebra/solvers/durbin/durbin.c",
+        "sha256": "0df367c2abe454b57365c581c69eca8695d147ba6dffbb990a953e6446ee51c7",
+        "function": "kernel_durbin",
+        "line": 80,
+        "snippet": "   sum = SCALAR_VAL(0.0);\n   for (i=0; i<k; i++) {\n      sum += r[k-i-1]*y[i];\n   }\n   alpha = - (r[k] + sum)/beta;\n\n   for (i=0; i<k; i++) {\n      z[i] = y[i] + alpha*y[k-i-1];\n   }"
+      },
+      "compiler_evidence": {
+        "GCC": {
+          "status": "vectorized",
+          "remarks": [
+            {
+              "line": 80,
+              "kind": "vectorized",
+              "message": "loop vectorized using 64 byte vectors",
+              "loop_variable": "",
+              "reason": "",
+              "reason_code": "other",
+              "blocker_code": ""
+            },
+            {
+              "line": 80,
+              "kind": "vectorized",
+              "message": "loop vectorized using 32 byte vectors",
+              "loop_variable": "",
+              "reason": "",
+              "reason_code": "other",
+              "blocker_code": ""
+            }
+          ],
+          "compile_ok": true,
+          "error": "",
+          "flags": [
+            "-std=c99",
+            "-fopt-info-vec-all",
+            "-O3",
+            "-march=native",
+            "-I",
+            "/app/examples/polybench/utilities",
+            "-c",
+            "/app/examples/polybench/linear-algebra/solvers/durbin/durbin.c",
+            "-o",
+            "/tmp/polybench-gcc.o"
+          ]
+        },
+        "Clang": {
+          "status": "not_vectorized",
+          "remarks": [
+            {
+              "line": 80,
+              "kind": "not_vectorized",
+              "message": "loop not vectorized [-Rpass-missed=loop-vectorize]",
+              "loop_variable": "",
+              "reason": "",
+              "reason_code": "other",
+              "blocker_code": "unknown"
+            }
+          ],
+          "compile_ok": true,
+          "error": "",
+          "flags": [
+            "-x",
+            "c",
+            "-std=c99",
+            "-Rpass=loop-vectorize",
+            "-Rpass-missed=loop-vectorize",
+            "-Rpass-analysis=loop-vectorize",
+            "-O3",
+            "-march=native",
+            "-I",
+            "/app/examples/polybench/utilities",
+            "-c",
+            "/app/examples/polybench/linear-algebra/solvers/durbin/durbin.c",
+            "-o",
+            "/tmp/polybench-clang.o"
+          ]
+        }
+      },
+      "static_labels": [
+        "reduction",
+        "stride"
+      ],
+      "reference": {
+        "cohort": "reduction",
+        "decision": "planned",
+        "label_quality": "planning_only"
+      },
+      "checked_templates": []
+    },
+    {
+      "case_id": "branching_correlation_region",
+      "track": "diagnosis_c99",
+      "corpus": "PolyBench/C",
+      "split": "dev",
+      "source": {
+        "path": "examples/polybench/datamining/correlation/correlation.c",
+        "sha256": "f8036cf419b2a5effacc03b03f6551055302f7eea78cf9f241c86c1fd657950d",
+        "function": "kernel_correlation",
+        "line": 88,
+        "snippet": "\n   for (j = 0; j < _PB_M; j++)\n    {\n      stddev[j] = SCALAR_VAL(0.0);\n      for (i = 0; i < _PB_N; i++)\n        stddev[j] += (data[i][j] - mean[j]) * (data[i][j] - mean[j]);\n      stddev[j] /= float_n;\n      stddev[j] = SQRT_FUN(stddev[j]);\n      /* The following in an inelegant but usual way to handle"
+      },
+      "compiler_evidence": {
+        "GCC": {
+          "status": "not_vectorized",
+          "remarks": [
+            {
+              "line": 88,
+              "kind": "not_vectorized",
+              "message": "couldn't vectorize loop",
+              "loop_variable": "",
+              "reason": "",
+              "reason_code": "other",
+              "blocker_code": "unknown"
+            },
+            {
+              "line": 88,
+              "kind": "not_vectorized",
+              "message": "not vectorized: control flow in loop.",
+              "loop_variable": "",
+              "reason": "control flow in loop.",
+              "reason_code": "branching",
+              "blocker_code": "complex_control_flow"
+            }
+          ],
+          "compile_ok": true,
+          "error": "",
+          "flags": [
+            "-std=c99",
+            "-fopt-info-vec-all",
+            "-O3",
+            "-march=native",
+            "-I",
+            "/app/examples/polybench/utilities",
+            "-c",
+            "/app/examples/polybench/datamining/correlation/correlation.c",
+            "-o",
+            "/tmp/polybench-gcc.o"
+          ]
+        },
+        "Clang": {
+          "status": "no_scoped_remark",
+          "remarks": [],
+          "compile_ok": true,
+          "error": "",
+          "flags": [
+            "-x",
+            "c",
+            "-std=c99",
+            "-Rpass=loop-vectorize",
+            "-Rpass-missed=loop-vectorize",
+            "-Rpass-analysis=loop-vectorize",
+            "-O3",
+            "-march=native",
+            "-I",
+            "/app/examples/polybench/utilities",
+            "-c",
+            "/app/examples/polybench/datamining/correlation/correlation.c",
+            "-o",
+            "/tmp/polybench-clang.o"
+          ]
+        }
+      },
+      "static_labels": [
+        "aliasing",
+        "branching"
+      ],
+      "reference": {
+        "cohort": "branching",
+        "decision": "requires_region_split",
+        "label_quality": "planning_only"
+      },
+      "checked_templates": []
+    },
+    {
+      "case_id": "branching_nussinov_split",
+      "track": "diagnosis_c99",
+      "corpus": "PolyBench/C",
+      "split": "test",
+      "source": {
+        "path": "examples/polybench/medley/nussinov/nussinov.c",
+        "sha256": "409fdc5b273f5b0b63021b1b037ad3d01d064dbcd87ee28b0045cf1f50947199",
+        "function": "kernel_nussinov",
+        "line": 102,
+        "snippet": "\n   for (k=i+1; k<j; k++) {\n      table[i][j] = max_score(table[i][j], table[i][k] + table[k+1][j]);\n   }\n  }\n }\n#pragma endscop\n\n}"
+      },
+      "compiler_evidence": {
+        "GCC": {
+          "status": "not_vectorized",
+          "remarks": [
+            {
+              "line": 102,
+              "kind": "not_vectorized",
+              "message": "couldn't vectorize loop",
+              "loop_variable": "",
+              "reason": "",
+              "reason_code": "other",
+              "blocker_code": "unknown"
+            }
+          ],
+          "compile_ok": true,
+          "error": "",
+          "flags": [
+            "-std=c99",
+            "-fopt-info-vec-all",
+            "-O3",
+            "-march=native",
+            "-I",
+            "/app/examples/polybench/utilities",
+            "-c",
+            "/app/examples/polybench/medley/nussinov/nussinov.c",
+            "-o",
+            "/tmp/polybench-gcc.o"
+          ]
+        },
+        "Clang": {
+          "status": "not_vectorized",
+          "remarks": [
+            {
+              "line": 102,
+              "kind": "not_vectorized",
+              "message": "loop not vectorized: unsafe dependent memory operations in loop. Use #pragma loop distribute(enable) to allow loop distribution to attempt to isolate the offending operations into a separate loop [-Rp",
+              "loop_variable": "",
+              "reason": "unsafe dependent memory operations in loop. Use #pragma loop distribute(enable) to allow loop distribution to attempt to isolate the offending operati",
+              "reason_code": "dependence",
+              "blocker_code": "unknown"
+            },
+            {
+              "line": 102,
+              "kind": "not_vectorized",
+              "message": "loop not vectorized [-Rpass-missed=loop-vectorize]",
+              "loop_variable": "",
+              "reason": "",
+              "reason_code": "other",
+              "blocker_code": "unknown"
+            }
+          ],
+          "compile_ok": true,
+          "error": "",
+          "flags": [
+            "-x",
+            "c",
+            "-std=c99",
+            "-Rpass=loop-vectorize",
+            "-Rpass-missed=loop-vectorize",
+            "-Rpass-analysis=loop-vectorize",
+            "-O3",
+            "-march=native",
+            "-I",
+            "/app/examples/polybench/utilities",
+            "-c",
+            "/app/examples/polybench/medley/nussinov/nussinov.c",
+            "-o",
+            "/tmp/polybench-clang.o"
+          ]
+        }
+      },
+      "static_labels": [
+        "branching"
+      ],
+      "reference": {
+        "cohort": "branching",
+        "decision": "policy_rejected",
+        "label_quality": "planning_only"
+      },
+      "checked_templates": []
+    },
+    {
+      "case_id": "recurrence_ludcmp",
+      "track": "diagnosis_c99",
+      "corpus": "PolyBench/C",
+      "split": "test",
+      "source": {
+        "path": "examples/polybench/linear-algebra/solvers/ludcmp/ludcmp.c",
+        "sha256": "b378c9add74fb32572dcd09949e5e59c7d7ea97bd1f2c960510cbe2afa838931",
+        "function": "kernel_ludcmp",
+        "line": 105,
+        "snippet": "#pragma scop\n  for (i = 0; i < _PB_N; i++) {\n    for (j = 0; j <i; j++) {\n       w = A[i][j];\n       for (k = 0; k < j; k++) {\n          w -= A[i][k] * A[k][j];\n       }\n        A[i][j] = w / A[j][j];\n    }"
+      },
+      "compiler_evidence": {
+        "GCC": {
+          "status": "not_vectorized",
+          "remarks": [
+            {
+              "line": 105,
+              "kind": "not_vectorized",
+              "message": "couldn't vectorize loop",
+              "loop_variable": "",
+              "reason": "",
+              "reason_code": "other",
+              "blocker_code": "unknown"
+            },
+            {
+              "line": 105,
+              "kind": "not_vectorized",
+              "message": "not vectorized: loop nest containing two or more consecutive inner loops cannot be vectorized",
+              "loop_variable": "",
+              "reason": "loop nest containing two or more consecutive inner loops cannot be vectorized",
+              "reason_code": "other",
+              "blocker_code": "unknown"
+            }
+          ],
+          "compile_ok": true,
+          "error": "",
+          "flags": [
+            "-std=c99",
+            "-fopt-info-vec-all",
+            "-O3",
+            "-march=native",
+            "-I",
+            "/app/examples/polybench/utilities",
+            "-c",
+            "/app/examples/polybench/linear-algebra/solvers/ludcmp/ludcmp.c",
+            "-o",
+            "/tmp/polybench-gcc.o"
+          ]
+        },
+        "Clang": {
+          "status": "no_scoped_remark",
+          "remarks": [],
+          "compile_ok": true,
+          "error": "",
+          "flags": [
+            "-x",
+            "c",
+            "-std=c99",
+            "-Rpass=loop-vectorize",
+            "-Rpass-missed=loop-vectorize",
+            "-Rpass-analysis=loop-vectorize",
+            "-O3",
+            "-march=native",
+            "-I",
+            "/app/examples/polybench/utilities",
+            "-c",
+            "/app/examples/polybench/linear-algebra/solvers/ludcmp/ludcmp.c",
+            "-o",
+            "/tmp/polybench-clang.o"
+          ]
+        }
+      },
+      "static_labels": [
+        "recurrence",
+        "stride"
+      ],
+      "reference": {
+        "cohort": "recurrence",
+        "decision": "policy_rejected",
+        "label_quality": "planning_only"
+      },
+      "checked_templates": []
+    },
+    {
+      "case_id": "control_gemm_vectorized",
+      "track": "diagnosis_c99",
+      "corpus": "PolyBench/C",
+      "split": "train",
+      "source": {
+        "path": "examples/polybench/linear-algebra/blas/gemm/gemm.c",
+        "sha256": "9520363e58f52a3128fa3470013831caf3abc9a56526a754f1e46d06fb853ec3",
+        "function": "kernel_gemm",
+        "line": 93,
+        "snippet": "    for (k = 0; k < _PB_NK; k++) {\n       for (j = 0; j < _PB_NJ; j++)\n\t  C[i][j] += alpha * A[i][k] * B[k][j];\n    }\n  }\n#pragma endscop\n\n}\n"
+      },
+      "compiler_evidence": {
+        "GCC": {
+          "status": "vectorized",
+          "remarks": [
+            {
+              "line": 93,
+              "kind": "vectorized",
+              "message": "loop vectorized using 64 byte vectors",
+              "loop_variable": "",
+              "reason": "",
+              "reason_code": "other",
+              "blocker_code": ""
+            },
+            {
+              "line": 93,
+              "kind": "unavailable",
+              "message": "loop versioned for vectorization because of possible aliasing",
+              "loop_variable": "",
+              "reason": "",
+              "reason_code": "aliasing",
+              "blocker_code": ""
+            },
+            {
+              "line": 93,
+              "kind": "vectorized",
+              "message": "loop vectorized using 32 byte vectors",
+              "loop_variable": "",
+              "reason": "",
+              "reason_code": "other",
+              "blocker_code": ""
+            }
+          ],
+          "compile_ok": true,
+          "error": "",
+          "flags": [
+            "-std=c99",
+            "-fopt-info-vec-all",
+            "-O3",
+            "-march=native",
+            "-I",
+            "/app/examples/polybench/utilities",
+            "-c",
+            "/app/examples/polybench/linear-algebra/blas/gemm/gemm.c",
+            "-o",
+            "/tmp/polybench-gcc.o"
+          ]
+        },
+        "Clang": {
+          "status": "vectorized",
+          "remarks": [
+            {
+              "line": 93,
+              "kind": "vectorized",
+              "message": "vectorized loop (vectorization width: 8, interleaved count: 4) [-Rpass=loop-vectorize]",
+              "loop_variable": "",
+              "reason": "8, interleaved count: 4) [-Rpass=loop-vectorize]",
+              "reason_code": "other",
+              "blocker_code": ""
+            }
+          ],
+          "compile_ok": true,
+          "error": "",
+          "flags": [
+            "-x",
+            "c",
+            "-std=c99",
+            "-Rpass=loop-vectorize",
+            "-Rpass-missed=loop-vectorize",
+            "-Rpass-analysis=loop-vectorize",
+            "-O3",
+            "-march=native",
+            "-I",
+            "/app/examples/polybench/utilities",
+            "-c",
+            "/app/examples/polybench/linear-algebra/blas/gemm/gemm.c",
+            "-o",
+            "/tmp/polybench-clang.o"
+          ]
+        }
+      },
+      "static_labels": [
+        "aliasing"
+      ],
+      "reference": {
+        "cohort": "already_vectorized",
+        "decision": "baseline_only",
+        "label_quality": "planning_only"
+      },
+      "checked_templates": []
+    },
+    {
+      "case_id": "control_jacobi_vectorized",
+      "track": "diagnosis_c99",
+      "corpus": "PolyBench/C",
+      "split": "test",
+      "source": {
+        "path": "examples/polybench/stencils/jacobi-1d/jacobi-1d.c",
+        "sha256": "281ce343ec8810f3ac6c540414165c4ac7001fb83a29e571671cec6e57e7a052",
+        "function": "kernel_jacobi_1d",
+        "line": 74,
+        "snippet": "    {\n      for (i = 1; i < _PB_N - 1; i++)\n\tB[i] = 0.33333 * (A[i-1] + A[i] + A[i + 1]);\n      for (i = 1; i < _PB_N - 1; i++)\n\tA[i] = 0.33333 * (B[i-1] + B[i] + B[i + 1]);\n    }\n#pragma endscop\n\n}"
+      },
+      "compiler_evidence": {
+        "GCC": {
+          "status": "vectorized",
+          "remarks": [
+            {
+              "line": 74,
+              "kind": "vectorized",
+              "message": "loop vectorized using 64 byte vectors",
+              "loop_variable": "",
+              "reason": "",
+              "reason_code": "other",
+              "blocker_code": ""
+            },
+            {
+              "line": 74,
+              "kind": "unavailable",
+              "message": "loop versioned for vectorization because of possible aliasing",
+              "loop_variable": "",
+              "reason": "",
+              "reason_code": "aliasing",
+              "blocker_code": ""
+            },
+            {
+              "line": 74,
+              "kind": "vectorized",
+              "message": "loop vectorized using 32 byte vectors",
+              "loop_variable": "",
+              "reason": "",
+              "reason_code": "other",
+              "blocker_code": ""
+            }
+          ],
+          "compile_ok": true,
+          "error": "",
+          "flags": [
+            "-std=c99",
+            "-fopt-info-vec-all",
+            "-O3",
+            "-march=native",
+            "-I",
+            "/app/examples/polybench/utilities",
+            "-c",
+            "/app/examples/polybench/stencils/jacobi-1d/jacobi-1d.c",
+            "-o",
+            "/tmp/polybench-gcc.o"
+          ]
+        },
+        "Clang": {
+          "status": "vectorized",
+          "remarks": [
+            {
+              "line": 74,
+              "kind": "vectorized",
+              "message": "vectorized loop (vectorization width: 8, interleaved count: 4) [-Rpass=loop-vectorize]",
+              "loop_variable": "",
+              "reason": "8, interleaved count: 4) [-Rpass=loop-vectorize]",
+              "reason_code": "other",
+              "blocker_code": ""
+            }
+          ],
+          "compile_ok": true,
+          "error": "",
+          "flags": [
+            "-x",
+            "c",
+            "-std=c99",
+            "-Rpass=loop-vectorize",
+            "-Rpass-missed=loop-vectorize",
+            "-Rpass-analysis=loop-vectorize",
+            "-O3",
+            "-march=native",
+            "-I",
+            "/app/examples/polybench/utilities",
+            "-c",
+            "/app/examples/polybench/stencils/jacobi-1d/jacobi-1d.c",
+            "-o",
+            "/tmp/polybench-clang.o"
+          ]
+        }
+      },
+      "static_labels": [
+        "aliasing"
+      ],
+      "reference": {
+        "cohort": "already_vectorized",
+        "decision": "baseline_only",
+        "label_quality": "planning_only"
+      },
+      "checked_templates": []
+    },
+    {
+      "case_id": "alias_axpy",
+      "track": "checked_cpp17",
+      "corpus": "ISAC synthetic",
+      "split": "train",
+      "source": {
+        "path": "eval/checked_dataset/kernels/alias_axpy.cpp",
+        "sha256": "4121bdb7fc05096f6fc24bc5d6ee9d5c71c4bbb261980232514e297e8050df96",
+        "function": "axpy",
+        "line": 2,
+        "snippet": "void axpy(double* out, const double* a, const double* b, double alpha, int n) {\n    for (int i = 0; i < n; ++i) {\n        out[i] = a[i] + alpha * b[i];\n    }\n}",
+        "code": "void axpy(double* out, const double* a, const double* b, double alpha, int n) {\n    for (int i = 0; i < n; ++i) {\n        out[i] = a[i] + alpha * b[i];\n    }\n}\n"
+      },
+      "compiler_evidence": {
+        "GCC": {
+          "status": "vectorized",
+          "remarks": [
+            {
+              "line": 2,
+              "kind": "vectorized",
+              "message": "loop vectorized using 64 byte vectors",
+              "loop_variable": "",
+              "reason": "",
+              "reason_code": "other",
+              "blocker_code": ""
+            },
+            {
+              "line": 2,
+              "kind": "unavailable",
+              "message": "loop versioned for vectorization because of possible aliasing",
+              "loop_variable": "",
+              "reason": "",
+              "reason_code": "aliasing",
+              "blocker_code": ""
+            },
+            {
+              "line": 2,
+              "kind": "vectorized",
+              "message": "loop vectorized using 32 byte vectors",
+              "loop_variable": "",
+              "reason": "",
+              "reason_code": "other",
+              "blocker_code": ""
+            }
+          ],
+          "compile_ok": true,
+          "error": "",
+          "flags": [
+            "-O3",
+            "-march=native",
+            "-std=c++17",
+            "-fopt-info-vec-all",
+            "-fopenmp"
+          ]
+        },
+        "Clang": {
+          "status": "vectorized",
+          "remarks": [
+            {
+              "line": 2,
+              "kind": "vectorized",
+              "message": "vectorized loop (vectorization width: 8, interleaved count: 4) [-Rpass=loop-vectorize]",
+              "loop_variable": "",
+              "reason": "8, interleaved count: 4) [-Rpass=loop-vectorize]",
+              "reason_code": "other",
+              "blocker_code": ""
+            }
+          ],
+          "compile_ok": true,
+          "error": "",
+          "flags": [
+            "-O3",
+            "-march=native",
+            "-std=c++17",
+            "-fopenmp=libgomp",
+            "-Rpass=loop-vectorize",
+            "-Rpass-missed=loop-vectorize",
+            "-Rpass-analysis=loop-vectorize"
+          ]
+        }
+      },
+      "static_labels": [],
+      "reference": {
+        "label_quality": "template_contract",
+        "expected_safe_templates": [
+          "alias_versioning.v1"
+        ]
+      },
+      "checked_templates": [
+        {
+          "template_id": "alias_versioning.v1",
+          "source_sha256": "4121bdb7fc05096f6fc24bc5d6ee9d5c71c4bbb261980232514e297e8050df96",
+          "loop_offset": 84,
+          "node_offset": 122,
+          "guarded_sources": [
+            "a",
+            "b"
+          ]
+        }
+      ]
+    },
+    {
+      "case_id": "alias_weighted",
+      "track": "checked_cpp17",
+      "corpus": "ISAC synthetic",
+      "split": "test",
+      "source": {
+        "path": "eval/checked_dataset/kernels/alias_weighted.cpp",
+        "sha256": "1d542db94d190656c1d7064c698ba90a400e8142173f5d26c56673bf475d898a",
+        "function": "weighted",
+        "line": 2,
+        "snippet": "void weighted(float* out, const float* a, const float* b, float scale, int n) {\n    for (int i = 0; i < n; ++i) {\n        out[i] = scale * a[i] + b[i];\n    }\n}",
+        "code": "void weighted(float* out, const float* a, const float* b, float scale, int n) {\n    for (int i = 0; i < n; ++i) {\n        out[i] = scale * a[i] + b[i];\n    }\n}\n"
+      },
+      "compiler_evidence": {
+        "GCC": {
+          "status": "vectorized",
+          "remarks": [
+            {
+              "line": 2,
+              "kind": "vectorized",
+              "message": "loop vectorized using 64 byte vectors",
+              "loop_variable": "",
+              "reason": "",
+              "reason_code": "other",
+              "blocker_code": ""
+            },
+            {
+              "line": 2,
+              "kind": "unavailable",
+              "message": "loop versioned for vectorization because of possible aliasing",
+              "loop_variable": "",
+              "reason": "",
+              "reason_code": "aliasing",
+              "blocker_code": ""
+            },
+            {
+              "line": 2,
+              "kind": "vectorized",
+              "message": "loop vectorized using 32 byte vectors",
+              "loop_variable": "",
+              "reason": "",
+              "reason_code": "other",
+              "blocker_code": ""
+            }
+          ],
+          "compile_ok": true,
+          "error": "",
+          "flags": [
+            "-O3",
+            "-march=native",
+            "-std=c++17",
+            "-fopt-info-vec-all",
+            "-fopenmp"
+          ]
+        },
+        "Clang": {
+          "status": "vectorized",
+          "remarks": [
+            {
+              "line": 2,
+              "kind": "vectorized",
+              "message": "vectorized loop (vectorization width: 16, interleaved count: 4) [-Rpass=loop-vectorize]",
+              "loop_variable": "",
+              "reason": "16, interleaved count: 4) [-Rpass=loop-vectorize]",
+              "reason_code": "other",
+              "blocker_code": ""
+            }
+          ],
+          "compile_ok": true,
+          "error": "",
+          "flags": [
+            "-O3",
+            "-march=native",
+            "-std=c++17",
+            "-fopenmp=libgomp",
+            "-Rpass=loop-vectorize",
+            "-Rpass-missed=loop-vectorize",
+            "-Rpass-analysis=loop-vectorize"
+          ]
+        }
+      },
+      "static_labels": [],
+      "reference": {
+        "label_quality": "template_contract",
+        "expected_safe_templates": [
+          "alias_versioning.v1"
+        ]
+      },
+      "checked_templates": [
+        {
+          "template_id": "alias_versioning.v1",
+          "source_sha256": "1d542db94d190656c1d7064c698ba90a400e8142173f5d26c56673bf475d898a",
+          "loop_offset": 84,
+          "node_offset": 122,
+          "guarded_sources": [
+            "a",
+            "b"
+          ]
+        }
+      ]
+    },
+    {
+      "case_id": "branch_select",
+      "track": "checked_cpp17",
+      "corpus": "ISAC synthetic",
+      "split": "train",
+      "source": {
+        "path": "eval/checked_dataset/kernels/branch_select.cpp",
+        "sha256": "f27a89a23a5092b812c338e37da6d6c647477fce6a831d1097216fb534b7e5b1",
+        "function": "select_positive",
+        "line": 2,
+        "snippet": "void select_positive(double* out, const double* a, const double* b, int n) {\n    for (int i = 0; i < n; ++i) {\n        if (a[i] > 0.0) out[i] = a[i]; else out[i] = b[i];\n    }\n}",
+        "code": "void select_positive(double* out, const double* a, const double* b, int n) {\n    for (int i = 0; i < n; ++i) {\n        if (a[i] > 0.0) out[i] = a[i]; else out[i] = b[i];\n    }\n}\n"
+      },
+      "compiler_evidence": {
+        "GCC": {
+          "status": "vectorized",
+          "remarks": [
+            {
+              "line": 2,
+              "kind": "vectorized",
+              "message": "loop vectorized using 64 byte vectors",
+              "loop_variable": "",
+              "reason": "",
+              "reason_code": "other",
+              "blocker_code": ""
+            },
+            {
+              "line": 2,
+              "kind": "unavailable",
+              "message": "loop versioned for vectorization because of possible aliasing",
+              "loop_variable": "",
+              "reason": "",
+              "reason_code": "aliasing",
+              "blocker_code": ""
+            },
+            {
+              "line": 2,
+              "kind": "vectorized",
+              "message": "loop vectorized using 32 byte vectors",
+              "loop_variable": "",
+              "reason": "",
+              "reason_code": "other",
+              "blocker_code": ""
+            }
+          ],
+          "compile_ok": true,
+          "error": "",
+          "flags": [
+            "-O3",
+            "-march=native",
+            "-std=c++17",
+            "-fopt-info-vec-all",
+            "-fopenmp"
+          ]
+        },
+        "Clang": {
+          "status": "vectorized",
+          "remarks": [
+            {
+              "line": 2,
+              "kind": "vectorized",
+              "message": "vectorized loop (vectorization width: 8, interleaved count: 4) [-Rpass=loop-vectorize]",
+              "loop_variable": "",
+              "reason": "8, interleaved count: 4) [-Rpass=loop-vectorize]",
+              "reason_code": "other",
+              "blocker_code": ""
+            }
+          ],
+          "compile_ok": true,
+          "error": "",
+          "flags": [
+            "-O3",
+            "-march=native",
+            "-std=c++17",
+            "-fopenmp=libgomp",
+            "-Rpass=loop-vectorize",
+            "-Rpass-missed=loop-vectorize",
+            "-Rpass-analysis=loop-vectorize"
+          ]
+        }
+      },
+      "static_labels": [],
+      "reference": {
+        "label_quality": "template_contract",
+        "expected_safe_templates": [
+          "branch_to_conditional.v1"
+        ]
+      },
+      "checked_templates": [
+        {
+          "template_id": "branch_to_conditional.v1",
+          "source_sha256": "f27a89a23a5092b812c338e37da6d6c647477fce6a831d1097216fb534b7e5b1",
+          "loop_offset": 81,
+          "node_offset": 119,
+          "guarded_sources": []
+        }
+      ]
+    },
+    {
+      "case_id": "branch_threshold",
+      "track": "checked_cpp17",
+      "corpus": "ISAC synthetic",
+      "split": "test",
+      "source": {
+        "path": "eval/checked_dataset/kernels/branch_threshold.cpp",
+        "sha256": "d1613cb1c20802ff43b2afcd9467b90b2ba44d1b1f239afd70729b70496735f9",
+        "function": "choose_small",
+        "line": 2,
+        "snippet": "void choose_small(float* out, const float* a, const float* b, int n) {\n    for (int i = 0; i < n; ++i) {\n        if (a[i] <= b[i]) out[i] = a[i]; else out[i] = b[i];\n    }\n}",
+        "code": "void choose_small(float* out, const float* a, const float* b, int n) {\n    for (int i = 0; i < n; ++i) {\n        if (a[i] <= b[i]) out[i] = a[i]; else out[i] = b[i];\n    }\n}\n"
+      },
+      "compiler_evidence": {
+        "GCC": {
+          "status": "vectorized",
+          "remarks": [
+            {
+              "line": 2,
+              "kind": "vectorized",
+              "message": "loop vectorized using 64 byte vectors",
+              "loop_variable": "",
+              "reason": "",
+              "reason_code": "other",
+              "blocker_code": ""
+            },
+            {
+              "line": 2,
+              "kind": "unavailable",
+              "message": "loop versioned for vectorization because of possible aliasing",
+              "loop_variable": "",
+              "reason": "",
+              "reason_code": "aliasing",
+              "blocker_code": ""
+            },
+            {
+              "line": 2,
+              "kind": "vectorized",
+              "message": "loop vectorized using 32 byte vectors",
+              "loop_variable": "",
+              "reason": "",
+              "reason_code": "other",
+              "blocker_code": ""
+            }
+          ],
+          "compile_ok": true,
+          "error": "",
+          "flags": [
+            "-O3",
+            "-march=native",
+            "-std=c++17",
+            "-fopt-info-vec-all",
+            "-fopenmp"
+          ]
+        },
+        "Clang": {
+          "status": "vectorized",
+          "remarks": [
+            {
+              "line": 2,
+              "kind": "vectorized",
+              "message": "vectorized loop (vectorization width: 16, interleaved count: 4) [-Rpass=loop-vectorize]",
+              "loop_variable": "",
+              "reason": "16, interleaved count: 4) [-Rpass=loop-vectorize]",
+              "reason_code": "other",
+              "blocker_code": ""
+            }
+          ],
+          "compile_ok": true,
+          "error": "",
+          "flags": [
+            "-O3",
+            "-march=native",
+            "-std=c++17",
+            "-fopenmp=libgomp",
+            "-Rpass=loop-vectorize",
+            "-Rpass-missed=loop-vectorize",
+            "-Rpass-analysis=loop-vectorize"
+          ]
+        }
+      },
+      "static_labels": [],
+      "reference": {
+        "label_quality": "template_contract",
+        "expected_safe_templates": [
+          "branch_to_conditional.v1"
+        ]
+      },
+      "checked_templates": [
+        {
+          "template_id": "branch_to_conditional.v1",
+          "source_sha256": "d1613cb1c20802ff43b2afcd9467b90b2ba44d1b1f239afd70729b70496735f9",
+          "loop_offset": 75,
+          "node_offset": 113,
+          "guarded_sources": []
+        }
+      ]
+    },
+    {
+      "case_id": "hoist_sum",
+      "track": "checked_cpp17",
+      "corpus": "ISAC synthetic",
+      "split": "train",
+      "source": {
+        "path": "eval/checked_dataset/kernels/hoist_sum.cpp",
+        "sha256": "c1c1492d41d8b14688ec4e0bdd953d79179625b7678ff33c42d917cf748f845c",
+        "function": "add_parameters",
+        "line": 2,
+        "snippet": "void add_parameters(int* data, int x, int y, int n) {\n    for (int i = 0; i < n; ++i) {\n        data[i] = data[i] + (x + y);\n    }\n}",
+        "code": "void add_parameters(int* data, int x, int y, int n) {\n    for (int i = 0; i < n; ++i) {\n        data[i] = data[i] + (x + y);\n    }\n}\n"
+      },
+      "compiler_evidence": {
+        "GCC": {
+          "status": "vectorized",
+          "remarks": [
+            {
+              "line": 2,
+              "kind": "vectorized",
+              "message": "loop vectorized using 64 byte vectors",
+              "loop_variable": "",
+              "reason": "",
+              "reason_code": "other",
+              "blocker_code": ""
+            },
+            {
+              "line": 2,
+              "kind": "vectorized",
+              "message": "loop vectorized using 32 byte vectors",
+              "loop_variable": "",
+              "reason": "",
+              "reason_code": "other",
+              "blocker_code": ""
+            }
+          ],
+          "compile_ok": true,
+          "error": "",
+          "flags": [
+            "-O3",
+            "-march=native",
+            "-std=c++17",
+            "-fopt-info-vec-all",
+            "-fopenmp"
+          ]
+        },
+        "Clang": {
+          "status": "vectorized",
+          "remarks": [
+            {
+              "line": 2,
+              "kind": "vectorized",
+              "message": "vectorized loop (vectorization width: 16, interleaved count: 4) [-Rpass=loop-vectorize]",
+              "loop_variable": "",
+              "reason": "16, interleaved count: 4) [-Rpass=loop-vectorize]",
+              "reason_code": "other",
+              "blocker_code": ""
+            }
+          ],
+          "compile_ok": true,
+          "error": "",
+          "flags": [
+            "-O3",
+            "-march=native",
+            "-std=c++17",
+            "-fopenmp=libgomp",
+            "-Rpass=loop-vectorize",
+            "-Rpass-missed=loop-vectorize",
+            "-Rpass-analysis=loop-vectorize"
+          ]
+        }
+      },
+      "static_labels": [],
+      "reference": {
+        "label_quality": "template_contract",
+        "expected_safe_templates": [
+          "invariant_hoist.v1"
+        ]
+      },
+      "checked_templates": [
+        {
+          "template_id": "invariant_hoist.v1",
+          "source_sha256": "c1c1492d41d8b14688ec4e0bdd953d79179625b7678ff33c42d917cf748f845c",
+          "loop_offset": 58,
+          "node_offset": 117,
+          "guarded_sources": []
+        }
+      ]
+    },
+    {
+      "case_id": "hoist_product",
+      "track": "checked_cpp17",
+      "corpus": "ISAC synthetic",
+      "split": "test",
+      "source": {
+        "path": "eval/checked_dataset/kernels/hoist_product.cpp",
+        "sha256": "622ba982d5db3f0c81768540948c1847cb696dc13a16b0555b2de89362f991ec",
+        "function": "scale_parameters",
+        "line": 2,
+        "snippet": "void scale_parameters(int* data, int x, int y, int n) {\n    for (int i = 0; i < n; ++i) {\n        data[i] = data[i] * (x * y);\n    }\n}",
+        "code": "void scale_parameters(int* data, int x, int y, int n) {\n    for (int i = 0; i < n; ++i) {\n        data[i] = data[i] * (x * y);\n    }\n}\n"
+      },
+      "compiler_evidence": {
+        "GCC": {
+          "status": "vectorized",
+          "remarks": [
+            {
+              "line": 2,
+              "kind": "vectorized",
+              "message": "loop vectorized using 64 byte vectors",
+              "loop_variable": "",
+              "reason": "",
+              "reason_code": "other",
+              "blocker_code": ""
+            },
+            {
+              "line": 2,
+              "kind": "vectorized",
+              "message": "loop vectorized using 32 byte vectors",
+              "loop_variable": "",
+              "reason": "",
+              "reason_code": "other",
+              "blocker_code": ""
+            }
+          ],
+          "compile_ok": true,
+          "error": "",
+          "flags": [
+            "-O3",
+            "-march=native",
+            "-std=c++17",
+            "-fopt-info-vec-all",
+            "-fopenmp"
+          ]
+        },
+        "Clang": {
+          "status": "vectorized",
+          "remarks": [
+            {
+              "line": 2,
+              "kind": "vectorized",
+              "message": "vectorized loop (vectorization width: 16, interleaved count: 4) [-Rpass=loop-vectorize]",
+              "loop_variable": "",
+              "reason": "16, interleaved count: 4) [-Rpass=loop-vectorize]",
+              "reason_code": "other",
+              "blocker_code": ""
+            }
+          ],
+          "compile_ok": true,
+          "error": "",
+          "flags": [
+            "-O3",
+            "-march=native",
+            "-std=c++17",
+            "-fopenmp=libgomp",
+            "-Rpass=loop-vectorize",
+            "-Rpass-missed=loop-vectorize",
+            "-Rpass-analysis=loop-vectorize"
+          ]
+        }
+      },
+      "static_labels": [],
+      "reference": {
+        "label_quality": "template_contract",
+        "expected_safe_templates": [
+          "invariant_hoist.v1"
+        ]
+      },
+      "checked_templates": [
+        {
+          "template_id": "invariant_hoist.v1",
+          "source_sha256": "622ba982d5db3f0c81768540948c1847cb696dc13a16b0555b2de89362f991ec",
+          "loop_offset": 60,
+          "node_offset": 119,
+          "guarded_sources": []
+        }
+      ]
+    },
+    {
+      "case_id": "reject_shifted",
+      "track": "checked_cpp17",
+      "corpus": "ISAC synthetic",
+      "split": "dev",
+      "source": {
+        "path": "eval/checked_dataset/kernels/reject_shifted.cpp",
+        "sha256": "13f6c02bc109c868c93ec7621cafa8f7076702440e02959b5374ff62e82d90e7",
+        "function": "shifted",
+        "line": 2,
+        "snippet": "void shifted(double* out, const double* src, int n) {\n    for (int i = 0; i < n; ++i) {\n        out[i] = src[i + 1];\n    }\n}",
+        "code": "void shifted(double* out, const double* src, int n) {\n    for (int i = 0; i < n; ++i) {\n        out[i] = src[i + 1];\n    }\n}\n"
+      },
+      "compiler_evidence": {
+        "GCC": {
+          "status": "vectorized",
+          "remarks": [
+            {
+              "line": 2,
+              "kind": "vectorized",
+              "message": "loop vectorized using 64 byte vectors",
+              "loop_variable": "",
+              "reason": "",
+              "reason_code": "other",
+              "blocker_code": ""
+            },
+            {
+              "line": 2,
+              "kind": "unavailable",
+              "message": "loop versioned for vectorization because of possible aliasing",
+              "loop_variable": "",
+              "reason": "",
+              "reason_code": "aliasing",
+              "blocker_code": ""
+            },
+            {
+              "line": 2,
+              "kind": "vectorized",
+              "message": "loop vectorized using 32 byte vectors",
+              "loop_variable": "",
+              "reason": "",
+              "reason_code": "other",
+              "blocker_code": ""
+            }
+          ],
+          "compile_ok": true,
+          "error": "",
+          "flags": [
+            "-O3",
+            "-march=native",
+            "-std=c++17",
+            "-fopt-info-vec-all",
+            "-fopenmp"
+          ]
+        },
+        "Clang": {
+          "status": "vectorized",
+          "remarks": [
+            {
+              "line": 2,
+              "kind": "vectorized",
+              "message": "vectorized loop (vectorization width: 8, interleaved count: 4) [-Rpass=loop-vectorize]",
+              "loop_variable": "",
+              "reason": "8, interleaved count: 4) [-Rpass=loop-vectorize]",
+              "reason_code": "other",
+              "blocker_code": ""
+            }
+          ],
+          "compile_ok": true,
+          "error": "",
+          "flags": [
+            "-O3",
+            "-march=native",
+            "-std=c++17",
+            "-fopenmp=libgomp",
+            "-Rpass=loop-vectorize",
+            "-Rpass-missed=loop-vectorize",
+            "-Rpass-analysis=loop-vectorize"
+          ]
+        }
+      },
+      "static_labels": [],
+      "reference": {
+        "label_quality": "template_contract",
+        "expected_safe_templates": []
+      },
+      "checked_templates": []
+    },
+    {
+      "case_id": "reject_reduction",
+      "track": "checked_cpp17",
+      "corpus": "ISAC synthetic",
+      "split": "dev",
+      "source": {
+        "path": "eval/checked_dataset/kernels/reject_reduction.cpp",
+        "sha256": "53a68ed7cec09a8ac59a67ed7d1de176470f9d0bbcc7d6987f0766deec64858b",
+        "function": "sum_values",
+        "line": 3,
+        "snippet": "    double sum = 0.0;\n    for (int i = 0; i < n; ++i) {\n        sum += src[i];\n    }\n    return sum;\n}",
+        "code": "double sum_values(const double* src, int n) {\n    double sum = 0.0;\n    for (int i = 0; i < n; ++i) {\n        sum += src[i];\n    }\n    return sum;\n}\n"
+      },
+      "compiler_evidence": {
+        "GCC": {
+          "status": "vectorized",
+          "remarks": [
+            {
+              "line": 3,
+              "kind": "vectorized",
+              "message": "loop vectorized using 64 byte vectors",
+              "loop_variable": "",
+              "reason": "",
+              "reason_code": "other",
+              "blocker_code": ""
+            }
+          ],
+          "compile_ok": true,
+          "error": "",
+          "flags": [
+            "-O3",
+            "-march=native",
+            "-std=c++17",
+            "-fopt-info-vec-all",
+            "-fopenmp"
+          ]
+        },
+        "Clang": {
+          "status": "not_vectorized",
+          "remarks": [
+            {
+              "line": 4,
+              "kind": "not_vectorized",
+              "message": "loop not vectorized: cannot prove it is safe to reorder floating-point operations; allow reordering by specifying '#pragma clang loop vectorize(enable)' before the loop or by providing the compiler op",
+              "loop_variable": "",
+              "reason": "cannot prove it is safe to reorder floating-point operations; allow reordering by specifying '#pragma clang loop vectorize(enable)' before the loop or",
+              "reason_code": "other",
+              "blocker_code": "unknown"
+            },
+            {
+              "line": 3,
+              "kind": "not_vectorized",
+              "message": "loop not vectorized [-Rpass-missed=loop-vectorize]",
+              "loop_variable": "",
+              "reason": "",
+              "reason_code": "other",
+              "blocker_code": "unknown"
+            }
+          ],
+          "compile_ok": true,
+          "error": "",
+          "flags": [
+            "-O3",
+            "-march=native",
+            "-std=c++17",
+            "-fopenmp=libgomp",
+            "-Rpass=loop-vectorize",
+            "-Rpass-missed=loop-vectorize",
+            "-Rpass-analysis=loop-vectorize"
+          ]
+        }
+      },
+      "static_labels": [],
+      "reference": {
+        "label_quality": "template_contract",
+        "expected_safe_templates": []
+      },
+      "checked_templates": []
+    },
+    {
+      "case_id": "reject_call",
+      "track": "checked_cpp17",
+      "corpus": "ISAC synthetic",
+      "split": "dev",
+      "source": {
+        "path": "eval/checked_dataset/kernels/reject_call.cpp",
+        "sha256": "3666d963c3ddbb098269bff994256b988b81d541009c8e717a1022dc104e08f6",
+        "function": "opaque",
+        "line": 3,
+        "snippet": "    extern double opaque(double);\n    for (int i = 0; i < n; ++i) {\n        out[i] = opaque(src[i]);\n    }\n}",
+        "code": "void invoke(double* out, const double* src, int n) {\n    extern double opaque(double);\n    for (int i = 0; i < n; ++i) {\n        out[i] = opaque(src[i]);\n    }\n}\n"
+      },
+      "compiler_evidence": {
+        "GCC": {
+          "status": "not_vectorized",
+          "remarks": [
+            {
+              "line": 3,
+              "kind": "not_vectorized",
+              "message": "couldn't vectorize loop",
+              "loop_variable": "",
+              "reason": "",
+              "reason_code": "other",
+              "blocker_code": "unknown"
+            },
+            {
+              "line": 4,
+              "kind": "unavailable",
+              "message": "statement clobbers memory: _13 = opaque (_4);",
+              "loop_variable": "",
+              "reason": "_13 = opaque (_4);",
+              "reason_code": "other",
+              "blocker_code": ""
+            },
+            {
+              "line": 4,
+              "kind": "unavailable",
+              "message": "statement clobbers memory: _13 = opaque (_4);",
+              "loop_variable": "",
+              "reason": "_13 = opaque (_4);",
+              "reason_code": "other",
+              "blocker_code": ""
+            }
+          ],
+          "compile_ok": true,
+          "error": "",
+          "flags": [
+            "-O3",
+            "-march=native",
+            "-std=c++17",
+            "-fopt-info-vec-all",
+            "-fopenmp"
+          ]
+        },
+        "Clang": {
+          "status": "not_vectorized",
+          "remarks": [
+            {
+              "line": 4,
+              "kind": "not_vectorized",
+              "message": "loop not vectorized: call instruction cannot be vectorized [-Rpass-analysis=loop-vectorize]",
+              "loop_variable": "",
+              "reason": "call instruction cannot be vectorized [-Rpass-analysis=loop-vectorize]",
+              "reason_code": "other",
+              "blocker_code": "unsupported_call"
+            },
+            {
+              "line": 3,
+              "kind": "not_vectorized",
+              "message": "loop not vectorized: instruction cannot be vectorized [-Rpass-analysis=loop-vectorize]",
+              "loop_variable": "",
+              "reason": "instruction cannot be vectorized [-Rpass-analysis=loop-vectorize]",
+              "reason_code": "other",
+              "blocker_code": "unknown"
+            },
+            {
+              "line": 3,
+              "kind": "not_vectorized",
+              "message": "loop not vectorized [-Rpass-missed=loop-vectorize]",
+              "loop_variable": "",
+              "reason": "",
+              "reason_code": "other",
+              "blocker_code": "unknown"
+            }
+          ],
+          "compile_ok": true,
+          "error": "",
+          "flags": [
+            "-O3",
+            "-march=native",
+            "-std=c++17",
+            "-fopenmp=libgomp",
+            "-Rpass=loop-vectorize",
+            "-Rpass-missed=loop-vectorize",
+            "-Rpass-analysis=loop-vectorize"
+          ]
+        }
+      },
+      "static_labels": [],
+      "reference": {
+        "label_quality": "template_contract",
+        "expected_safe_templates": []
+      },
+      "checked_templates": []
+    },
+    {
+      "case_id": "reject_transpose",
+      "track": "checked_cpp17",
+      "corpus": "ISAC synthetic",
+      "split": "dev",
+      "source": {
+        "path": "eval/checked_dataset/kernels/reject_transpose.cpp",
+        "sha256": "f104f17ce2ebb5ad372bd4154906cf0806895a59a545d53e771bab02bdf72a28",
+        "function": "transpose",
+        "line": 3,
+        "snippet": "    for (int i = 0; i < n; ++i) {\n        for (int j = 0; j < n; ++j) {\n            out[i * n + j] = src[j * n + i];\n        }\n    }\n}",
+        "code": "void transpose(double* out, const double* src, int n) {\n    for (int i = 0; i < n; ++i) {\n        for (int j = 0; j < n; ++j) {\n            out[i * n + j] = src[j * n + i];\n        }\n    }\n}\n"
+      },
+      "compiler_evidence": {
+        "GCC": {
+          "status": "vectorized",
+          "remarks": [
+            {
+              "line": 4,
+              "kind": "not_vectorized",
+              "message": "not vectorized: not suitable for strided load _11 = *_5;",
+              "loop_variable": "",
+              "reason": "not suitable for strided load _11 = *_5;",
+              "reason_code": "unknown_stride",
+              "blocker_code": "unknown"
+            },
+            {
+              "line": 3,
+              "kind": "vectorized",
+              "message": "loop vectorized using 16 byte vectors",
+              "loop_variable": "",
+              "reason": "",
+              "reason_code": "other",
+              "blocker_code": ""
+            },
+            {
+              "line": 3,
+              "kind": "unavailable",
+              "message": "loop versioned for vectorization because of possible aliasing",
+              "loop_variable": "",
+              "reason": "",
+              "reason_code": "aliasing",
+              "blocker_code": ""
+            }
+          ],
+          "compile_ok": true,
+          "error": "",
+          "flags": [
+            "-O3",
+            "-march=native",
+            "-std=c++17",
+            "-fopt-info-vec-all",
+            "-fopenmp"
+          ]
+        },
+        "Clang": {
+          "status": "vectorized",
+          "remarks": [
+            {
+              "line": 3,
+              "kind": "vectorized",
+              "message": "vectorized loop (vectorization width: 8, interleaved count: 4) [-Rpass=loop-vectorize]",
+              "loop_variable": "",
+              "reason": "8, interleaved count: 4) [-Rpass=loop-vectorize]",
+              "reason_code": "other",
+              "blocker_code": ""
+            }
+          ],
+          "compile_ok": true,
+          "error": "",
+          "flags": [
+            "-O3",
+            "-march=native",
+            "-std=c++17",
+            "-fopenmp=libgomp",
+            "-Rpass=loop-vectorize",
+            "-Rpass-missed=loop-vectorize",
+            "-Rpass-analysis=loop-vectorize"
+          ]
+        }
+      },
+      "static_labels": [],
+      "reference": {
+        "label_quality": "template_contract",
+        "expected_safe_templates": []
+      },
+      "checked_templates": []
+    }
+  ]
+}

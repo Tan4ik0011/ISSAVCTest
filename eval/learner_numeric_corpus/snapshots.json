@@ -1,0 +1,3178 @@
+{
+  "snapshots": [
+    {
+      "repo": "TheAdnan-1/Numerical-Methods-Lab-GroupProject",
+      "commit": "bb6b56207f85a79ebc0bc5ff031a56e0b1a5d747",
+      "homepage": "https://github.com/TheAdnan-1/Numerical-Methods-Lab-GroupProject",
+      "archive_sha256": "08447132682a5ca08a39a52a4ce2d152d36ef135a0026711c655d17ceb7d68ac",
+      "files": [
+        {
+          "path": "upstream/TheAdnan-1/Numerical-Methods-Lab-GroupProject/README.md",
+          "upstream_path": "README.md",
+          "sha256": "c3cb0e85ec829591c5d4544d46b4ca17fce01e5b5625f0ab7adebc1924604947",
+          "bytes": 74466
+        },
+        {
+          "path": "upstream/TheAdnan-1/Numerical-Methods-Lab-GroupProject/src/CurveFittingMethods/LinearRegression/LinearRegression.cpp",
+          "upstream_path": "src/CurveFittingMethods/LinearRegression/LinearRegression.cpp",
+          "sha256": "f8de4ef34bf2578c3a0cb5176dde155dde73ecf3bb8abba9b651a128b9c829df",
+          "bytes": 764
+        },
+        {
+          "path": "upstream/TheAdnan-1/Numerical-Methods-Lab-GroupProject/src/CurveFittingMethods/LinearRegression/input.txt",
+          "upstream_path": "src/CurveFittingMethods/LinearRegression/input.txt",
+          "sha256": "9125f90300caecea30c7c2ab657ca40a9f09fcf08742f8d2c21f22e0890a55d4",
+          "bytes": 31
+        },
+        {
+          "path": "upstream/TheAdnan-1/Numerical-Methods-Lab-GroupProject/src/CurveFittingMethods/LinearRegression/output.txt",
+          "upstream_path": "src/CurveFittingMethods/LinearRegression/output.txt",
+          "sha256": "e84338337587715e9ab2d1bacd3b4d12c4fc80a76ca0d8c57c40e0b3be9e9328",
+          "bytes": 60
+        },
+        {
+          "path": "upstream/TheAdnan-1/Numerical-Methods-Lab-GroupProject/src/CurveFittingMethods/PolynomialRegression/input.txt",
+          "upstream_path": "src/CurveFittingMethods/PolynomialRegression/input.txt",
+          "sha256": "6631c71f39f43729901fa16039784936b2dafe19f79049f2524f0242b5fc875b",
+          "bytes": 37
+        },
+        {
+          "path": "upstream/TheAdnan-1/Numerical-Methods-Lab-GroupProject/src/CurveFittingMethods/PolynomialRegression/output.txt",
+          "upstream_path": "src/CurveFittingMethods/PolynomialRegression/output.txt",
+          "sha256": "ace4a200c342857e7e6ea424c9818b3725ed7addaea082af3b8707e9be05ad0f",
+          "bytes": 141
+        },
+        {
+          "path": "upstream/TheAdnan-1/Numerical-Methods-Lab-GroupProject/src/CurveFittingMethods/PolynomialRegression/polynomial.cpp",
+          "upstream_path": "src/CurveFittingMethods/PolynomialRegression/polynomial.cpp",
+          "sha256": "c49ddfb1d89baae3e6477b30ce4a215d59ac19fc543010d4edbbb2b1923b9f07",
+          "bytes": 1319
+        },
+        {
+          "path": "upstream/TheAdnan-1/Numerical-Methods-Lab-GroupProject/src/CurveFittingMethods/TranscendentalRegression/input.txt",
+          "upstream_path": "src/CurveFittingMethods/TranscendentalRegression/input.txt",
+          "sha256": "5add71beabf3eeb99b9fd9d41b33a10aa483d6b5406c631850e5c5152ce0e437",
+          "bytes": 127
+        },
+        {
+          "path": "upstream/TheAdnan-1/Numerical-Methods-Lab-GroupProject/src/CurveFittingMethods/TranscendentalRegression/output.txt",
+          "upstream_path": "src/CurveFittingMethods/TranscendentalRegression/output.txt",
+          "sha256": "40cf7c9b03e163412929b12fe2c26af4b405dfb611e3b649e063d6fa537c8e9b",
+          "bytes": 171
+        },
+        {
+          "path": "upstream/TheAdnan-1/Numerical-Methods-Lab-GroupProject/src/CurveFittingMethods/TranscendentalRegression/trans.cpp",
+          "upstream_path": "src/CurveFittingMethods/TranscendentalRegression/trans.cpp",
+          "sha256": "cc9307cf8cec30c8c1756bda1c014b4ba90243ab976b896e1898bab87cdbb223",
+          "bytes": 2032
+        },
+        {
+          "path": "upstream/TheAdnan-1/Numerical-Methods-Lab-GroupProject/src/Differential Equation Solving/Runge-Kutta 4th Order Method/RK4.cpp",
+          "upstream_path": "src/Differential Equation Solving/Runge-Kutta 4th Order Method/RK4.cpp",
+          "sha256": "b421219ea3d0af61e8462e18ea4d82197d111f2872fbba230b51d5b96946aa67",
+          "bytes": 1384
+        },
+        {
+          "path": "upstream/TheAdnan-1/Numerical-Methods-Lab-GroupProject/src/Differential Equation Solving/Runge-Kutta 4th Order Method/input.txt",
+          "upstream_path": "src/Differential Equation Solving/Runge-Kutta 4th Order Method/input.txt",
+          "sha256": "30c6574520d75480e2cd502c07e220f257689bfe42523c10fd6a24bd821f061c",
+          "bytes": 38
+        },
+        {
+          "path": "upstream/TheAdnan-1/Numerical-Methods-Lab-GroupProject/src/Differential Equation Solving/Runge-Kutta 4th Order Method/output.txt",
+          "upstream_path": "src/Differential Equation Solving/Runge-Kutta 4th Order Method/output.txt",
+          "sha256": "1ad55bf81fc5c21f0e56855497a5938ee54590ea2c609a3a663047fb9cabf58f",
+          "bytes": 572
+        },
+        {
+          "path": "upstream/TheAdnan-1/Numerical-Methods-Lab-GroupProject/src/InterpolationMethods/NewtonBackward/NewtonBackward.cpp",
+          "upstream_path": "src/InterpolationMethods/NewtonBackward/NewtonBackward.cpp",
+          "sha256": "0a1acc787c461261cbd32be2d339cffd879f06329f8d9a78b0508b1494459066",
+          "bytes": 1318
+        },
+        {
+          "path": "upstream/TheAdnan-1/Numerical-Methods-Lab-GroupProject/src/InterpolationMethods/NewtonBackward/input.txt",
+          "upstream_path": "src/InterpolationMethods/NewtonBackward/input.txt",
+          "sha256": "bfc5373627166d6735a64eb0f9a2574e929800cbcfb397a1a2f9c1bf72e4b3de",
+          "bytes": 29
+        },
+        {
+          "path": "upstream/TheAdnan-1/Numerical-Methods-Lab-GroupProject/src/InterpolationMethods/NewtonBackward/output.txt",
+          "upstream_path": "src/InterpolationMethods/NewtonBackward/output.txt",
+          "sha256": "279f6999bcee47847c2e7dbb83b89d57b57aca693ddc24856ff761403d551140",
+          "bytes": 40
+        },
+        {
+          "path": "upstream/TheAdnan-1/Numerical-Methods-Lab-GroupProject/src/InterpolationMethods/NewtonDividedDifference/NewtonDividedDifference.cpp",
+          "upstream_path": "src/InterpolationMethods/NewtonDividedDifference/NewtonDividedDifference.cpp",
+          "sha256": "62c3f97fb69ed4c1d090c64aca1eaf023a1da483cfb31b821190fc6e3f74ec14",
+          "bytes": 1216
+        },
+        {
+          "path": "upstream/TheAdnan-1/Numerical-Methods-Lab-GroupProject/src/InterpolationMethods/NewtonDividedDifference/input.txt",
+          "upstream_path": "src/InterpolationMethods/NewtonDividedDifference/input.txt",
+          "sha256": "8cebc535b4e48358779debca9fd90922bdc53aa1df852a052d925314a566d2dd",
+          "bytes": 35
+        },
+        {
+          "path": "upstream/TheAdnan-1/Numerical-Methods-Lab-GroupProject/src/InterpolationMethods/NewtonDividedDifference/output.txt",
+          "upstream_path": "src/InterpolationMethods/NewtonDividedDifference/output.txt",
+          "sha256": "279f6999bcee47847c2e7dbb83b89d57b57aca693ddc24856ff761403d551140",
+          "bytes": 40
+        },
+        {
+          "path": "upstream/TheAdnan-1/Numerical-Methods-Lab-GroupProject/src/InterpolationMethods/NewtonForward/NewtonForward.cpp",
+          "upstream_path": "src/InterpolationMethods/NewtonForward/NewtonForward.cpp",
+          "sha256": "8816a3a2e1746cb6ce6742759de5eeb16590e8847c894fdcc529901c38b0e989",
+          "bytes": 1249
+        },
+        {
+          "path": "upstream/TheAdnan-1/Numerical-Methods-Lab-GroupProject/src/InterpolationMethods/NewtonForward/input.txt",
+          "upstream_path": "src/InterpolationMethods/NewtonForward/input.txt",
+          "sha256": "0b44989366d9c75c4d3eede65812a72ac440eec88c156c8f63d7c7e1be907642",
+          "bytes": 29
+        },
+        {
+          "path": "upstream/TheAdnan-1/Numerical-Methods-Lab-GroupProject/src/InterpolationMethods/NewtonForward/output.txt",
+          "upstream_path": "src/InterpolationMethods/NewtonForward/output.txt",
+          "sha256": "0422cca07e42c3e0e92698315b26fd00322036c5409dd0b46c77c87137ad2efa",
+          "bytes": 39
+        },
+        {
+          "path": "upstream/TheAdnan-1/Numerical-Methods-Lab-GroupProject/src/Linear Equation Solving/Gauss Elimination Method/GaussElimination.cpp",
+          "upstream_path": "src/Linear Equation Solving/Gauss Elimination Method/GaussElimination.cpp",
+          "sha256": "491323dab70985fc18d618913b736278913c688f046cd2b10d9cb6b185c13224",
+          "bytes": 2944
+        },
+        {
+          "path": "upstream/TheAdnan-1/Numerical-Methods-Lab-GroupProject/src/Linear Equation Solving/Gauss Elimination Method/input.txt",
+          "upstream_path": "src/Linear Equation Solving/Gauss Elimination Method/input.txt",
+          "sha256": "a77074aa96b0ffc233b9dc3ee23fceb858b9cf535064df6713551529bc5a9d94",
+          "bytes": 76
+        },
+        {
+          "path": "upstream/TheAdnan-1/Numerical-Methods-Lab-GroupProject/src/Linear Equation Solving/Gauss Elimination Method/output.txt",
+          "upstream_path": "src/Linear Equation Solving/Gauss Elimination Method/output.txt",
+          "sha256": "d09936afc98327b89caa74260a75c8f46547d0a8b4eabc44b0e13ba4b02a7b89",
+          "bytes": 519
+        },
+        {
+          "path": "upstream/TheAdnan-1/Numerical-Methods-Lab-GroupProject/src/Linear Equation Solving/Gauss Jordan Elimination Method/GaussJordan.cpp",
+          "upstream_path": "src/Linear Equation Solving/Gauss Jordan Elimination Method/GaussJordan.cpp",
+          "sha256": "f3b6e969013b37feca6adba86fdc314e8253a75d974fef5d2775bff8b12289c7",
+          "bytes": 2792
+        },
+        {
+          "path": "upstream/TheAdnan-1/Numerical-Methods-Lab-GroupProject/src/Linear Equation Solving/Gauss Jordan Elimination Method/input.txt",
+          "upstream_path": "src/Linear Equation Solving/Gauss Jordan Elimination Method/input.txt",
+          "sha256": "a77074aa96b0ffc233b9dc3ee23fceb858b9cf535064df6713551529bc5a9d94",
+          "bytes": 76
+        },
+        {
+          "path": "upstream/TheAdnan-1/Numerical-Methods-Lab-GroupProject/src/Linear Equation Solving/Gauss Jordan Elimination Method/output.txt",
+          "upstream_path": "src/Linear Equation Solving/Gauss Jordan Elimination Method/output.txt",
+          "sha256": "910abb176c5df0bebebf1ca49549f03ed94f02343b791086d8246f7fdee6a138",
+          "bytes": 523
+        },
+        {
+          "path": "upstream/TheAdnan-1/Numerical-Methods-Lab-GroupProject/src/Linear Equation Solving/LU Decomposition Method/LU_Decomposition.cpp",
+          "upstream_path": "src/Linear Equation Solving/LU Decomposition Method/LU_Decomposition.cpp",
+          "sha256": "1c968eb73aac63a0db978ef2d0ce6b4fc883c95bd09c5aca07c9ab7292d99698",
+          "bytes": 3500
+        },
+        {
+          "path": "upstream/TheAdnan-1/Numerical-Methods-Lab-GroupProject/src/Linear Equation Solving/LU Decomposition Method/input.txt",
+          "upstream_path": "src/Linear Equation Solving/LU Decomposition Method/input.txt",
+          "sha256": "a9acb239d2397ec6715c43a3a2f2179ae66d1bd6448f0201a0f62db996ffa04a",
+          "bytes": 90
+        },
+        {
+          "path": "upstream/TheAdnan-1/Numerical-Methods-Lab-GroupProject/src/Linear Equation Solving/LU Decomposition Method/output.txt",
+          "upstream_path": "src/Linear Equation Solving/LU Decomposition Method/output.txt",
+          "sha256": "e3f7bee117d8cc874b691dfb0b5f7d840c0c45ab6279a4d33042ea8f01fd77eb",
+          "bytes": 1442
+        },
+        {
+          "path": "upstream/TheAdnan-1/Numerical-Methods-Lab-GroupProject/src/Linear Equation Solving/Matrix Inversion/Matrix_Inversion.cpp",
+          "upstream_path": "src/Linear Equation Solving/Matrix Inversion/Matrix_Inversion.cpp",
+          "sha256": "0adb9c32432303dec5eef4da51e43464e140311fcd6116659bc3671b5c6e8e2d",
+          "bytes": 3556
+        },
+        {
+          "path": "upstream/TheAdnan-1/Numerical-Methods-Lab-GroupProject/src/Linear Equation Solving/Matrix Inversion/input.txt",
+          "upstream_path": "src/Linear Equation Solving/Matrix Inversion/input.txt",
+          "sha256": "0133c1bf8dc5d146e9e7f31d76678a9f7f1bdca208a129287cd819c6e8af2c61",
+          "bytes": 90
+        },
+        {
+          "path": "upstream/TheAdnan-1/Numerical-Methods-Lab-GroupProject/src/Linear Equation Solving/Matrix Inversion/output.txt",
+          "upstream_path": "src/Linear Equation Solving/Matrix Inversion/output.txt",
+          "sha256": "843c550d9e44b081ee0f680fb22dda2b6882a2801a2a0a50ceb1a37d7d45697f",
+          "bytes": 1431
+        },
+        {
+          "path": "upstream/TheAdnan-1/Numerical-Methods-Lab-GroupProject/src/Non-Linear Equation Solving/Bisection/Bisection.cpp",
+          "upstream_path": "src/Non-Linear Equation Solving/Bisection/Bisection.cpp",
+          "sha256": "8476ec8b0eead7a9c4aa2e263459cd8addac2fd6183e2ec9da4ea8755a25e738",
+          "bytes": 783
+        },
+        {
+          "path": "upstream/TheAdnan-1/Numerical-Methods-Lab-GroupProject/src/Non-Linear Equation Solving/Bisection/Input.txt",
+          "upstream_path": "src/Non-Linear Equation Solving/Bisection/Input.txt",
+          "sha256": "5006f7a76c99a550b5a0c6ca3301ef453f61e0deae5106fa564a98c819381e1e",
+          "bytes": 31
+        },
+        {
+          "path": "upstream/TheAdnan-1/Numerical-Methods-Lab-GroupProject/src/Non-Linear Equation Solving/Bisection/Output.txt",
+          "upstream_path": "src/Non-Linear Equation Solving/Bisection/Output.txt",
+          "sha256": "490a85057cf450bedcf151ff0db8f5890c480cf6484e9f919ef069ab5116e72f",
+          "bytes": 45
+        },
+        {
+          "path": "upstream/TheAdnan-1/Numerical-Methods-Lab-GroupProject/src/Non-Linear Equation Solving/False Position(Regula Falsi)/FalsePosition.cpp",
+          "upstream_path": "src/Non-Linear Equation Solving/False Position(Regula Falsi)/FalsePosition.cpp",
+          "sha256": "17042b9e29bd81e18689da3b3744e3865dd1502dde77b9ac8e97d457ac649d3c",
+          "bytes": 1626
+        },
+        {
+          "path": "upstream/TheAdnan-1/Numerical-Methods-Lab-GroupProject/src/Non-Linear Equation Solving/False Position(Regula Falsi)/Input.txt",
+          "upstream_path": "src/Non-Linear Equation Solving/False Position(Regula Falsi)/Input.txt",
+          "sha256": "64a22c76d8a3600821cf04a3376a7d1241f9ea71523107573daaf0d5d7468f79",
+          "bytes": 36
+        },
+        {
+          "path": "upstream/TheAdnan-1/Numerical-Methods-Lab-GroupProject/src/Non-Linear Equation Solving/False Position(Regula Falsi)/output.txt",
+          "upstream_path": "src/Non-Linear Equation Solving/False Position(Regula Falsi)/output.txt",
+          "sha256": "c9337e436ec4332a258f5473cd73dffb64eac411312568d0dd55a0497ef7a1e3",
+          "bytes": 820
+        },
+        {
+          "path": "upstream/TheAdnan-1/Numerical-Methods-Lab-GroupProject/src/Non-Linear Equation Solving/Newton Raphson/NewtonRaphson.cpp",
+          "upstream_path": "src/Non-Linear Equation Solving/Newton Raphson/NewtonRaphson.cpp",
+          "sha256": "f379c9cfb6c678dc937ebc791c1b802b78fdb654e001d80d5dc01bd42eca33c0",
+          "bytes": 1671
+        },
+        {
+          "path": "upstream/TheAdnan-1/Numerical-Methods-Lab-GroupProject/src/Non-Linear Equation Solving/Newton Raphson/input.txt",
+          "upstream_path": "src/Non-Linear Equation Solving/Newton Raphson/input.txt",
+          "sha256": "760bf9a0480ee5b4525e64f3252d87e407695dee78e3ab89fe9dc5850ab6f26c",
+          "bytes": 34
+        },
+        {
+          "path": "upstream/TheAdnan-1/Numerical-Methods-Lab-GroupProject/src/Non-Linear Equation Solving/Newton Raphson/output.txt",
+          "upstream_path": "src/Non-Linear Equation Solving/Newton Raphson/output.txt",
+          "sha256": "731df6039163a25487b63267e9b9c797f1620eb03bfc6675bfd3dc5f645ab116",
+          "bytes": 86
+        },
+        {
+          "path": "upstream/TheAdnan-1/Numerical-Methods-Lab-GroupProject/src/Non-Linear Equation Solving/Secant Method/Secant.cpp",
+          "upstream_path": "src/Non-Linear Equation Solving/Secant Method/Secant.cpp",
+          "sha256": "e7dd2592a26fa72aa05b2380e300f275e0b5ddb5390ecdeaaa23890fdfe65ba7",
+          "bytes": 983
+        },
+        {
+          "path": "upstream/TheAdnan-1/Numerical-Methods-Lab-GroupProject/src/Non-Linear Equation Solving/Secant Method/input.txt",
+          "upstream_path": "src/Non-Linear Equation Solving/Secant Method/input.txt",
+          "sha256": "c9e75777e0e8d80320175614a7b9c76264cddc243c4d126fb150bc6982b888dd",
+          "bytes": 53
+        },
+        {
+          "path": "upstream/TheAdnan-1/Numerical-Methods-Lab-GroupProject/src/Non-Linear Equation Solving/Secant Method/output.txt",
+          "upstream_path": "src/Non-Linear Equation Solving/Secant Method/output.txt",
+          "sha256": "e4b33505803cbe0ec9cb7ea4143c3e9d3d32280f47e7b6847c79f75e98da46f2",
+          "bytes": 22
+        },
+        {
+          "path": "upstream/TheAdnan-1/Numerical-Methods-Lab-GroupProject/src/Numerical Integration/Simpsons 1-3rd Rule/Simpsons1-3rd.cpp",
+          "upstream_path": "src/Numerical Integration/Simpsons 1-3rd Rule/Simpsons1-3rd.cpp",
+          "sha256": "8785c50a7b5479b61798411128586d280390bb62f26a39d3cf71941464f5c5d7",
+          "bytes": 902
+        },
+        {
+          "path": "upstream/TheAdnan-1/Numerical-Methods-Lab-GroupProject/src/Numerical Integration/Simpsons 1-3rd Rule/input.txt",
+          "upstream_path": "src/Numerical Integration/Simpsons 1-3rd Rule/input.txt",
+          "sha256": "c9ed6d7999847db18645924339ce8fda66e2f064586686e31072b2fba1f21a4f",
+          "bytes": 36
+        },
+        {
+          "path": "upstream/TheAdnan-1/Numerical-Methods-Lab-GroupProject/src/Numerical Integration/Simpsons 1-3rd Rule/output.txt",
+          "upstream_path": "src/Numerical Integration/Simpsons 1-3rd Rule/output.txt",
+          "sha256": "733453ce5682b21f99c9020ae2f4fbb90af1a2cc01cfdcbb1e7487f41d3904b1",
+          "bytes": 34
+        },
+        {
+          "path": "upstream/TheAdnan-1/Numerical-Methods-Lab-GroupProject/src/Numerical Integration/Simpsons 3by8 Rule/Simpsons3by8.cpp",
+          "upstream_path": "src/Numerical Integration/Simpsons 3by8 Rule/Simpsons3by8.cpp",
+          "sha256": "72b419375d7d7df6b34ea256584a57574643225aeff92ea0f293873675331981",
+          "bytes": 913
+        },
+        {
+          "path": "upstream/TheAdnan-1/Numerical-Methods-Lab-GroupProject/src/Numerical Integration/Simpsons 3by8 Rule/input.txt",
+          "upstream_path": "src/Numerical Integration/Simpsons 3by8 Rule/input.txt",
+          "sha256": "81bd4cf7c52e464d0745ace9672ed17be728108a7dd8bafaa905c0a97f83f379",
+          "bytes": 47
+        },
+        {
+          "path": "upstream/TheAdnan-1/Numerical-Methods-Lab-GroupProject/src/Numerical Integration/Simpsons 3by8 Rule/output.txt",
+          "upstream_path": "src/Numerical Integration/Simpsons 3by8 Rule/output.txt",
+          "sha256": "10d72f9bf6b19c843290ca0b48cab536a32bfe7d9c0fcf22aa037bebea419f6c",
+          "bytes": 48
+        },
+        {
+          "path": "upstream/TheAdnan-1/Numerical-Methods-Lab-GroupProject/src/Numrical Differentiation/Differentiation by Backward Interpolation Method/DifferentiationBackward.cpp",
+          "upstream_path": "src/Numrical Differentiation/Differentiation by Backward Interpolation Method/DifferentiationBackward.cpp",
+          "sha256": "b95cffa32f0e3554d172dce4f373e4012ed3e24e8e2b2b50c0ea30236d16090f",
+          "bytes": 2919
+        },
+        {
+          "path": "upstream/TheAdnan-1/Numerical-Methods-Lab-GroupProject/src/Numrical Differentiation/Differentiation by Backward Interpolation Method/input.txt",
+          "upstream_path": "src/Numrical Differentiation/Differentiation by Backward Interpolation Method/input.txt",
+          "sha256": "5744fad3615ff502910d824ec0838150b700683a5f8ab62c7a12272cca2690fc",
+          "bytes": 67
+        },
+        {
+          "path": "upstream/TheAdnan-1/Numerical-Methods-Lab-GroupProject/src/Numrical Differentiation/Differentiation by Backward Interpolation Method/output.txt",
+          "upstream_path": "src/Numrical Differentiation/Differentiation by Backward Interpolation Method/output.txt",
+          "sha256": "7c02934c7ccf3e5145d2ec9ecccad62d82e4e1b83a9bf2c7e73682b36de6eac2",
+          "bytes": 1356
+        },
+        {
+          "path": "upstream/TheAdnan-1/Numerical-Methods-Lab-GroupProject/src/Numrical Differentiation/Differentiation by Forward Interpolation Method/DifferentiationForward.cpp",
+          "upstream_path": "src/Numrical Differentiation/Differentiation by Forward Interpolation Method/DifferentiationForward.cpp",
+          "sha256": "180b36c39e8e4b1094fa7dd54b29bcc2d7906357c9cc48160fb41e4a3dccb7a2",
+          "bytes": 2995
+        },
+        {
+          "path": "upstream/TheAdnan-1/Numerical-Methods-Lab-GroupProject/src/Numrical Differentiation/Differentiation by Forward Interpolation Method/input.txt",
+          "upstream_path": "src/Numrical Differentiation/Differentiation by Forward Interpolation Method/input.txt",
+          "sha256": "a732e9bf4590c053c9ce73970f7399a1b8ce54b476d3d799b753ccecbc4bd5fe",
+          "bytes": 68
+        },
+        {
+          "path": "upstream/TheAdnan-1/Numerical-Methods-Lab-GroupProject/src/Numrical Differentiation/Differentiation by Forward Interpolation Method/output.txt",
+          "upstream_path": "src/Numrical Differentiation/Differentiation by Forward Interpolation Method/output.txt",
+          "sha256": "473823b97119dd952e422d8802658e0309c5d06995446539cf05b1967a45ec5f",
+          "bytes": 1353
+        }
+      ],
+      "license": null
+    },
+    {
+      "repo": "anupamsaikia/nmcp",
+      "commit": "2f500b3ba682e18a24b24f1983e8f709d2b1e830",
+      "homepage": "https://github.com/anupamsaikia/nmcp",
+      "archive_sha256": "7784ebb1888b364ac9305930d8d71eba10b32323f44aa5ec8a06a439bab8f38e",
+      "files": [
+        {
+          "path": "upstream/anupamsaikia/nmcp/README.md",
+          "upstream_path": "README.md",
+          "sha256": "dc357187f31fa585cae544415a88d565edf74ad2bbc02f633d159bb4558c368d",
+          "bytes": 1220
+        },
+        {
+          "path": "upstream/anupamsaikia/nmcp/bisector-method.c",
+          "upstream_path": "bisector-method.c",
+          "sha256": "6017a42634c8902e252d5d568c1ecfbadcd4454164f036aeee8c2a0fd9f305ee",
+          "bytes": 519
+        },
+        {
+          "path": "upstream/anupamsaikia/nmcp/curve-fitting-linear.c",
+          "upstream_path": "curve-fitting-linear.c",
+          "sha256": "20753d06f380c3a1944b1d51573020188f51c17412fcb97ebd401d9d1e4c1ece",
+          "bytes": 818
+        },
+        {
+          "path": "upstream/anupamsaikia/nmcp/euler-improved.c",
+          "upstream_path": "euler-improved.c",
+          "sha256": "e45acacdf2c27031ab900f9024e328c5596edacf0cd14b70acd558624fd38f89",
+          "bytes": 623
+        },
+        {
+          "path": "upstream/anupamsaikia/nmcp/euler-modified.c",
+          "upstream_path": "euler-modified.c",
+          "sha256": "dc278da20a47bbec1e1b4826fd8035a200436b875638f3f1096090b9242357fa",
+          "bytes": 1113
+        },
+        {
+          "path": "upstream/anupamsaikia/nmcp/euler.c",
+          "upstream_path": "euler.c",
+          "sha256": "73ff4ad7366b6aaeef7d63c4910ae69dd3b5623b40437bb55a4d4179a020bb68",
+          "bytes": 466
+        },
+        {
+          "path": "upstream/anupamsaikia/nmcp/lagrange-interpolation.c",
+          "upstream_path": "lagrange-interpolation.c",
+          "sha256": "e23b21fb73a76f564ad46bc75b494509f6444de9d427c4af037d2fc780718e7a",
+          "bytes": 709
+        },
+        {
+          "path": "upstream/anupamsaikia/nmcp/newton-raphson.c",
+          "upstream_path": "newton-raphson.c",
+          "sha256": "7c6c4cf342f561c824dc0c8f750195a9dbe8603a28815ada942ea239fb5237b9",
+          "bytes": 437
+        },
+        {
+          "path": "upstream/anupamsaikia/nmcp/regula-falsi.c",
+          "upstream_path": "regula-falsi.c",
+          "sha256": "1b16ccb9ddef7473e761015e796f4fec85186ba87a58103bd707e653605964b5",
+          "bytes": 567
+        },
+        {
+          "path": "upstream/anupamsaikia/nmcp/runge-kutta-3rd-order.c",
+          "upstream_path": "runge-kutta-3rd-order.c",
+          "sha256": "157dfaa2ed6deae3e8a574a62f1c969cc4af53d66e10fb6b809cf471e4be66f3",
+          "bytes": 648
+        },
+        {
+          "path": "upstream/anupamsaikia/nmcp/runge-kutta-4th-order.c",
+          "upstream_path": "runge-kutta-4th-order.c",
+          "sha256": "d227e0ed1ae914f37e23766db10e68940da467b6711c275433a4e4bf6e06d7b0",
+          "bytes": 710
+        },
+        {
+          "path": "upstream/anupamsaikia/nmcp/secant.c",
+          "upstream_path": "secant.c",
+          "sha256": "dd9f777626440a90cdcd3170840c7ffe7171c6298d46dff3129d1ea452169e1a",
+          "bytes": 445
+        },
+        {
+          "path": "upstream/anupamsaikia/nmcp/simpsons-one-third.c",
+          "upstream_path": "simpsons-one-third.c",
+          "sha256": "3236c07ef9523164e06c5bcd2191a5b4e2643569c4cee9697c9fe0065805a6b9",
+          "bytes": 588
+        },
+        {
+          "path": "upstream/anupamsaikia/nmcp/successive-approximation.c",
+          "upstream_path": "successive-approximation.c",
+          "sha256": "98ecdbfde9ee02134e108f4c16b02bb135282719ad6e5d63ff9d97d33f9d9573",
+          "bytes": 349
+        },
+        {
+          "path": "upstream/anupamsaikia/nmcp/trapezoidal.c",
+          "upstream_path": "trapezoidal.c",
+          "sha256": "25438ee3b5d915f7433b06349888ed4f498367c1b024b6b0acb272c496c7fd46",
+          "bytes": 484
+        }
+      ],
+      "license": null
+    },
+    {
+      "repo": "TheAlgorithms/C-Plus-Plus",
+      "commit": "b64d5ecd022e4eb6b7f3f9a1157f13eccbfa6b78",
+      "homepage": "https://github.com/TheAlgorithms/C-Plus-Plus",
+      "archive_sha256": "05647b6d496b85e7aba3eed0e39ba1336dabc25f9e5b20f8b72f5ee8ddd7fb76",
+      "files": [
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/.github/pull_request_template.md",
+          "upstream_path": ".github/pull_request_template.md",
+          "sha256": "9d5bb6edc890ca17a7902a452581d406ee12e482f47e0a27912980028c2100a6",
+          "bytes": 1182
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/CMakeLists.txt",
+          "upstream_path": "CMakeLists.txt",
+          "sha256": "f820b2e6b0ec741e256d32895a7eddf7a93573dcdc2d45065404a7a6eb5c0df0",
+          "bytes": 2262
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/CODE_OF_CONDUCT.md",
+          "upstream_path": "CODE_OF_CONDUCT.md",
+          "sha256": "4d0e337d37eb41d867e7a7999e2bf2d019937616c9ee7cc9c7f363ec06698b80",
+          "bytes": 5489
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/CONTRIBUTING.md",
+          "upstream_path": "CONTRIBUTING.md",
+          "sha256": "6922af9e9211deee6576bc12cef17a8f2cec915a3e2286daa705eeec5883d8fa",
+          "bytes": 13911
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/CodingGuidelines.md",
+          "upstream_path": "CodingGuidelines.md",
+          "sha256": "02c0592a913455f60ac80b360902f2318e8ac2a9076ff6a855ecc6c921140f53",
+          "bytes": 416
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/DIRECTORY.md",
+          "upstream_path": "DIRECTORY.md",
+          "sha256": "1ec0df63dbd32923b69116358a8dda391a602c284dbf0a013b0a967a2a1fe66f",
+          "bytes": 42231
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/LICENSE",
+          "upstream_path": "LICENSE",
+          "sha256": "700fdf6bae91b1bade76cd3f7e6f628588d891baa16559fdc9cc636aaa2f315d",
+          "bytes": 1095
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/README.md",
+          "upstream_path": "README.md",
+          "sha256": "398e6d19dfdceb328c558d8faf5a18baee56b45701eaa247a33357c87be31029",
+          "bytes": 5422
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/REVIEWER_CODE.md",
+          "upstream_path": "REVIEWER_CODE.md",
+          "sha256": "c703e36b449895874c3b36ab9d795fb5ab0517e46aa3a1d8b264405132122859",
+          "bytes": 2218
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/backtracking/CMakeLists.txt",
+          "upstream_path": "backtracking/CMakeLists.txt",
+          "sha256": "eaec614cba0e3b4374a657e8bedd71795a3ee1f78229728064b3f1d380dd18c2",
+          "bytes": 847
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/backtracking/generate_parentheses.cpp",
+          "upstream_path": "backtracking/generate_parentheses.cpp",
+          "sha256": "d46ea38e515241890bbdff986387cdfdbf6035f90eca40a57cdf3d85c2934136",
+          "bytes": 2959
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/backtracking/graph_coloring.cpp",
+          "upstream_path": "backtracking/graph_coloring.cpp",
+          "sha256": "5fe77fa198d4c4a7102fbe09354fa53cf8f92ef0a987f72c3b7381d28572f9ca",
+          "bytes": 4211
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/backtracking/knight_tour.cpp",
+          "upstream_path": "backtracking/knight_tour.cpp",
+          "sha256": "0e43731d9f52b1d3b38b2315108559f8a1ddaf3592685ec7317d1abd80c5aaa0",
+          "bytes": 3267
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/backtracking/magic_sequence.cpp",
+          "upstream_path": "backtracking/magic_sequence.cpp",
+          "sha256": "c38b46a6e3a72d160c28d660969bb2ba963a56c7d779d24ddd0118b2ab3d24fb",
+          "bytes": 4248
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/backtracking/minimax.cpp",
+          "upstream_path": "backtracking/minimax.cpp",
+          "sha256": "18b3326829e31dbb1e0e539ae2d6fbd00494719ded4d35318df52ba5f4479765",
+          "bytes": 2255
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/backtracking/n_queens.cpp",
+          "upstream_path": "backtracking/n_queens.cpp",
+          "sha256": "be9a929fcba441234cbeb140eb2f2c71c0e328e991964906d4b11cce4db1bc4c",
+          "bytes": 3516
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/backtracking/n_queens_all_solution_optimised.cpp",
+          "upstream_path": "backtracking/n_queens_all_solution_optimised.cpp",
+          "sha256": "741dd1d806569044443cddeac7db7278b28fe76fe12b63771f5e4bbf019437fc",
+          "bytes": 3497
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/backtracking/nqueen_print_all_solutions.cpp",
+          "upstream_path": "backtracking/nqueen_print_all_solutions.cpp",
+          "sha256": "2010fdec0353dd14952c49cbda885f9713436ead88eca02f52b8a89ab9a397af",
+          "bytes": 2890
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/backtracking/rat_maze.cpp",
+          "upstream_path": "backtracking/rat_maze.cpp",
+          "sha256": "d0ca99750ccd06d577cbb5a9770d92045d70b18aa5d887dcf80c92f90b5672e5",
+          "bytes": 3736
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/backtracking/subarray_sum.cpp",
+          "upstream_path": "backtracking/subarray_sum.cpp",
+          "sha256": "875d18a0c62b3ceaaa10353116cc85f93cb161178c5f7eb058d3784a88a4d7b9",
+          "bytes": 4101
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/backtracking/subset_sum.cpp",
+          "upstream_path": "backtracking/subset_sum.cpp",
+          "sha256": "f08f1ddac873e8755dbd5fd6522afdbe99d111851a388a3fc74ea754616a8754",
+          "bytes": 3405
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/backtracking/sudoku_solver.cpp",
+          "upstream_path": "backtracking/sudoku_solver.cpp",
+          "sha256": "565ea72ce86b9da71e4477e4a9ee6d822b1d755a90340d55995b34fc5d884fda",
+          "bytes": 5797
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/backtracking/wildcard_matching.cpp",
+          "upstream_path": "backtracking/wildcard_matching.cpp",
+          "sha256": "ed217ab40b7f7e99b39388b69307ca5edda0615fa72ee207c8a028b5e4cef106",
+          "bytes": 5161
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/bit_manipulation/CMakeLists.txt",
+          "upstream_path": "bit_manipulation/CMakeLists.txt",
+          "sha256": "5dcb4fc91ecaba0ebbc91867f8145fce5a5d8e0ffe957991ebf85e69edf694d9",
+          "bytes": 851
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/bit_manipulation/check_even_odd.cpp",
+          "upstream_path": "bit_manipulation/check_even_odd.cpp",
+          "sha256": "7e8b772e5094206d85d617b4890b00c507f16975b0e2a5fc98f4efdd847c3ceb",
+          "bytes": 2567
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/bit_manipulation/count_bits_flip.cpp",
+          "upstream_path": "bit_manipulation/count_bits_flip.cpp",
+          "sha256": "57a301690b5240e65d0429298b65b59b63929a5a2c0a9bbe3b2a53f38618c33c",
+          "bytes": 2814
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/bit_manipulation/count_of_set_bits.cpp",
+          "upstream_path": "bit_manipulation/count_of_set_bits.cpp",
+          "sha256": "2e01fb315ae41af60ffbea6337f7219013eb00c9be6cd09d630284c9ea94edf9",
+          "bytes": 3530
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/bit_manipulation/count_of_trailing_ciphers_in_factorial_n.cpp",
+          "upstream_path": "bit_manipulation/count_of_trailing_ciphers_in_factorial_n.cpp",
+          "sha256": "1b2f50b5bc0541c2bf8a46950b3cd026c27e519fd3c3881b1e6e49962e720eb4",
+          "bytes": 3198
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/bit_manipulation/find_non_repeating_number.cpp",
+          "upstream_path": "bit_manipulation/find_non_repeating_number.cpp",
+          "sha256": "77bc2d5695ad9a54641812d918924e893c517772753437a075df4f9cce08e38e",
+          "bytes": 2579
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/bit_manipulation/gray_code.cpp",
+          "upstream_path": "bit_manipulation/gray_code.cpp",
+          "sha256": "3bf77cf71af4fc4172eb01c80c90c2ca4fe493bf93e010339a5779011bb8c17f",
+          "bytes": 4050
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/bit_manipulation/hamming_distance.cpp",
+          "upstream_path": "bit_manipulation/hamming_distance.cpp",
+          "sha256": "17a26b24152cf850dcaa18fb40308c46f55fcdaafbd035b73310032ff75db026",
+          "bytes": 3687
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/bit_manipulation/next_higher_number_with_same_number_of_set_bits.cpp",
+          "upstream_path": "bit_manipulation/next_higher_number_with_same_number_of_set_bits.cpp",
+          "sha256": "b7331f110817a43d395b9de37572f86b834d4c28b50bf29b8f5a27f04c8593b3",
+          "bytes": 2907
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/bit_manipulation/power_of_2.cpp",
+          "upstream_path": "bit_manipulation/power_of_2.cpp",
+          "sha256": "02fed6e86248f813c2a92773057e748fc2ec582e2a75f66f9a4e4dfc946fa996",
+          "bytes": 2409
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/bit_manipulation/set_kth_bit.cpp",
+          "upstream_path": "bit_manipulation/set_kth_bit.cpp",
+          "sha256": "6f37aa4430f872fccfc05db7a30340b6a9e0239ec077e8bdc4b1487488b8e0f8",
+          "bytes": 2497
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/bit_manipulation/travelling_salesman_using_bit_manipulation.cpp",
+          "upstream_path": "bit_manipulation/travelling_salesman_using_bit_manipulation.cpp",
+          "sha256": "da703099aa71ba6a97fe4e0ebf162f3b97cb95a55c7ff2fd2485bee8bd4c2eb3",
+          "bytes": 5435
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/ciphers/CMakeLists.txt",
+          "upstream_path": "ciphers/CMakeLists.txt",
+          "sha256": "61084982693e805faf9b5fa3230d56f4d0c8de0867a16d45f30a894a7378c6bd",
+          "bytes": 842
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/ciphers/a1z26_cipher.cpp",
+          "upstream_path": "ciphers/a1z26_cipher.cpp",
+          "sha256": "71cfd086bc8a0b0a59a98410b781ba4fe9a4add9606f92a231433eb37518c13a",
+          "bytes": 5076
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/ciphers/atbash_cipher.cpp",
+          "upstream_path": "ciphers/atbash_cipher.cpp",
+          "sha256": "7f87af6ce7dca3b0805d16e98a71844181316eef3181f731bc0cbbbe055f81bb",
+          "bytes": 2946
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/ciphers/base64_encoding.cpp",
+          "upstream_path": "ciphers/base64_encoding.cpp",
+          "sha256": "67948823029134186f7d17035b2e7e54fa8b9faf9af0a1b3e1dc6930902d3f11",
+          "bytes": 8463
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/ciphers/caesar_cipher.cpp",
+          "upstream_path": "ciphers/caesar_cipher.cpp",
+          "sha256": "8c529b2bd49f93bc911e6babe8318a9f24abbe3becef70eb56c433cc5dee17a3",
+          "bytes": 5494
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/ciphers/elliptic_curve_key_exchange.cpp",
+          "upstream_path": "ciphers/elliptic_curve_key_exchange.cpp",
+          "sha256": "cd0188990f84fd8e6197c927b279d000395b80ea2a68c11f88d3b839157252af",
+          "bytes": 11507
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/ciphers/hill_cipher.cpp",
+          "upstream_path": "ciphers/hill_cipher.cpp",
+          "sha256": "61e168042b407cdf709d4b3db86d5227860a5ea2b0810a1e87f3d752c3782ce2",
+          "bytes": 18887
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/ciphers/morse_code.cpp",
+          "upstream_path": "ciphers/morse_code.cpp",
+          "sha256": "2ba033854c797dd523f1584fc2256e52f890760624080974eecd9b7d6376a4ff",
+          "bytes": 7372
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/ciphers/uint128_t.hpp",
+          "upstream_path": "ciphers/uint128_t.hpp",
+          "sha256": "8f9a127fdb671cd25613b51d3a05316aae79bc015ab7eec4da1e5d3bc986e2ff",
+          "bytes": 35230
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/ciphers/uint256_t.hpp",
+          "upstream_path": "ciphers/uint256_t.hpp",
+          "sha256": "dc5f7998efe8b8062b739bcc023c056fa1495bb6848c8755c51aafad5c98971c",
+          "bytes": 33929
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/ciphers/vigenere_cipher.cpp",
+          "upstream_path": "ciphers/vigenere_cipher.cpp",
+          "sha256": "9bab3aa0077ab1fdf7c46b5c947db717f348193fe65f19ae53d72db95ea41019",
+          "bytes": 6201
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/ciphers/xor_cipher.cpp",
+          "upstream_path": "ciphers/xor_cipher.cpp",
+          "sha256": "8a0667a8576b2db7dbe9672eac7ef283d84def07978d33b8b344a034d2639ab8",
+          "bytes": 3901
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/cpu_scheduling_algorithms/CMakeLists.txt",
+          "upstream_path": "cpu_scheduling_algorithms/CMakeLists.txt",
+          "sha256": "2d525d489dce5e338a3e6e4ac7285299fc8dad133adf772e265419030571b008",
+          "bytes": 762
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/cpu_scheduling_algorithms/fcfs_scheduling.cpp",
+          "upstream_path": "cpu_scheduling_algorithms/fcfs_scheduling.cpp",
+          "sha256": "86a12af3d9ec9c2c56c07287862b6518dad438daf0a542793c652cee660c522f",
+          "bytes": 10077
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/cpu_scheduling_algorithms/non_preemptive_sjf_scheduling.cpp",
+          "upstream_path": "cpu_scheduling_algorithms/non_preemptive_sjf_scheduling.cpp",
+          "sha256": "38658b8170d5f2b595a43e79c94a90f4e9f928466ba3f2bee62ef4b182ef2383",
+          "bytes": 10953
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/data_structures/CMakeLists.txt",
+          "upstream_path": "data_structures/CMakeLists.txt",
+          "sha256": "aa02c9d61411d0b078207adbe5536d4d803491a9a62a82f484963e79d64ee06a",
+          "bytes": 873
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/data_structures/avltree.cpp",
+          "upstream_path": "data_structures/avltree.cpp",
+          "sha256": "26790d21fa68dfd8615313d594cb4838804be9a737514f98852ba9558c241684",
+          "bytes": 4838
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/data_structures/binary_search_tree.cpp",
+          "upstream_path": "data_structures/binary_search_tree.cpp",
+          "sha256": "196dbe90584ea41d85802234cd8e0a655447c4803eab931a958229592cb8386c",
+          "bytes": 3845
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/data_structures/binary_search_tree2.cpp",
+          "upstream_path": "data_structures/binary_search_tree2.cpp",
+          "sha256": "be4c478873389298d76dcf3f095e1007acdeff24964e0c21cb06926369093168",
+          "bytes": 15152
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/data_structures/binaryheap.cpp",
+          "upstream_path": "data_structures/binaryheap.cpp",
+          "sha256": "7945246cf8e8691c9cbb1cc80b57cff1fabe5f35ac6b63ed2d622d82ab38e63e",
+          "bytes": 3624
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/data_structures/bloom_filter.cpp",
+          "upstream_path": "data_structures/bloom_filter.cpp",
+          "sha256": "39a9bc45b9a54e5d55f04349080022cfd135a4e658a13dde6bc99ea4fb191f3d",
+          "bytes": 8227
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/data_structures/circular_queue_using_linked_list.cpp",
+          "upstream_path": "data_structures/circular_queue_using_linked_list.cpp",
+          "sha256": "c97c055946e9a5b57e921b70b78b70438f55eca34e7055f071530eedcc45a27d",
+          "bytes": 1618
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/data_structures/cll/CMakeLists.txt",
+          "upstream_path": "data_structures/cll/CMakeLists.txt",
+          "sha256": "220800309c9df812c6319f6f30e8f892f8fa24124218ecb30fcd92d035062429",
+          "bytes": 109
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/data_structures/cll/cll.cpp",
+          "upstream_path": "data_structures/cll/cll.cpp",
+          "sha256": "dce4774625d9faf5e6c30a8aff033cb431d0bac7b6be9e263163fb0b8ecc2edf",
+          "bytes": 2619
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/data_structures/cll/cll.h",
+          "upstream_path": "data_structures/cll/cll.h",
+          "sha256": "04015b2d770028babb124d4f72eef84e7622556d0940e165ec8474bb5c9a2413",
+          "bytes": 1254
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/data_structures/cll/main_cll.cpp",
+          "upstream_path": "data_structures/cll/main_cll.cpp",
+          "sha256": "dbb84383ba60f31f2af65304165612c2ba821b5a9883cc85f7acc4279fd35a10",
+          "bytes": 1288
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/data_structures/disjoint_set.cpp",
+          "upstream_path": "data_structures/disjoint_set.cpp",
+          "sha256": "f2a77652c34dd7ef5643d8e7c5bcad51ba8819ea1577283d345ee3b2de461959",
+          "bytes": 2601
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/data_structures/doubly_linked_list.cpp",
+          "upstream_path": "data_structures/doubly_linked_list.cpp",
+          "sha256": "81b04cae9224371c9046261dea4c12fc0be1f908dd4a5205dbd8824f44bb5abd",
+          "bytes": 2925
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/data_structures/dsu_path_compression.cpp",
+          "upstream_path": "data_structures/dsu_path_compression.cpp",
+          "sha256": "865c0dca286cd271472e7cb27e696fbd085493752e9111b7de8344a73854bb29",
+          "bytes": 6955
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/data_structures/dsu_union_rank.cpp",
+          "upstream_path": "data_structures/dsu_union_rank.cpp",
+          "sha256": "0bd158466a75f68e3d4f77d91ae980d1f844923ad875b7c4d1788d5b87094e76",
+          "bytes": 5841
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/data_structures/linked_list.cpp",
+          "upstream_path": "data_structures/linked_list.cpp",
+          "sha256": "7e4d3597b755c5ceb8e6e70f770e02e4de5bbe9c7b04147cb7b29bb644f0246b",
+          "bytes": 7661
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/data_structures/linkedlist_implentation_usingarray.cpp",
+          "upstream_path": "data_structures/linkedlist_implentation_usingarray.cpp",
+          "sha256": "ee1c289088511d33dc4bc3a46e106f6e29a694cd269c3f66bc9c4e6d90676cdf",
+          "bytes": 3073
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/data_structures/list_array.cpp",
+          "upstream_path": "data_structures/list_array.cpp",
+          "sha256": "fe937e0088d4d8ca8b7441e62b6b9257dc6f13eec258b733d098282f3d2a9b05",
+          "bytes": 8700
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/data_structures/morrisinorder.cpp",
+          "upstream_path": "data_structures/morrisinorder.cpp",
+          "sha256": "fb91c2d04cbc672ab8d471c53e4e43c3f9d57f90eceecb771e0e42b97f80d6aa",
+          "bytes": 2853
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/data_structures/node.hpp",
+          "upstream_path": "data_structures/node.hpp",
+          "sha256": "3231d682379c71c6b6cb69acb5dcc181248432ee399ff12b64e12d051d5d9b4f",
+          "bytes": 1301
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/data_structures/queue.hpp",
+          "upstream_path": "data_structures/queue.hpp",
+          "sha256": "c6928fcbbd02adc2192bc828faad7244ad4eb0252a927f6ac31c9b91e6da0138",
+          "bytes": 2709
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/data_structures/queue_using_array.cpp",
+          "upstream_path": "data_structures/queue_using_array.cpp",
+          "sha256": "a020535e5985749b151191bac3fb7f50a98388e489fd36f67a447fbcd3630c27",
+          "bytes": 3975
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/data_structures/queue_using_array2.cpp",
+          "upstream_path": "data_structures/queue_using_array2.cpp",
+          "sha256": "2270a4003213ff4aa0e83d7cf1d51dde0b474151631b92d65d51945d33e23830",
+          "bytes": 1077
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/data_structures/queue_using_linked_list.cpp",
+          "upstream_path": "data_structures/queue_using_linked_list.cpp",
+          "sha256": "461956eb992857da09b4deac36ad86f0613cd9dfd9d5d686f759a8002be3c83e",
+          "bytes": 1245
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/data_structures/queue_using_linkedlist.cpp",
+          "upstream_path": "data_structures/queue_using_linkedlist.cpp",
+          "sha256": "584419f436416e046ae56f708b34ef06797b9c7010a2b5174a33b124d6ac46e7",
+          "bytes": 1878
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/data_structures/queue_using_two_stacks.cpp",
+          "upstream_path": "data_structures/queue_using_two_stacks.cpp",
+          "sha256": "5d92abff17f978536f00e01cca180ca87a2d506ca4af1e36da5a57b99c78df52",
+          "bytes": 2703
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/data_structures/rb_tree.cpp",
+          "upstream_path": "data_structures/rb_tree.cpp",
+          "sha256": "e281ca8988a941cb590521b6b31bfb2de71a9572b08ad3ed0edd144da0917114",
+          "bytes": 8302
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/data_structures/reverse_a_linked_list.cpp",
+          "upstream_path": "data_structures/reverse_a_linked_list.cpp",
+          "sha256": "b902ccb86a5e8d9a0b52b6548d056727b4285cddcc6d18df31bae4f84ece8fd1",
+          "bytes": 8037
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/data_structures/segment_tree.cpp",
+          "upstream_path": "data_structures/segment_tree.cpp",
+          "sha256": "3dabc7e40c752f62a2ee35d8b2ef5aa7dfc7f3e8eb2abb81ef52d03d117cd8ee",
+          "bytes": 4275
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/data_structures/skip_list.cpp",
+          "upstream_path": "data_structures/skip_list.cpp",
+          "sha256": "0a615a023f1b072445666753b7a9363f4942ca65e9c7cd7d926110560a1673cd",
+          "bytes": 6601
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/data_structures/sparse_table.cpp",
+          "upstream_path": "data_structures/sparse_table.cpp",
+          "sha256": "412d7c85f905557d79ff2dc2c674c981286a35d8cdcd0e8ee3f0fec66dc212e3",
+          "bytes": 5944
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/data_structures/stack.hpp",
+          "upstream_path": "data_structures/stack.hpp",
+          "sha256": "07db9b96f96cf99061c843e168d4b1840c2067721375e4bc3813da6309e732ab",
+          "bytes": 1996
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/data_structures/stack_using_array.cpp",
+          "upstream_path": "data_structures/stack_using_array.cpp",
+          "sha256": "873fa0247c4d8c4e3580ad1d84113d317478a91aa00af9bd45fbd88f1be5f110",
+          "bytes": 4293
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/data_structures/stack_using_linked_list.cpp",
+          "upstream_path": "data_structures/stack_using_linked_list.cpp",
+          "sha256": "33fa49cb42d1aac1851d36af9b2b84cd2aa197f523cb9a59c26bd6157794cbcf",
+          "bytes": 1293
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/data_structures/stack_using_queue.cpp",
+          "upstream_path": "data_structures/stack_using_queue.cpp",
+          "sha256": "67cdd79c9c3fe47c4f66954f57814d5d7b0f50e490e4959458a5c1893e4ac0bc",
+          "bytes": 3551
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/data_structures/student.txt",
+          "upstream_path": "data_structures/student.txt",
+          "sha256": "beb66141c8abf362dd1d299e7fff7c215402b80d24556941ddcc44b3a1e9f9bb",
+          "bytes": 168
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/data_structures/test_queue.cpp",
+          "upstream_path": "data_structures/test_queue.cpp",
+          "sha256": "7dd8714496574b6d34699a082ee6df37ea07894e40a9cc50d894a8ae01c54488",
+          "bytes": 2228
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/data_structures/test_stack.cpp",
+          "upstream_path": "data_structures/test_stack.cpp",
+          "sha256": "296c0904183cd1b11d25d6b8b6f638e84f1023400091d05c48fbd6c0d0334bb3",
+          "bytes": 5297
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/data_structures/test_stack_students.cpp",
+          "upstream_path": "data_structures/test_stack_students.cpp",
+          "sha256": "e5153c5486b23641065315aca6d8609cb7c47a3c4f0788b2b45278e6006fb30f",
+          "bytes": 1369
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/data_structures/treap.cpp",
+          "upstream_path": "data_structures/treap.cpp",
+          "sha256": "e6d09d8bc9a2b4ea004d1bdb57505522bde0ee210c0e1eec2dd56dc6f8ebab12",
+          "bytes": 7876
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/data_structures/tree.cpp",
+          "upstream_path": "data_structures/tree.cpp",
+          "sha256": "9e03e7e72929f35693216049099285e012439714df7b2bed0d426210d13a7784",
+          "bytes": 2556
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/data_structures/tree_234.cpp",
+          "upstream_path": "data_structures/tree_234.cpp",
+          "sha256": "2659968da48f4c4af30e54dccefa5d675023049da9f65c2cd68f9fbbad99a602",
+          "bytes": 40365
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/data_structures/trie_modern.cpp",
+          "upstream_path": "data_structures/trie_modern.cpp",
+          "sha256": "76b8c79e3a48a3d1a4c1be32f0c8c598bfac07cf708f25ca97316c89bcce63c4",
+          "bytes": 5662
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/data_structures/trie_tree.cpp",
+          "upstream_path": "data_structures/trie_tree.cpp",
+          "sha256": "88bdc373b30450db01a96f8953cb76b63bd4389cc39b0a139bc2c1dfc92e48b0",
+          "bytes": 6098
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/data_structures/trie_using_hashmap.cpp",
+          "upstream_path": "data_structures/trie_using_hashmap.cpp",
+          "sha256": "7dff3c6c2b583270da07b0f9f24ffab436962ede920ca581617a822e63f12054",
+          "bytes": 10648
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/divide_and_conquer/CMakeLists.txt",
+          "upstream_path": "divide_and_conquer/CMakeLists.txt",
+          "sha256": "916908236d091fd67f17dbc0b1c82593625efbe153ebeefb76b5385f7ca3cbaf",
+          "bytes": 853
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/divide_and_conquer/karatsuba_algorithm_for_fast_multiplication.cpp",
+          "upstream_path": "divide_and_conquer/karatsuba_algorithm_for_fast_multiplication.cpp",
+          "sha256": "c13d7ba547d255c6046f23722f8a3d6325398fcadc715471dd81a19075bc49ad",
+          "bytes": 6105
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/divide_and_conquer/strassen_matrix_multiplication.cpp",
+          "upstream_path": "divide_and_conquer/strassen_matrix_multiplication.cpp",
+          "sha256": "eefedb57e3048551df17c468cb6e5ee23ad2385d0a207763431374a50558044d",
+          "bytes": 17694
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/dynamic_programming/0_1_knapsack.cpp",
+          "upstream_path": "dynamic_programming/0_1_knapsack.cpp",
+          "sha256": "95b2756ff3a7dadba027c68f55ac9301d6b90f5e003c6ea8c3b8825615710d94",
+          "bytes": 5113
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/dynamic_programming/CMakeLists.txt",
+          "upstream_path": "dynamic_programming/CMakeLists.txt",
+          "sha256": "6fc3430d1a5e51a5bcb0dff3b7afc0fcf0351ca6d505a511758b7dd9242477d2",
+          "bytes": 854
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/dynamic_programming/abbreviation.cpp",
+          "upstream_path": "dynamic_programming/abbreviation.cpp",
+          "sha256": "af2d25126e7518664ec932ce42f4a70e8e285d57c8897d0fc7aa7e59ca05fd2e",
+          "bytes": 7836
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/dynamic_programming/armstrong_number_templated.cpp",
+          "upstream_path": "dynamic_programming/armstrong_number_templated.cpp",
+          "sha256": "415ebe584db5e4cae4743448ccd42f0c5ca70a680b1a588a4b30ca4e7d4a34ac",
+          "bytes": 2732
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/dynamic_programming/bellman_ford.cpp",
+          "upstream_path": "dynamic_programming/bellman_ford.cpp",
+          "sha256": "bda73678b35f8be4a85ebba10ac6a6b4471219bd7f390d5d2d5ca8aa93e2e6c5",
+          "bytes": 3073
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/dynamic_programming/catalan_numbers.cpp",
+          "upstream_path": "dynamic_programming/catalan_numbers.cpp",
+          "sha256": "7dadda4849d341e0b902699f5e0ea41b3f4791b5b81eb4026beb3413ee7e929c",
+          "bytes": 2479
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/dynamic_programming/coin_change.cpp",
+          "upstream_path": "dynamic_programming/coin_change.cpp",
+          "sha256": "e5011db571b67aec920e000aac83bd31ac593ea2c33f2ec63dbc27451b12d991",
+          "bytes": 1265
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/dynamic_programming/coin_change_topdown.cpp",
+          "upstream_path": "dynamic_programming/coin_change_topdown.cpp",
+          "sha256": "5c6bff4f4e31777a2c13e15410d362701afe2c2a4ab5db65d4c198e8c168e0c8",
+          "bytes": 2798
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/dynamic_programming/cut_rod.cpp",
+          "upstream_path": "dynamic_programming/cut_rod.cpp",
+          "sha256": "6d29d4b5f6c0f248307750b9d17e765dbd55521b7b5f504562e27179ae6e028d",
+          "bytes": 3859
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/dynamic_programming/edit_distance.cpp",
+          "upstream_path": "dynamic_programming/edit_distance.cpp",
+          "sha256": "4211c252821507021802224ec8b5fcf359d3c55e824c32dd5b8637cf0330fd6f",
+          "bytes": 2310
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/dynamic_programming/egg_dropping_puzzle.cpp",
+          "upstream_path": "dynamic_programming/egg_dropping_puzzle.cpp",
+          "sha256": "3118afc0550c884be521a0f90486633e381dd060e2daf014f8cea21149ef7d09",
+          "bytes": 1250
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/dynamic_programming/fibonacci_bottom_up.cpp",
+          "upstream_path": "dynamic_programming/fibonacci_bottom_up.cpp",
+          "sha256": "0ba23cff7d5d938b24fbc68a40827b01b828cac18894c269fe3a51dfb405d37b",
+          "bytes": 395
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/dynamic_programming/floyd_warshall.cpp",
+          "upstream_path": "dynamic_programming/floyd_warshall.cpp",
+          "sha256": "684121d0f2153b9c36bed4b223ae2b742817f550925a9baba40449cc2b20791f",
+          "bytes": 3029
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/dynamic_programming/house_robber.cpp",
+          "upstream_path": "dynamic_programming/house_robber.cpp",
+          "sha256": "7885f6ddf803410d1c13c084e4a255c5e6c9e39d4ccf5baa09c4a4a396bd6ddd",
+          "bytes": 3666
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/dynamic_programming/kadane.cpp",
+          "upstream_path": "dynamic_programming/kadane.cpp",
+          "sha256": "95e997468d9741b60ae8cbb60feb13b2a7fb3adcaa010ca1ef401b1617f0e840",
+          "bytes": 2486
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/dynamic_programming/longest_common_string.cpp",
+          "upstream_path": "dynamic_programming/longest_common_string.cpp",
+          "sha256": "3fbf21ae14b2035b3a39676cdbaa82455929253da38badfd8d6d10325054d01b",
+          "bytes": 5380
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/dynamic_programming/longest_common_subsequence.cpp",
+          "upstream_path": "dynamic_programming/longest_common_subsequence.cpp",
+          "sha256": "9ca15fbc6da6d52bdd0e275b811813007e0579a2758481b5fb62a79053712f23",
+          "bytes": 1843
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/dynamic_programming/longest_increasing_subsequence.cpp",
+          "upstream_path": "dynamic_programming/longest_increasing_subsequence.cpp",
+          "sha256": "9ebdf1a0cba45b28fa61cebb38e4969f9766ed49416109433223333261344304",
+          "bytes": 2896
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/dynamic_programming/longest_increasing_subsequence_nlogn.cpp",
+          "upstream_path": "dynamic_programming/longest_increasing_subsequence_nlogn.cpp",
+          "sha256": "73d1ece1d2f935766576f5534f80e5273ca818963e81ee7f641531f55fd379ff",
+          "bytes": 1337
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/dynamic_programming/longest_palindromic_subsequence.cpp",
+          "upstream_path": "dynamic_programming/longest_palindromic_subsequence.cpp",
+          "sha256": "671435ebafb801790c7df17f54984718f820493cb8bca4b0df7407bb60f7f644",
+          "bytes": 3125
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/dynamic_programming/matrix_chain_multiplication.cpp",
+          "upstream_path": "dynamic_programming/matrix_chain_multiplication.cpp",
+          "sha256": "a3ad8973921669d206c1b7ed150a9325609d96c1c90638ab56794771dd4c6cb6",
+          "bytes": 1752
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/dynamic_programming/maximum_circular_subarray.cpp",
+          "upstream_path": "dynamic_programming/maximum_circular_subarray.cpp",
+          "sha256": "695ea18edf7124ea1ec8e2a00445d98df66fcab07d01f1aa5c4b5d5e6ff2559d",
+          "bytes": 2722
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/dynamic_programming/minimum_edit_distance.cpp",
+          "upstream_path": "dynamic_programming/minimum_edit_distance.cpp",
+          "sha256": "c2e4c1fa84c0f840e5174bfc20506a37b1d6d77a391a0a31644fe7e060279388",
+          "bytes": 6298
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/dynamic_programming/palindrome_partitioning.cpp",
+          "upstream_path": "dynamic_programming/palindrome_partitioning.cpp",
+          "sha256": "91de1e8e102cd110db3dc1df79207e0202a33f85b8fe7dcc10c25b4483b5d49f",
+          "bytes": 4184
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/dynamic_programming/partition_problem.cpp",
+          "upstream_path": "dynamic_programming/partition_problem.cpp",
+          "sha256": "29352327c9ac66bfd53ce57a32831dc3fd94a4ee41e19b4a9566fa7d560d3057",
+          "bytes": 4304
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/dynamic_programming/searching_of_element_in_dynamic_array.cpp",
+          "upstream_path": "dynamic_programming/searching_of_element_in_dynamic_array.cpp",
+          "sha256": "b8fa6137f2ab65b0b4ebfba7ea0946d42409b7881e57b0061fdb40e54906670a",
+          "bytes": 2929
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/dynamic_programming/shortest_common_supersequence.cpp",
+          "upstream_path": "dynamic_programming/shortest_common_supersequence.cpp",
+          "sha256": "d9f89c96e90c5aa33319f1d3941703f6ca8150601c4de53fa77e6fac9d0551e1",
+          "bytes": 5347
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/dynamic_programming/subset_sum_dynamic.cpp",
+          "upstream_path": "dynamic_programming/subset_sum_dynamic.cpp",
+          "sha256": "ef125d33b0ea4b36f129076bb4c44b6ef680d23e8023b459d096e725576b1d9e",
+          "bytes": 3927
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/dynamic_programming/trapped_rainwater.cpp",
+          "upstream_path": "dynamic_programming/trapped_rainwater.cpp",
+          "sha256": "30252aacff874dd48429a90e42e9075601b25bde5a396be123f074eb1a0fa5f3",
+          "bytes": 3446
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/dynamic_programming/trapped_rainwater2.cpp",
+          "upstream_path": "dynamic_programming/trapped_rainwater2.cpp",
+          "sha256": "2e0ba1c71acfa72492771035f91bf9241f39f2d8b9f70bdca74c64aa3713c1ab",
+          "bytes": 3924
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/dynamic_programming/tree_height.cpp",
+          "upstream_path": "dynamic_programming/tree_height.cpp",
+          "sha256": "5acb2ddc612396b38c606b358d8f02e5ca852dedb0cbef9dc64ee03749c311db",
+          "bytes": 1798
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/dynamic_programming/unbounded_0_1_knapsack.cpp",
+          "upstream_path": "dynamic_programming/unbounded_0_1_knapsack.cpp",
+          "sha256": "1d63ce418e106ffe7b36f4c8bdb877695024633aa51a2a0c590ae480920c95a2",
+          "bytes": 7033
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/dynamic_programming/word_break.cpp",
+          "upstream_path": "dynamic_programming/word_break.cpp",
+          "sha256": "dc318c6e2318c9daeb78b6ab5298e9b56a57eb0e9f918704fc1c6f75cd1cebe2",
+          "bytes": 6429
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/games/CMakeLists.txt",
+          "upstream_path": "games/CMakeLists.txt",
+          "sha256": "0a328ba64f4caec9b16fa9f27079d9aa96da4b1ae36075049fd66564ae82adf0",
+          "bytes": 742
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/games/memory_game.cpp",
+          "upstream_path": "games/memory_game.cpp",
+          "sha256": "e418fa3bddb3f222344f889e6fbd461f0c470337d70f37536fa817604bf77bd6",
+          "bytes": 13189
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/geometry/CMakeLists.txt",
+          "upstream_path": "geometry/CMakeLists.txt",
+          "sha256": "79b0340cc24262ea2f368b4954fd7ff02f57179b002209828ff865fdabe296c0",
+          "bytes": 843
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/geometry/graham_scan_algorithm.cpp",
+          "upstream_path": "geometry/graham_scan_algorithm.cpp",
+          "sha256": "617e92c20066e57fd3965475bdcb18b37aeed9630cc0f0297bf7b5068c30cc3e",
+          "bytes": 3480
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/geometry/graham_scan_functions.hpp",
+          "upstream_path": "geometry/graham_scan_functions.hpp",
+          "sha256": "1fb6fed1940e93ba82430ccf110af5639889b82cf6127bdb856777780d6f1349",
+          "bytes": 8429
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/geometry/jarvis_algorithm.cpp",
+          "upstream_path": "geometry/jarvis_algorithm.cpp",
+          "sha256": "092328d7e65d7d4fce39c52ac666bbd8b4401c7725a29e325a1f84dbd6726f6b",
+          "bytes": 6294
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/geometry/line_segment_intersection.cpp",
+          "upstream_path": "geometry/line_segment_intersection.cpp",
+          "sha256": "db3957a8ba8fa0dbdb26d46a19aa0350607bb64ac9f8214469f544ebd17f5107",
+          "bytes": 3548
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/graph/CMakeLists.txt",
+          "upstream_path": "graph/CMakeLists.txt",
+          "sha256": "64001443fdba67be24280dcf5633ca1db12664ddac005c9f095519c679e30b59",
+          "bytes": 845
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/graph/bidirectional_dijkstra.cpp",
+          "upstream_path": "graph/bidirectional_dijkstra.cpp",
+          "sha256": "4dc3393b27db373b12e40d2db316d2f32a951eb51f879db87e8fed4efaf0307a",
+          "bytes": 11179
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/graph/breadth_first_search.cpp",
+          "upstream_path": "graph/breadth_first_search.cpp",
+          "sha256": "48bb57cf2441dfb2f49546cf4f15d68c62e31992f67c8028121fffda90bf7496",
+          "bytes": 6651
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/graph/bridge_finding_with_tarjan_algorithm.cpp",
+          "upstream_path": "graph/bridge_finding_with_tarjan_algorithm.cpp",
+          "sha256": "9e3235098b48f6e5c4e33afb093d3e524237de558b10fcf7acd8be2993cc42e9",
+          "bytes": 2344
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/graph/connected_components.cpp",
+          "upstream_path": "graph/connected_components.cpp",
+          "sha256": "e5f801d00d22d88f7debe3ca7113f8bc2a538e5e8f1b291d119cd90287e1cc50",
+          "bytes": 4093
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/graph/connected_components_with_dsu.cpp",
+          "upstream_path": "graph/connected_components_with_dsu.cpp",
+          "sha256": "032bc0d66919a3137d10eb56ee9156c53462eb960e8c32b9cc2ca20882c61521",
+          "bytes": 3469
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/graph/cycle_check_directed_graph.cpp",
+          "upstream_path": "graph/cycle_check_directed_graph.cpp",
+          "sha256": "76c068e0936b7ae9c2cfdcc54c22d254ff0bb3ea657267c0697bcdbcd1af33cf",
+          "bytes": 10921
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/graph/depth_first_search.cpp",
+          "upstream_path": "graph/depth_first_search.cpp",
+          "sha256": "75f67557e2b21c4b84d8c322d1bcedf941ccf056d05c037229dc9f1589f95555",
+          "bytes": 3414
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/graph/depth_first_search_with_stack.cpp",
+          "upstream_path": "graph/depth_first_search_with_stack.cpp",
+          "sha256": "a305eca4d652fbb12987e447f32c2b60db69de58aebba441b873b9d9850b984c",
+          "bytes": 6460
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/graph/dijkstra.cpp",
+          "upstream_path": "graph/dijkstra.cpp",
+          "sha256": "be06ae72791ef04c1c9ef4800ee3295cf1f168c80060690673ad39139b280e90",
+          "bytes": 5802
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/graph/hamiltons_cycle.cpp",
+          "upstream_path": "graph/hamiltons_cycle.cpp",
+          "sha256": "3fac0d370c54a213f9b95760f476d40b574a8421bbf238b596c19e70e6ab5544",
+          "bytes": 4058
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/graph/hopcroft_karp.cpp",
+          "upstream_path": "graph/hopcroft_karp.cpp",
+          "sha256": "72c34706b05f3118983dbb04540e0bc6824676550276bc1a063572f5f1bd512c",
+          "bytes": 10105
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/graph/is_graph_bipartite.cpp",
+          "upstream_path": "graph/is_graph_bipartite.cpp",
+          "sha256": "fc604959d713e2af4394f38d0158d4236964857031d4d8b98142b51db7079bdd",
+          "bytes": 4788
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/graph/is_graph_bipartite2.cpp",
+          "upstream_path": "graph/is_graph_bipartite2.cpp",
+          "sha256": "86f3429463d85849a742c99ce6b03f58ca51dcb5faf146cef73f24ab55579522",
+          "bytes": 4848
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/graph/kosaraju.cpp",
+          "upstream_path": "graph/kosaraju.cpp",
+          "sha256": "fdb13e58de183fe0e337918633a75b73fa6b7a92a733d41db7cf2d0b1bfd6bbd",
+          "bytes": 4085
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/graph/kruskal.cpp",
+          "upstream_path": "graph/kruskal.cpp",
+          "sha256": "aa1bebbbfb43ad6ef9ef064a1f1e67524d6221e9ca3abb9e7fc6df1f348ccad9",
+          "bytes": 1584
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/graph/lowest_common_ancestor.cpp",
+          "upstream_path": "graph/lowest_common_ancestor.cpp",
+          "sha256": "d0c34bb4dd46ec9fb09bf47cf2a1ffbd3ee66e94404c2d05a9eed028a08ede51",
+          "bytes": 8177
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/graph/max_flow_with_ford_fulkerson_and_edmond_karp_algo.cpp",
+          "upstream_path": "graph/max_flow_with_ford_fulkerson_and_edmond_karp_algo.cpp",
+          "sha256": "4e106604089688b64b8bd4aa63e8bbb5b6aee54158d3df47f81f8dea406b0813",
+          "bytes": 3894
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/graph/number_of_paths.cpp",
+          "upstream_path": "graph/number_of_paths.cpp",
+          "sha256": "dcc913c60b7176c4945e9ae53725cb6df75cfad5d91d7c8eb72b22c049fb791e",
+          "bytes": 5567
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/graph/prim.cpp",
+          "upstream_path": "graph/prim.cpp",
+          "sha256": "8dfa786b3047e9c3fe94c5c0aa3dd0e65254da58e0c9ada53966b9554f541a56",
+          "bytes": 1580
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/graph/topological_sort.cpp",
+          "upstream_path": "graph/topological_sort.cpp",
+          "sha256": "6619ca9c3566f5baaa82cb3010fc10844546d9251cfce5523240560ac8ceecdb",
+          "bytes": 5237
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/graph/topological_sort_by_kahns_algo.cpp",
+          "upstream_path": "graph/topological_sort_by_kahns_algo.cpp",
+          "sha256": "f18a7ca79ed212ab16eb7f89b15f5fd71bc253ebc7af26a1eeea47dbb9c92df8",
+          "bytes": 1587
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/graph/travelling_salesman_problem.cpp",
+          "upstream_path": "graph/travelling_salesman_problem.cpp",
+          "sha256": "f7600241f427fbc6fc9acd294e6b3fe56f799308ea6029bff94667545beb0a94",
+          "bytes": 3669
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/graphics/CMakeLists.txt",
+          "upstream_path": "graphics/CMakeLists.txt",
+          "sha256": "beacbf5d5060782a9f36b6d713dff06b66980aad8ac7aa6cf8c67752465d164e",
+          "bytes": 3845
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/graphics/spirograph.cpp",
+          "upstream_path": "graphics/spirograph.cpp",
+          "sha256": "745f6509bb5b0bae923d8f45ed9c4016d5210a1905daba77f4516f41189c746a",
+          "bytes": 9080
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/greedy_algorithms/CMakeLists.txt",
+          "upstream_path": "greedy_algorithms/CMakeLists.txt",
+          "sha256": "e7744c4a232a9683302fa3aeda7cbbd663fbf969570b6c791fcb3ceb9473121f",
+          "bytes": 852
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/greedy_algorithms/binary_addition.cpp",
+          "upstream_path": "greedy_algorithms/binary_addition.cpp",
+          "sha256": "0983d4675876e7897acfbf324191b2a532aeeb4552bcd1628aeadd98da7e163e",
+          "bytes": 4677
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/greedy_algorithms/boruvkas_minimum_spanning_tree.cpp",
+          "upstream_path": "greedy_algorithms/boruvkas_minimum_spanning_tree.cpp",
+          "sha256": "6dfce70f0884cc71dcd9c63c299432eef06f8aa70e7e00c764c313ed0828e2eb",
+          "bytes": 7949
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/greedy_algorithms/digit_separation.cpp",
+          "upstream_path": "greedy_algorithms/digit_separation.cpp",
+          "sha256": "4fc90d446d92a97590c9d2525395f60ed4309602df6a76786aaf0455ec2cd1a2",
+          "bytes": 5010
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/greedy_algorithms/dijkstra_greedy.cpp",
+          "upstream_path": "greedy_algorithms/dijkstra_greedy.cpp",
+          "sha256": "37c424593e603ff04d5d473000ce1a3e3ea63d22d0443a91a0163aab4d085b47",
+          "bytes": 5404
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/greedy_algorithms/gale_shapley.cpp",
+          "upstream_path": "greedy_algorithms/gale_shapley.cpp",
+          "sha256": "625ab1f6f69b0dd79108703eb5fe8d20a51346fcd38bdeccc8c36209d597e2fe",
+          "bytes": 5693
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/greedy_algorithms/huffman.cpp",
+          "upstream_path": "greedy_algorithms/huffman.cpp",
+          "sha256": "c9217d42777123ecb158de11c5c47b2c64b5f6003d9c20646bed70b82aa37426",
+          "bytes": 2708
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/greedy_algorithms/jump_game.cpp",
+          "upstream_path": "greedy_algorithms/jump_game.cpp",
+          "sha256": "ab577d8968488eeeee1bcafb1e31e4ed49407b446843b63c7f583ce81bcdabb8",
+          "bytes": 2617
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/greedy_algorithms/knapsack.cpp",
+          "upstream_path": "greedy_algorithms/knapsack.cpp",
+          "sha256": "e061fcd0f22a7ed46b5fa3f100981f0b3b46d9687523f73e5fdac1de2eb78aa5",
+          "bytes": 2063
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/greedy_algorithms/kruskals_minimum_spanning_tree.cpp",
+          "upstream_path": "greedy_algorithms/kruskals_minimum_spanning_tree.cpp",
+          "sha256": "6b73a57accf6777884cd29d7a72136a06a67a29f081e3c2ffeaac1c94fb4e082",
+          "bytes": 7969
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/greedy_algorithms/prims_minimum_spanning_tree.cpp",
+          "upstream_path": "greedy_algorithms/prims_minimum_spanning_tree.cpp",
+          "sha256": "b9cfb64be6a7fc4eda096dfb81d2675e52e6dd8aace59be09f71b9ee3d1a4fde",
+          "bytes": 1457
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/hashing/CMakeLists.txt",
+          "upstream_path": "hashing/CMakeLists.txt",
+          "sha256": "5b7764b590305e85f86832aee77932c33ba1ea9391079c17c4420f0b137db703",
+          "bytes": 839
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/hashing/chaining.cpp",
+          "upstream_path": "hashing/chaining.cpp",
+          "sha256": "3ffffa5c863e7960358ade2755fdf3e5c04e1c2f2c9ab74f70643a096938c557",
+          "bytes": 5343
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/hashing/double_hash_hash_table.cpp",
+          "upstream_path": "hashing/double_hash_hash_table.cpp",
+          "sha256": "0a411fc1fdbc2a370f370d426264029e3360a14113b7ecb3f013a02c320ba024",
+          "bytes": 8675
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/hashing/linear_probing_hash_table.cpp",
+          "upstream_path": "hashing/linear_probing_hash_table.cpp",
+          "sha256": "c1500527b66c54745a4bdaba7de7fb53485b689d5e308ac4c6cbd26630c2cdd7",
+          "bytes": 7915
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/hashing/md5.cpp",
+          "upstream_path": "hashing/md5.cpp",
+          "sha256": "1698539cc2a2fe16ba6ec2f67bf1c86130f3f43cd7e9a2f574b63cb685a89900",
+          "bytes": 14130
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/hashing/quadratic_probing_hash_table.cpp",
+          "upstream_path": "hashing/quadratic_probing_hash_table.cpp",
+          "sha256": "ed510406995aa5bc1a2ab6baf37eef4d817b5802a0bfa5734bfcd1f582c85dc3",
+          "bytes": 8822
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/hashing/sha1.cpp",
+          "upstream_path": "hashing/sha1.cpp",
+          "sha256": "50aed4a9826c338909a884a41e63617c44cc505a2ce536c5ecc98cb7d26a0078",
+          "bytes": 10782
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/hashing/sha256.cpp",
+          "upstream_path": "hashing/sha256.cpp",
+          "sha256": "db25a59b4fde3dd867ccf50a49c4ca4b6edc024c91080f002f7eae47f30831f6",
+          "bytes": 10865
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/machine_learning/CMakeLists.txt",
+          "upstream_path": "machine_learning/CMakeLists.txt",
+          "sha256": "d0a8e6bc7d87448c544cbe77e701aaffbbc69b8d09c453402af2ba663faf9e98",
+          "bytes": 851
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/machine_learning/a_star_search.cpp",
+          "upstream_path": "machine_learning/a_star_search.cpp",
+          "sha256": "5c3a822be0fb6047961d44d64736832ee97c9d166f2f02e02f486b0fe5b6d265",
+          "bytes": 26515
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/machine_learning/adaline_learning.cpp",
+          "upstream_path": "machine_learning/adaline_learning.cpp",
+          "sha256": "5a04e4e6b9d232cb113f526e7b8b888bf183d6c5cde00afbbd50a2d42eee46ce",
+          "bytes": 13021
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/machine_learning/iris.csv",
+          "upstream_path": "machine_learning/iris.csv",
+          "sha256": "fb0628fc1e3ed1f5fce0db0d4862ae40554574d892432b736cbac48e7b8bf93b",
+          "bytes": 2630
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/machine_learning/k_nearest_neighbors.cpp",
+          "upstream_path": "machine_learning/k_nearest_neighbors.cpp",
+          "sha256": "eff9204c2fb1ee263c93d33138e101e6557109e8f19578d8bc3e029f0e2ecde5",
+          "bytes": 6723
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/machine_learning/kohonen_som_topology.cpp",
+          "upstream_path": "machine_learning/kohonen_som_topology.cpp",
+          "sha256": "de314882465e11d42595c1ab7e5ae93c98c89766acc0446c4b13da2d16b50db5",
+          "bytes": 21766
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/machine_learning/kohonen_som_trace.cpp",
+          "upstream_path": "machine_learning/kohonen_som_trace.cpp",
+          "sha256": "7698f6c021906e7d79e8e1d5ac9b6b4e0f0df18a049940fd92cf1229b2dc09bc",
+          "bytes": 16408
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/machine_learning/neural_network.cpp",
+          "upstream_path": "machine_learning/neural_network.cpp",
+          "sha256": "68fb2ec1f47dbbc7d133cec87ab29f976e05e937a2b23acc401d53b75c19e48d",
+          "bytes": 33545
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/machine_learning/ordinary_least_squares_regressor.cpp",
+          "upstream_path": "machine_learning/ordinary_least_squares_regressor.cpp",
+          "sha256": "7cf9a95c0bdd328cafd41e6f6a452b295339be73cd47060329c92663068bf673",
+          "bytes": 14284
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/machine_learning/vector_ops.hpp",
+          "upstream_path": "machine_learning/vector_ops.hpp",
+          "sha256": "7a5a96833180876a562b564d82328f5178743e7c8ddda4c889b38c4d7f0f1933",
+          "bytes": 18250
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/math/CMakeLists.txt",
+          "upstream_path": "math/CMakeLists.txt",
+          "sha256": "1366a0ab99b695261e094db1d500c5a4d850ccf566b9e17da3932748ad93e3bc",
+          "bytes": 839
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/math/README.md",
+          "upstream_path": "math/README.md",
+          "sha256": "a5f47a7d02cac62f62ea0c9042a2b7ae525fb2de08dfe89a80a69ebeef7f0920",
+          "bytes": 734
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/math/aliquot_sum.cpp",
+          "upstream_path": "math/aliquot_sum.cpp",
+          "sha256": "aad71e4a2c48c50ddcc4d3418c5aa6d84434c504ace371092ffc064d6d995bbe",
+          "bytes": 1679
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/math/approximate_pi.cpp",
+          "upstream_path": "math/approximate_pi.cpp",
+          "sha256": "2234113ecf89162c4e0682b2f69677744abfb0b1e7be64cc46c4baee1180a2bb",
+          "bytes": 2385
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/math/area.cpp",
+          "upstream_path": "math/area.cpp",
+          "sha256": "a969d536f6cb2ba3e8f1bc5649811d8a6f2e271e43b6c5c52e721c45a083762c",
+          "bytes": 10491
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/math/armstrong_number.cpp",
+          "upstream_path": "math/armstrong_number.cpp",
+          "sha256": "983a7864f95f4c8d7a2af046cf6f7dec0c0758d0214a862c95b59967d8bba1e6",
+          "bytes": 2664
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/math/binary_exponent.cpp",
+          "upstream_path": "math/binary_exponent.cpp",
+          "sha256": "6bb39b49d87095240341c37b9728a21870d314dc36b493530fa2a4bd85677129",
+          "bytes": 1816
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/math/binomial_calculate.cpp",
+          "upstream_path": "math/binomial_calculate.cpp",
+          "sha256": "cfc3f2bee83c5d1b3a86bd132485f283fdada4f82e08c2d6a69005251d7208ec",
+          "bytes": 2398
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/math/check_amicable_pair.cpp",
+          "upstream_path": "math/check_amicable_pair.cpp",
+          "sha256": "58b5f6ffcc10f2788451105fe68781451423cb4ffe22b900865ad3a4162b2499",
+          "bytes": 2473
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/math/check_factorial.cpp",
+          "upstream_path": "math/check_factorial.cpp",
+          "sha256": "044940577bd21d8ac727634cb9531241d89a7dfe1573c8644a005e90f4cf47bc",
+          "bytes": 1936
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/math/check_prime.cpp",
+          "upstream_path": "math/check_prime.cpp",
+          "sha256": "813876dd42927020422256a37513dc4865a38f97c12b7281d73c96ea67927848",
+          "bytes": 2735
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/math/complex_numbers.cpp",
+          "upstream_path": "math/complex_numbers.cpp",
+          "sha256": "cfbdd6fe037593b7ab38cbe47953d1a3c200773df1e6309d8470983957adb00e",
+          "bytes": 9501
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/math/double_factorial.cpp",
+          "upstream_path": "math/double_factorial.cpp",
+          "sha256": "636a826344831c6574dc618aa9cbdb06a321c853870695f6d040a5fd52d34de4",
+          "bytes": 1729
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/math/eratosthenes.cpp",
+          "upstream_path": "math/eratosthenes.cpp",
+          "sha256": "d1d6aedfe984e843cfff358fbdcfcbaa723a37bbbededf45e33c87a5c813be30",
+          "bytes": 3497
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/math/eulers_totient_function.cpp",
+          "upstream_path": "math/eulers_totient_function.cpp",
+          "sha256": "eee0ad1235b4b60a783789ef2359f4244d92ef187f0ec3faa21974f9e80278f1",
+          "bytes": 2144
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/math/extended_euclid_algorithm.cpp",
+          "upstream_path": "math/extended_euclid_algorithm.cpp",
+          "sha256": "c2fbc0a3b995648baace79bb77d4f5e3d95caaf37745335ede335f696740d91b",
+          "bytes": 2481
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/math/factorial.cpp",
+          "upstream_path": "math/factorial.cpp",
+          "sha256": "7397e47d04dea9b1b330dff69708eb18b917157fbbd2bf8ddd25f8e99184b648",
+          "bytes": 1500
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/math/factorial_memoization.cpp",
+          "upstream_path": "math/factorial_memoization.cpp",
+          "sha256": "833e812498fdbe222ba4822b437b455a38d6b1efb201c87ac75a426b10bf7584",
+          "bytes": 1930
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/math/fast_power.cpp",
+          "upstream_path": "math/fast_power.cpp",
+          "sha256": "8f0c5cc08a21c729a1fb6d61cc148a681ce2e2afb5acc64b6a86c87f693e159a",
+          "bytes": 2401
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/math/fibonacci.cpp",
+          "upstream_path": "math/fibonacci.cpp",
+          "sha256": "852faacf9ff89a44a787c6b1a9f0eed8aeafd873f8ba2a0a4531cd831b9316bc",
+          "bytes": 1727
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/math/fibonacci_fast.cpp",
+          "upstream_path": "math/fibonacci_fast.cpp",
+          "sha256": "a24d13eceae496a49e3519c10257be6a092e3c6925e42eba43a4dcde2ce67644",
+          "bytes": 5911
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/math/fibonacci_large.cpp",
+          "upstream_path": "math/fibonacci_large.cpp",
+          "sha256": "967a63d21452548910eadf4dc9e9241e6e564b778e27d2b41ce9758d43a8cdd7",
+          "bytes": 3129
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/math/fibonacci_matrix_exponentiation.cpp",
+          "upstream_path": "math/fibonacci_matrix_exponentiation.cpp",
+          "sha256": "322920de1343049869753989c1df31c11f737804e188965ab53dbcffcec70e10",
+          "bytes": 3604
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/math/fibonacci_sum.cpp",
+          "upstream_path": "math/fibonacci_sum.cpp",
+          "sha256": "ccda43fdbd049e8aaa43f8138999cc774b31917ede79bc9dad5a4deaadac252b",
+          "bytes": 3821
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/math/finding_number_of_digits_in_a_number.cpp",
+          "upstream_path": "math/finding_number_of_digits_in_a_number.cpp",
+          "sha256": "47afe7b303f52eb64e3d14981ad448ceb46f4c0dde163cf7de3049cc3b273ca4",
+          "bytes": 3337
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/math/gcd_iterative_euclidean.cpp",
+          "upstream_path": "math/gcd_iterative_euclidean.cpp",
+          "sha256": "c4d893b19654138be76906c2f1c9341112c98ba63dd4f48f9bf6c828b293d106",
+          "bytes": 1418
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/math/gcd_of_n_numbers.cpp",
+          "upstream_path": "math/gcd_of_n_numbers.cpp",
+          "sha256": "9047630fc12d6a34f76d7ec6c938bba8ed37fbae8ff1cbbe1614a4b79261a061",
+          "bytes": 3267
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/math/gcd_recursive_euclidean.cpp",
+          "upstream_path": "math/gcd_recursive_euclidean.cpp",
+          "sha256": "6436dbae624454f727a0e9982ca836a28d9ee619ce6a4663d491a0600f1514e4",
+          "bytes": 1242
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/math/integral_approximation.cpp",
+          "upstream_path": "math/integral_approximation.cpp",
+          "sha256": "9066bad4c2fa6684969e7b5e5cdf4895dfc1a6b74d8649b85b825e5e2515df39",
+          "bytes": 5614
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/math/integral_approximation2.cpp",
+          "upstream_path": "math/integral_approximation2.cpp",
+          "sha256": "19d52d7bc5c5d9ef67377c1d61048ada7eac84f5ce185f802428c334fd631b35",
+          "bytes": 7355
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/math/inv_sqrt.cpp",
+          "upstream_path": "math/inv_sqrt.cpp",
+          "sha256": "9377b8eda05dbfc1da8455cc8f41ae923d9150a16c0e01b583de9a6e0ffadbe5",
+          "bytes": 3986
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/math/iterative_factorial.cpp",
+          "upstream_path": "math/iterative_factorial.cpp",
+          "sha256": "47a9a090869e7cdd43bd51c64e51fccea64c3135f3b314aedda4fe34794ddcd7",
+          "bytes": 3123
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/math/large_factorial.cpp",
+          "upstream_path": "math/large_factorial.cpp",
+          "sha256": "0f32f98a5c1c818932198e0d024f9a4b806f8379ac0bbace4efa20e48cfce9ab",
+          "bytes": 3388
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/math/large_number.h",
+          "upstream_path": "math/large_number.h",
+          "sha256": "9e57aca6a5bc7468fd464af8511d934206d8de3b7214771933a476385f713077",
+          "bytes": 8127
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/math/largest_power.cpp",
+          "upstream_path": "math/largest_power.cpp",
+          "sha256": "57cc4e1e20d8ee8a6b727c77e7069700d625788a19b06937164a254d3a284622",
+          "bytes": 1972
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/math/lcm_sum.cpp",
+          "upstream_path": "math/lcm_sum.cpp",
+          "sha256": "80915c1e599917365ea339cb5f744fcb8ea0a7ef7d1f5690dc4354b12db99b48",
+          "bytes": 2820
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/math/least_common_multiple.cpp",
+          "upstream_path": "math/least_common_multiple.cpp",
+          "sha256": "8ce1b34d10582013677f89c68067e4ec5d3705411f66696147fb844d8a23f161",
+          "bytes": 2304
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/math/linear_recurrence_matrix.cpp",
+          "upstream_path": "math/linear_recurrence_matrix.cpp",
+          "sha256": "76faf63611bb8954ba60890604c14e024ca9e6ace572419a8f24dc729548e6a4",
+          "bytes": 14774
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/math/magic_number.cpp",
+          "upstream_path": "math/magic_number.cpp",
+          "sha256": "4fe589d61b30779f2afdface6b3e6100187a1aa18bc6768f347bcd35126e8c3c",
+          "bytes": 2453
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/math/miller_rabin.cpp",
+          "upstream_path": "math/miller_rabin.cpp",
+          "sha256": "a0e7ae4d941a646a97d02e1d16547e852618b4f2b32416d0a0084b5a038ccefa",
+          "bytes": 5857
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/math/modular_division.cpp",
+          "upstream_path": "math/modular_division.cpp",
+          "sha256": "574d2310949a1c4d2d67a959ab6bc6025932c7e0f1a41b64e4892b8b4f2c2e2e",
+          "bytes": 3789
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/math/modular_exponentiation.cpp",
+          "upstream_path": "math/modular_exponentiation.cpp",
+          "sha256": "1cc515c106051c2c790bb4f2476d70ef1f18759e64f8b84e27c1929ac99f1b5f",
+          "bytes": 2391
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/math/modular_inverse_fermat_little_theorem.cpp",
+          "upstream_path": "math/modular_inverse_fermat_little_theorem.cpp",
+          "sha256": "81c2d01b52d4de19997bdf1661c02e5f1abc0af4e404381383012917f8330284",
+          "bytes": 4200
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/math/modular_inverse_simple.cpp",
+          "upstream_path": "math/modular_inverse_simple.cpp",
+          "sha256": "33444fb2dd2ee43d5fdbef85192f9bb5e65d171edf4e256a3cabaaa367114f53",
+          "bytes": 1529
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/math/n_bonacci.cpp",
+          "upstream_path": "math/n_bonacci.cpp",
+          "sha256": "71307203d92374675ab33343f132763e0f2acf58407660abdffefe3233e376ba",
+          "bytes": 3212
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/math/n_choose_r.cpp",
+          "upstream_path": "math/n_choose_r.cpp",
+          "sha256": "3faa632bb65e7061f271fba88df2d0c9c8f1e2feabd73ac41192200f1b8ddd33",
+          "bytes": 2356
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/math/ncr_modulo_p.cpp",
+          "upstream_path": "math/ncr_modulo_p.cpp",
+          "sha256": "173412b05c7e3e48c561d933d4d439cdaef3d98d5a4d2222118789d559b1ef6b",
+          "bytes": 6004
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/math/number_of_positive_divisors.cpp",
+          "upstream_path": "math/number_of_positive_divisors.cpp",
+          "sha256": "a22fd58f5d7e9d55cb3c1a8a6412f666452ed855fafeaeee3a375de5778223a5",
+          "bytes": 2944
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/math/perimeter.cpp",
+          "upstream_path": "math/perimeter.cpp",
+          "sha256": "82c45d88f930027eb14770d7d60f872fde4f1df155810131b6cf85d45299619f",
+          "bytes": 10202
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/math/power_for_huge_numbers.cpp",
+          "upstream_path": "math/power_for_huge_numbers.cpp",
+          "sha256": "114ff60540a31e10e48fd2af0ed42fc30185904514b6611543157f7229810086",
+          "bytes": 2111
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/math/power_of_two.cpp",
+          "upstream_path": "math/power_of_two.cpp",
+          "sha256": "b011b2669c989c019adc48da0e1eb6633aac37884fa07504063d87522929457f",
+          "bytes": 2840
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/math/prime_factorization.cpp",
+          "upstream_path": "math/prime_factorization.cpp",
+          "sha256": "98bd388a87c2b3f15187fc201e2334c52d093a94124b3bb34102e92596079880",
+          "bytes": 1747
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/math/prime_numbers.cpp",
+          "upstream_path": "math/prime_numbers.cpp",
+          "sha256": "b4202c8ce8519fd5094cea33d6535e96f62ab2fe7037f3aa93d9cd31ab06f096",
+          "bytes": 951
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/math/primes_up_to_billion.cpp",
+          "upstream_path": "math/primes_up_to_billion.cpp",
+          "sha256": "59cd27b5ec98ef8fc70e4bd060b9af64400ed49f4934cbc61c3331a61ab403ca",
+          "bytes": 881
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/math/quadratic_equations_complex_numbers.cpp",
+          "upstream_path": "math/quadratic_equations_complex_numbers.cpp",
+          "sha256": "2245a9c94112c25ef547cd0aca465da4c0ebc52271edcb01f252c224739c6448",
+          "bytes": 6373
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/math/realtime_stats.cpp",
+          "upstream_path": "math/realtime_stats.cpp",
+          "sha256": "608c7aee5581ca81a12037207ad1785bad690020b3fe44b6caab4ddb0c2c8ca3",
+          "bytes": 5498
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/math/sieve_of_eratosthenes.cpp",
+          "upstream_path": "math/sieve_of_eratosthenes.cpp",
+          "sha256": "2041fe31fae53c67e6d320c8e161c78faaa94e104b2685d1e988b22606161c3f",
+          "bytes": 4121
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/math/sqrt_double.cpp",
+          "upstream_path": "math/sqrt_double.cpp",
+          "sha256": "354908364c65851b33479ea0851930116f88851756f773b627eead443463643f",
+          "bytes": 1261
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/math/string_fibonacci.cpp",
+          "upstream_path": "math/string_fibonacci.cpp",
+          "sha256": "da2d92313dfbb1dc2cbdada7a55c0b2cac2781a41c428fe164a2721971497d90",
+          "bytes": 2054
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/math/sum_of_binomial_coefficient.cpp",
+          "upstream_path": "math/sum_of_binomial_coefficient.cpp",
+          "sha256": "340bef44f64bc41b0c86835d393fd4bd8e511791cec542f1829a69a9a024bcdc",
+          "bytes": 1875
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/math/sum_of_digits.cpp",
+          "upstream_path": "math/sum_of_digits.cpp",
+          "sha256": "936a307a558c037ab361dd1910f21589b1cbeb5e20330097550b61c0c052b942",
+          "bytes": 1636
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/math/vector_cross_product.cpp",
+          "upstream_path": "math/vector_cross_product.cpp",
+          "sha256": "f23a9d27619196b2c65996bb59da1919f2bbdc5ac764c509a70b7a51c3feef3d",
+          "bytes": 4404
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/math/volume.cpp",
+          "upstream_path": "math/volume.cpp",
+          "sha256": "56a3ebffa707608f2317bf0ddec9cd7e7a570d241ca5a8e3180650a2e8cc939f",
+          "bytes": 8204
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/numerical_methods/CMakeLists.txt",
+          "upstream_path": "numerical_methods/CMakeLists.txt",
+          "sha256": "4ac58be0ae0abe96ba076b2c5d3db892c398c0bb617eb03de92ff6a78a015cf7",
+          "bytes": 852
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/numerical_methods/babylonian_method.cpp",
+          "upstream_path": "numerical_methods/babylonian_method.cpp",
+          "sha256": "a7d14a48a5b446f7bf1658fb42e5210331f35f22bd1b448a85f1592e93f5fb84",
+          "bytes": 2884
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/numerical_methods/bisection_method.cpp",
+          "upstream_path": "numerical_methods/bisection_method.cpp",
+          "sha256": "c33ba1a8da579a29436b853d325354b0033e3395f46265d7335b77341a519a50",
+          "bytes": 2046
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/numerical_methods/brent_method_extrema.cpp",
+          "upstream_path": "numerical_methods/brent_method_extrema.cpp",
+          "sha256": "b1d9f510ddb244ffc2befa57f6244db1e07c208b4a9f556c0398921565895914",
+          "bytes": 5718
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/numerical_methods/composite_simpson_rule.cpp",
+          "upstream_path": "numerical_methods/composite_simpson_rule.cpp",
+          "sha256": "74c4fc61877360a8c120b027faad4e509ec251f7d31d8e357fd61cec8bf27f06",
+          "bytes": 7861
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/numerical_methods/durand_kerner_roots.cpp",
+          "upstream_path": "numerical_methods/durand_kerner_roots.cpp",
+          "sha256": "fe7f459ee3a14d4e400ac23b97c701fc1616861ba6eb8aa7ea86b3db911cf4ac",
+          "bytes": 11243
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/numerical_methods/false_position.cpp",
+          "upstream_path": "numerical_methods/false_position.cpp",
+          "sha256": "946bcfe5649d66362c597a8366b858a3098ea0aa9ee1414f830c06dc955343a2",
+          "bytes": 3986
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/numerical_methods/fast_fourier_transform.cpp",
+          "upstream_path": "numerical_methods/fast_fourier_transform.cpp",
+          "sha256": "8a08fc34fe8837bc953483be4f40b2012bb9b3613ad5e9b4c327cc1c38c1cae6",
+          "bytes": 5223
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/numerical_methods/gaussian_elimination.cpp",
+          "upstream_path": "numerical_methods/gaussian_elimination.cpp",
+          "sha256": "83c4e17ee5a6083529b3378fb85083a11b71672d775fa2e81aee22d739dd9fb5",
+          "bytes": 2161
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/numerical_methods/golden_search_extrema.cpp",
+          "upstream_path": "numerical_methods/golden_search_extrema.cpp",
+          "sha256": "6bcc23cb9ccf699a9d156d4e9d67a28bef6e14fcaeb3c1af19efca282536cb7c",
+          "bytes": 4107
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/numerical_methods/gram_schmidt.cpp",
+          "upstream_path": "numerical_methods/gram_schmidt.cpp",
+          "sha256": "ea97ac397e46b31a9579ce79157e14b376779235936d683d3462a01f13787186",
+          "bytes": 9169
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/numerical_methods/inverse_fast_fourier_transform.cpp",
+          "upstream_path": "numerical_methods/inverse_fast_fourier_transform.cpp",
+          "sha256": "5679516ee06a48f40de89a6078e582703bd2f554785ee8776226ebf98bf4df50",
+          "bytes": 4860
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/numerical_methods/lu_decompose.cpp",
+          "upstream_path": "numerical_methods/lu_decompose.cpp",
+          "sha256": "56e7d7e7210351255a174e7d6ff515d4d052a7983ebe29e8eb5a12c9c9695edc",
+          "bytes": 2587
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/numerical_methods/lu_decomposition.h",
+          "upstream_path": "numerical_methods/lu_decomposition.h",
+          "sha256": "9c6686cfcdb6212031b623bd3c6719e18d8f2ff184d557b898e95e7dd2afb54d",
+          "bytes": 2726
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/numerical_methods/midpoint_integral_method.cpp",
+          "upstream_path": "numerical_methods/midpoint_integral_method.cpp",
+          "sha256": "1df42f5962495e18d8c08544001557ad9f043f85706a24a0594a05d9a000fac8",
+          "bytes": 7565
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/numerical_methods/newton_raphson_method.cpp",
+          "upstream_path": "numerical_methods/newton_raphson_method.cpp",
+          "sha256": "1ea7425f1652c3d2e37666f5354ba7d4b248146228781c0f316138d43efe509f",
+          "bytes": 1634
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/numerical_methods/ode_forward_euler.cpp",
+          "upstream_path": "numerical_methods/ode_forward_euler.cpp",
+          "sha256": "2d6ac49b6610ba697f3a0b2cd9f8feec0ff5bf39380b8a5f47040a84689e809b",
+          "bytes": 6783
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/numerical_methods/ode_midpoint_euler.cpp",
+          "upstream_path": "numerical_methods/ode_midpoint_euler.cpp",
+          "sha256": "bb9bfe6c9e12765936d0aab059190c54310590b6ab88fc691dc9ac7ab1a27630",
+          "bytes": 6645
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/numerical_methods/ode_semi_implicit_euler.cpp",
+          "upstream_path": "numerical_methods/ode_semi_implicit_euler.cpp",
+          "sha256": "6362831b89c6c4856cc508ab3871aacfa6d245c7177efef2fb3824f5d94ce94a",
+          "bytes": 6779
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/numerical_methods/qr_decompose.h",
+          "upstream_path": "numerical_methods/qr_decompose.h",
+          "sha256": "c41b3c2d4f9c020a8eda49844696e2897cb7a442ee4e41f3002b9d1d506bd614",
+          "bytes": 6259
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/numerical_methods/qr_decomposition.cpp",
+          "upstream_path": "numerical_methods/qr_decomposition.cpp",
+          "sha256": "25793b6529ca5b22b08eb35c6b2a0496e521232c4d53d866152442750489c641",
+          "bytes": 1443
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/numerical_methods/qr_eigen_values.cpp",
+          "upstream_path": "numerical_methods/qr_eigen_values.cpp",
+          "sha256": "d8aa28024535404821bdef579a90607efd336d7e1f543535c8c6c190bc1b2c04",
+          "bytes": 8739
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/numerical_methods/rungekutta.cpp",
+          "upstream_path": "numerical_methods/rungekutta.cpp",
+          "sha256": "f62952f657a421ec6ba60bbcf9773bca8ae10b5bf2067bd0d94a00b22057f1fc",
+          "bytes": 4088
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/numerical_methods/successive_approximation.cpp",
+          "upstream_path": "numerical_methods/successive_approximation.cpp",
+          "sha256": "ca3affbb143c085fa7f82603abd5f99d7fe65fce881d14b7c6e8b940efc6f227",
+          "bytes": 906
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/operations_on_datastructures/CMakeLists.txt",
+          "upstream_path": "operations_on_datastructures/CMakeLists.txt",
+          "sha256": "1a908b234af01e588af193441fecb3e7b5bad53100ac9eedafad5269c0138952",
+          "bytes": 764
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/operations_on_datastructures/array_left_rotation.cpp",
+          "upstream_path": "operations_on_datastructures/array_left_rotation.cpp",
+          "sha256": "fb7bd96e95ae19940162996f4a060dcc24671c2669f9aba2a3f6288033e34d17",
+          "bytes": 5295
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/operations_on_datastructures/array_right_rotation.cpp",
+          "upstream_path": "operations_on_datastructures/array_right_rotation.cpp",
+          "sha256": "76d9eeb2e430afabb71a3e4262d125ae45508ae866a6ee253a2a0bf8b753fed2",
+          "bytes": 5344
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/operations_on_datastructures/circular_linked_list.cpp",
+          "upstream_path": "operations_on_datastructures/circular_linked_list.cpp",
+          "sha256": "1a83e737d18850103514573d910690d26a435734ffafa50d32ceab1e37fc1745",
+          "bytes": 10118
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/operations_on_datastructures/circular_queue_using_array.cpp",
+          "upstream_path": "operations_on_datastructures/circular_queue_using_array.cpp",
+          "sha256": "ce32fedd5b4d5caede76bb4bcf61d583a2eb69dee400d302c5cf311a6b1b1b95",
+          "bytes": 1035
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/operations_on_datastructures/get_size_of_linked_list.cpp",
+          "upstream_path": "operations_on_datastructures/get_size_of_linked_list.cpp",
+          "sha256": "f1140aacd5c12f2bc8320e024de4cf78307e713de4d85b5bf4351a35123f6a1a",
+          "bytes": 1396
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/operations_on_datastructures/inorder_successor_of_bst.cpp",
+          "upstream_path": "operations_on_datastructures/inorder_successor_of_bst.cpp",
+          "sha256": "a9b4b67bced032c15e88aac0b01a79bc1edca168d92703542f15c278b606e030",
+          "bytes": 14652
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/operations_on_datastructures/intersection_of_two_arrays.cpp",
+          "upstream_path": "operations_on_datastructures/intersection_of_two_arrays.cpp",
+          "sha256": "500e0f668f0e65accce0687d5ac04407f30dc05a546593ed380d3dd7c007efcf",
+          "bytes": 7090
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/operations_on_datastructures/reverse_a_linked_list_using_recusion.cpp",
+          "upstream_path": "operations_on_datastructures/reverse_a_linked_list_using_recusion.cpp",
+          "sha256": "e40f2db7c125952fd100496be62b833b540af5db09ae5690b921f76a985d7689",
+          "bytes": 969
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/operations_on_datastructures/reverse_binary_tree.cpp",
+          "upstream_path": "operations_on_datastructures/reverse_binary_tree.cpp",
+          "sha256": "590e253b21c47efef772640e45d91fc12e1754f70ef910398503a431eb82fa41",
+          "bytes": 8994
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/operations_on_datastructures/selectionsortlinkedlist.cpp",
+          "upstream_path": "operations_on_datastructures/selectionsortlinkedlist.cpp",
+          "sha256": "2789fc76753553b8a4c8322d76850d5792dec05eba0ae762dc4d50853ea13b1e",
+          "bytes": 6285
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/operations_on_datastructures/trie_multiple_search.cpp",
+          "upstream_path": "operations_on_datastructures/trie_multiple_search.cpp",
+          "sha256": "5d13d33b99af9b671bae0ee1fd3e5f796c5c98624d703d4a20632a263c528b96",
+          "bytes": 17119
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/operations_on_datastructures/union_of_two_arrays.cpp",
+          "upstream_path": "operations_on_datastructures/union_of_two_arrays.cpp",
+          "sha256": "c62159766689f349933b266c2f40f2bfe09429667fe1a1ebc18a2d07feb95389",
+          "bytes": 7964
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/others/CMakeLists.txt",
+          "upstream_path": "others/CMakeLists.txt",
+          "sha256": "7ff53bcad0f8998b2991c12b871597bb8d8f65cdfc48b83584a751e2b68f6771",
+          "bytes": 841
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/others/buzz_number.cpp",
+          "upstream_path": "others/buzz_number.cpp",
+          "sha256": "ffe1cec9bbc05f964af8259c5cb5d09f2dec2019af90d68e005ff6dfb6313b77",
+          "bytes": 449
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/others/decimal_to_binary.cpp",
+          "upstream_path": "others/decimal_to_binary.cpp",
+          "sha256": "6e6821912b3110ef1daa353a958d926815e304ff3967cfb998841b793bdf2ca5",
+          "bytes": 1231
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/others/decimal_to_hexadecimal.cpp",
+          "upstream_path": "others/decimal_to_hexadecimal.cpp",
+          "sha256": "19ea3e3af5fda1daea49f8cf156bc921f2a0efdd103c34a7fbd6c923c7ded80e",
+          "bytes": 969
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/others/decimal_to_roman_numeral.cpp",
+          "upstream_path": "others/decimal_to_roman_numeral.cpp",
+          "sha256": "e3d801a97713bdd2e711b697fa5d898e27eb5f3f30dd68758d10d8ae9f9ce630",
+          "bytes": 3101
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/others/easter.cpp",
+          "upstream_path": "others/easter.cpp",
+          "sha256": "6cabcc4e6739351f3c194ac5811a669814bbc4550adc40b473690f6a85f3beff",
+          "bytes": 3601
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/others/fast_integer_input.cpp",
+          "upstream_path": "others/fast_integer_input.cpp",
+          "sha256": "e8f6ffa2332c07ee2b34ed549aad4071ef0799cd3cfe14e06a6943c46c351b21",
+          "bytes": 1103
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/others/happy_number.cpp",
+          "upstream_path": "others/happy_number.cpp",
+          "sha256": "547cfe1f7ea41c2a0f471d7bb44363cdd9d12055b269bf9d1c3374cb723dc21e",
+          "bytes": 924
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/others/iterative_tree_traversals.cpp",
+          "upstream_path": "others/iterative_tree_traversals.cpp",
+          "sha256": "8face129963f103009950b1e2ddccc35c90662f657c450ead023ef2e72a214bf",
+          "bytes": 14993
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/others/kadanes3.cpp",
+          "upstream_path": "others/kadanes3.cpp",
+          "sha256": "d9d5f5d6ec51491f96ec7b09b004bd99100e8a939f96b30a1e8c41fd7e3a8fee",
+          "bytes": 2775
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/others/kelvin_to_celsius.cpp",
+          "upstream_path": "others/kelvin_to_celsius.cpp",
+          "sha256": "1a77c7e51b62da1275b5929551797b4dcaee4151fccdc8d0cca3477abf198dbd",
+          "bytes": 2803
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/others/lfu_cache.cpp",
+          "upstream_path": "others/lfu_cache.cpp",
+          "sha256": "8dbc96b21ea64617012d3805429265828a14136b2b3cd6f45f495efe0bb75e42",
+          "bytes": 8691
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/others/longest_substring_without_repeating_characters.cpp",
+          "upstream_path": "others/longest_substring_without_repeating_characters.cpp",
+          "sha256": "871a60daf25d7dddc5d66ddf57fac23c1ce639393987f03cb97f5d0af376a3a5",
+          "bytes": 3823
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/others/lru_cache.cpp",
+          "upstream_path": "others/lru_cache.cpp",
+          "sha256": "4b70bb4e8e91d9075e74410fa596726187d777ca42b9c99f3699e6db3f7b76b8",
+          "bytes": 7882
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/others/lru_cache2.cpp",
+          "upstream_path": "others/lru_cache2.cpp",
+          "sha256": "bdb613436775d87d99ce61ef8408969e50c08ba03612f9355065241899f1088d",
+          "bytes": 7232
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/others/matrix_exponentiation.cpp",
+          "upstream_path": "others/matrix_exponentiation.cpp",
+          "sha256": "31ead83ddce83bc43e348957b09ccea26138b790f58b6a955a8edafaf72f90c2",
+          "bytes": 3937
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/others/palindrome_of_number.cpp",
+          "upstream_path": "others/palindrome_of_number.cpp",
+          "sha256": "14ff81ee3aa9ec64e81832e00b7553f385fb2cbf1e3a01d6b807747b68f99805",
+          "bytes": 780
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/others/paranthesis_matching.cpp",
+          "upstream_path": "others/paranthesis_matching.cpp",
+          "sha256": "6f90816895bfc03e7306c483ad840cc48173bfeeacfb7145427f551e1891b436",
+          "bytes": 1716
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/others/pascal_triangle.cpp",
+          "upstream_path": "others/pascal_triangle.cpp",
+          "sha256": "3d98e859353f72a9dcc3cfa2be87302ac390c55fe909061a4aef27ec11869112",
+          "bytes": 1749
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/others/postfix_evaluation.cpp",
+          "upstream_path": "others/postfix_evaluation.cpp",
+          "sha256": "439d90003a8a5bca6863950f0ec8466d96f4a49de3fc1db2c49c3c6427b240b9",
+          "bytes": 5892
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/others/primality_test.cpp",
+          "upstream_path": "others/primality_test.cpp",
+          "sha256": "ce87e8f3e273db9c2710dafaa6b7ecb56a20745ae4dc2eeb22037b3cfe7f46f8",
+          "bytes": 1124
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/others/recursive_tree_traversal.cpp",
+          "upstream_path": "others/recursive_tree_traversal.cpp",
+          "sha256": "6c89e748e597519f56531c7ac1decfa6ea981f9358b3d2e4db5180cf72bb95fe",
+          "bytes": 14601
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/others/smallest_circle.cpp",
+          "upstream_path": "others/smallest_circle.cpp",
+          "sha256": "a6f6c094e85be9c1043b0f69a89eee95295ddd425032b9cb783a8e12f54bf5e9",
+          "bytes": 6838
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/others/sparse_matrix.cpp",
+          "upstream_path": "others/sparse_matrix.cpp",
+          "sha256": "96bd1ad801ec2e3e1d0867e801b0b2597b6bed89013e674c350a53f3837cb736",
+          "bytes": 1207
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/others/spiral_print.cpp",
+          "upstream_path": "others/spiral_print.cpp",
+          "sha256": "b227debe93cf43741dca67eb363bbe3b13b02e639eca59609fce9486a2fe4aa4",
+          "bytes": 1967
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/others/stairs_pattern.cpp",
+          "upstream_path": "others/stairs_pattern.cpp",
+          "sha256": "b3416e048000ac2311b9d094071a4fe502997f2538309b93273c93374b712b84",
+          "bytes": 725
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/others/tower_of_hanoi.cpp",
+          "upstream_path": "others/tower_of_hanoi.cpp",
+          "sha256": "fa3a9412a1f762d9fb8a81528f6494a7c87287ef2de1a88220f370d0f9c84d6d",
+          "bytes": 1871
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/others/vector_important_functions.cpp",
+          "upstream_path": "others/vector_important_functions.cpp",
+          "sha256": "44ee0cfc5c014c8b2cef22ed27854f58d6cccead9f6ac6d39acfbb1faf8102a2",
+          "bytes": 1277
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/physics/CMakeLists.txt",
+          "upstream_path": "physics/CMakeLists.txt",
+          "sha256": "29f8d95724a41c151f95a5321cd240fadf240cdb80b1ea4b48c6b2e6ab946949",
+          "bytes": 744
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/physics/ground_to_ground_projectile_motion.cpp",
+          "upstream_path": "physics/ground_to_ground_projectile_motion.cpp",
+          "sha256": "8e3199d138ad34c39a8a46520fdd982bd3e92c70a7b599d289273cc5f61d37cf",
+          "bytes": 5813
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/probability/CMakeLists.txt",
+          "upstream_path": "probability/CMakeLists.txt",
+          "sha256": "d2643a794025667e3ade6a76c7f19cbb7abfd9d3f27d25e7cd01d7d8fca539a1",
+          "bytes": 846
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/probability/addition_rule.cpp",
+          "upstream_path": "probability/addition_rule.cpp",
+          "sha256": "ebc92ab057d776abec6e983199c5deba091b9df4f4896dd53f49f5b6ad03d3f0",
+          "bytes": 1164
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/probability/bayes_theorem.cpp",
+          "upstream_path": "probability/bayes_theorem.cpp",
+          "sha256": "3fd5f7225dad81cda0546db18fea6fb9aea583e355a86dab7b028ccbaa6bb49b",
+          "bytes": 886
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/probability/binomial_dist.cpp",
+          "upstream_path": "probability/binomial_dist.cpp",
+          "sha256": "c50e9ec8db952d9037db95cdaa17922227132fc00d2da08959a55050247a43e9",
+          "bytes": 2885
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/probability/exponential_dist.cpp",
+          "upstream_path": "probability/exponential_dist.cpp",
+          "sha256": "7dc4984e7febcad7a0c0a5203c2c5b58390aac8b48cdf3a39306607d19c66e60",
+          "bytes": 4753
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/probability/geometric_dist.cpp",
+          "upstream_path": "probability/geometric_dist.cpp",
+          "sha256": "c6ed453adfcd86af6ec8e92c007f6a5d5f6e78a0d550039086836315d4feee55",
+          "bytes": 9677
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/probability/poisson_dist.cpp",
+          "upstream_path": "probability/poisson_dist.cpp",
+          "sha256": "8ce2f4bb06967548b8714e07d878921af90b9c6f62b0ce36cc184ba8b45c5245",
+          "bytes": 1929
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/probability/windowed_median.cpp",
+          "upstream_path": "probability/windowed_median.cpp",
+          "sha256": "c509f8d6176387bcb4cf57d39ad4d1cb4ef888cbead66ec512cbcf8b0f6ea104",
+          "bytes": 9271
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/range_queries/CMakeLists.txt",
+          "upstream_path": "range_queries/CMakeLists.txt",
+          "sha256": "8bb2058cdc38acf03c81cc4bd5406e6538fa607a04a3bcd74466fc3afb487c49",
+          "bytes": 848
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/range_queries/fenwick_tree.cpp",
+          "upstream_path": "range_queries/fenwick_tree.cpp",
+          "sha256": "d6090f28985993bbdf093b3157fec39476577f231d63fe7961088437644ee762",
+          "bytes": 4001
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/range_queries/heavy_light_decomposition.cpp",
+          "upstream_path": "range_queries/heavy_light_decomposition.cpp",
+          "sha256": "0e4df147677a663392dd56b63dd57505f47ec7777535ebc4c17c26bc666a9581",
+          "bytes": 19892
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/range_queries/mo.cpp",
+          "upstream_path": "range_queries/mo.cpp",
+          "sha256": "1a60a93dabede3eac151a9594b8704fbaf6e1f5c8993b7b7efb7a388a5a043c5",
+          "bytes": 1402
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/range_queries/persistent_seg_tree_lazy_prop.cpp",
+          "upstream_path": "range_queries/persistent_seg_tree_lazy_prop.cpp",
+          "sha256": "9d9406caab5c58910345a050ff0fd82dbd260b69dadd767683d778895a3c3743",
+          "bytes": 12998
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/range_queries/prefix_sum_array.cpp",
+          "upstream_path": "range_queries/prefix_sum_array.cpp",
+          "sha256": "36cf3808bae1557c10b0e9e7997ae100c168a6b9f450940135a89a78703a7082",
+          "bytes": 2388
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/range_queries/segtree.cpp",
+          "upstream_path": "range_queries/segtree.cpp",
+          "sha256": "069c1e30d83cbf9d23c5af778c2e62114d070cac2cab649ab6b72723111821b2",
+          "bytes": 6813
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/range_queries/sparse_table_range_queries.cpp",
+          "upstream_path": "range_queries/sparse_table_range_queries.cpp",
+          "sha256": "ffa139686370d03682bb1a94c6c8a8e09ea0a25df6c004ff46abb8ee36ce56c0",
+          "bytes": 3255
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/search/CMakeLists.txt",
+          "upstream_path": "search/CMakeLists.txt",
+          "sha256": "a6ebe0ca52482abf02aff3955ccb83cbd34e3ff523d818f2fc12e2c4cddab1a2",
+          "bytes": 841
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/search/binary_search.cpp",
+          "upstream_path": "search/binary_search.cpp",
+          "sha256": "0a95af68f53a5828932526e18e9f412443eeea42d35352a700ecc7886206b1d4",
+          "bytes": 6027
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/search/exponential_search.cpp",
+          "upstream_path": "search/exponential_search.cpp",
+          "sha256": "5828f1f15bf69f7a4f1414cf5894b06802843c70ebcdd36623e54d58728d4821",
+          "bytes": 2837
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/search/fibonacci_search.cpp",
+          "upstream_path": "search/fibonacci_search.cpp",
+          "sha256": "8b1780a23eb9ca7e9c9d48c1b40a8e2d8006ebd9d2988e7dd0a9988754db7bc3",
+          "bytes": 3972
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/search/floyd_cycle_detection_algo.cpp",
+          "upstream_path": "search/floyd_cycle_detection_algo.cpp",
+          "sha256": "ea1f57b4967701f3677a5579d63401dd33511461c44369ea86b86f962e4ce3e7",
+          "bytes": 3083
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/search/hash_search.cpp",
+          "upstream_path": "search/hash_search.cpp",
+          "sha256": "0939dcff69ae44b36deec27b4141661a698527b19f54853c226c280d32496f9c",
+          "bytes": 3874
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/search/interpolation_search.cpp",
+          "upstream_path": "search/interpolation_search.cpp",
+          "sha256": "92c876d3756057c61e3305d4237d5f580f2ede6fafa61c5ae2d293439b09a159",
+          "bytes": 4783
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/search/interpolation_search2.cpp",
+          "upstream_path": "search/interpolation_search2.cpp",
+          "sha256": "63ada2ea137e41e04ffbdaef4181d7eb65f2385f8962220077a2ee85a618b968",
+          "bytes": 1420
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/search/jump_search.cpp",
+          "upstream_path": "search/jump_search.cpp",
+          "sha256": "fe689e042dd1da0cbc6e0e68471725b5e20684776fde5f54e97e3cfcaba50c54",
+          "bytes": 1320
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/search/linear_search.cpp",
+          "upstream_path": "search/linear_search.cpp",
+          "sha256": "10b88d44d81820f2ebb11d69cd81a63853266505d6ed2d8e61fb30c55828d8ab",
+          "bytes": 2736
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/search/longest_increasing_subsequence_using_binary_search.cpp",
+          "upstream_path": "search/longest_increasing_subsequence_using_binary_search.cpp",
+          "sha256": "3866c08966c1c03f96433ac45e4d9a51e82667f5558e129209295cfcd18aa8ba",
+          "bytes": 4367
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/search/median_search.cpp",
+          "upstream_path": "search/median_search.cpp",
+          "sha256": "ab79a6f57508115f14b74404f4b7f6e9c36da01af2faf19172fc28a1049cb97b",
+          "bytes": 4435
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/search/median_search2.cpp",
+          "upstream_path": "search/median_search2.cpp",
+          "sha256": "78bdcfd6d5e859065d2c252f20f294906d98ed771f649fd7ab6fa69158f16e36",
+          "bytes": 3981
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/search/saddleback_search.cpp",
+          "upstream_path": "search/saddleback_search.cpp",
+          "sha256": "6a8b0dead3ad44eefa831b9f839d5a4eb7d53b3641c3493aa82a1ae1ee05d743",
+          "bytes": 4346
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/search/sublist_search.cpp",
+          "upstream_path": "search/sublist_search.cpp",
+          "sha256": "52f772110fb6f5421944a994c57392d2444db34b1afdce455f9b08ee3f2d5bea",
+          "bytes": 12459
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/search/ternary_search.cpp",
+          "upstream_path": "search/ternary_search.cpp",
+          "sha256": "10d707a1d5b40d4b6b15bf15562d6bc276a9ce28fb472d7b7c08ffe92a1eab2d",
+          "bytes": 4035
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/search/text_search.cpp",
+          "upstream_path": "search/text_search.cpp",
+          "sha256": "591981e8db202baeadc184384651f95159cab224b30c77180ccf323ba2cd3a44",
+          "bytes": 3352
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/sorting/CMakeLists.txt",
+          "upstream_path": "sorting/CMakeLists.txt",
+          "sha256": "37fc2de640264fb10c2287f1581063bc85b96f8396d89e9d63fa023efb7a1a25",
+          "bytes": 874
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/sorting/bead_sort.cpp",
+          "upstream_path": "sorting/bead_sort.cpp",
+          "sha256": "2102aa03d145bfdfa42c15a493dbe36fac9b8f66f1fd4a9951c2237c148777fa",
+          "bytes": 1331
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/sorting/binary_insertion_sort.cpp",
+          "upstream_path": "sorting/binary_insertion_sort.cpp",
+          "sha256": "09e096cc5f1dcf08149ac84febeaa5b621798133e6e02b374f3c2f01fc587581",
+          "bytes": 5417
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/sorting/bitonic_sort.cpp",
+          "upstream_path": "sorting/bitonic_sort.cpp",
+          "sha256": "3fe85c1c3a1be0cd905bbdbdc3b85c291ff4f81ea0bcf4700d81738a9bb760e9",
+          "bytes": 2047
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/sorting/bogo_sort.cpp",
+          "upstream_path": "sorting/bogo_sort.cpp",
+          "sha256": "94d775e1ceafaf4bece41420f4eac94cb25f668768ca80fbbfc47f9df0fd4a36",
+          "bytes": 3474
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/sorting/bubble_sort.cpp",
+          "upstream_path": "sorting/bubble_sort.cpp",
+          "sha256": "68a2007c7337a50d8d5a85c40699967c5be59a9851851b537cde2904842700d2",
+          "bytes": 4518
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/sorting/bucket_sort.cpp",
+          "upstream_path": "sorting/bucket_sort.cpp",
+          "sha256": "3f0d8c7e6a8fb151582a4172abf959bdc6989c054fa0412ebed1ea6f3f4a7ce2",
+          "bytes": 1055
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/sorting/cocktail_selection_sort.cpp",
+          "upstream_path": "sorting/cocktail_selection_sort.cpp",
+          "sha256": "bf58c7f5dbca1ca8f7f638621a6fa933513ca70bd984660dad0f621a6b54cda0",
+          "bytes": 2759
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/sorting/comb_sort.cpp",
+          "upstream_path": "sorting/comb_sort.cpp",
+          "sha256": "777e1152fac4e1ac57e54b6b4af01d3f216cb0d6c1cb95523c73cea6cac333de",
+          "bytes": 2363
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/sorting/count_inversions.cpp",
+          "upstream_path": "sorting/count_inversions.cpp",
+          "sha256": "dc9c22e1629cd15bae5b0c883da6363ec6ef66bfbc273453d12bd8653a01ace2",
+          "bytes": 8936
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/sorting/counting_sort.cpp",
+          "upstream_path": "sorting/counting_sort.cpp",
+          "sha256": "6895adf82270f16c2ecf9035743c3c7547b5e2ec365c3056df59cc18c3b68906",
+          "bytes": 1371
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/sorting/counting_sort_string.cpp",
+          "upstream_path": "sorting/counting_sort_string.cpp",
+          "sha256": "cfba50c808b8234b0922c99b7b80233f633b7ed076f84bf402cccd9553c87111",
+          "bytes": 593
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/sorting/cycle_sort.cpp",
+          "upstream_path": "sorting/cycle_sort.cpp",
+          "sha256": "eed266c54801fa28a5491d1e2af3c4b38f45475cc1f7e0858d7eb8722c7a12b4",
+          "bytes": 4082
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/sorting/dnf_sort.cpp",
+          "upstream_path": "sorting/dnf_sort.cpp",
+          "sha256": "c82cdea66f99f16c31c75d86bc333d41f590c331b7c27d274c3b1a983f2233c6",
+          "bytes": 3274
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/sorting/gnome_sort.cpp",
+          "upstream_path": "sorting/gnome_sort.cpp",
+          "sha256": "8a18db9e38a3fadc76b727054aa87265fedcad7cbfefa6f674468fe588a5c201",
+          "bytes": 4090
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/sorting/heap_sort.cpp",
+          "upstream_path": "sorting/heap_sort.cpp",
+          "sha256": "b07955ad3fc8c4fbb591722dd24e473a67254a105011cadedcd47e80ec50c4ac",
+          "bytes": 3124
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/sorting/insertion_sort.cpp",
+          "upstream_path": "sorting/insertion_sort.cpp",
+          "sha256": "1d4f6e4dc0bd186d1a929f0caa2f41fe96d0725d591acf71eb3fd42e86ab541d",
+          "bytes": 5125
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/sorting/insertion_sort_recursive.cpp",
+          "upstream_path": "sorting/insertion_sort_recursive.cpp",
+          "sha256": "b252a2edb7d4d89ec6ea8f53299b236f1079a934c29a8ebcfb181362d1d55e84",
+          "bytes": 4276
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/sorting/library_sort.cpp",
+          "upstream_path": "sorting/library_sort.cpp",
+          "sha256": "59cfe7e046baa0305eff35e1ba77930d9216e663f9843a1ddd4e22a81029b84c",
+          "bytes": 2557
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/sorting/merge_insertion_sort.cpp",
+          "upstream_path": "sorting/merge_insertion_sort.cpp",
+          "sha256": "b11ee55a7ba039781d661a8d39ad66c0de3ab08f678d341a593a55cdc9b0b73b",
+          "bytes": 4457
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/sorting/merge_sort.cpp",
+          "upstream_path": "sorting/merge_sort.cpp",
+          "sha256": "b0e34f7f9ed8b2625173b7913eccdbd864c15f03b7a88a7dd3cc1274fd2aa57c",
+          "bytes": 2999
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/sorting/non_recursive_merge_sort.cpp",
+          "upstream_path": "sorting/non_recursive_merge_sort.cpp",
+          "sha256": "a68633fd6c7240098557d6b71eec4283e45e4e3903ae2236d2f4eb458205836e",
+          "bytes": 4180
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/sorting/numeric_string_sort.cpp",
+          "upstream_path": "sorting/numeric_string_sort.cpp",
+          "sha256": "f3afc23957e90f2e04c5e673d3c6a1899191b64dbbd52dc3829982985a20351c",
+          "bytes": 1449
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/sorting/odd_even_sort.cpp",
+          "upstream_path": "sorting/odd_even_sort.cpp",
+          "sha256": "d3ede4997fd4b6072a7e8e06d8ca57be91a5dbb6c7dfb5c23fb1678db2fad184",
+          "bytes": 1089
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/sorting/pancake_sort.cpp",
+          "upstream_path": "sorting/pancake_sort.cpp",
+          "sha256": "bcb88f01c32909b8321fab5f33fbf63fb50cc48d78b009287007674693aa2855",
+          "bytes": 4028
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/sorting/pigeonhole_sort.cpp",
+          "upstream_path": "sorting/pigeonhole_sort.cpp",
+          "sha256": "662e532606cc7e92e3a0bfa676c3e2be66e7367e07565093f67973991e8a80de",
+          "bytes": 3407
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/sorting/quick_sort.cpp",
+          "upstream_path": "sorting/quick_sort.cpp",
+          "sha256": "6bd6e559cb32f91466dedd6faec2c6db541ea9835c9f49fcc58aba8703a6ac2f",
+          "bytes": 8190
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/sorting/quick_sort_3.cpp",
+          "upstream_path": "sorting/quick_sort_3.cpp",
+          "sha256": "b9204da0cd1d3031849936e4f583210af2a0467a10eff0ec3287eff067a2e2f3",
+          "bytes": 5726
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/sorting/quick_sort_iterative.cpp",
+          "upstream_path": "sorting/quick_sort_iterative.cpp",
+          "sha256": "00739f7866e1fdcbc4e5524b9d33a2167f0b3bf4b8522d075c89b694007b3067",
+          "bytes": 3331
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/sorting/radix_sort.cpp",
+          "upstream_path": "sorting/radix_sort.cpp",
+          "sha256": "d3b4611020c6d4bec26dc42197171a9a8f9dac6237089744179c6030a8ee35de",
+          "bytes": 1347
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/sorting/radix_sort2.cpp",
+          "upstream_path": "sorting/radix_sort2.cpp",
+          "sha256": "fbb2f5e4072f408102ab84c44174cfe5c8713937f98309f096ca3b1775b1add8",
+          "bytes": 3878
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/sorting/random_pivot_quick_sort.cpp",
+          "upstream_path": "sorting/random_pivot_quick_sort.cpp",
+          "sha256": "1869540b10d352171aec2f3218a6f2168dd667fb60cd46afb7092dfe3b0f6364",
+          "bytes": 11901
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/sorting/recursive_bubble_sort.cpp",
+          "upstream_path": "sorting/recursive_bubble_sort.cpp",
+          "sha256": "68734c2c768aa0c8ecff77c800f044054a7b5d05cf206bd91817622e404488a5",
+          "bytes": 4784
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/sorting/selection_sort_iterative.cpp",
+          "upstream_path": "sorting/selection_sort_iterative.cpp",
+          "sha256": "36f3ff70b8ef48ffb442cd741b29887fe710441ff363e86c93846c9d4b611c96",
+          "bytes": 5553
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/sorting/selection_sort_recursive.cpp",
+          "upstream_path": "sorting/selection_sort_recursive.cpp",
+          "sha256": "cd9f781c21263007a4bad103d414f03760d8c1d7b0019eb68a367030245ed4b7",
+          "bytes": 5000
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/sorting/shell_sort.cpp",
+          "upstream_path": "sorting/shell_sort.cpp",
+          "sha256": "2c52ea25ab9c2528708d5dac00d64f72674dadf1c94bf994f389fb10dde671a6",
+          "bytes": 935
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/sorting/shell_sort2.cpp",
+          "upstream_path": "sorting/shell_sort2.cpp",
+          "sha256": "02651709de13853247b236c6b6e2fd8ad9f3591ba05597e49f98a2b6a56e4dc6",
+          "bytes": 7034
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/sorting/slow_sort.cpp",
+          "upstream_path": "sorting/slow_sort.cpp",
+          "sha256": "36edb939f4d1a6f373d9abea083459c930769b1f7c43fc6cb19a531cb389e8d5",
+          "bytes": 1582
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/sorting/stooge_sort.cpp",
+          "upstream_path": "sorting/stooge_sort.cpp",
+          "sha256": "68de4719e4b0f31dc5568e598aed6401d58b81640a0f25d27ebef674eef87705",
+          "bytes": 2182
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/sorting/strand_sort.cpp",
+          "upstream_path": "sorting/strand_sort.cpp",
+          "sha256": "91d945daba2fa1908fc48c99bc94e7dbf039124f6fe497742870891d99fa3c78",
+          "bytes": 3274
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/sorting/swap_sort.cpp",
+          "upstream_path": "sorting/swap_sort.cpp",
+          "sha256": "6e4edfdf0c309eb73f1d8c9351bcba16598353bafe4c6990cc54a6ee65580cbf",
+          "bytes": 1765
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/sorting/tim_sort.cpp",
+          "upstream_path": "sorting/tim_sort.cpp",
+          "sha256": "d62dee0c8ef9874d4864b834925e39e919a4d70dbe849df7f42e62f133e7e5aa",
+          "bytes": 3414
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/sorting/wave_sort.cpp",
+          "upstream_path": "sorting/wave_sort.cpp",
+          "sha256": "c6a05ffd1a2d31f41eb38732f3b24a46ba19b7294e2587a6cf149e0c7e93be98",
+          "bytes": 2919
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/sorting/wiggle_sort.cpp",
+          "upstream_path": "sorting/wiggle_sort.cpp",
+          "sha256": "ec65daf249de0450ee393e97b5c056102172962ff700a72258c9e25869b1db27",
+          "bytes": 3479
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/strings/CMakeLists.txt",
+          "upstream_path": "strings/CMakeLists.txt",
+          "sha256": "749597558f2b97ec40c10b65fcf64b1f24134309801b44164f2aaf1892ae06da",
+          "bytes": 842
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/strings/boyer_moore.cpp",
+          "upstream_path": "strings/boyer_moore.cpp",
+          "sha256": "733f428f2fcf7717d123d933cbe9209b5c01815a8f243bf7aa205025c476efb2",
+          "bytes": 8630
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/strings/brute_force_string_searching.cpp",
+          "upstream_path": "strings/brute_force_string_searching.cpp",
+          "sha256": "8cd6d5fd843f60c5f3b7a1e6b44a970e8c290e61c4aa5ecaeffb0ccee3ac3d75",
+          "bytes": 1577
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/strings/duval.cpp",
+          "upstream_path": "strings/duval.cpp",
+          "sha256": "3f6586977f1ee4fc5bf91102b1f0e16097bc57b88668c61309426f5a08d29545",
+          "bytes": 3328
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/strings/horspool.cpp",
+          "upstream_path": "strings/horspool.cpp",
+          "sha256": "aa5bf5ff57f208620583c10b4280f0ccbe7f97325bd0e82e3e0c8124424504fe",
+          "bytes": 4775
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/strings/knuth_morris_pratt.cpp",
+          "upstream_path": "strings/knuth_morris_pratt.cpp",
+          "sha256": "54718269ab55629057cae1e35a9b697748edaa048cf4e30d908a4213a2cd255f",
+          "bytes": 3000
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/strings/manacher_algorithm.cpp",
+          "upstream_path": "strings/manacher_algorithm.cpp",
+          "sha256": "4e8f5b2cd75212ea7ebed0d831e54911b355949d0bb568bccdd62814970a6316",
+          "bytes": 6887
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/strings/rabin_karp.cpp",
+          "upstream_path": "strings/rabin_karp.cpp",
+          "sha256": "10dcdc4333f8cd9df1d80ba6c70001ef2867d1b1282f12870345bf48d66459e9",
+          "bytes": 3427
+        },
+        {
+          "path": "upstream/TheAlgorithms/C-Plus-Plus/strings/z_function.cpp",
+          "upstream_path": "strings/z_function.cpp",
+          "sha256": "50d7dfb64be23d167358956d255c4eab8f5aa988dd30ba7d2a7f3fe3431a791e",
+          "bytes": 3793
+        }
+      ],
+      "license": {
+        "key": "mit",
+        "name": "MIT License",
+        "spdx_id": "MIT",
+        "url": "https://api.github.com/licenses/mit",
+        "node_id": "MDc6TGljZW5zZTEz"
+      }
+    },
+    {
+      "repo": "twomathematicians-code/ccp_numerical_methods",
+      "commit": "41551421d090936194b8cb972119387e46c854ea",
+      "homepage": "https://github.com/twomathematicians-code/ccp_numerical_methods",
+      "archive_sha256": "e3ce45c5811f423fade4c6aa40dfc9fbfc40fdb202e3641fe348613e9d02ddd2",
+      "files": [
+        {
+          "path": "upstream/twomathematicians-code/ccp_numerical_methods/CMakeLists.txt",
+          "upstream_path": "CMakeLists.txt",
+          "sha256": "e593ef4cef41526399a07230f3c8843b7504bf71f2fe1b92bae744ee7b29812f",
+          "bytes": 705
+        },
+        {
+          "path": "upstream/twomathematicians-code/ccp_numerical_methods/LICENSE",
+          "upstream_path": "LICENSE",
+          "sha256": "74bc553dfb90ac7e84d1d84201666fddb54cae68299a1c1838538e7a5990be70",
+          "bytes": 1091
+        },
+        {
+          "path": "upstream/twomathematicians-code/ccp_numerical_methods/README.md",
+          "upstream_path": "README.md",
+          "sha256": "77a5f7546e2f77bcc338626641302aa0b6d2cc22aa002e4e2b4f3600e7379d53",
+          "bytes": 7270
+        },
+        {
+          "path": "upstream/twomathematicians-code/ccp_numerical_methods/include/utils.hpp",
+          "upstream_path": "include/utils.hpp",
+          "sha256": "0ed456a021ca85d5b7b4ca389a5e8febddf968abff162f43d5266fa09a765955",
+          "bytes": 3745
+        },
+        {
+          "path": "upstream/twomathematicians-code/ccp_numerical_methods/src/01_bisection.cpp",
+          "upstream_path": "src/01_bisection.cpp",
+          "sha256": "93eb1e4a969af97ae635fbbcbf6168aa1a46d8b516acbeafce87b01f18b2f706",
+          "bytes": 2478
+        },
+        {
+          "path": "upstream/twomathematicians-code/ccp_numerical_methods/src/02_newton_raphson.cpp",
+          "upstream_path": "src/02_newton_raphson.cpp",
+          "sha256": "87d813198ca52404fb20179e6700832e8b48fdac832479d4f54ba0d81d68378f",
+          "bytes": 2274
+        },
+        {
+          "path": "upstream/twomathematicians-code/ccp_numerical_methods/src/03_secant.cpp",
+          "upstream_path": "src/03_secant.cpp",
+          "sha256": "d217a1af45bd4025dde04d64c02ad7d7dd137978803c369344398c7fdab864fa",
+          "bytes": 2393
+        },
+        {
+          "path": "upstream/twomathematicians-code/ccp_numerical_methods/src/04_false_position.cpp",
+          "upstream_path": "src/04_false_position.cpp",
+          "sha256": "5e92c35751e5670a6a791837c8261288f58c72d1bafe8607e87e744f8f37ca31",
+          "bytes": 2322
+        },
+        {
+          "path": "upstream/twomathematicians-code/ccp_numerical_methods/src/05_gauss_elimination.cpp",
+          "upstream_path": "src/05_gauss_elimination.cpp",
+          "sha256": "29acb9ebf688be5974cc3067e3328b470997e99030ebd9b266ece228f26341ae",
+          "bytes": 2499
+        },
+        {
+          "path": "upstream/twomathematicians-code/ccp_numerical_methods/src/06_lu_decomposition.cpp",
+          "upstream_path": "src/06_lu_decomposition.cpp",
+          "sha256": "a7fc7c9cc8e6d1daeac76347b3cd2d6b4351921a3b2df210c4d8865056f70881",
+          "bytes": 3176
+        },
+        {
+          "path": "upstream/twomathematicians-code/ccp_numerical_methods/src/07_jacobi.cpp",
+          "upstream_path": "src/07_jacobi.cpp",
+          "sha256": "75e2498e1fbc22b7ddfaf01d67875f0ee9f73a52f1919e7edd11ee944f59f08c",
+          "bytes": 2615
+        },
+        {
+          "path": "upstream/twomathematicians-code/ccp_numerical_methods/src/08_gauss_seidel.cpp",
+          "upstream_path": "src/08_gauss_seidel.cpp",
+          "sha256": "91b32bbae0a5ba69794045b7113c08da8ff13761100bbfc017b40e53c02a65fa",
+          "bytes": 2640
+        },
+        {
+          "path": "upstream/twomathematicians-code/ccp_numerical_methods/src/09_lagrange_interpolation.cpp",
+          "upstream_path": "src/09_lagrange_interpolation.cpp",
+          "sha256": "48eff898d2514783cb12e80064a41ead6d506c1af5f35da030295ae6cfab4fad",
+          "bytes": 1736
+        },
+        {
+          "path": "upstream/twomathematicians-code/ccp_numerical_methods/src/10_newton_interpolation.cpp",
+          "upstream_path": "src/10_newton_interpolation.cpp",
+          "sha256": "7bcfdd0fdc8a6ac37e821f286081703a39d7af91cdaf332739aa8a51432dfe59",
+          "bytes": 2287
+        },
+        {
+          "path": "upstream/twomathematicians-code/ccp_numerical_methods/src/11_spline_interpolation.cpp",
+          "upstream_path": "src/11_spline_interpolation.cpp",
+          "sha256": "bc6e95248905bfe63520b6b69dd7a0ad0aadeedf0dca1c54e19e713a34709a51",
+          "bytes": 2979
+        },
+        {
+          "path": "upstream/twomathematicians-code/ccp_numerical_methods/src/12_trapezoidal.cpp",
+          "upstream_path": "src/12_trapezoidal.cpp",
+          "sha256": "b8c813a17233141f55c9aedf5347923951ea40c91825e047c8e02adc1173d81f",
+          "bytes": 2092
+        },
+        {
+          "path": "upstream/twomathematicians-code/ccp_numerical_methods/src/13_simpson.cpp",
+          "upstream_path": "src/13_simpson.cpp",
+          "sha256": "240c08a845027d0189c280dfe5e23de43c3906fc8493f0a07c70c201e6bf976b",
+          "bytes": 2472
+        },
+        {
+          "path": "upstream/twomathematicians-code/ccp_numerical_methods/src/14_romberg.cpp",
+          "upstream_path": "src/14_romberg.cpp",
+          "sha256": "664f0e5b6e46ba9b0f35ac8e48e7ae3bdfed698908f583ccacad8c3b7cc74c51",
+          "bytes": 2566
+        },
+        {
+          "path": "upstream/twomathematicians-code/ccp_numerical_methods/src/15_forward_difference.cpp",
+          "upstream_path": "src/15_forward_difference.cpp",
+          "sha256": "df34a7cf58f2c6afb05d4888b9c0c9b2d21edf02346afbb3c2a12d89467082c6",
+          "bytes": 3215
+        },
+        {
+          "path": "upstream/twomathematicians-code/ccp_numerical_methods/src/16_central_difference.cpp",
+          "upstream_path": "src/16_central_difference.cpp",
+          "sha256": "33fabb7b496aac33cef91783b3b0b09c9ca1eac6e571cdfaa90007d5011ae818",
+          "bytes": 2665
+        },
+        {
+          "path": "upstream/twomathematicians-code/ccp_numerical_methods/src/17_euler_ode.cpp",
+          "upstream_path": "src/17_euler_ode.cpp",
+          "sha256": "f1ba36be2298341789b24a84b57f18e9b76eb1db6ca44cc480b4ebbac54eeae9",
+          "bytes": 2099
+        },
+        {
+          "path": "upstream/twomathematicians-code/ccp_numerical_methods/src/18_rk4_ode.cpp",
+          "upstream_path": "src/18_rk4_ode.cpp",
+          "sha256": "7c02e065f565ee0013bec8822acd206508e9a3667830e32ec1aa8ce6093b4487",
+          "bytes": 2485
+        },
+        {
+          "path": "upstream/twomathematicians-code/ccp_numerical_methods/src/19_eigen_power.cpp",
+          "upstream_path": "src/19_eigen_power.cpp",
+          "sha256": "0a598847a3759cba19a3e39317fb3d5c74452ba9f43891e7541fdd00b1ff21ea",
+          "bytes": 3096
+        },
+        {
+          "path": "upstream/twomathematicians-code/ccp_numerical_methods/src/20_eigen_qr.cpp",
+          "upstream_path": "src/20_eigen_qr.cpp",
+          "sha256": "5d6fc89d76225e450689985765d09daf6874acbcdb7da796a757d2d13c685ff9",
+          "bytes": 3826
+        }
+      ],
+      "license": {
+        "key": "mit",
+        "name": "MIT License",
+        "spdx_id": "MIT",
+        "url": "https://api.github.com/licenses/mit",
+        "node_id": "MDc6TGljZW5zZTEz"
+      }
+    },
+    {
+      "repo": "sorowar-cse/fb9564b3757796599d55369f9543afa2",
+      "commit": "ec2a8bc343896b365cd559a204ebd820da3c1169",
+      "homepage": "https://gist.github.com/sorowar-cse/fb9564b3757796599d55369f9543afa2",
+      "files": [
+        {
+          "path": "upstream/sorowar-cse/fb9564b3757796599d55369f9543afa2/L1_01_Count Significant Digits.cpp",
+          "upstream_path": "L1_01_Count Significant Digits.cpp",
+          "sha256": "f04d10195d336f991a8e0fe946f9dc441dbadd3fe899c4261ce81b2e018c083b",
+          "bytes": 701
+        },
+        {
+          "path": "upstream/sorowar-cse/fb9564b3757796599d55369f9543afa2/L1_02_Banker\u2019s Rule Round Off a Number.cpp",
+          "upstream_path": "L1_02_Banker\u2019s Rule Round Off a Number.cpp",
+          "sha256": "b739a915975aa820489ac2fce99ab85e79367e6689fb5b5290095d5087ce9b35",
+          "bytes": 1291
+        },
+        {
+          "path": "upstream/sorowar-cse/fb9564b3757796599d55369f9543afa2/L1_03_Horner's Rule.cpp",
+          "upstream_path": "L1_03_Horner's Rule.cpp",
+          "sha256": "d2e1559504a7f9bbd5ecdd4e9abf5240857f703a622810b23ccf11679b588eea",
+          "bytes": 901
+        },
+        {
+          "path": "upstream/sorowar-cse/fb9564b3757796599d55369f9543afa2/L1_04_Bisection Method.cpp",
+          "upstream_path": "L1_04_Bisection Method.cpp",
+          "sha256": "40a6f466ddf1c6d0dde3660a70f531c4e2b2a2d6f3145deb1c8bac0e497857dc",
+          "bytes": 847
+        },
+        {
+          "path": "upstream/sorowar-cse/fb9564b3757796599d55369f9543afa2/L1_05_Fixed Point Method.cpp",
+          "upstream_path": "L1_05_Fixed Point Method.cpp",
+          "sha256": "5380aebbf2a6ebce08b2890fea41519f5d4868879a96d709671bf78decd9cfdd",
+          "bytes": 552
+        },
+        {
+          "path": "upstream/sorowar-cse/fb9564b3757796599d55369f9543afa2/L1_06_Newton-Raphson Method.cpp",
+          "upstream_path": "L1_06_Newton-Raphson Method.cpp",
+          "sha256": "254752f1e9388d52964be849df80fdab435b38b6c2692c2f2fe2b64ce3f9a9e6",
+          "bytes": 690
+        },
+        {
+          "path": "upstream/sorowar-cse/fb9564b3757796599d55369f9543afa2/L1_07_False position Method.cpp",
+          "upstream_path": "L1_07_False position Method.cpp",
+          "sha256": "c5024728880fc5a9f4a3c62bf8a483ce49f9256282cd98263ce4b6d4d977fe21",
+          "bytes": 1066
+        },
+        {
+          "path": "upstream/sorowar-cse/fb9564b3757796599d55369f9543afa2/L1_08_Secant Method.cpp",
+          "upstream_path": "L1_08_Secant Method.cpp",
+          "sha256": "cb31f587e4b728972b712bda83b5c5464b88ad50bd0b88feb5d614b52f008980",
+          "bytes": 953
+        },
+        {
+          "path": "upstream/sorowar-cse/fb9564b3757796599d55369f9543afa2/L1_09_Quotient Polynomial.cpp",
+          "upstream_path": "L1_09_Quotient Polynomial.cpp",
+          "sha256": "8957aad258639efa079efcaff2bcec8d55e958e98295c91b800504ee4bfb2c33",
+          "bytes": 1077
+        },
+        {
+          "path": "upstream/sorowar-cse/fb9564b3757796599d55369f9543afa2/L1_10_Find All Roots.cpp",
+          "upstream_path": "L1_10_Find All Roots.cpp",
+          "sha256": "05d9951e437fc8b390de6de088ef2d3fb11b4a05c2d6f65427c9e872dbfb7d5d",
+          "bytes": 1193
+        }
+      ],
+      "license": null
+    },
+    {
+      "repo": "chrundle/gram-schmidt",
+      "commit": "feb6043d31b0beed97bea759d04a1ce23329c14b",
+      "homepage": "https://github.com/chrundle/gram-schmidt",
+      "archive_sha256": "a215237652a7f2a7a7ea383aacd79830ef7709d187e85a3971f26b312be758c0",
+      "files": [
+        {
+          "path": "upstream/chrundle/gram-schmidt/README.md",
+          "upstream_path": "README.md",
+          "sha256": "ca590876e9d993dc6135fd71e6d0b04b2deb7e79a18e62ce2409435eef19da03",
+          "bytes": 15
+        },
+        {
+          "path": "upstream/chrundle/gram-schmidt/gramSchmidt.cpp",
+          "upstream_path": "gramSchmidt.cpp",
+          "sha256": "b9da6c7cd53d6b9ab036335a11d7bfce48165fc05561f5bd9e3b87fe399cd223",
+          "bytes": 6262
+        },
+        {
+          "path": "upstream/chrundle/gram-schmidt/linearalgebra.h",
+          "upstream_path": "linearalgebra.h",
+          "sha256": "60d581a6d878140e5e1c04074f3defeaec2f8c310d37b94e2c9e91cd08fa8f1f",
+          "bytes": 10872
+        }
+      ],
+      "license": null
+    }
+  ],
+  "policy": "verbatim bytes; no source edits; no downloaded build scripts executed"
+}

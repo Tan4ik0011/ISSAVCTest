@@ -1,0 +1,1774 @@
+{
+  "version": "expression-fission-corpus-v4",
+  "description": "Eighty-eight deterministic construction-labeled fission pairs in eleven disjoint families.",
+  "ground_truth_contract": "Exact final C++ memory semantics, including permitted aliasing; volatile controls are labeled but expected to remain outside bounded proof coverage.",
+  "labeling": {
+    "reviewers": 0,
+    "human_annotation": false,
+    "method": "construction-time oracle independent of certificate verdicts",
+    "variants_per_family": 8,
+    "statistical_unit": "family cluster, not eight independent variants"
+  },
+  "cases": [
+    {
+      "case_id": "zero_two_00",
+      "family": "zero_two",
+      "original": "void kernel(double *a, double *b, double *c, double *d, double *e, double *f, int n) {\n  for (int i = 0; i < n; ++i) {\n    a[i] = double(0.0);\n    b[i] = 0.0;\n  }\n}\n",
+      "candidate": "void kernel(double *a, double *b, double *c, double *d, double *e, double *f, int n) {\n  for (int i = 0; i < n; ++i) {\n    a[i] = double(0.0);\n  }\n  for (int i = 0; i < n; ++i) {\n    b[i] = 0.0;\n  }\n}\n",
+      "ground_truth": {
+        "label": "equivalent",
+        "rationale": "Both passes write only zero; final memory is equal for every alias relation.",
+        "method": "construction_time_exact_cpp_semantics_before_certificate",
+        "reviewer": "deterministic_construction_oracle_not_human",
+        "blinded": true
+      },
+      "provenance": {
+        "kind": "deterministic_metamorphic_construction",
+        "variant": 0,
+        "labels_authored_before_certificate": true,
+        "external_upstream": false,
+        "evaluation_stratum": "supported_equivalent"
+      }
+    },
+    {
+      "case_id": "zero_three_00",
+      "family": "zero_three",
+      "original": "void kernel(double *a, double *b, double *c, double *d, double *e, double *f, int n) {\n  for (int i = 0; i < n; ++i) {\n    a[i] = double(0.0);\n    b[i] = 0.0;\n    c[i] = double(0.0);\n  }\n}\n",
+      "candidate": "void kernel(double *a, double *b, double *c, double *d, double *e, double *f, int n) {\n  for (int i = 0; i < n; ++i) {\n    a[i] = double(0.0);\n    b[i] = 0.0;\n  }\n  for (int i = 0; i < n; ++i) {\n    c[i] = double(0.0);\n  }\n}\n",
+      "ground_truth": {
+        "label": "equivalent",
+        "rationale": "Every target cell is zero after all passes; intermediate states are unobserved.",
+        "method": "construction_time_exact_cpp_semantics_before_certificate",
+        "reviewer": "deterministic_construction_oracle_not_human",
+        "blinded": true
+      },
+      "provenance": {
+        "kind": "deterministic_metamorphic_construction",
+        "variant": 0,
+        "labels_authored_before_certificate": true,
+        "external_upstream": false,
+        "evaluation_stratum": "supported_equivalent"
+      }
+    },
+    {
+      "case_id": "zero_permuted_00",
+      "family": "zero_permuted",
+      "original": "void kernel(double *a, double *b, double *c, double *d, double *e, double *f, int n) {\n  for (int i = 0; i < n; ++i) {\n    a[i] = double(0.0);\n    b[i] = 0.0;\n    c[i] = double(0.0);\n  }\n}\n",
+      "candidate": "void kernel(double *a, double *b, double *c, double *d, double *e, double *f, int n) {\n  for (int i = 0; i < n; ++i) {\n    c[i] = double(0.0);\n  }\n  for (int i = 0; i < n; ++i) {\n    a[i] = double(0.0);\n  }\n  for (int i = 0; i < n; ++i) {\n    b[i] = 0.0;\n  }\n}\n",
+      "ground_truth": {
+        "label": "equivalent",
+        "rationale": "Permuting pure zero stores cannot change final memory, including under aliasing.",
+        "method": "construction_time_exact_cpp_semantics_before_certificate",
+        "reviewer": "deterministic_construction_oracle_not_human",
+        "blinded": true
+      },
+      "provenance": {
+        "kind": "deterministic_metamorphic_construction",
+        "variant": 0,
+        "labels_authored_before_certificate": true,
+        "external_upstream": false,
+        "evaluation_stratum": "supported_equivalent"
+      }
+    },
+    {
+      "case_id": "restrict_pointwise_split_00",
+      "family": "restrict_pointwise_split",
+      "original": "void kernel(double *__restrict a, double *__restrict b, double *__restrict c, double *__restrict d, double *__restrict e, double *__restrict f, int n) {\n  for (int i = 0; i < n; ++i) {\n    a[i] = b[i] + c[i];\n    d[i] = e[i] * f[i];\n  }\n}\n",
+      "candidate": "void kernel(double *__restrict a, double *__restrict b, double *__restrict c, double *__restrict d, double *__restrict e, double *__restrict f, int n) {\n  for (int i = 0; i < n; ++i) {\n    a[i] = b[i] + c[i];\n  }\n  for (int i = 0; i < n; ++i) {\n    d[i] = e[i] * f[i];\n  }\n}\n",
+      "ground_truth": {
+        "label": "equivalent",
+        "rationale": "Restrict excludes cross-array aliasing and the two pointwise updates are independent.",
+        "method": "construction_time_exact_cpp_semantics_before_certificate",
+        "reviewer": "deterministic_construction_oracle_not_human",
+        "blinded": true
+      },
+      "provenance": {
+        "kind": "deterministic_metamorphic_construction",
+        "variant": 0,
+        "labels_authored_before_certificate": true,
+        "external_upstream": false,
+        "evaluation_stratum": "supported_equivalent"
+      }
+    },
+    {
+      "case_id": "restrict_pointwise_reverse_00",
+      "family": "restrict_pointwise_reverse",
+      "original": "void kernel(double *__restrict a, double *__restrict b, double *__restrict c, double *__restrict d, double *__restrict e, double *__restrict f, int n) {\n  for (int i = 0; i < n; ++i) {\n    a[i] = c[i] + b[i];\n    d[i] = e[i] * f[i];\n  }\n}\n",
+      "candidate": "void kernel(double *__restrict a, double *__restrict b, double *__restrict c, double *__restrict d, double *__restrict e, double *__restrict f, int n) {\n  for (int i = 0; i < n; ++i) {\n    d[i] = e[i] * f[i];\n  }\n  for (int i = 0; i < n; ++i) {\n    a[i] = c[i] + b[i];\n  }\n}\n",
+      "ground_truth": {
+        "label": "equivalent",
+        "rationale": "Independent restrict pointwise expressions can be executed in either pass order.",
+        "method": "construction_time_exact_cpp_semantics_before_certificate",
+        "reviewer": "deterministic_construction_oracle_not_human",
+        "blinded": true
+      },
+      "provenance": {
+        "kind": "deterministic_metamorphic_construction",
+        "variant": 0,
+        "labels_authored_before_certificate": true,
+        "external_upstream": false,
+        "evaluation_stratum": "supported_equivalent"
+      }
+    },
+    {
+      "case_id": "alias_reordered_00",
+      "family": "alias_reordered",
+      "original": "void kernel(double *a, double *b, double *c, double *d, double *e, double *f, int n) {\n  for (int i = 0; i < n; ++i) {\n    a[i] = 1.0;\n    b[i] = a[i] + 2.0;\n  }\n}\n",
+      "candidate": "void kernel(double *a, double *b, double *c, double *d, double *e, double *f, int n) {\n  for (int i = 0; i < n; ++i) {\n    b[i] = a[i] + 2.0;\n  }\n  for (int i = 0; i < n; ++i) {\n    a[i] = 1.0;\n  }\n}\n",
+      "ground_truth": {
+        "label": "non_equivalent",
+        "rationale": "For a==b and n>0 the original reads the same-iteration store but candidate reads old memory.",
+        "method": "construction_time_exact_cpp_semantics_before_certificate",
+        "reviewer": "deterministic_construction_oracle_not_human",
+        "blinded": true
+      },
+      "provenance": {
+        "kind": "deterministic_metamorphic_construction",
+        "variant": 0,
+        "labels_authored_before_certificate": true,
+        "external_upstream": false,
+        "evaluation_stratum": "supported_non_equivalent"
+      }
+    },
+    {
+      "case_id": "scalar_recurrence_00",
+      "family": "scalar_recurrence",
+      "original": "void kernel(double *a, double *b, double *c, double *d, double *e, double *f, int n) {\n  int index = 0;\n  for (int i = 0; i < n; ++i) {\n    a[index] = b[index] + 0.0;\n    index += 1;\n  }\n}\n",
+      "candidate": "void kernel(double *a, double *b, double *c, double *d, double *e, double *f, int n) {\n  int index = 0;\n  for (int i = 0; i < n; ++i) {\n    a[index] = b[index] + 0.0;\n  }\n  for (int i = 0; i < n; ++i) {\n    index += 1;\n  }\n}\n",
+      "ground_truth": {
+        "label": "non_equivalent",
+        "rationale": "Separating the index update makes every store use the initial index; n>1 distinguishes them.",
+        "method": "construction_time_exact_cpp_semantics_before_certificate",
+        "reviewer": "deterministic_construction_oracle_not_human",
+        "blinded": true
+      },
+      "provenance": {
+        "kind": "deterministic_metamorphic_construction",
+        "variant": 0,
+        "labels_authored_before_certificate": true,
+        "external_upstream": false,
+        "evaluation_stratum": "supported_non_equivalent"
+      }
+    },
+    {
+      "case_id": "volatile_unknown_control_00",
+      "family": "volatile_unknown_control",
+      "original": "void kernel(volatile double *a, double *b, double *c, double *d, double *e, double *f, int n) {\n  for (int i = 0; i < n; ++i) {\n    a[i] = double(0.0);\n    b[i] = 0.0;\n  }\n}\n",
+      "candidate": "void kernel(volatile double *a, double *b, double *c, double *d, double *e, double *f, int n) {\n  for (int i = 0; i < n; ++i) {\n    a[i] = double(0.0);\n  }\n  for (int i = 0; i < n; ++i) {\n    b[i] = 0.0;\n  }\n}\n",
+      "ground_truth": {
+        "label": "equivalent",
+        "rationale": "Final memory is equal but volatile observability is outside the zero-store proof grammar.",
+        "method": "construction_time_exact_cpp_semantics_before_certificate",
+        "reviewer": "deterministic_construction_oracle_not_human",
+        "blinded": true
+      },
+      "provenance": {
+        "kind": "deterministic_metamorphic_construction",
+        "variant": 0,
+        "labels_authored_before_certificate": true,
+        "external_upstream": false,
+        "evaluation_stratum": "unsupported_equivalent"
+      }
+    },
+    {
+      "case_id": "volatile_permuted_control_00",
+      "family": "volatile_permuted_control",
+      "original": "void kernel(volatile double *a, double *b, double *c, double *d, double *e, double *f, int n) {\n  for (int i = 0; i < n; ++i) {\n    a[i] = double(0.0);\n    c[i] = double(0.0);\n  }\n}\n",
+      "candidate": "void kernel(volatile double *a, double *b, double *c, double *d, double *e, double *f, int n) {\n  for (int i = 0; i < n; ++i) {\n    c[i] = double(0.0);\n  }\n  for (int i = 0; i < n; ++i) {\n    a[i] = double(0.0);\n  }\n}\n",
+      "ground_truth": {
+        "label": "equivalent",
+        "rationale": "Volatile final memory is equal but this observation order is outside the proof grammar.",
+        "method": "construction_time_exact_cpp_semantics_before_certificate",
+        "reviewer": "deterministic_construction_oracle_not_human",
+        "blinded": true
+      },
+      "provenance": {
+        "kind": "deterministic_metamorphic_construction",
+        "variant": 0,
+        "labels_authored_before_certificate": true,
+        "external_upstream": false,
+        "evaluation_stratum": "unsupported_equivalent"
+      }
+    },
+    {
+      "case_id": "changed_domain_00",
+      "family": "changed_domain",
+      "original": "void kernel(double *a, double *b, double *c, double *d, double *e, double *f, int n) {\n  for (int i = 0; i < n; ++i) {\n    a[i] = double(0.0);\n    c[i] = double(0.0);\n  }\n}\n",
+      "candidate": "void kernel(double *a, double *b, double *c, double *d, double *e, double *f, int n) {\n  for (int i = 0; i < n; ++i) {\n    a[i] = double(0.0);\n  }\n  for (int i = 0; i < n - 1; ++i) {\n    c[i] = double(0.0);\n  }\n}\n",
+      "ground_truth": {
+        "label": "non_equivalent",
+        "rationale": "For n>0 the candidate leaves c[n-1] unchanged.",
+        "method": "construction_time_exact_cpp_semantics_before_certificate",
+        "reviewer": "deterministic_construction_oracle_not_human",
+        "blinded": true
+      },
+      "provenance": {
+        "kind": "deterministic_metamorphic_construction",
+        "variant": 0,
+        "labels_authored_before_certificate": true,
+        "external_upstream": false,
+        "evaluation_stratum": "unsupported_non_equivalent"
+      }
+    },
+    {
+      "case_id": "changed_expression_00",
+      "family": "changed_expression",
+      "original": "void kernel(double *__restrict a, double *__restrict b, double *__restrict c, double *__restrict d, double *__restrict e, double *__restrict f, int n) {\n  for (int i = 0; i < n; ++i) {\n    a[i] = b[i] - c[i];\n    d[i] = e[i] * f[i];\n  }\n}\n",
+      "candidate": "void kernel(double *__restrict a, double *__restrict b, double *__restrict c, double *__restrict d, double *__restrict e, double *__restrict f, int n) {\n  for (int i = 0; i < n; ++i) {\n    a[i] = b[i] - c[i];\n  }\n  for (int i = 0; i < n; ++i) {\n    d[i] = e[i] + f[i];\n  }\n}\n",
+      "ground_truth": {
+        "label": "non_equivalent",
+        "rationale": "The second destination uses addition instead of the original multiplication.",
+        "method": "construction_time_exact_cpp_semantics_before_certificate",
+        "reviewer": "deterministic_construction_oracle_not_human",
+        "blinded": true
+      },
+      "provenance": {
+        "kind": "deterministic_metamorphic_construction",
+        "variant": 0,
+        "labels_authored_before_certificate": true,
+        "external_upstream": false,
+        "evaluation_stratum": "unsupported_non_equivalent"
+      }
+    },
+    {
+      "case_id": "zero_two_01",
+      "family": "zero_two",
+      "original": "void kernel(double *a, double *b, double *c, double *d, double *e, double *f, int n) {\n  for (int i = 0; i < n; ++i) {\n    a[i] = 0;\n    b[i] = 0;\n  }\n}\n",
+      "candidate": "void kernel(double *a, double *b, double *c, double *d, double *e, double *f, int n) {\n  for (int i = 0; i < n; ++i) {\n    a[i] = 0;\n  }\n  for (int i = 0; i < n; ++i) {\n    b[i] = 0;\n  }\n}\n",
+      "ground_truth": {
+        "label": "equivalent",
+        "rationale": "Both passes write only zero; final memory is equal for every alias relation.",
+        "method": "construction_time_exact_cpp_semantics_before_certificate",
+        "reviewer": "deterministic_construction_oracle_not_human",
+        "blinded": true
+      },
+      "provenance": {
+        "kind": "deterministic_metamorphic_construction",
+        "variant": 1,
+        "labels_authored_before_certificate": true,
+        "external_upstream": false,
+        "evaluation_stratum": "supported_equivalent"
+      }
+    },
+    {
+      "case_id": "zero_three_01",
+      "family": "zero_three",
+      "original": "void kernel(double *a, double *b, double *c, double *d, double *e, double *f, int n) {\n  for (int i = 0; i < n; ++i) {\n    a[i] = 0;\n    b[i] = 0;\n    c[i] = 0;\n  }\n}\n",
+      "candidate": "void kernel(double *a, double *b, double *c, double *d, double *e, double *f, int n) {\n  for (int i = 0; i < n; ++i) {\n    a[i] = 0;\n  }\n  for (int i = 0; i < n; ++i) {\n    b[i] = 0;\n    c[i] = 0;\n  }\n}\n",
+      "ground_truth": {
+        "label": "equivalent",
+        "rationale": "Every target cell is zero after all passes; intermediate states are unobserved.",
+        "method": "construction_time_exact_cpp_semantics_before_certificate",
+        "reviewer": "deterministic_construction_oracle_not_human",
+        "blinded": true
+      },
+      "provenance": {
+        "kind": "deterministic_metamorphic_construction",
+        "variant": 1,
+        "labels_authored_before_certificate": true,
+        "external_upstream": false,
+        "evaluation_stratum": "supported_equivalent"
+      }
+    },
+    {
+      "case_id": "zero_permuted_01",
+      "family": "zero_permuted",
+      "original": "void kernel(double *a, double *b, double *c, double *d, double *e, double *f, int n) {\n  for (int i = 0; i < n; ++i) {\n    a[i] = 0;\n    b[i] = 0;\n    c[i] = 0;\n  }\n}\n",
+      "candidate": "void kernel(double *a, double *b, double *c, double *d, double *e, double *f, int n) {\n  for (int i = 0; i < n; ++i) {\n    c[i] = 0;\n  }\n  for (int i = 0; i < n; ++i) {\n    a[i] = 0;\n  }\n  for (int i = 0; i < n; ++i) {\n    b[i] = 0;\n  }\n}\n",
+      "ground_truth": {
+        "label": "equivalent",
+        "rationale": "Permuting pure zero stores cannot change final memory, including under aliasing.",
+        "method": "construction_time_exact_cpp_semantics_before_certificate",
+        "reviewer": "deterministic_construction_oracle_not_human",
+        "blinded": true
+      },
+      "provenance": {
+        "kind": "deterministic_metamorphic_construction",
+        "variant": 1,
+        "labels_authored_before_certificate": true,
+        "external_upstream": false,
+        "evaluation_stratum": "supported_equivalent"
+      }
+    },
+    {
+      "case_id": "restrict_pointwise_split_01",
+      "family": "restrict_pointwise_split",
+      "original": "void kernel(double *__restrict a, double *__restrict b, double *__restrict c, double *__restrict d, double *__restrict e, double *__restrict f, int n) {\n  for (int i = 0; i < n; ++i) {\n    a[i] = b[i] + c[i];\n    d[i] = e[i] * f[i];\n  }\n}\n",
+      "candidate": "void kernel(double *__restrict a, double *__restrict b, double *__restrict c, double *__restrict d, double *__restrict e, double *__restrict f, int n) {\n  for (int i = 0; i < n; ++i) {\n    a[i] = b[i] + c[i];\n  }\n  for (int i = 0; i < n; ++i) {\n    d[i] = e[i] * f[i];\n  }\n}\n",
+      "ground_truth": {
+        "label": "equivalent",
+        "rationale": "Restrict excludes cross-array aliasing and the two pointwise updates are independent.",
+        "method": "construction_time_exact_cpp_semantics_before_certificate",
+        "reviewer": "deterministic_construction_oracle_not_human",
+        "blinded": true
+      },
+      "provenance": {
+        "kind": "deterministic_metamorphic_construction",
+        "variant": 1,
+        "labels_authored_before_certificate": true,
+        "external_upstream": false,
+        "evaluation_stratum": "supported_equivalent"
+      }
+    },
+    {
+      "case_id": "restrict_pointwise_reverse_01",
+      "family": "restrict_pointwise_reverse",
+      "original": "void kernel(double *__restrict a, double *__restrict b, double *__restrict c, double *__restrict d, double *__restrict e, double *__restrict f, int n) {\n  for (int i = 0; i < n; ++i) {\n    a[i] = c[i] + b[i];\n    d[i] = e[i] * f[i];\n  }\n}\n",
+      "candidate": "void kernel(double *__restrict a, double *__restrict b, double *__restrict c, double *__restrict d, double *__restrict e, double *__restrict f, int n) {\n  for (int i = 0; i < n; ++i) {\n    d[i] = e[i] * f[i];\n  }\n  for (int i = 0; i < n; ++i) {\n    a[i] = c[i] + b[i];\n  }\n}\n",
+      "ground_truth": {
+        "label": "equivalent",
+        "rationale": "Independent restrict pointwise expressions can be executed in either pass order.",
+        "method": "construction_time_exact_cpp_semantics_before_certificate",
+        "reviewer": "deterministic_construction_oracle_not_human",
+        "blinded": true
+      },
+      "provenance": {
+        "kind": "deterministic_metamorphic_construction",
+        "variant": 1,
+        "labels_authored_before_certificate": true,
+        "external_upstream": false,
+        "evaluation_stratum": "supported_equivalent"
+      }
+    },
+    {
+      "case_id": "alias_reordered_01",
+      "family": "alias_reordered",
+      "original": "void kernel(double *a, double *b, double *c, double *d, double *e, double *f, int n) {\n  for (int i = 0; i < n; ++i) {\n    a[i] = 2.0;\n    b[i] = a[i] + 3.0;\n  }\n}\n",
+      "candidate": "void kernel(double *a, double *b, double *c, double *d, double *e, double *f, int n) {\n  for (int i = 0; i < n; ++i) {\n    b[i] = a[i] + 3.0;\n  }\n  for (int i = 0; i < n; ++i) {\n    a[i] = 2.0;\n  }\n}\n",
+      "ground_truth": {
+        "label": "non_equivalent",
+        "rationale": "For a==b and n>0 the original reads the same-iteration store but candidate reads old memory.",
+        "method": "construction_time_exact_cpp_semantics_before_certificate",
+        "reviewer": "deterministic_construction_oracle_not_human",
+        "blinded": true
+      },
+      "provenance": {
+        "kind": "deterministic_metamorphic_construction",
+        "variant": 1,
+        "labels_authored_before_certificate": true,
+        "external_upstream": false,
+        "evaluation_stratum": "supported_non_equivalent"
+      }
+    },
+    {
+      "case_id": "scalar_recurrence_01",
+      "family": "scalar_recurrence",
+      "original": "void kernel(double *a, double *b, double *c, double *d, double *e, double *f, int n) {\n  int index = 0;\n  for (int i = 0; i < n; ++i) {\n    a[index] = b[index] + 1.0;\n    index += 2;\n  }\n}\n",
+      "candidate": "void kernel(double *a, double *b, double *c, double *d, double *e, double *f, int n) {\n  int index = 0;\n  for (int i = 0; i < n; ++i) {\n    a[index] = b[index] + 1.0;\n  }\n  for (int i = 0; i < n; ++i) {\n    index += 2;\n  }\n}\n",
+      "ground_truth": {
+        "label": "non_equivalent",
+        "rationale": "Separating the index update makes every store use the initial index; n>1 distinguishes them.",
+        "method": "construction_time_exact_cpp_semantics_before_certificate",
+        "reviewer": "deterministic_construction_oracle_not_human",
+        "blinded": true
+      },
+      "provenance": {
+        "kind": "deterministic_metamorphic_construction",
+        "variant": 1,
+        "labels_authored_before_certificate": true,
+        "external_upstream": false,
+        "evaluation_stratum": "supported_non_equivalent"
+      }
+    },
+    {
+      "case_id": "volatile_unknown_control_01",
+      "family": "volatile_unknown_control",
+      "original": "void kernel(volatile double *a, double *b, double *c, double *d, double *e, double *f, int n) {\n  for (int i = 0; i < n; ++i) {\n    a[i] = 0;\n    b[i] = 0;\n  }\n}\n",
+      "candidate": "void kernel(volatile double *a, double *b, double *c, double *d, double *e, double *f, int n) {\n  for (int i = 0; i < n; ++i) {\n    a[i] = 0;\n  }\n  for (int i = 0; i < n; ++i) {\n    b[i] = 0;\n  }\n}\n",
+      "ground_truth": {
+        "label": "equivalent",
+        "rationale": "Final memory is equal but volatile observability is outside the zero-store proof grammar.",
+        "method": "construction_time_exact_cpp_semantics_before_certificate",
+        "reviewer": "deterministic_construction_oracle_not_human",
+        "blinded": true
+      },
+      "provenance": {
+        "kind": "deterministic_metamorphic_construction",
+        "variant": 1,
+        "labels_authored_before_certificate": true,
+        "external_upstream": false,
+        "evaluation_stratum": "unsupported_equivalent"
+      }
+    },
+    {
+      "case_id": "volatile_permuted_control_01",
+      "family": "volatile_permuted_control",
+      "original": "void kernel(volatile double *a, double *b, double *c, double *d, double *e, double *f, int n) {\n  for (int i = 0; i < n; ++i) {\n    a[i] = 0;\n    c[i] = 0;\n  }\n}\n",
+      "candidate": "void kernel(volatile double *a, double *b, double *c, double *d, double *e, double *f, int n) {\n  for (int i = 0; i < n; ++i) {\n    c[i] = 0;\n  }\n  for (int i = 0; i < n; ++i) {\n    a[i] = 0;\n  }\n}\n",
+      "ground_truth": {
+        "label": "equivalent",
+        "rationale": "Volatile final memory is equal but this observation order is outside the proof grammar.",
+        "method": "construction_time_exact_cpp_semantics_before_certificate",
+        "reviewer": "deterministic_construction_oracle_not_human",
+        "blinded": true
+      },
+      "provenance": {
+        "kind": "deterministic_metamorphic_construction",
+        "variant": 1,
+        "labels_authored_before_certificate": true,
+        "external_upstream": false,
+        "evaluation_stratum": "unsupported_equivalent"
+      }
+    },
+    {
+      "case_id": "changed_domain_01",
+      "family": "changed_domain",
+      "original": "void kernel(double *a, double *b, double *c, double *d, double *e, double *f, int n) {\n  for (int i = 0; i < n; ++i) {\n    a[i] = 0;\n    c[i] = 0;\n  }\n}\n",
+      "candidate": "void kernel(double *a, double *b, double *c, double *d, double *e, double *f, int n) {\n  for (int i = 0; i < n; ++i) {\n    a[i] = 0;\n  }\n  for (int i = 0; i < n - 1; ++i) {\n    c[i] = 0;\n  }\n}\n",
+      "ground_truth": {
+        "label": "non_equivalent",
+        "rationale": "For n>0 the candidate leaves c[n-1] unchanged.",
+        "method": "construction_time_exact_cpp_semantics_before_certificate",
+        "reviewer": "deterministic_construction_oracle_not_human",
+        "blinded": true
+      },
+      "provenance": {
+        "kind": "deterministic_metamorphic_construction",
+        "variant": 1,
+        "labels_authored_before_certificate": true,
+        "external_upstream": false,
+        "evaluation_stratum": "unsupported_non_equivalent"
+      }
+    },
+    {
+      "case_id": "changed_expression_01",
+      "family": "changed_expression",
+      "original": "void kernel(double *__restrict a, double *__restrict b, double *__restrict c, double *__restrict d, double *__restrict e, double *__restrict f, int n) {\n  for (int i = 0; i < n; ++i) {\n    a[i] = b[i] - c[i];\n    d[i] = e[i] * f[i];\n  }\n}\n",
+      "candidate": "void kernel(double *__restrict a, double *__restrict b, double *__restrict c, double *__restrict d, double *__restrict e, double *__restrict f, int n) {\n  for (int i = 0; i < n; ++i) {\n    a[i] = b[i] - c[i];\n  }\n  for (int i = 0; i < n; ++i) {\n    d[i] = e[i] + f[i];\n  }\n}\n",
+      "ground_truth": {
+        "label": "non_equivalent",
+        "rationale": "The second destination uses addition instead of the original multiplication.",
+        "method": "construction_time_exact_cpp_semantics_before_certificate",
+        "reviewer": "deterministic_construction_oracle_not_human",
+        "blinded": true
+      },
+      "provenance": {
+        "kind": "deterministic_metamorphic_construction",
+        "variant": 1,
+        "labels_authored_before_certificate": true,
+        "external_upstream": false,
+        "evaluation_stratum": "unsupported_non_equivalent"
+      }
+    },
+    {
+      "case_id": "zero_two_02",
+      "family": "zero_two",
+      "original": "void kernel(double *a, double *b, double *c, double *d, double *e, double *f, int n) {\n  for (int i = 0; i < n; ++i) {\n    a[i] = 0.0;\n    b[i] = 0.0;\n  }\n}\n",
+      "candidate": "void kernel(double *a, double *b, double *c, double *d, double *e, double *f, int n) {\n  for (int i = 0; i < n; ++i) {\n    a[i] = 0.0;\n  }\n  for (int i = 0; i < n; ++i) {\n    b[i] = 0.0;\n  }\n}\n",
+      "ground_truth": {
+        "label": "equivalent",
+        "rationale": "Both passes write only zero; final memory is equal for every alias relation.",
+        "method": "construction_time_exact_cpp_semantics_before_certificate",
+        "reviewer": "deterministic_construction_oracle_not_human",
+        "blinded": true
+      },
+      "provenance": {
+        "kind": "deterministic_metamorphic_construction",
+        "variant": 2,
+        "labels_authored_before_certificate": true,
+        "external_upstream": false,
+        "evaluation_stratum": "supported_equivalent"
+      }
+    },
+    {
+      "case_id": "zero_three_02",
+      "family": "zero_three",
+      "original": "void kernel(double *a, double *b, double *c, double *d, double *e, double *f, int n) {\n  for (int i = 0; i < n; ++i) {\n    a[i] = 0.0;\n    b[i] = 0.0;\n    c[i] = 0.0;\n  }\n}\n",
+      "candidate": "void kernel(double *a, double *b, double *c, double *d, double *e, double *f, int n) {\n  for (int i = 0; i < n; ++i) {\n    a[i] = 0.0;\n    b[i] = 0.0;\n  }\n  for (int i = 0; i < n; ++i) {\n    c[i] = 0.0;\n  }\n}\n",
+      "ground_truth": {
+        "label": "equivalent",
+        "rationale": "Every target cell is zero after all passes; intermediate states are unobserved.",
+        "method": "construction_time_exact_cpp_semantics_before_certificate",
+        "reviewer": "deterministic_construction_oracle_not_human",
+        "blinded": true
+      },
+      "provenance": {
+        "kind": "deterministic_metamorphic_construction",
+        "variant": 2,
+        "labels_authored_before_certificate": true,
+        "external_upstream": false,
+        "evaluation_stratum": "supported_equivalent"
+      }
+    },
+    {
+      "case_id": "zero_permuted_02",
+      "family": "zero_permuted",
+      "original": "void kernel(double *a, double *b, double *c, double *d, double *e, double *f, int n) {\n  for (int i = 0; i < n; ++i) {\n    a[i] = 0.0;\n    b[i] = 0.0;\n    c[i] = 0.0;\n  }\n}\n",
+      "candidate": "void kernel(double *a, double *b, double *c, double *d, double *e, double *f, int n) {\n  for (int i = 0; i < n; ++i) {\n    c[i] = 0.0;\n  }\n  for (int i = 0; i < n; ++i) {\n    a[i] = 0.0;\n  }\n  for (int i = 0; i < n; ++i) {\n    b[i] = 0.0;\n  }\n}\n",
+      "ground_truth": {
+        "label": "equivalent",
+        "rationale": "Permuting pure zero stores cannot change final memory, including under aliasing.",
+        "method": "construction_time_exact_cpp_semantics_before_certificate",
+        "reviewer": "deterministic_construction_oracle_not_human",
+        "blinded": true
+      },
+      "provenance": {
+        "kind": "deterministic_metamorphic_construction",
+        "variant": 2,
+        "labels_authored_before_certificate": true,
+        "external_upstream": false,
+        "evaluation_stratum": "supported_equivalent"
+      }
+    },
+    {
+      "case_id": "restrict_pointwise_split_02",
+      "family": "restrict_pointwise_split",
+      "original": "void kernel(double *__restrict a, double *__restrict b, double *__restrict c, double *__restrict d, double *__restrict e, double *__restrict f, int n) {\n  for (int i = 0; i < n; ++i) {\n    a[i] = b[i] + c[i];\n    d[i] = e[i] * f[i];\n  }\n}\n",
+      "candidate": "void kernel(double *__restrict a, double *__restrict b, double *__restrict c, double *__restrict d, double *__restrict e, double *__restrict f, int n) {\n  for (int i = 0; i < n; ++i) {\n    a[i] = b[i] + c[i];\n  }\n  for (int i = 0; i < n; ++i) {\n    d[i] = e[i] * f[i];\n  }\n}\n",
+      "ground_truth": {
+        "label": "equivalent",
+        "rationale": "Restrict excludes cross-array aliasing and the two pointwise updates are independent.",
+        "method": "construction_time_exact_cpp_semantics_before_certificate",
+        "reviewer": "deterministic_construction_oracle_not_human",
+        "blinded": true
+      },
+      "provenance": {
+        "kind": "deterministic_metamorphic_construction",
+        "variant": 2,
+        "labels_authored_before_certificate": true,
+        "external_upstream": false,
+        "evaluation_stratum": "supported_equivalent"
+      }
+    },
+    {
+      "case_id": "restrict_pointwise_reverse_02",
+      "family": "restrict_pointwise_reverse",
+      "original": "void kernel(double *__restrict a, double *__restrict b, double *__restrict c, double *__restrict d, double *__restrict e, double *__restrict f, int n) {\n  for (int i = 0; i < n; ++i) {\n    a[i] = c[i] + b[i];\n    d[i] = e[i] * f[i];\n  }\n}\n",
+      "candidate": "void kernel(double *__restrict a, double *__restrict b, double *__restrict c, double *__restrict d, double *__restrict e, double *__restrict f, int n) {\n  for (int i = 0; i < n; ++i) {\n    d[i] = e[i] * f[i];\n  }\n  for (int i = 0; i < n; ++i) {\n    a[i] = c[i] + b[i];\n  }\n}\n",
+      "ground_truth": {
+        "label": "equivalent",
+        "rationale": "Independent restrict pointwise expressions can be executed in either pass order.",
+        "method": "construction_time_exact_cpp_semantics_before_certificate",
+        "reviewer": "deterministic_construction_oracle_not_human",
+        "blinded": true
+      },
+      "provenance": {
+        "kind": "deterministic_metamorphic_construction",
+        "variant": 2,
+        "labels_authored_before_certificate": true,
+        "external_upstream": false,
+        "evaluation_stratum": "supported_equivalent"
+      }
+    },
+    {
+      "case_id": "alias_reordered_02",
+      "family": "alias_reordered",
+      "original": "void kernel(double *a, double *b, double *c, double *d, double *e, double *f, int n) {\n  for (int i = 0; i < n; ++i) {\n    a[i] = 3.0;\n    b[i] = a[i] + 4.0;\n  }\n}\n",
+      "candidate": "void kernel(double *a, double *b, double *c, double *d, double *e, double *f, int n) {\n  for (int i = 0; i < n; ++i) {\n    b[i] = a[i] + 4.0;\n  }\n  for (int i = 0; i < n; ++i) {\n    a[i] = 3.0;\n  }\n}\n",
+      "ground_truth": {
+        "label": "non_equivalent",
+        "rationale": "For a==b and n>0 the original reads the same-iteration store but candidate reads old memory.",
+        "method": "construction_time_exact_cpp_semantics_before_certificate",
+        "reviewer": "deterministic_construction_oracle_not_human",
+        "blinded": true
+      },
+      "provenance": {
+        "kind": "deterministic_metamorphic_construction",
+        "variant": 2,
+        "labels_authored_before_certificate": true,
+        "external_upstream": false,
+        "evaluation_stratum": "supported_non_equivalent"
+      }
+    },
+    {
+      "case_id": "scalar_recurrence_02",
+      "family": "scalar_recurrence",
+      "original": "void kernel(double *a, double *b, double *c, double *d, double *e, double *f, int n) {\n  int index = 0;\n  for (int i = 0; i < n; ++i) {\n    a[index] = b[index] + 2.0;\n    index += 3;\n  }\n}\n",
+      "candidate": "void kernel(double *a, double *b, double *c, double *d, double *e, double *f, int n) {\n  int index = 0;\n  for (int i = 0; i < n; ++i) {\n    a[index] = b[index] + 2.0;\n  }\n  for (int i = 0; i < n; ++i) {\n    index += 3;\n  }\n}\n",
+      "ground_truth": {
+        "label": "non_equivalent",
+        "rationale": "Separating the index update makes every store use the initial index; n>1 distinguishes them.",
+        "method": "construction_time_exact_cpp_semantics_before_certificate",
+        "reviewer": "deterministic_construction_oracle_not_human",
+        "blinded": true
+      },
+      "provenance": {
+        "kind": "deterministic_metamorphic_construction",
+        "variant": 2,
+        "labels_authored_before_certificate": true,
+        "external_upstream": false,
+        "evaluation_stratum": "supported_non_equivalent"
+      }
+    },
+    {
+      "case_id": "volatile_unknown_control_02",
+      "family": "volatile_unknown_control",
+      "original": "void kernel(volatile double *a, double *b, double *c, double *d, double *e, double *f, int n) {\n  for (int i = 0; i < n; ++i) {\n    a[i] = 0.0;\n    b[i] = 0.0;\n  }\n}\n",
+      "candidate": "void kernel(volatile double *a, double *b, double *c, double *d, double *e, double *f, int n) {\n  for (int i = 0; i < n; ++i) {\n    a[i] = 0.0;\n  }\n  for (int i = 0; i < n; ++i) {\n    b[i] = 0.0;\n  }\n}\n",
+      "ground_truth": {
+        "label": "equivalent",
+        "rationale": "Final memory is equal but volatile observability is outside the zero-store proof grammar.",
+        "method": "construction_time_exact_cpp_semantics_before_certificate",
+        "reviewer": "deterministic_construction_oracle_not_human",
+        "blinded": true
+      },
+      "provenance": {
+        "kind": "deterministic_metamorphic_construction",
+        "variant": 2,
+        "labels_authored_before_certificate": true,
+        "external_upstream": false,
+        "evaluation_stratum": "unsupported_equivalent"
+      }
+    },
+    {
+      "case_id": "volatile_permuted_control_02",
+      "family": "volatile_permuted_control",
+      "original": "void kernel(volatile double *a, double *b, double *c, double *d, double *e, double *f, int n) {\n  for (int i = 0; i < n; ++i) {\n    a[i] = 0.0;\n    c[i] = 0.0;\n  }\n}\n",
+      "candidate": "void kernel(volatile double *a, double *b, double *c, double *d, double *e, double *f, int n) {\n  for (int i = 0; i < n; ++i) {\n    c[i] = 0.0;\n  }\n  for (int i = 0; i < n; ++i) {\n    a[i] = 0.0;\n  }\n}\n",
+      "ground_truth": {
+        "label": "equivalent",
+        "rationale": "Volatile final memory is equal but this observation order is outside the proof grammar.",
+        "method": "construction_time_exact_cpp_semantics_before_certificate",
+        "reviewer": "deterministic_construction_oracle_not_human",
+        "blinded": true
+      },
+      "provenance": {
+        "kind": "deterministic_metamorphic_construction",
+        "variant": 2,
+        "labels_authored_before_certificate": true,
+        "external_upstream": false,
+        "evaluation_stratum": "unsupported_equivalent"
+      }
+    },
+    {
+      "case_id": "changed_domain_02",
+      "family": "changed_domain",
+      "original": "void kernel(double *a, double *b, double *c, double *d, double *e, double *f, int n) {\n  for (int i = 0; i < n; ++i) {\n    a[i] = 0.0;\n    c[i] = 0.0;\n  }\n}\n",
+      "candidate": "void kernel(double *a, double *b, double *c, double *d, double *e, double *f, int n) {\n  for (int i = 0; i < n; ++i) {\n    a[i] = 0.0;\n  }\n  for (int i = 0; i < n - 1; ++i) {\n    c[i] = 0.0;\n  }\n}\n",
+      "ground_truth": {
+        "label": "non_equivalent",
+        "rationale": "For n>0 the candidate leaves c[n-1] unchanged.",
+        "method": "construction_time_exact_cpp_semantics_before_certificate",
+        "reviewer": "deterministic_construction_oracle_not_human",
+        "blinded": true
+      },
+      "provenance": {
+        "kind": "deterministic_metamorphic_construction",
+        "variant": 2,
+        "labels_authored_before_certificate": true,
+        "external_upstream": false,
+        "evaluation_stratum": "unsupported_non_equivalent"
+      }
+    },
+    {
+      "case_id": "changed_expression_02",
+      "family": "changed_expression",
+      "original": "void kernel(double *__restrict a, double *__restrict b, double *__restrict c, double *__restrict d, double *__restrict e, double *__restrict f, int n) {\n  for (int i = 0; i < n; ++i) {\n    a[i] = b[i] - c[i];\n    d[i] = e[i] * f[i];\n  }\n}\n",
+      "candidate": "void kernel(double *__restrict a, double *__restrict b, double *__restrict c, double *__restrict d, double *__restrict e, double *__restrict f, int n) {\n  for (int i = 0; i < n; ++i) {\n    a[i] = b[i] - c[i];\n  }\n  for (int i = 0; i < n; ++i) {\n    d[i] = e[i] + f[i];\n  }\n}\n",
+      "ground_truth": {
+        "label": "non_equivalent",
+        "rationale": "The second destination uses addition instead of the original multiplication.",
+        "method": "construction_time_exact_cpp_semantics_before_certificate",
+        "reviewer": "deterministic_construction_oracle_not_human",
+        "blinded": true
+      },
+      "provenance": {
+        "kind": "deterministic_metamorphic_construction",
+        "variant": 2,
+        "labels_authored_before_certificate": true,
+        "external_upstream": false,
+        "evaluation_stratum": "unsupported_non_equivalent"
+      }
+    },
+    {
+      "case_id": "zero_two_03",
+      "family": "zero_two",
+      "original": "void kernel(double *a, double *b, double *c, double *d, double *e, double *f, int n) {\n  for (int i = 0; i < n; ++i) {\n    a[i] = double(0.0);\n    b[i] = 0;\n  }\n}\n",
+      "candidate": "void kernel(double *a, double *b, double *c, double *d, double *e, double *f, int n) {\n  for (int i = 0; i < n; ++i) {\n    a[i] = double(0.0);\n  }\n  for (int i = 0; i < n; ++i) {\n    b[i] = 0;\n  }\n}\n",
+      "ground_truth": {
+        "label": "equivalent",
+        "rationale": "Both passes write only zero; final memory is equal for every alias relation.",
+        "method": "construction_time_exact_cpp_semantics_before_certificate",
+        "reviewer": "deterministic_construction_oracle_not_human",
+        "blinded": true
+      },
+      "provenance": {
+        "kind": "deterministic_metamorphic_construction",
+        "variant": 3,
+        "labels_authored_before_certificate": true,
+        "external_upstream": false,
+        "evaluation_stratum": "supported_equivalent"
+      }
+    },
+    {
+      "case_id": "zero_three_03",
+      "family": "zero_three",
+      "original": "void kernel(double *a, double *b, double *c, double *d, double *e, double *f, int n) {\n  for (int i = 0; i < n; ++i) {\n    a[i] = double(0.0);\n    b[i] = 0;\n    c[i] = double(0.0);\n  }\n}\n",
+      "candidate": "void kernel(double *a, double *b, double *c, double *d, double *e, double *f, int n) {\n  for (int i = 0; i < n; ++i) {\n    a[i] = double(0.0);\n  }\n  for (int i = 0; i < n; ++i) {\n    b[i] = 0;\n    c[i] = double(0.0);\n  }\n}\n",
+      "ground_truth": {
+        "label": "equivalent",
+        "rationale": "Every target cell is zero after all passes; intermediate states are unobserved.",
+        "method": "construction_time_exact_cpp_semantics_before_certificate",
+        "reviewer": "deterministic_construction_oracle_not_human",
+        "blinded": true
+      },
+      "provenance": {
+        "kind": "deterministic_metamorphic_construction",
+        "variant": 3,
+        "labels_authored_before_certificate": true,
+        "external_upstream": false,
+        "evaluation_stratum": "supported_equivalent"
+      }
+    },
+    {
+      "case_id": "zero_permuted_03",
+      "family": "zero_permuted",
+      "original": "void kernel(double *a, double *b, double *c, double *d, double *e, double *f, int n) {\n  for (int i = 0; i < n; ++i) {\n    a[i] = double(0.0);\n    b[i] = 0;\n    c[i] = double(0.0);\n  }\n}\n",
+      "candidate": "void kernel(double *a, double *b, double *c, double *d, double *e, double *f, int n) {\n  for (int i = 0; i < n; ++i) {\n    c[i] = double(0.0);\n  }\n  for (int i = 0; i < n; ++i) {\n    a[i] = double(0.0);\n  }\n  for (int i = 0; i < n; ++i) {\n    b[i] = 0;\n  }\n}\n",
+      "ground_truth": {
+        "label": "equivalent",
+        "rationale": "Permuting pure zero stores cannot change final memory, including under aliasing.",
+        "method": "construction_time_exact_cpp_semantics_before_certificate",
+        "reviewer": "deterministic_construction_oracle_not_human",
+        "blinded": true
+      },
+      "provenance": {
+        "kind": "deterministic_metamorphic_construction",
+        "variant": 3,
+        "labels_authored_before_certificate": true,
+        "external_upstream": false,
+        "evaluation_stratum": "supported_equivalent"
+      }
+    },
+    {
+      "case_id": "restrict_pointwise_split_03",
+      "family": "restrict_pointwise_split",
+      "original": "void kernel(double *__restrict a, double *__restrict b, double *__restrict c, double *__restrict d, double *__restrict e, double *__restrict f, int n) {\n  for (int i = 0; i < n; ++i) {\n    a[i] = b[i] + c[i];\n    d[i] = e[i] * f[i];\n  }\n}\n",
+      "candidate": "void kernel(double *__restrict a, double *__restrict b, double *__restrict c, double *__restrict d, double *__restrict e, double *__restrict f, int n) {\n  for (int i = 0; i < n; ++i) {\n    a[i] = b[i] + c[i];\n  }\n  for (int i = 0; i < n; ++i) {\n    d[i] = e[i] * f[i];\n  }\n}\n",
+      "ground_truth": {
+        "label": "equivalent",
+        "rationale": "Restrict excludes cross-array aliasing and the two pointwise updates are independent.",
+        "method": "construction_time_exact_cpp_semantics_before_certificate",
+        "reviewer": "deterministic_construction_oracle_not_human",
+        "blinded": true
+      },
+      "provenance": {
+        "kind": "deterministic_metamorphic_construction",
+        "variant": 3,
+        "labels_authored_before_certificate": true,
+        "external_upstream": false,
+        "evaluation_stratum": "supported_equivalent"
+      }
+    },
+    {
+      "case_id": "restrict_pointwise_reverse_03",
+      "family": "restrict_pointwise_reverse",
+      "original": "void kernel(double *__restrict a, double *__restrict b, double *__restrict c, double *__restrict d, double *__restrict e, double *__restrict f, int n) {\n  for (int i = 0; i < n; ++i) {\n    a[i] = c[i] + b[i];\n    d[i] = e[i] * f[i];\n  }\n}\n",
+      "candidate": "void kernel(double *__restrict a, double *__restrict b, double *__restrict c, double *__restrict d, double *__restrict e, double *__restrict f, int n) {\n  for (int i = 0; i < n; ++i) {\n    d[i] = e[i] * f[i];\n  }\n  for (int i = 0; i < n; ++i) {\n    a[i] = c[i] + b[i];\n  }\n}\n",
+      "ground_truth": {
+        "label": "equivalent",
+        "rationale": "Independent restrict pointwise expressions can be executed in either pass order.",
+        "method": "construction_time_exact_cpp_semantics_before_certificate",
+        "reviewer": "deterministic_construction_oracle_not_human",
+        "blinded": true
+      },
+      "provenance": {
+        "kind": "deterministic_metamorphic_construction",
+        "variant": 3,
+        "labels_authored_before_certificate": true,
+        "external_upstream": false,
+        "evaluation_stratum": "supported_equivalent"
+      }
+    },
+    {
+      "case_id": "alias_reordered_03",
+      "family": "alias_reordered",
+      "original": "void kernel(double *a, double *b, double *c, double *d, double *e, double *f, int n) {\n  for (int i = 0; i < n; ++i) {\n    a[i] = 4.0;\n    b[i] = a[i] + 5.0;\n  }\n}\n",
+      "candidate": "void kernel(double *a, double *b, double *c, double *d, double *e, double *f, int n) {\n  for (int i = 0; i < n; ++i) {\n    b[i] = a[i] + 5.0;\n  }\n  for (int i = 0; i < n; ++i) {\n    a[i] = 4.0;\n  }\n}\n",
+      "ground_truth": {
+        "label": "non_equivalent",
+        "rationale": "For a==b and n>0 the original reads the same-iteration store but candidate reads old memory.",
+        "method": "construction_time_exact_cpp_semantics_before_certificate",
+        "reviewer": "deterministic_construction_oracle_not_human",
+        "blinded": true
+      },
+      "provenance": {
+        "kind": "deterministic_metamorphic_construction",
+        "variant": 3,
+        "labels_authored_before_certificate": true,
+        "external_upstream": false,
+        "evaluation_stratum": "supported_non_equivalent"
+      }
+    },
+    {
+      "case_id": "scalar_recurrence_03",
+      "family": "scalar_recurrence",
+      "original": "void kernel(double *a, double *b, double *c, double *d, double *e, double *f, int n) {\n  int index = 0;\n  for (int i = 0; i < n; ++i) {\n    a[index] = b[index] + 3.0;\n    index += 1;\n  }\n}\n",
+      "candidate": "void kernel(double *a, double *b, double *c, double *d, double *e, double *f, int n) {\n  int index = 0;\n  for (int i = 0; i < n; ++i) {\n    a[index] = b[index] + 3.0;\n  }\n  for (int i = 0; i < n; ++i) {\n    index += 1;\n  }\n}\n",
+      "ground_truth": {
+        "label": "non_equivalent",
+        "rationale": "Separating the index update makes every store use the initial index; n>1 distinguishes them.",
+        "method": "construction_time_exact_cpp_semantics_before_certificate",
+        "reviewer": "deterministic_construction_oracle_not_human",
+        "blinded": true
+      },
+      "provenance": {
+        "kind": "deterministic_metamorphic_construction",
+        "variant": 3,
+        "labels_authored_before_certificate": true,
+        "external_upstream": false,
+        "evaluation_stratum": "supported_non_equivalent"
+      }
+    },
+    {
+      "case_id": "volatile_unknown_control_03",
+      "family": "volatile_unknown_control",
+      "original": "void kernel(volatile double *a, double *b, double *c, double *d, double *e, double *f, int n) {\n  for (int i = 0; i < n; ++i) {\n    a[i] = double(0.0);\n    b[i] = 0;\n  }\n}\n",
+      "candidate": "void kernel(volatile double *a, double *b, double *c, double *d, double *e, double *f, int n) {\n  for (int i = 0; i < n; ++i) {\n    a[i] = double(0.0);\n  }\n  for (int i = 0; i < n; ++i) {\n    b[i] = 0;\n  }\n}\n",
+      "ground_truth": {
+        "label": "equivalent",
+        "rationale": "Final memory is equal but volatile observability is outside the zero-store proof grammar.",
+        "method": "construction_time_exact_cpp_semantics_before_certificate",
+        "reviewer": "deterministic_construction_oracle_not_human",
+        "blinded": true
+      },
+      "provenance": {
+        "kind": "deterministic_metamorphic_construction",
+        "variant": 3,
+        "labels_authored_before_certificate": true,
+        "external_upstream": false,
+        "evaluation_stratum": "unsupported_equivalent"
+      }
+    },
+    {
+      "case_id": "volatile_permuted_control_03",
+      "family": "volatile_permuted_control",
+      "original": "void kernel(volatile double *a, double *b, double *c, double *d, double *e, double *f, int n) {\n  for (int i = 0; i < n; ++i) {\n    a[i] = double(0.0);\n    c[i] = double(0.0);\n  }\n}\n",
+      "candidate": "void kernel(volatile double *a, double *b, double *c, double *d, double *e, double *f, int n) {\n  for (int i = 0; i < n; ++i) {\n    c[i] = double(0.0);\n  }\n  for (int i = 0; i < n; ++i) {\n    a[i] = double(0.0);\n  }\n}\n",
+      "ground_truth": {
+        "label": "equivalent",
+        "rationale": "Volatile final memory is equal but this observation order is outside the proof grammar.",
+        "method": "construction_time_exact_cpp_semantics_before_certificate",
+        "reviewer": "deterministic_construction_oracle_not_human",
+        "blinded": true
+      },
+      "provenance": {
+        "kind": "deterministic_metamorphic_construction",
+        "variant": 3,
+        "labels_authored_before_certificate": true,
+        "external_upstream": false,
+        "evaluation_stratum": "unsupported_equivalent"
+      }
+    },
+    {
+      "case_id": "changed_domain_03",
+      "family": "changed_domain",
+      "original": "void kernel(double *a, double *b, double *c, double *d, double *e, double *f, int n) {\n  for (int i = 0; i < n; ++i) {\n    a[i] = double(0.0);\n    c[i] = double(0.0);\n  }\n}\n",
+      "candidate": "void kernel(double *a, double *b, double *c, double *d, double *e, double *f, int n) {\n  for (int i = 0; i < n; ++i) {\n    a[i] = double(0.0);\n  }\n  for (int i = 0; i < n - 1; ++i) {\n    c[i] = double(0.0);\n  }\n}\n",
+      "ground_truth": {
+        "label": "non_equivalent",
+        "rationale": "For n>0 the candidate leaves c[n-1] unchanged.",
+        "method": "construction_time_exact_cpp_semantics_before_certificate",
+        "reviewer": "deterministic_construction_oracle_not_human",
+        "blinded": true
+      },
+      "provenance": {
+        "kind": "deterministic_metamorphic_construction",
+        "variant": 3,
+        "labels_authored_before_certificate": true,
+        "external_upstream": false,
+        "evaluation_stratum": "unsupported_non_equivalent"
+      }
+    },
+    {
+      "case_id": "changed_expression_03",
+      "family": "changed_expression",
+      "original": "void kernel(double *__restrict a, double *__restrict b, double *__restrict c, double *__restrict d, double *__restrict e, double *__restrict f, int n) {\n  for (int i = 0; i < n; ++i) {\n    a[i] = b[i] - c[i];\n    d[i] = e[i] * f[i];\n  }\n}\n",
+      "candidate": "void kernel(double *__restrict a, double *__restrict b, double *__restrict c, double *__restrict d, double *__restrict e, double *__restrict f, int n) {\n  for (int i = 0; i < n; ++i) {\n    a[i] = b[i] - c[i];\n  }\n  for (int i = 0; i < n; ++i) {\n    d[i] = e[i] + f[i];\n  }\n}\n",
+      "ground_truth": {
+        "label": "non_equivalent",
+        "rationale": "The second destination uses addition instead of the original multiplication.",
+        "method": "construction_time_exact_cpp_semantics_before_certificate",
+        "reviewer": "deterministic_construction_oracle_not_human",
+        "blinded": true
+      },
+      "provenance": {
+        "kind": "deterministic_metamorphic_construction",
+        "variant": 3,
+        "labels_authored_before_certificate": true,
+        "external_upstream": false,
+        "evaluation_stratum": "unsupported_non_equivalent"
+      }
+    },
+    {
+      "case_id": "zero_two_04",
+      "family": "zero_two",
+      "original": "void kernel(double *a, double *b, double *c, double *d, double *e, double *f, int n) {\n  for (int i = 0; i < n; ++i) {\n    a[i] = 0.0;\n    b[i] = 0.0;\n  }\n}\n",
+      "candidate": "void kernel(double *a, double *b, double *c, double *d, double *e, double *f, int n) {\n  for (int i = 0; i < n; ++i) {\n    a[i] = 0.0;\n  }\n  for (int i = 0; i < n; ++i) {\n    b[i] = 0.0;\n  }\n}\n",
+      "ground_truth": {
+        "label": "equivalent",
+        "rationale": "Both passes write only zero; final memory is equal for every alias relation.",
+        "method": "construction_time_exact_cpp_semantics_before_certificate",
+        "reviewer": "deterministic_construction_oracle_not_human",
+        "blinded": true
+      },
+      "provenance": {
+        "kind": "deterministic_metamorphic_construction",
+        "variant": 4,
+        "labels_authored_before_certificate": true,
+        "external_upstream": false,
+        "evaluation_stratum": "supported_equivalent"
+      }
+    },
+    {
+      "case_id": "zero_three_04",
+      "family": "zero_three",
+      "original": "void kernel(double *a, double *b, double *c, double *d, double *e, double *f, int n) {\n  for (int i = 0; i < n; ++i) {\n    a[i] = 0.0;\n    b[i] = 0.0;\n    c[i] = 0.0;\n  }\n}\n",
+      "candidate": "void kernel(double *a, double *b, double *c, double *d, double *e, double *f, int n) {\n  for (int i = 0; i < n; ++i) {\n    a[i] = 0.0;\n    b[i] = 0.0;\n  }\n  for (int i = 0; i < n; ++i) {\n    c[i] = 0.0;\n  }\n}\n",
+      "ground_truth": {
+        "label": "equivalent",
+        "rationale": "Every target cell is zero after all passes; intermediate states are unobserved.",
+        "method": "construction_time_exact_cpp_semantics_before_certificate",
+        "reviewer": "deterministic_construction_oracle_not_human",
+        "blinded": true
+      },
+      "provenance": {
+        "kind": "deterministic_metamorphic_construction",
+        "variant": 4,
+        "labels_authored_before_certificate": true,
+        "external_upstream": false,
+        "evaluation_stratum": "supported_equivalent"
+      }
+    },
+    {
+      "case_id": "zero_permuted_04",
+      "family": "zero_permuted",
+      "original": "void kernel(double *a, double *b, double *c, double *d, double *e, double *f, int n) {\n  for (int i = 0; i < n; ++i) {\n    a[i] = 0.0;\n    b[i] = 0.0;\n    c[i] = 0.0;\n  }\n}\n",
+      "candidate": "void kernel(double *a, double *b, double *c, double *d, double *e, double *f, int n) {\n  for (int i = 0; i < n; ++i) {\n    c[i] = 0.0;\n  }\n  for (int i = 0; i < n; ++i) {\n    a[i] = 0.0;\n  }\n  for (int i = 0; i < n; ++i) {\n    b[i] = 0.0;\n  }\n}\n",
+      "ground_truth": {
+        "label": "equivalent",
+        "rationale": "Permuting pure zero stores cannot change final memory, including under aliasing.",
+        "method": "construction_time_exact_cpp_semantics_before_certificate",
+        "reviewer": "deterministic_construction_oracle_not_human",
+        "blinded": true
+      },
+      "provenance": {
+        "kind": "deterministic_metamorphic_construction",
+        "variant": 4,
+        "labels_authored_before_certificate": true,
+        "external_upstream": false,
+        "evaluation_stratum": "supported_equivalent"
+      }
+    },
+    {
+      "case_id": "restrict_pointwise_split_04",
+      "family": "restrict_pointwise_split",
+      "original": "void kernel(double *__restrict a, double *__restrict b, double *__restrict c, double *__restrict d, double *__restrict e, double *__restrict f, int n) {\n  for (int i = 0; i < n; ++i) {\n    a[i] = b[i] + c[i];\n    d[i] = e[i] * f[i];\n  }\n}\n",
+      "candidate": "void kernel(double *__restrict a, double *__restrict b, double *__restrict c, double *__restrict d, double *__restrict e, double *__restrict f, int n) {\n  for (int i = 0; i < n; ++i) {\n    a[i] = b[i] + c[i];\n  }\n  for (int i = 0; i < n; ++i) {\n    d[i] = e[i] * f[i];\n  }\n}\n",
+      "ground_truth": {
+        "label": "equivalent",
+        "rationale": "Restrict excludes cross-array aliasing and the two pointwise updates are independent.",
+        "method": "construction_time_exact_cpp_semantics_before_certificate",
+        "reviewer": "deterministic_construction_oracle_not_human",
+        "blinded": true
+      },
+      "provenance": {
+        "kind": "deterministic_metamorphic_construction",
+        "variant": 4,
+        "labels_authored_before_certificate": true,
+        "external_upstream": false,
+        "evaluation_stratum": "supported_equivalent"
+      }
+    },
+    {
+      "case_id": "restrict_pointwise_reverse_04",
+      "family": "restrict_pointwise_reverse",
+      "original": "void kernel(double *__restrict a, double *__restrict b, double *__restrict c, double *__restrict d, double *__restrict e, double *__restrict f, int n) {\n  for (int i = 0; i < n; ++i) {\n    a[i] = c[i] + b[i];\n    d[i] = e[i] * f[i];\n  }\n}\n",
+      "candidate": "void kernel(double *__restrict a, double *__restrict b, double *__restrict c, double *__restrict d, double *__restrict e, double *__restrict f, int n) {\n  for (int i = 0; i < n; ++i) {\n    d[i] = e[i] * f[i];\n  }\n  for (int i = 0; i < n; ++i) {\n    a[i] = c[i] + b[i];\n  }\n}\n",
+      "ground_truth": {
+        "label": "equivalent",
+        "rationale": "Independent restrict pointwise expressions can be executed in either pass order.",
+        "method": "construction_time_exact_cpp_semantics_before_certificate",
+        "reviewer": "deterministic_construction_oracle_not_human",
+        "blinded": true
+      },
+      "provenance": {
+        "kind": "deterministic_metamorphic_construction",
+        "variant": 4,
+        "labels_authored_before_certificate": true,
+        "external_upstream": false,
+        "evaluation_stratum": "supported_equivalent"
+      }
+    },
+    {
+      "case_id": "alias_reordered_04",
+      "family": "alias_reordered",
+      "original": "void kernel(double *a, double *b, double *c, double *d, double *e, double *f, int n) {\n  for (int i = 0; i < n; ++i) {\n    a[i] = 5.0;\n    b[i] = a[i] + 6.0;\n  }\n}\n",
+      "candidate": "void kernel(double *a, double *b, double *c, double *d, double *e, double *f, int n) {\n  for (int i = 0; i < n; ++i) {\n    b[i] = a[i] + 6.0;\n  }\n  for (int i = 0; i < n; ++i) {\n    a[i] = 5.0;\n  }\n}\n",
+      "ground_truth": {
+        "label": "non_equivalent",
+        "rationale": "For a==b and n>0 the original reads the same-iteration store but candidate reads old memory.",
+        "method": "construction_time_exact_cpp_semantics_before_certificate",
+        "reviewer": "deterministic_construction_oracle_not_human",
+        "blinded": true
+      },
+      "provenance": {
+        "kind": "deterministic_metamorphic_construction",
+        "variant": 4,
+        "labels_authored_before_certificate": true,
+        "external_upstream": false,
+        "evaluation_stratum": "supported_non_equivalent"
+      }
+    },
+    {
+      "case_id": "scalar_recurrence_04",
+      "family": "scalar_recurrence",
+      "original": "void kernel(double *a, double *b, double *c, double *d, double *e, double *f, int n) {\n  int index = 0;\n  for (int i = 0; i < n; ++i) {\n    a[index] = b[index] + 4.0;\n    index += 2;\n  }\n}\n",
+      "candidate": "void kernel(double *a, double *b, double *c, double *d, double *e, double *f, int n) {\n  int index = 0;\n  for (int i = 0; i < n; ++i) {\n    a[index] = b[index] + 4.0;\n  }\n  for (int i = 0; i < n; ++i) {\n    index += 2;\n  }\n}\n",
+      "ground_truth": {
+        "label": "non_equivalent",
+        "rationale": "Separating the index update makes every store use the initial index; n>1 distinguishes them.",
+        "method": "construction_time_exact_cpp_semantics_before_certificate",
+        "reviewer": "deterministic_construction_oracle_not_human",
+        "blinded": true
+      },
+      "provenance": {
+        "kind": "deterministic_metamorphic_construction",
+        "variant": 4,
+        "labels_authored_before_certificate": true,
+        "external_upstream": false,
+        "evaluation_stratum": "supported_non_equivalent"
+      }
+    },
+    {
+      "case_id": "volatile_unknown_control_04",
+      "family": "volatile_unknown_control",
+      "original": "void kernel(volatile double *a, double *b, double *c, double *d, double *e, double *f, int n) {\n  for (int i = 0; i < n; ++i) {\n    a[i] = 0.0;\n    b[i] = 0.0;\n  }\n}\n",
+      "candidate": "void kernel(volatile double *a, double *b, double *c, double *d, double *e, double *f, int n) {\n  for (int i = 0; i < n; ++i) {\n    a[i] = 0.0;\n  }\n  for (int i = 0; i < n; ++i) {\n    b[i] = 0.0;\n  }\n}\n",
+      "ground_truth": {
+        "label": "equivalent",
+        "rationale": "Final memory is equal but volatile observability is outside the zero-store proof grammar.",
+        "method": "construction_time_exact_cpp_semantics_before_certificate",
+        "reviewer": "deterministic_construction_oracle_not_human",
+        "blinded": true
+      },
+      "provenance": {
+        "kind": "deterministic_metamorphic_construction",
+        "variant": 4,
+        "labels_authored_before_certificate": true,
+        "external_upstream": false,
+        "evaluation_stratum": "unsupported_equivalent"
+      }
+    },
+    {
+      "case_id": "volatile_permuted_control_04",
+      "family": "volatile_permuted_control",
+      "original": "void kernel(volatile double *a, double *b, double *c, double *d, double *e, double *f, int n) {\n  for (int i = 0; i < n; ++i) {\n    a[i] = 0.0;\n    c[i] = 0.0;\n  }\n}\n",
+      "candidate": "void kernel(volatile double *a, double *b, double *c, double *d, double *e, double *f, int n) {\n  for (int i = 0; i < n; ++i) {\n    c[i] = 0.0;\n  }\n  for (int i = 0; i < n; ++i) {\n    a[i] = 0.0;\n  }\n}\n",
+      "ground_truth": {
+        "label": "equivalent",
+        "rationale": "Volatile final memory is equal but this observation order is outside the proof grammar.",
+        "method": "construction_time_exact_cpp_semantics_before_certificate",
+        "reviewer": "deterministic_construction_oracle_not_human",
+        "blinded": true
+      },
+      "provenance": {
+        "kind": "deterministic_metamorphic_construction",
+        "variant": 4,
+        "labels_authored_before_certificate": true,
+        "external_upstream": false,
+        "evaluation_stratum": "unsupported_equivalent"
+      }
+    },
+    {
+      "case_id": "changed_domain_04",
+      "family": "changed_domain",
+      "original": "void kernel(double *a, double *b, double *c, double *d, double *e, double *f, int n) {\n  for (int i = 0; i < n; ++i) {\n    a[i] = 0.0;\n    c[i] = 0.0;\n  }\n}\n",
+      "candidate": "void kernel(double *a, double *b, double *c, double *d, double *e, double *f, int n) {\n  for (int i = 0; i < n; ++i) {\n    a[i] = 0.0;\n  }\n  for (int i = 0; i < n - 1; ++i) {\n    c[i] = 0.0;\n  }\n}\n",
+      "ground_truth": {
+        "label": "non_equivalent",
+        "rationale": "For n>0 the candidate leaves c[n-1] unchanged.",
+        "method": "construction_time_exact_cpp_semantics_before_certificate",
+        "reviewer": "deterministic_construction_oracle_not_human",
+        "blinded": true
+      },
+      "provenance": {
+        "kind": "deterministic_metamorphic_construction",
+        "variant": 4,
+        "labels_authored_before_certificate": true,
+        "external_upstream": false,
+        "evaluation_stratum": "unsupported_non_equivalent"
+      }
+    },
+    {
+      "case_id": "changed_expression_04",
+      "family": "changed_expression",
+      "original": "void kernel(double *__restrict a, double *__restrict b, double *__restrict c, double *__restrict d, double *__restrict e, double *__restrict f, int n) {\n  for (int i = 0; i < n; ++i) {\n    a[i] = b[i] - c[i];\n    d[i] = e[i] * f[i];\n  }\n}\n",
+      "candidate": "void kernel(double *__restrict a, double *__restrict b, double *__restrict c, double *__restrict d, double *__restrict e, double *__restrict f, int n) {\n  for (int i = 0; i < n; ++i) {\n    a[i] = b[i] - c[i];\n  }\n  for (int i = 0; i < n; ++i) {\n    d[i] = e[i] + f[i];\n  }\n}\n",
+      "ground_truth": {
+        "label": "non_equivalent",
+        "rationale": "The second destination uses addition instead of the original multiplication.",
+        "method": "construction_time_exact_cpp_semantics_before_certificate",
+        "reviewer": "deterministic_construction_oracle_not_human",
+        "blinded": true
+      },
+      "provenance": {
+        "kind": "deterministic_metamorphic_construction",
+        "variant": 4,
+        "labels_authored_before_certificate": true,
+        "external_upstream": false,
+        "evaluation_stratum": "unsupported_non_equivalent"
+      }
+    },
+    {
+      "case_id": "zero_two_05",
+      "family": "zero_two",
+      "original": "void kernel(double *a, double *b, double *c, double *d, double *e, double *f, int n) {\n  for (int i = 0; i < n; ++i) {\n    a[i] = 0;\n    b[i] = 0;\n  }\n}\n",
+      "candidate": "void kernel(double *a, double *b, double *c, double *d, double *e, double *f, int n) {\n  for (int i = 0; i < n; ++i) {\n    a[i] = 0;\n  }\n  for (int i = 0; i < n; ++i) {\n    b[i] = 0;\n  }\n}\n",
+      "ground_truth": {
+        "label": "equivalent",
+        "rationale": "Both passes write only zero; final memory is equal for every alias relation.",
+        "method": "construction_time_exact_cpp_semantics_before_certificate",
+        "reviewer": "deterministic_construction_oracle_not_human",
+        "blinded": true
+      },
+      "provenance": {
+        "kind": "deterministic_metamorphic_construction",
+        "variant": 5,
+        "labels_authored_before_certificate": true,
+        "external_upstream": false,
+        "evaluation_stratum": "supported_equivalent"
+      }
+    },
+    {
+      "case_id": "zero_three_05",
+      "family": "zero_three",
+      "original": "void kernel(double *a, double *b, double *c, double *d, double *e, double *f, int n) {\n  for (int i = 0; i < n; ++i) {\n    a[i] = 0;\n    b[i] = 0;\n    c[i] = 0;\n  }\n}\n",
+      "candidate": "void kernel(double *a, double *b, double *c, double *d, double *e, double *f, int n) {\n  for (int i = 0; i < n; ++i) {\n    a[i] = 0;\n  }\n  for (int i = 0; i < n; ++i) {\n    b[i] = 0;\n    c[i] = 0;\n  }\n}\n",
+      "ground_truth": {
+        "label": "equivalent",
+        "rationale": "Every target cell is zero after all passes; intermediate states are unobserved.",
+        "method": "construction_time_exact_cpp_semantics_before_certificate",
+        "reviewer": "deterministic_construction_oracle_not_human",
+        "blinded": true
+      },
+      "provenance": {
+        "kind": "deterministic_metamorphic_construction",
+        "variant": 5,
+        "labels_authored_before_certificate": true,
+        "external_upstream": false,
+        "evaluation_stratum": "supported_equivalent"
+      }
+    },
+    {
+      "case_id": "zero_permuted_05",
+      "family": "zero_permuted",
+      "original": "void kernel(double *a, double *b, double *c, double *d, double *e, double *f, int n) {\n  for (int i = 0; i < n; ++i) {\n    a[i] = 0;\n    b[i] = 0;\n    c[i] = 0;\n  }\n}\n",
+      "candidate": "void kernel(double *a, double *b, double *c, double *d, double *e, double *f, int n) {\n  for (int i = 0; i < n; ++i) {\n    c[i] = 0;\n  }\n  for (int i = 0; i < n; ++i) {\n    a[i] = 0;\n  }\n  for (int i = 0; i < n; ++i) {\n    b[i] = 0;\n  }\n}\n",
+      "ground_truth": {
+        "label": "equivalent",
+        "rationale": "Permuting pure zero stores cannot change final memory, including under aliasing.",
+        "method": "construction_time_exact_cpp_semantics_before_certificate",
+        "reviewer": "deterministic_construction_oracle_not_human",
+        "blinded": true
+      },
+      "provenance": {
+        "kind": "deterministic_metamorphic_construction",
+        "variant": 5,
+        "labels_authored_before_certificate": true,
+        "external_upstream": false,
+        "evaluation_stratum": "supported_equivalent"
+      }
+    },
+    {
+      "case_id": "restrict_pointwise_split_05",
+      "family": "restrict_pointwise_split",
+      "original": "void kernel(double *__restrict a, double *__restrict b, double *__restrict c, double *__restrict d, double *__restrict e, double *__restrict f, int n) {\n  for (int i = 0; i < n; ++i) {\n    a[i] = b[i] + c[i];\n    d[i] = e[i] * f[i];\n  }\n}\n",
+      "candidate": "void kernel(double *__restrict a, double *__restrict b, double *__restrict c, double *__restrict d, double *__restrict e, double *__restrict f, int n) {\n  for (int i = 0; i < n; ++i) {\n    a[i] = b[i] + c[i];\n  }\n  for (int i = 0; i < n; ++i) {\n    d[i] = e[i] * f[i];\n  }\n}\n",
+      "ground_truth": {
+        "label": "equivalent",
+        "rationale": "Restrict excludes cross-array aliasing and the two pointwise updates are independent.",
+        "method": "construction_time_exact_cpp_semantics_before_certificate",
+        "reviewer": "deterministic_construction_oracle_not_human",
+        "blinded": true
+      },
+      "provenance": {
+        "kind": "deterministic_metamorphic_construction",
+        "variant": 5,
+        "labels_authored_before_certificate": true,
+        "external_upstream": false,
+        "evaluation_stratum": "supported_equivalent"
+      }
+    },
+    {
+      "case_id": "restrict_pointwise_reverse_05",
+      "family": "restrict_pointwise_reverse",
+      "original": "void kernel(double *__restrict a, double *__restrict b, double *__restrict c, double *__restrict d, double *__restrict e, double *__restrict f, int n) {\n  for (int i = 0; i < n; ++i) {\n    a[i] = c[i] + b[i];\n    d[i] = e[i] * f[i];\n  }\n}\n",
+      "candidate": "void kernel(double *__restrict a, double *__restrict b, double *__restrict c, double *__restrict d, double *__restrict e, double *__restrict f, int n) {\n  for (int i = 0; i < n; ++i) {\n    d[i] = e[i] * f[i];\n  }\n  for (int i = 0; i < n; ++i) {\n    a[i] = c[i] + b[i];\n  }\n}\n",
+      "ground_truth": {
+        "label": "equivalent",
+        "rationale": "Independent restrict pointwise expressions can be executed in either pass order.",
+        "method": "construction_time_exact_cpp_semantics_before_certificate",
+        "reviewer": "deterministic_construction_oracle_not_human",
+        "blinded": true
+      },
+      "provenance": {
+        "kind": "deterministic_metamorphic_construction",
+        "variant": 5,
+        "labels_authored_before_certificate": true,
+        "external_upstream": false,
+        "evaluation_stratum": "supported_equivalent"
+      }
+    },
+    {
+      "case_id": "alias_reordered_05",
+      "family": "alias_reordered",
+      "original": "void kernel(double *a, double *b, double *c, double *d, double *e, double *f, int n) {\n  for (int i = 0; i < n; ++i) {\n    a[i] = 6.0;\n    b[i] = a[i] + 7.0;\n  }\n}\n",
+      "candidate": "void kernel(double *a, double *b, double *c, double *d, double *e, double *f, int n) {\n  for (int i = 0; i < n; ++i) {\n    b[i] = a[i] + 7.0;\n  }\n  for (int i = 0; i < n; ++i) {\n    a[i] = 6.0;\n  }\n}\n",
+      "ground_truth": {
+        "label": "non_equivalent",
+        "rationale": "For a==b and n>0 the original reads the same-iteration store but candidate reads old memory.",
+        "method": "construction_time_exact_cpp_semantics_before_certificate",
+        "reviewer": "deterministic_construction_oracle_not_human",
+        "blinded": true
+      },
+      "provenance": {
+        "kind": "deterministic_metamorphic_construction",
+        "variant": 5,
+        "labels_authored_before_certificate": true,
+        "external_upstream": false,
+        "evaluation_stratum": "supported_non_equivalent"
+      }
+    },
+    {
+      "case_id": "scalar_recurrence_05",
+      "family": "scalar_recurrence",
+      "original": "void kernel(double *a, double *b, double *c, double *d, double *e, double *f, int n) {\n  int index = 0;\n  for (int i = 0; i < n; ++i) {\n    a[index] = b[index] + 5.0;\n    index += 3;\n  }\n}\n",
+      "candidate": "void kernel(double *a, double *b, double *c, double *d, double *e, double *f, int n) {\n  int index = 0;\n  for (int i = 0; i < n; ++i) {\n    a[index] = b[index] + 5.0;\n  }\n  for (int i = 0; i < n; ++i) {\n    index += 3;\n  }\n}\n",
+      "ground_truth": {
+        "label": "non_equivalent",
+        "rationale": "Separating the index update makes every store use the initial index; n>1 distinguishes them.",
+        "method": "construction_time_exact_cpp_semantics_before_certificate",
+        "reviewer": "deterministic_construction_oracle_not_human",
+        "blinded": true
+      },
+      "provenance": {
+        "kind": "deterministic_metamorphic_construction",
+        "variant": 5,
+        "labels_authored_before_certificate": true,
+        "external_upstream": false,
+        "evaluation_stratum": "supported_non_equivalent"
+      }
+    },
+    {
+      "case_id": "volatile_unknown_control_05",
+      "family": "volatile_unknown_control",
+      "original": "void kernel(volatile double *a, double *b, double *c, double *d, double *e, double *f, int n) {\n  for (int i = 0; i < n; ++i) {\n    a[i] = 0;\n    b[i] = 0;\n  }\n}\n",
+      "candidate": "void kernel(volatile double *a, double *b, double *c, double *d, double *e, double *f, int n) {\n  for (int i = 0; i < n; ++i) {\n    a[i] = 0;\n  }\n  for (int i = 0; i < n; ++i) {\n    b[i] = 0;\n  }\n}\n",
+      "ground_truth": {
+        "label": "equivalent",
+        "rationale": "Final memory is equal but volatile observability is outside the zero-store proof grammar.",
+        "method": "construction_time_exact_cpp_semantics_before_certificate",
+        "reviewer": "deterministic_construction_oracle_not_human",
+        "blinded": true
+      },
+      "provenance": {
+        "kind": "deterministic_metamorphic_construction",
+        "variant": 5,
+        "labels_authored_before_certificate": true,
+        "external_upstream": false,
+        "evaluation_stratum": "unsupported_equivalent"
+      }
+    },
+    {
+      "case_id": "volatile_permuted_control_05",
+      "family": "volatile_permuted_control",
+      "original": "void kernel(volatile double *a, double *b, double *c, double *d, double *e, double *f, int n) {\n  for (int i = 0; i < n; ++i) {\n    a[i] = 0;\n    c[i] = 0;\n  }\n}\n",
+      "candidate": "void kernel(volatile double *a, double *b, double *c, double *d, double *e, double *f, int n) {\n  for (int i = 0; i < n; ++i) {\n    c[i] = 0;\n  }\n  for (int i = 0; i < n; ++i) {\n    a[i] = 0;\n  }\n}\n",
+      "ground_truth": {
+        "label": "equivalent",
+        "rationale": "Volatile final memory is equal but this observation order is outside the proof grammar.",
+        "method": "construction_time_exact_cpp_semantics_before_certificate",
+        "reviewer": "deterministic_construction_oracle_not_human",
+        "blinded": true
+      },
+      "provenance": {
+        "kind": "deterministic_metamorphic_construction",
+        "variant": 5,
+        "labels_authored_before_certificate": true,
+        "external_upstream": false,
+        "evaluation_stratum": "unsupported_equivalent"
+      }
+    },
+    {
+      "case_id": "changed_domain_05",
+      "family": "changed_domain",
+      "original": "void kernel(double *a, double *b, double *c, double *d, double *e, double *f, int n) {\n  for (int i = 0; i < n; ++i) {\n    a[i] = 0;\n    c[i] = 0;\n  }\n}\n",
+      "candidate": "void kernel(double *a, double *b, double *c, double *d, double *e, double *f, int n) {\n  for (int i = 0; i < n; ++i) {\n    a[i] = 0;\n  }\n  for (int i = 0; i < n - 1; ++i) {\n    c[i] = 0;\n  }\n}\n",
+      "ground_truth": {
+        "label": "non_equivalent",
+        "rationale": "For n>0 the candidate leaves c[n-1] unchanged.",
+        "method": "construction_time_exact_cpp_semantics_before_certificate",
+        "reviewer": "deterministic_construction_oracle_not_human",
+        "blinded": true
+      },
+      "provenance": {
+        "kind": "deterministic_metamorphic_construction",
+        "variant": 5,
+        "labels_authored_before_certificate": true,
+        "external_upstream": false,
+        "evaluation_stratum": "unsupported_non_equivalent"
+      }
+    },
+    {
+      "case_id": "changed_expression_05",
+      "family": "changed_expression",
+      "original": "void kernel(double *__restrict a, double *__restrict b, double *__restrict c, double *__restrict d, double *__restrict e, double *__restrict f, int n) {\n  for (int i = 0; i < n; ++i) {\n    a[i] = b[i] - c[i];\n    d[i] = e[i] * f[i];\n  }\n}\n",
+      "candidate": "void kernel(double *__restrict a, double *__restrict b, double *__restrict c, double *__restrict d, double *__restrict e, double *__restrict f, int n) {\n  for (int i = 0; i < n; ++i) {\n    a[i] = b[i] - c[i];\n  }\n  for (int i = 0; i < n; ++i) {\n    d[i] = e[i] + f[i];\n  }\n}\n",
+      "ground_truth": {
+        "label": "non_equivalent",
+        "rationale": "The second destination uses addition instead of the original multiplication.",
+        "method": "construction_time_exact_cpp_semantics_before_certificate",
+        "reviewer": "deterministic_construction_oracle_not_human",
+        "blinded": true
+      },
+      "provenance": {
+        "kind": "deterministic_metamorphic_construction",
+        "variant": 5,
+        "labels_authored_before_certificate": true,
+        "external_upstream": false,
+        "evaluation_stratum": "unsupported_non_equivalent"
+      }
+    },
+    {
+      "case_id": "zero_two_06",
+      "family": "zero_two",
+      "original": "void kernel(double *a, double *b, double *c, double *d, double *e, double *f, int n) {\n  for (int i = 0; i < n; ++i) {\n    a[i] = double(0.0);\n    b[i] = 0.0;\n  }\n}\n",
+      "candidate": "void kernel(double *a, double *b, double *c, double *d, double *e, double *f, int n) {\n  for (int i = 0; i < n; ++i) {\n    a[i] = double(0.0);\n  }\n  for (int i = 0; i < n; ++i) {\n    b[i] = 0.0;\n  }\n}\n",
+      "ground_truth": {
+        "label": "equivalent",
+        "rationale": "Both passes write only zero; final memory is equal for every alias relation.",
+        "method": "construction_time_exact_cpp_semantics_before_certificate",
+        "reviewer": "deterministic_construction_oracle_not_human",
+        "blinded": true
+      },
+      "provenance": {
+        "kind": "deterministic_metamorphic_construction",
+        "variant": 6,
+        "labels_authored_before_certificate": true,
+        "external_upstream": false,
+        "evaluation_stratum": "supported_equivalent"
+      }
+    },
+    {
+      "case_id": "zero_three_06",
+      "family": "zero_three",
+      "original": "void kernel(double *a, double *b, double *c, double *d, double *e, double *f, int n) {\n  for (int i = 0; i < n; ++i) {\n    a[i] = double(0.0);\n    b[i] = 0.0;\n    c[i] = double(0.0);\n  }\n}\n",
+      "candidate": "void kernel(double *a, double *b, double *c, double *d, double *e, double *f, int n) {\n  for (int i = 0; i < n; ++i) {\n    a[i] = double(0.0);\n    b[i] = 0.0;\n  }\n  for (int i = 0; i < n; ++i) {\n    c[i] = double(0.0);\n  }\n}\n",
+      "ground_truth": {
+        "label": "equivalent",
+        "rationale": "Every target cell is zero after all passes; intermediate states are unobserved.",
+        "method": "construction_time_exact_cpp_semantics_before_certificate",
+        "reviewer": "deterministic_construction_oracle_not_human",
+        "blinded": true
+      },
+      "provenance": {
+        "kind": "deterministic_metamorphic_construction",
+        "variant": 6,
+        "labels_authored_before_certificate": true,
+        "external_upstream": false,
+        "evaluation_stratum": "supported_equivalent"
+      }
+    },
+    {
+      "case_id": "zero_permuted_06",
+      "family": "zero_permuted",
+      "original": "void kernel(double *a, double *b, double *c, double *d, double *e, double *f, int n) {\n  for (int i = 0; i < n; ++i) {\n    a[i] = double(0.0);\n    b[i] = 0.0;\n    c[i] = double(0.0);\n  }\n}\n",
+      "candidate": "void kernel(double *a, double *b, double *c, double *d, double *e, double *f, int n) {\n  for (int i = 0; i < n; ++i) {\n    c[i] = double(0.0);\n  }\n  for (int i = 0; i < n; ++i) {\n    a[i] = double(0.0);\n  }\n  for (int i = 0; i < n; ++i) {\n    b[i] = 0.0;\n  }\n}\n",
+      "ground_truth": {
+        "label": "equivalent",
+        "rationale": "Permuting pure zero stores cannot change final memory, including under aliasing.",
+        "method": "construction_time_exact_cpp_semantics_before_certificate",
+        "reviewer": "deterministic_construction_oracle_not_human",
+        "blinded": true
+      },
+      "provenance": {
+        "kind": "deterministic_metamorphic_construction",
+        "variant": 6,
+        "labels_authored_before_certificate": true,
+        "external_upstream": false,
+        "evaluation_stratum": "supported_equivalent"
+      }
+    },
+    {
+      "case_id": "restrict_pointwise_split_06",
+      "family": "restrict_pointwise_split",
+      "original": "void kernel(double *__restrict a, double *__restrict b, double *__restrict c, double *__restrict d, double *__restrict e, double *__restrict f, int n) {\n  for (int i = 0; i < n; ++i) {\n    a[i] = b[i] + c[i];\n    d[i] = e[i] * f[i];\n  }\n}\n",
+      "candidate": "void kernel(double *__restrict a, double *__restrict b, double *__restrict c, double *__restrict d, double *__restrict e, double *__restrict f, int n) {\n  for (int i = 0; i < n; ++i) {\n    a[i] = b[i] + c[i];\n  }\n  for (int i = 0; i < n; ++i) {\n    d[i] = e[i] * f[i];\n  }\n}\n",
+      "ground_truth": {
+        "label": "equivalent",
+        "rationale": "Restrict excludes cross-array aliasing and the two pointwise updates are independent.",
+        "method": "construction_time_exact_cpp_semantics_before_certificate",
+        "reviewer": "deterministic_construction_oracle_not_human",
+        "blinded": true
+      },
+      "provenance": {
+        "kind": "deterministic_metamorphic_construction",
+        "variant": 6,
+        "labels_authored_before_certificate": true,
+        "external_upstream": false,
+        "evaluation_stratum": "supported_equivalent"
+      }
+    },
+    {
+      "case_id": "restrict_pointwise_reverse_06",
+      "family": "restrict_pointwise_reverse",
+      "original": "void kernel(double *__restrict a, double *__restrict b, double *__restrict c, double *__restrict d, double *__restrict e, double *__restrict f, int n) {\n  for (int i = 0; i < n; ++i) {\n    a[i] = c[i] + b[i];\n    d[i] = e[i] * f[i];\n  }\n}\n",
+      "candidate": "void kernel(double *__restrict a, double *__restrict b, double *__restrict c, double *__restrict d, double *__restrict e, double *__restrict f, int n) {\n  for (int i = 0; i < n; ++i) {\n    d[i] = e[i] * f[i];\n  }\n  for (int i = 0; i < n; ++i) {\n    a[i] = c[i] + b[i];\n  }\n}\n",
+      "ground_truth": {
+        "label": "equivalent",
+        "rationale": "Independent restrict pointwise expressions can be executed in either pass order.",
+        "method": "construction_time_exact_cpp_semantics_before_certificate",
+        "reviewer": "deterministic_construction_oracle_not_human",
+        "blinded": true
+      },
+      "provenance": {
+        "kind": "deterministic_metamorphic_construction",
+        "variant": 6,
+        "labels_authored_before_certificate": true,
+        "external_upstream": false,
+        "evaluation_stratum": "supported_equivalent"
+      }
+    },
+    {
+      "case_id": "alias_reordered_06",
+      "family": "alias_reordered",
+      "original": "void kernel(double *a, double *b, double *c, double *d, double *e, double *f, int n) {\n  for (int i = 0; i < n; ++i) {\n    a[i] = 7.0;\n    b[i] = a[i] + 8.0;\n  }\n}\n",
+      "candidate": "void kernel(double *a, double *b, double *c, double *d, double *e, double *f, int n) {\n  for (int i = 0; i < n; ++i) {\n    b[i] = a[i] + 8.0;\n  }\n  for (int i = 0; i < n; ++i) {\n    a[i] = 7.0;\n  }\n}\n",
+      "ground_truth": {
+        "label": "non_equivalent",
+        "rationale": "For a==b and n>0 the original reads the same-iteration store but candidate reads old memory.",
+        "method": "construction_time_exact_cpp_semantics_before_certificate",
+        "reviewer": "deterministic_construction_oracle_not_human",
+        "blinded": true
+      },
+      "provenance": {
+        "kind": "deterministic_metamorphic_construction",
+        "variant": 6,
+        "labels_authored_before_certificate": true,
+        "external_upstream": false,
+        "evaluation_stratum": "supported_non_equivalent"
+      }
+    },
+    {
+      "case_id": "scalar_recurrence_06",
+      "family": "scalar_recurrence",
+      "original": "void kernel(double *a, double *b, double *c, double *d, double *e, double *f, int n) {\n  int index = 0;\n  for (int i = 0; i < n; ++i) {\n    a[index] = b[index] + 6.0;\n    index += 1;\n  }\n}\n",
+      "candidate": "void kernel(double *a, double *b, double *c, double *d, double *e, double *f, int n) {\n  int index = 0;\n  for (int i = 0; i < n; ++i) {\n    a[index] = b[index] + 6.0;\n  }\n  for (int i = 0; i < n; ++i) {\n    index += 1;\n  }\n}\n",
+      "ground_truth": {
+        "label": "non_equivalent",
+        "rationale": "Separating the index update makes every store use the initial index; n>1 distinguishes them.",
+        "method": "construction_time_exact_cpp_semantics_before_certificate",
+        "reviewer": "deterministic_construction_oracle_not_human",
+        "blinded": true
+      },
+      "provenance": {
+        "kind": "deterministic_metamorphic_construction",
+        "variant": 6,
+        "labels_authored_before_certificate": true,
+        "external_upstream": false,
+        "evaluation_stratum": "supported_non_equivalent"
+      }
+    },
+    {
+      "case_id": "volatile_unknown_control_06",
+      "family": "volatile_unknown_control",
+      "original": "void kernel(volatile double *a, double *b, double *c, double *d, double *e, double *f, int n) {\n  for (int i = 0; i < n; ++i) {\n    a[i] = double(0.0);\n    b[i] = 0.0;\n  }\n}\n",
+      "candidate": "void kernel(volatile double *a, double *b, double *c, double *d, double *e, double *f, int n) {\n  for (int i = 0; i < n; ++i) {\n    a[i] = double(0.0);\n  }\n  for (int i = 0; i < n; ++i) {\n    b[i] = 0.0;\n  }\n}\n",
+      "ground_truth": {
+        "label": "equivalent",
+        "rationale": "Final memory is equal but volatile observability is outside the zero-store proof grammar.",
+        "method": "construction_time_exact_cpp_semantics_before_certificate",
+        "reviewer": "deterministic_construction_oracle_not_human",
+        "blinded": true
+      },
+      "provenance": {
+        "kind": "deterministic_metamorphic_construction",
+        "variant": 6,
+        "labels_authored_before_certificate": true,
+        "external_upstream": false,
+        "evaluation_stratum": "unsupported_equivalent"
+      }
+    },
+    {
+      "case_id": "volatile_permuted_control_06",
+      "family": "volatile_permuted_control",
+      "original": "void kernel(volatile double *a, double *b, double *c, double *d, double *e, double *f, int n) {\n  for (int i = 0; i < n; ++i) {\n    a[i] = double(0.0);\n    c[i] = double(0.0);\n  }\n}\n",
+      "candidate": "void kernel(volatile double *a, double *b, double *c, double *d, double *e, double *f, int n) {\n  for (int i = 0; i < n; ++i) {\n    c[i] = double(0.0);\n  }\n  for (int i = 0; i < n; ++i) {\n    a[i] = double(0.0);\n  }\n}\n",
+      "ground_truth": {
+        "label": "equivalent",
+        "rationale": "Volatile final memory is equal but this observation order is outside the proof grammar.",
+        "method": "construction_time_exact_cpp_semantics_before_certificate",
+        "reviewer": "deterministic_construction_oracle_not_human",
+        "blinded": true
+      },
+      "provenance": {
+        "kind": "deterministic_metamorphic_construction",
+        "variant": 6,
+        "labels_authored_before_certificate": true,
+        "external_upstream": false,
+        "evaluation_stratum": "unsupported_equivalent"
+      }
+    },
+    {
+      "case_id": "changed_domain_06",
+      "family": "changed_domain",
+      "original": "void kernel(double *a, double *b, double *c, double *d, double *e, double *f, int n) {\n  for (int i = 0; i < n; ++i) {\n    a[i] = double(0.0);\n    c[i] = double(0.0);\n  }\n}\n",
+      "candidate": "void kernel(double *a, double *b, double *c, double *d, double *e, double *f, int n) {\n  for (int i = 0; i < n; ++i) {\n    a[i] = double(0.0);\n  }\n  for (int i = 0; i < n - 1; ++i) {\n    c[i] = double(0.0);\n  }\n}\n",
+      "ground_truth": {
+        "label": "non_equivalent",
+        "rationale": "For n>0 the candidate leaves c[n-1] unchanged.",
+        "method": "construction_time_exact_cpp_semantics_before_certificate",
+        "reviewer": "deterministic_construction_oracle_not_human",
+        "blinded": true
+      },
+      "provenance": {
+        "kind": "deterministic_metamorphic_construction",
+        "variant": 6,
+        "labels_authored_before_certificate": true,
+        "external_upstream": false,
+        "evaluation_stratum": "unsupported_non_equivalent"
+      }
+    },
+    {
+      "case_id": "changed_expression_06",
+      "family": "changed_expression",
+      "original": "void kernel(double *__restrict a, double *__restrict b, double *__restrict c, double *__restrict d, double *__restrict e, double *__restrict f, int n) {\n  for (int i = 0; i < n; ++i) {\n    a[i] = b[i] - c[i];\n    d[i] = e[i] * f[i];\n  }\n}\n",
+      "candidate": "void kernel(double *__restrict a, double *__restrict b, double *__restrict c, double *__restrict d, double *__restrict e, double *__restrict f, int n) {\n  for (int i = 0; i < n; ++i) {\n    a[i] = b[i] - c[i];\n  }\n  for (int i = 0; i < n; ++i) {\n    d[i] = e[i] + f[i];\n  }\n}\n",
+      "ground_truth": {
+        "label": "non_equivalent",
+        "rationale": "The second destination uses addition instead of the original multiplication.",
+        "method": "construction_time_exact_cpp_semantics_before_certificate",
+        "reviewer": "deterministic_construction_oracle_not_human",
+        "blinded": true
+      },
+      "provenance": {
+        "kind": "deterministic_metamorphic_construction",
+        "variant": 6,
+        "labels_authored_before_certificate": true,
+        "external_upstream": false,
+        "evaluation_stratum": "unsupported_non_equivalent"
+      }
+    },
+    {
+      "case_id": "zero_two_07",
+      "family": "zero_two",
+      "original": "void kernel(double *a, double *b, double *c, double *d, double *e, double *f, int n) {\n  for (int i = 0; i < n; ++i) {\n    a[i] = 0;\n    b[i] = 0;\n  }\n}\n",
+      "candidate": "void kernel(double *a, double *b, double *c, double *d, double *e, double *f, int n) {\n  for (int i = 0; i < n; ++i) {\n    a[i] = 0;\n  }\n  for (int i = 0; i < n; ++i) {\n    b[i] = 0;\n  }\n}\n",
+      "ground_truth": {
+        "label": "equivalent",
+        "rationale": "Both passes write only zero; final memory is equal for every alias relation.",
+        "method": "construction_time_exact_cpp_semantics_before_certificate",
+        "reviewer": "deterministic_construction_oracle_not_human",
+        "blinded": true
+      },
+      "provenance": {
+        "kind": "deterministic_metamorphic_construction",
+        "variant": 7,
+        "labels_authored_before_certificate": true,
+        "external_upstream": false,
+        "evaluation_stratum": "supported_equivalent"
+      }
+    },
+    {
+      "case_id": "zero_three_07",
+      "family": "zero_three",
+      "original": "void kernel(double *a, double *b, double *c, double *d, double *e, double *f, int n) {\n  for (int i = 0; i < n; ++i) {\n    a[i] = 0;\n    b[i] = 0;\n    c[i] = 0;\n  }\n}\n",
+      "candidate": "void kernel(double *a, double *b, double *c, double *d, double *e, double *f, int n) {\n  for (int i = 0; i < n; ++i) {\n    a[i] = 0;\n  }\n  for (int i = 0; i < n; ++i) {\n    b[i] = 0;\n    c[i] = 0;\n  }\n}\n",
+      "ground_truth": {
+        "label": "equivalent",
+        "rationale": "Every target cell is zero after all passes; intermediate states are unobserved.",
+        "method": "construction_time_exact_cpp_semantics_before_certificate",
+        "reviewer": "deterministic_construction_oracle_not_human",
+        "blinded": true
+      },
+      "provenance": {
+        "kind": "deterministic_metamorphic_construction",
+        "variant": 7,
+        "labels_authored_before_certificate": true,
+        "external_upstream": false,
+        "evaluation_stratum": "supported_equivalent"
+      }
+    },
+    {
+      "case_id": "zero_permuted_07",
+      "family": "zero_permuted",
+      "original": "void kernel(double *a, double *b, double *c, double *d, double *e, double *f, int n) {\n  for (int i = 0; i < n; ++i) {\n    a[i] = 0;\n    b[i] = 0;\n    c[i] = 0;\n  }\n}\n",
+      "candidate": "void kernel(double *a, double *b, double *c, double *d, double *e, double *f, int n) {\n  for (int i = 0; i < n; ++i) {\n    c[i] = 0;\n  }\n  for (int i = 0; i < n; ++i) {\n    a[i] = 0;\n  }\n  for (int i = 0; i < n; ++i) {\n    b[i] = 0;\n  }\n}\n",
+      "ground_truth": {
+        "label": "equivalent",
+        "rationale": "Permuting pure zero stores cannot change final memory, including under aliasing.",
+        "method": "construction_time_exact_cpp_semantics_before_certificate",
+        "reviewer": "deterministic_construction_oracle_not_human",
+        "blinded": true
+      },
+      "provenance": {
+        "kind": "deterministic_metamorphic_construction",
+        "variant": 7,
+        "labels_authored_before_certificate": true,
+        "external_upstream": false,
+        "evaluation_stratum": "supported_equivalent"
+      }
+    },
+    {
+      "case_id": "restrict_pointwise_split_07",
+      "family": "restrict_pointwise_split",
+      "original": "void kernel(double *__restrict a, double *__restrict b, double *__restrict c, double *__restrict d, double *__restrict e, double *__restrict f, int n) {\n  for (int i = 0; i < n; ++i) {\n    a[i] = b[i] + c[i];\n    d[i] = e[i] * f[i];\n  }\n}\n",
+      "candidate": "void kernel(double *__restrict a, double *__restrict b, double *__restrict c, double *__restrict d, double *__restrict e, double *__restrict f, int n) {\n  for (int i = 0; i < n; ++i) {\n    a[i] = b[i] + c[i];\n  }\n  for (int i = 0; i < n; ++i) {\n    d[i] = e[i] * f[i];\n  }\n}\n",
+      "ground_truth": {
+        "label": "equivalent",
+        "rationale": "Restrict excludes cross-array aliasing and the two pointwise updates are independent.",
+        "method": "construction_time_exact_cpp_semantics_before_certificate",
+        "reviewer": "deterministic_construction_oracle_not_human",
+        "blinded": true
+      },
+      "provenance": {
+        "kind": "deterministic_metamorphic_construction",
+        "variant": 7,
+        "labels_authored_before_certificate": true,
+        "external_upstream": false,
+        "evaluation_stratum": "supported_equivalent"
+      }
+    },
+    {
+      "case_id": "restrict_pointwise_reverse_07",
+      "family": "restrict_pointwise_reverse",
+      "original": "void kernel(double *__restrict a, double *__restrict b, double *__restrict c, double *__restrict d, double *__restrict e, double *__restrict f, int n) {\n  for (int i = 0; i < n; ++i) {\n    a[i] = c[i] + b[i];\n    d[i] = e[i] * f[i];\n  }\n}\n",
+      "candidate": "void kernel(double *__restrict a, double *__restrict b, double *__restrict c, double *__restrict d, double *__restrict e, double *__restrict f, int n) {\n  for (int i = 0; i < n; ++i) {\n    d[i] = e[i] * f[i];\n  }\n  for (int i = 0; i < n; ++i) {\n    a[i] = c[i] + b[i];\n  }\n}\n",
+      "ground_truth": {
+        "label": "equivalent",
+        "rationale": "Independent restrict pointwise expressions can be executed in either pass order.",
+        "method": "construction_time_exact_cpp_semantics_before_certificate",
+        "reviewer": "deterministic_construction_oracle_not_human",
+        "blinded": true
+      },
+      "provenance": {
+        "kind": "deterministic_metamorphic_construction",
+        "variant": 7,
+        "labels_authored_before_certificate": true,
+        "external_upstream": false,
+        "evaluation_stratum": "supported_equivalent"
+      }
+    },
+    {
+      "case_id": "alias_reordered_07",
+      "family": "alias_reordered",
+      "original": "void kernel(double *a, double *b, double *c, double *d, double *e, double *f, int n) {\n  for (int i = 0; i < n; ++i) {\n    a[i] = 8.0;\n    b[i] = a[i] + 9.0;\n  }\n}\n",
+      "candidate": "void kernel(double *a, double *b, double *c, double *d, double *e, double *f, int n) {\n  for (int i = 0; i < n; ++i) {\n    b[i] = a[i] + 9.0;\n  }\n  for (int i = 0; i < n; ++i) {\n    a[i] = 8.0;\n  }\n}\n",
+      "ground_truth": {
+        "label": "non_equivalent",
+        "rationale": "For a==b and n>0 the original reads the same-iteration store but candidate reads old memory.",
+        "method": "construction_time_exact_cpp_semantics_before_certificate",
+        "reviewer": "deterministic_construction_oracle_not_human",
+        "blinded": true
+      },
+      "provenance": {
+        "kind": "deterministic_metamorphic_construction",
+        "variant": 7,
+        "labels_authored_before_certificate": true,
+        "external_upstream": false,
+        "evaluation_stratum": "supported_non_equivalent"
+      }
+    },
+    {
+      "case_id": "scalar_recurrence_07",
+      "family": "scalar_recurrence",
+      "original": "void kernel(double *a, double *b, double *c, double *d, double *e, double *f, int n) {\n  int index = 0;\n  for (int i = 0; i < n; ++i) {\n    a[index] = b[index] + 7.0;\n    index += 2;\n  }\n}\n",
+      "candidate": "void kernel(double *a, double *b, double *c, double *d, double *e, double *f, int n) {\n  int index = 0;\n  for (int i = 0; i < n; ++i) {\n    a[index] = b[index] + 7.0;\n  }\n  for (int i = 0; i < n; ++i) {\n    index += 2;\n  }\n}\n",
+      "ground_truth": {
+        "label": "non_equivalent",
+        "rationale": "Separating the index update makes every store use the initial index; n>1 distinguishes them.",
+        "method": "construction_time_exact_cpp_semantics_before_certificate",
+        "reviewer": "deterministic_construction_oracle_not_human",
+        "blinded": true
+      },
+      "provenance": {
+        "kind": "deterministic_metamorphic_construction",
+        "variant": 7,
+        "labels_authored_before_certificate": true,
+        "external_upstream": false,
+        "evaluation_stratum": "supported_non_equivalent"
+      }
+    },
+    {
+      "case_id": "volatile_unknown_control_07",
+      "family": "volatile_unknown_control",
+      "original": "void kernel(volatile double *a, double *b, double *c, double *d, double *e, double *f, int n) {\n  for (int i = 0; i < n; ++i) {\n    a[i] = 0;\n    b[i] = 0;\n  }\n}\n",
+      "candidate": "void kernel(volatile double *a, double *b, double *c, double *d, double *e, double *f, int n) {\n  for (int i = 0; i < n; ++i) {\n    a[i] = 0;\n  }\n  for (int i = 0; i < n; ++i) {\n    b[i] = 0;\n  }\n}\n",
+      "ground_truth": {
+        "label": "equivalent",
+        "rationale": "Final memory is equal but volatile observability is outside the zero-store proof grammar.",
+        "method": "construction_time_exact_cpp_semantics_before_certificate",
+        "reviewer": "deterministic_construction_oracle_not_human",
+        "blinded": true
+      },
+      "provenance": {
+        "kind": "deterministic_metamorphic_construction",
+        "variant": 7,
+        "labels_authored_before_certificate": true,
+        "external_upstream": false,
+        "evaluation_stratum": "unsupported_equivalent"
+      }
+    },
+    {
+      "case_id": "volatile_permuted_control_07",
+      "family": "volatile_permuted_control",
+      "original": "void kernel(volatile double *a, double *b, double *c, double *d, double *e, double *f, int n) {\n  for (int i = 0; i < n; ++i) {\n    a[i] = 0;\n    c[i] = 0;\n  }\n}\n",
+      "candidate": "void kernel(volatile double *a, double *b, double *c, double *d, double *e, double *f, int n) {\n  for (int i = 0; i < n; ++i) {\n    c[i] = 0;\n  }\n  for (int i = 0; i < n; ++i) {\n    a[i] = 0;\n  }\n}\n",
+      "ground_truth": {
+        "label": "equivalent",
+        "rationale": "Volatile final memory is equal but this observation order is outside the proof grammar.",
+        "method": "construction_time_exact_cpp_semantics_before_certificate",
+        "reviewer": "deterministic_construction_oracle_not_human",
+        "blinded": true
+      },
+      "provenance": {
+        "kind": "deterministic_metamorphic_construction",
+        "variant": 7,
+        "labels_authored_before_certificate": true,
+        "external_upstream": false,
+        "evaluation_stratum": "unsupported_equivalent"
+      }
+    },
+    {
+      "case_id": "changed_domain_07",
+      "family": "changed_domain",
+      "original": "void kernel(double *a, double *b, double *c, double *d, double *e, double *f, int n) {\n  for (int i = 0; i < n; ++i) {\n    a[i] = 0;\n    c[i] = 0;\n  }\n}\n",
+      "candidate": "void kernel(double *a, double *b, double *c, double *d, double *e, double *f, int n) {\n  for (int i = 0; i < n; ++i) {\n    a[i] = 0;\n  }\n  for (int i = 0; i < n - 1; ++i) {\n    c[i] = 0;\n  }\n}\n",
+      "ground_truth": {
+        "label": "non_equivalent",
+        "rationale": "For n>0 the candidate leaves c[n-1] unchanged.",
+        "method": "construction_time_exact_cpp_semantics_before_certificate",
+        "reviewer": "deterministic_construction_oracle_not_human",
+        "blinded": true
+      },
+      "provenance": {
+        "kind": "deterministic_metamorphic_construction",
+        "variant": 7,
+        "labels_authored_before_certificate": true,
+        "external_upstream": false,
+        "evaluation_stratum": "unsupported_non_equivalent"
+      }
+    },
+    {
+      "case_id": "changed_expression_07",
+      "family": "changed_expression",
+      "original": "void kernel(double *__restrict a, double *__restrict b, double *__restrict c, double *__restrict d, double *__restrict e, double *__restrict f, int n) {\n  for (int i = 0; i < n; ++i) {\n    a[i] = b[i] - c[i];\n    d[i] = e[i] * f[i];\n  }\n}\n",
+      "candidate": "void kernel(double *__restrict a, double *__restrict b, double *__restrict c, double *__restrict d, double *__restrict e, double *__restrict f, int n) {\n  for (int i = 0; i < n; ++i) {\n    a[i] = b[i] - c[i];\n  }\n  for (int i = 0; i < n; ++i) {\n    d[i] = e[i] + f[i];\n  }\n}\n",
+      "ground_truth": {
+        "label": "non_equivalent",
+        "rationale": "The second destination uses addition instead of the original multiplication.",
+        "method": "construction_time_exact_cpp_semantics_before_certificate",
+        "reviewer": "deterministic_construction_oracle_not_human",
+        "blinded": true
+      },
+      "provenance": {
+        "kind": "deterministic_metamorphic_construction",
+        "variant": 7,
+        "labels_authored_before_certificate": true,
+        "external_upstream": false,
+        "evaluation_stratum": "unsupported_non_equivalent"
+      }
+    }
+  ]
+}

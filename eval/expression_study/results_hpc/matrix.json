@@ -1,0 +1,919 @@
+{
+  "corpus_sha256": "6ba86c57cb90417864375e43c72e6126d83374206a438d3c047ce5dba8278575",
+  "corpus_version": "expression-fission-corpus-v3",
+  "ground_truth_evaluation": {
+    "all": {
+      "cases": 7,
+      "certificate_outcomes": {
+        "rejected": 5,
+        "verified": 2
+      },
+      "decisive_accuracy": 1.0,
+      "decisive_coverage": 1.0,
+      "end_to_end_accuracy": 1.0,
+      "false_rejected": 0,
+      "false_verified": 0,
+      "labels": {
+        "equivalent": 2,
+        "non_equivalent": 5
+      },
+      "missed_verified": 0,
+      "verified_rate": 0.2857142857142857
+    },
+    "blinded": {
+      "cases": 7,
+      "certificate_outcomes": {
+        "rejected": 5,
+        "verified": 2
+      },
+      "decisive_accuracy": 1.0,
+      "decisive_coverage": 1.0,
+      "end_to_end_accuracy": 1.0,
+      "false_rejected": 0,
+      "false_verified": 0,
+      "labels": {
+        "equivalent": 2,
+        "non_equivalent": 5
+      },
+      "missed_verified": 0,
+      "verified_rate": 0.2857142857142857
+    }
+  },
+  "implementation_sha256": "7a1b0bea9977c361922130bb77ac6c9c2182636b790f7f857160838303defda3",
+  "leakage_checks": {
+    "disjoint_all_source_revisions": true,
+    "disjoint_candidate_sources": true,
+    "disjoint_case_ids": true,
+    "disjoint_families": true,
+    "disjoint_original_sources": true,
+    "split_selected_before_certificates": true
+  },
+  "limitations": [
+    "Source labels are a single-agent semantics review, not human annotation.",
+    "All seven upstream HPC cases have labels authored before the v3 runs.",
+    "The seven-case corpus and three projects do not support corpus-scale statistical claims or broad HPC coverage claims.",
+    "Correctness, emitted SIMD and measured speedup are separate evidence classes.",
+    "Native SIMD rows remain unknown when the Clang/ELF toolchain is unavailable.",
+    "Templates and upstream types use explicit shared compile shims/adapters; these are execution context, not modifications to the extracted originals.",
+    "Decisive v3 rows use narrow zero-store, alias-reordering or loop-carried-scalar proofs; arbitrary FP fission still fails closed to unknown and no general C++ equivalence is claimed."
+  ],
+  "native": {
+    "requested": true,
+    "scope": "Compile-only source/LLVM/ELF evidence; no execution or speedup",
+    "status": "available"
+  },
+  "protocol": "fission-expression-matrix-v1",
+  "records": [
+    {
+      "arms": {
+        "ablation_without_dependence_order": "unknown",
+        "ablation_without_fp_trace": "unknown",
+        "fp_trace_only_baseline": "unknown",
+        "full_certificate": "rejected",
+        "order_only_baseline": "unknown"
+      },
+      "candidate_sha256": "b74a4b0df347c9b200f9d4bc762e9aa1a7bab6edbe9a00163c326a4bf308243b",
+      "case_id": "minife_fused_waxpby_split_reversed",
+      "certificate": {
+        "candidate_sha256": "dfda23da7de52efd7c9adbba8db9759b1f30043efe4ad341e00b2b1a184a77e9",
+        "expression_bindings": [],
+        "expression_status": "not_applicable_source_schedule",
+        "formal_proof": false,
+        "fp_certificate": {
+          "decision": "needs_review",
+          "formal_proof": false,
+          "reason": "FP certificate unavailable: Unsupported function signature. Supported forms:\nvoid <name>(double*, double*, int, int)\nvoid <name>(double*, double*, int)\nvoid <name>(double*, double*, int, int, int)\nvoid <name>(float*, float*, int, int)\nvoid <name>(float*, float*, int)\nvoid <name>(int*, int*, int)\nvoid <name>(int*, int*, int, int)\ndouble <name>(double*, int)\ndouble <name>(float*, int)\nvoid <name>(double*, double*, double*, int, int, int)\n<type> <name>(<type>*, …) — any ptr type, 1-4 pointers, up to 4 ints, 0-2 doubles"
+        },
+        "fp_status": "not_required_for_counterexample",
+        "function": "fused_waxpby",
+        "policy": "fission_expression_certificate_v1",
+        "reason": "alias_sensitive_read_write_order_changed",
+        "scope": "Bounded source-level fission/FP certificate with optional expression SIMD evidence; native execution and measured speedup are separate",
+        "simd_evidence": {
+          "reason": "source_schedule_decision_without_expression_bindings",
+          "status": "not_applicable",
+          "transitions": {}
+        },
+        "source_schedule": {
+          "candidate_loop_ids": [
+            "candidate.cpp:45:3",
+            "candidate.cpp:48:1"
+          ],
+          "cloned_prefix_statements": [],
+          "counterexample": {
+            "candidate_read_before_write": false,
+            "index": "i",
+            "kind": "unrestricted_same_cell_read_write_reordering",
+            "original_read_before_write": true,
+            "read_root": "x",
+            "read_statement": 0,
+            "write_root": "w2",
+            "write_statement": 1
+          },
+          "groups": [
+            [
+              1
+            ],
+            [
+              0
+            ]
+          ],
+          "loop_header": "for ( int i = 0 ; i < n ; ++ i )",
+          "original_loop_id": "original.cpp:45:3",
+          "reason": "alias_sensitive_read_write_order_changed",
+          "recognized": true,
+          "status": "rejected"
+        },
+        "source_sha256": "e9453c473e66864eb766769b25d840b28f342fccb64e7cb46ba6135aefb62cf0",
+        "status": "rejected"
+      },
+      "family": "minife_fused_waxpby",
+      "ground_truth": {
+        "blinded": true,
+        "label": "non_equivalent",
+        "method": "source_semantics_review_before_v3_certificate",
+        "rationale": "The upstream signature has no restrict or non-aliasing contract. The candidate runs the w2 pass before the w pass. If w aliases x2/y2, the original w2 expression observes the same-iteration w update, while the reversed candidate reads the old x2/y2 values.",
+        "reviewer": "single_agent_source_review_not_human"
+      },
+      "native_error": "",
+      "original_sha256": "9e1461e6aea844699c4929e4b670e8358062d6ac2fa2a69ff2fed70943ebc3e3",
+      "split": "development",
+      "upstream": {
+        "commit": "c79e0f7f7afdd6c8191936efce7a668316159cc3",
+        "function": "fused_waxpby",
+        "license": "LGPL-2.1-or-later (upstream source notice)",
+        "path": "ref/src/Vector_functions.hpp",
+        "project": "miniFE",
+        "repository": "https://github.com/Mantevo/miniFE"
+      }
+    },
+    {
+      "arms": {
+        "ablation_without_dependence_order": "unknown",
+        "ablation_without_fp_trace": "unknown",
+        "fp_trace_only_baseline": "unknown",
+        "full_certificate": "rejected",
+        "order_only_baseline": "unknown"
+      },
+      "candidate_sha256": "b77e588f279c8ab182ed53312f7a34eb4460260e8e81f2fcd946302b60decf27",
+      "case_id": "hecbench_cross_kernel_output_fission",
+      "certificate": {
+        "candidate_sha256": "ed8363f981669f2a4d80be467ce0220f33d515481523201336f29f22a8fb0800",
+        "expression_bindings": [],
+        "expression_status": "not_applicable_source_schedule",
+        "formal_proof": false,
+        "fp_certificate": {
+          "decision": "needs_review",
+          "formal_proof": false,
+          "reason": "FP certificate unavailable: Unsupported function signature. Supported forms:\nvoid <name>(double*, double*, int, int)\nvoid <name>(double*, double*, int)\nvoid <name>(double*, double*, int, int, int)\nvoid <name>(float*, float*, int, int)\nvoid <name>(float*, float*, int)\nvoid <name>(int*, int*, int)\nvoid <name>(int*, int*, int, int)\ndouble <name>(double*, int)\ndouble <name>(float*, int)\nvoid <name>(double*, double*, double*, int, int, int)\n<type> <name>(<type>*, …) — any ptr type, 1-4 pointers, up to 4 ints, 0-2 doubles"
+        },
+        "fp_status": "not_required_for_counterexample",
+        "function": "cross_kernel",
+        "policy": "fission_expression_certificate_v1",
+        "reason": "alias_sensitive_read_write_order_changed",
+        "scope": "Bounded source-level fission/FP certificate with optional expression SIMD evidence; native execution and measured speedup are separate",
+        "simd_evidence": {
+          "reason": "source_schedule_decision_without_expression_bindings",
+          "status": "not_applicable",
+          "transitions": {}
+        },
+        "source_schedule": {
+          "candidate_loop_ids": [
+            "candidate.cpp:13:3",
+            "candidate.cpp:22:1",
+            "candidate.cpp:31:1"
+          ],
+          "cloned_prefix_statements": [
+            0,
+            1,
+            2
+          ],
+          "counterexample": {
+            "candidate_read_before_write": false,
+            "index": "3*i",
+            "kind": "unrestricted_same_cell_read_write_reordering",
+            "original_read_before_write": true,
+            "read_root": "x2",
+            "read_statement": 4,
+            "write_root": "out",
+            "write_statement": 6
+          },
+          "groups": [
+            [
+              3,
+              6
+            ],
+            [
+              4,
+              7
+            ],
+            [
+              5,
+              8
+            ]
+          ],
+          "loop_header": "for ( int i = 0 ; i < numel ; i ++ )",
+          "original_loop_id": "original.cpp:13:3",
+          "reason": "alias_sensitive_read_write_order_changed",
+          "recognized": true,
+          "status": "rejected"
+        },
+        "source_sha256": "d633307e3926e10b982e97b941f96f81ff36cc1f246936ba3c9127ebd598db16",
+        "status": "rejected"
+      },
+      "family": "hecbench_cross_kernel",
+      "ground_truth": {
+        "blinded": true,
+        "label": "non_equivalent",
+        "method": "source_semantics_review_before_v3_certificate",
+        "rationale": "out may alias x1/x2. The original computes all three components before any component store. Separate passes re-read source values after earlier component stores, so an out==x1 input distinguishes them.",
+        "reviewer": "single_agent_source_review_not_human"
+      },
+      "native_error": "",
+      "original_sha256": "8a1f3b21457d0b4d06a55bf927c84ca3c49b264299144cde694b2da759eb7598",
+      "split": "development",
+      "upstream": {
+        "commit": "15fdcde284b70fa965eec1eb587a34e881267a8c",
+        "function": "cross_kernel",
+        "license": "BSD-3-Clause (HeCBench root LICENSE)",
+        "path": "src/cross-omp/main.cpp",
+        "project": "HeCBench",
+        "repository": "https://github.com/zjin-lcf/HeCBench"
+      }
+    },
+    {
+      "arms": {
+        "ablation_without_dependence_order": "unknown",
+        "ablation_without_fp_trace": "unknown",
+        "fp_trace_only_baseline": "unknown",
+        "full_certificate": "rejected",
+        "order_only_baseline": "unknown"
+      },
+      "candidate_sha256": "cfaa75037f5b2cba72fc1ac48e38ed7e8000aa536601caf8507670d4f5925422",
+      "case_id": "hecbench_cross2_kernel_output_fission",
+      "certificate": {
+        "candidate_sha256": "bb00f78077e32faa667b414ab31e0605b8f739c1277f0e0c924c963a5b412ff1",
+        "expression_bindings": [],
+        "expression_status": "not_applicable_source_schedule",
+        "formal_proof": false,
+        "fp_certificate": {
+          "decision": "needs_review",
+          "formal_proof": false,
+          "reason": "FP certificate unavailable: Unsupported function signature. Supported forms:\nvoid <name>(double*, double*, int, int)\nvoid <name>(double*, double*, int)\nvoid <name>(double*, double*, int, int, int)\nvoid <name>(float*, float*, int, int)\nvoid <name>(float*, float*, int)\nvoid <name>(int*, int*, int)\nvoid <name>(int*, int*, int, int)\ndouble <name>(double*, int)\ndouble <name>(float*, int)\nvoid <name>(double*, double*, double*, int, int, int)\n<type> <name>(<type>*, …) — any ptr type, 1-4 pointers, up to 4 ints, 0-2 doubles"
+        },
+        "fp_status": "not_required_for_counterexample",
+        "function": "cross2_kernel",
+        "policy": "fission_expression_certificate_v1",
+        "reason": "alias_sensitive_read_write_order_changed",
+        "scope": "Bounded source-level fission/FP certificate with optional expression SIMD evidence; native execution and measured speedup are separate",
+        "simd_evidence": {
+          "reason": "source_schedule_decision_without_expression_bindings",
+          "status": "not_applicable",
+          "transitions": {}
+        },
+        "source_schedule": {
+          "candidate_loop_ids": [
+            "candidate.cpp:13:3",
+            "candidate.cpp:27:1",
+            "candidate.cpp:41:1"
+          ],
+          "cloned_prefix_statements": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ],
+          "counterexample": {
+            "candidate_read_before_write": false,
+            "index": "3*i",
+            "kind": "unrestricted_same_cell_read_write_reordering",
+            "original_read_before_write": true,
+            "read_root": "x1",
+            "read_statement": 3,
+            "write_root": "out",
+            "write_statement": 12
+          },
+          "groups": [
+            [
+              9,
+              12
+            ],
+            [
+              10,
+              13
+            ],
+            [
+              11,
+              14
+            ]
+          ],
+          "loop_header": "for ( int i = 0 ; i < numel ; i ++ )",
+          "original_loop_id": "original.cpp:13:3",
+          "reason": "alias_sensitive_read_write_order_changed",
+          "recognized": true,
+          "status": "rejected"
+        },
+        "source_sha256": "bc8ae18023f7b9f71baab708112ee7bb2e4e63a6f7102a3f3909d5f6ac1cb0c3",
+        "status": "rejected"
+      },
+      "family": "hecbench_cross2_kernel",
+      "ground_truth": {
+        "blinded": true,
+        "label": "non_equivalent",
+        "method": "source_semantics_review_before_v3_certificate",
+        "rationale": "out may alias x1/x2. The original computes all three components before any component store. Separate passes re-read source values after earlier component stores, so an out==x1 input distinguishes them.",
+        "reviewer": "single_agent_source_review_not_human"
+      },
+      "native_error": "",
+      "original_sha256": "bfd46bb8b7fbcdfd6af0fa96dbcff96d9556be3c749b91368761aeb6bb9c83cc",
+      "split": "development",
+      "upstream": {
+        "commit": "15fdcde284b70fa965eec1eb587a34e881267a8c",
+        "function": "cross2_kernel",
+        "license": "BSD-3-Clause (HeCBench root LICENSE)",
+        "path": "src/cross-omp/main.cpp",
+        "project": "HeCBench",
+        "repository": "https://github.com/zjin-lcf/HeCBench"
+      }
+    },
+    {
+      "arms": {
+        "ablation_without_dependence_order": "unknown",
+        "ablation_without_fp_trace": "unknown",
+        "fp_trace_only_baseline": "unknown",
+        "full_certificate": "rejected",
+        "order_only_baseline": "unknown"
+      },
+      "candidate_sha256": "228ab525e81d9e029a6f8f46fa13bd1670c1e08246a23585d1055526dd31bdfd",
+      "case_id": "hecbench_cross3_kernel_output_fission",
+      "certificate": {
+        "candidate_sha256": "01506ebc6ded0606920cfede53a31b87f576e9e6ab37c45ade7a32e75bf7a850",
+        "expression_bindings": [],
+        "expression_status": "not_applicable_source_schedule",
+        "formal_proof": false,
+        "fp_certificate": {
+          "decision": "needs_review",
+          "formal_proof": false,
+          "reason": "FP certificate unavailable: Unsupported function signature. Supported forms:\nvoid <name>(double*, double*, int, int)\nvoid <name>(double*, double*, int)\nvoid <name>(double*, double*, int, int, int)\nvoid <name>(float*, float*, int, int)\nvoid <name>(float*, float*, int)\nvoid <name>(int*, int*, int)\nvoid <name>(int*, int*, int, int)\ndouble <name>(double*, int)\ndouble <name>(float*, int)\nvoid <name>(double*, double*, double*, int, int, int)\n<type> <name>(<type>*, …) — any ptr type, 1-4 pointers, up to 4 ints, 0-2 doubles"
+        },
+        "fp_status": "not_required_for_counterexample",
+        "function": "cross3_kernel",
+        "policy": "fission_expression_certificate_v1",
+        "reason": "alias_sensitive_read_write_order_changed",
+        "scope": "Bounded source-level fission/FP certificate with optional expression SIMD evidence; native execution and measured speedup are separate",
+        "simd_evidence": {
+          "reason": "source_schedule_decision_without_expression_bindings",
+          "status": "not_applicable",
+          "transitions": {}
+        },
+        "source_schedule": {
+          "candidate_loop_ids": [
+            "candidate.cpp:10:3",
+            "candidate.cpp:24:1",
+            "candidate.cpp:38:1"
+          ],
+          "cloned_prefix_statements": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ],
+          "counterexample": {
+            "candidate_read_before_write": false,
+            "index": "3*i",
+            "kind": "unrestricted_same_cell_read_write_reordering",
+            "original_read_before_write": true,
+            "read_root": "x1",
+            "read_statement": 3,
+            "write_root": "out",
+            "write_statement": 12
+          },
+          "groups": [
+            [
+              9,
+              12
+            ],
+            [
+              10,
+              13
+            ],
+            [
+              11,
+              14
+            ]
+          ],
+          "loop_header": "for ( int i = 0 ; i < numel ; i ++ )",
+          "original_loop_id": "original.cpp:10:3",
+          "reason": "alias_sensitive_read_write_order_changed",
+          "recognized": true,
+          "status": "rejected"
+        },
+        "source_sha256": "fa6c4c48124be23b1ca8171aff88d71db7252e84933a6969f54937ace9445c8f",
+        "status": "rejected"
+      },
+      "family": "hecbench_cross3_kernel",
+      "ground_truth": {
+        "blinded": true,
+        "label": "non_equivalent",
+        "method": "source_semantics_review_before_v3_certificate",
+        "rationale": "out may alias x1/x2. The original computes all three components before any component store. Separate passes re-read source values after earlier component stores, so an out==x1 input distinguishes them.",
+        "reviewer": "single_agent_source_review_not_human"
+      },
+      "native_error": "",
+      "original_sha256": "607c976a89ac75b480037437cee0ae3a73ee1ea3c07fe37858324267802148c8",
+      "split": "development",
+      "upstream": {
+        "commit": "15fdcde284b70fa965eec1eb587a34e881267a8c",
+        "function": "cross3_kernel",
+        "license": "BSD-3-Clause (HeCBench root LICENSE)",
+        "path": "src/cross-omp/main.cpp",
+        "project": "HeCBench",
+        "repository": "https://github.com/zjin-lcf/HeCBench"
+      }
+    },
+    {
+      "arms": {
+        "ablation_without_dependence_order": "unknown",
+        "ablation_without_fp_trace": "unknown",
+        "fp_trace_only_baseline": "unknown",
+        "full_certificate": "verified",
+        "order_only_baseline": "unknown"
+      },
+      "candidate_sha256": "200a8ff729189603a97109d41a672c7f70488d4e4ea898d456d2394e7775dd69",
+      "case_id": "lulesh_calc_elem_node_normals_pfx_then_pfy_pfz",
+      "certificate": {
+        "candidate_sha256": "5c99cf202b5fb55bfe9145f1ea810cf196ca53d5c4fb14a11131c380fa84e506",
+        "expression_bindings": [],
+        "expression_status": "not_applicable_source_schedule",
+        "formal_proof": false,
+        "fp_certificate": {
+          "decision": "needs_review",
+          "formal_proof": false,
+          "reason": "FP certificate unavailable: Unsupported function signature. Supported forms:\nvoid <name>(double*, double*, int, int)\nvoid <name>(double*, double*, int)\nvoid <name>(double*, double*, int, int, int)\nvoid <name>(float*, float*, int, int)\nvoid <name>(float*, float*, int)\nvoid <name>(int*, int*, int)\nvoid <name>(int*, int*, int, int)\ndouble <name>(double*, int)\ndouble <name>(float*, int)\nvoid <name>(double*, double*, double*, int, int, int)\n<type> <name>(<type>*, …) — any ptr type, 1-4 pointers, up to 4 ints, 0-2 doubles"
+        },
+        "fp_status": "not_applicable_no_fp_operations",
+        "function": "CalcElemNodeNormals",
+        "policy": "fission_expression_certificate_v1",
+        "reason": "zero_store_fission_preserves_final_state",
+        "scope": "Bounded source-level fission/FP certificate with optional expression SIMD evidence; native execution and measured speedup are separate",
+        "simd_evidence": {
+          "reason": "source_schedule_decision_without_expression_bindings",
+          "status": "not_applicable",
+          "transitions": {}
+        },
+        "source_schedule": {
+          "candidate_loop_ids": [
+            "candidate.cpp:46:4",
+            "candidate.cpp:49:1"
+          ],
+          "checks": [
+            "Complete non-loop prefix and suffix tokens are unchanged.",
+            "Every loop statement occurs exactly once across identical domains.",
+            "Every moved statement is a nonvolatile pure zero store with no reads.",
+            "All target cells are zero after every pass, including under aliasing."
+          ],
+          "cloned_prefix_statements": [],
+          "groups": [
+            [
+              0
+            ],
+            [
+              1,
+              2
+            ]
+          ],
+          "loop_header": "for ( Index_t i = 0 ; i < 8 ; ++ i )",
+          "original_loop_id": "original.cpp:46:4",
+          "reason": "zero_store_fission_preserves_final_state",
+          "recognized": true,
+          "status": "verified"
+        },
+        "source_sha256": "88b07a64b10e0bad38393f96612a0876e419d797f04fa3937c04dc6521ae4ae9",
+        "status": "verified"
+      },
+      "family": "lulesh_calc_elem_node_normals_initialization",
+      "ground_truth": {
+        "blinded": true,
+        "label": "equivalent",
+        "method": "source_semantics_review_before_v3_certificate",
+        "rationale": "The distributed loop only zeroes pfx/pfy/pfz and performs no reads. After all split passes, the complete array state before the unchanged six face updates is identical, including under pointer aliasing.",
+        "reviewer": "single_agent_source_review_not_human"
+      },
+      "native_error": "",
+      "original_sha256": "c00ebd54d4abb485968a82ee592da49cee19f732c2b6f069636a6a476fac1dcb",
+      "split": "holdout",
+      "upstream": {
+        "commit": "3e01c40b3281aadb7f996525cdd4a3354f6d3801",
+        "function": "CalcElemNodeNormals",
+        "license": "BSD-3-Clause with additional LLNL/DOE notices in lulesh.cc",
+        "path": "lulesh.cc",
+        "project": "LULESH",
+        "repository": "https://github.com/LLNL/LULESH"
+      }
+    },
+    {
+      "arms": {
+        "ablation_without_dependence_order": "unknown",
+        "ablation_without_fp_trace": "unknown",
+        "fp_trace_only_baseline": "unknown",
+        "full_certificate": "verified",
+        "order_only_baseline": "unknown"
+      },
+      "candidate_sha256": "5b5393f483d545317ddf99c4b41912038f1adadeec046bc8d3e2044c3310df0e",
+      "case_id": "lulesh_calc_elem_node_normals_pfx_pfy_then_pfz",
+      "certificate": {
+        "candidate_sha256": "22af78c85a7d8344dd4ef50757f3603cb8dd8b5154314b71b5859861b8e1273a",
+        "expression_bindings": [],
+        "expression_status": "not_applicable_source_schedule",
+        "formal_proof": false,
+        "fp_certificate": {
+          "decision": "needs_review",
+          "formal_proof": false,
+          "reason": "FP certificate unavailable: Unsupported function signature. Supported forms:\nvoid <name>(double*, double*, int, int)\nvoid <name>(double*, double*, int)\nvoid <name>(double*, double*, int, int, int)\nvoid <name>(float*, float*, int, int)\nvoid <name>(float*, float*, int)\nvoid <name>(int*, int*, int)\nvoid <name>(int*, int*, int, int)\ndouble <name>(double*, int)\ndouble <name>(float*, int)\nvoid <name>(double*, double*, double*, int, int, int)\n<type> <name>(<type>*, …) — any ptr type, 1-4 pointers, up to 4 ints, 0-2 doubles"
+        },
+        "fp_status": "not_applicable_no_fp_operations",
+        "function": "CalcElemNodeNormals",
+        "policy": "fission_expression_certificate_v1",
+        "reason": "zero_store_fission_preserves_final_state",
+        "scope": "Bounded source-level fission/FP certificate with optional expression SIMD evidence; native execution and measured speedup are separate",
+        "simd_evidence": {
+          "reason": "source_schedule_decision_without_expression_bindings",
+          "status": "not_applicable",
+          "transitions": {}
+        },
+        "source_schedule": {
+          "candidate_loop_ids": [
+            "candidate.cpp:46:4",
+            "candidate.cpp:50:1"
+          ],
+          "checks": [
+            "Complete non-loop prefix and suffix tokens are unchanged.",
+            "Every loop statement occurs exactly once across identical domains.",
+            "Every moved statement is a nonvolatile pure zero store with no reads.",
+            "All target cells are zero after every pass, including under aliasing."
+          ],
+          "cloned_prefix_statements": [],
+          "groups": [
+            [
+              0,
+              1
+            ],
+            [
+              2
+            ]
+          ],
+          "loop_header": "for ( Index_t i = 0 ; i < 8 ; ++ i )",
+          "original_loop_id": "original.cpp:46:4",
+          "reason": "zero_store_fission_preserves_final_state",
+          "recognized": true,
+          "status": "verified"
+        },
+        "source_sha256": "88b07a64b10e0bad38393f96612a0876e419d797f04fa3937c04dc6521ae4ae9",
+        "status": "verified"
+      },
+      "family": "lulesh_calc_elem_node_normals_initialization",
+      "ground_truth": {
+        "blinded": true,
+        "label": "equivalent",
+        "method": "source_semantics_review_before_v3_certificate",
+        "rationale": "The distributed loop only zeroes pfx/pfy/pfz and performs no reads. After all split passes, the complete array state before the unchanged six face updates is identical, including under pointer aliasing.",
+        "reviewer": "single_agent_source_review_not_human"
+      },
+      "native_error": "",
+      "original_sha256": "c00ebd54d4abb485968a82ee592da49cee19f732c2b6f069636a6a476fac1dcb",
+      "split": "holdout",
+      "upstream": {
+        "commit": "3e01c40b3281aadb7f996525cdd4a3354f6d3801",
+        "function": "CalcElemNodeNormals",
+        "license": "BSD-3-Clause with additional LLNL/DOE notices in lulesh.cc",
+        "path": "lulesh.cc",
+        "project": "LULESH",
+        "repository": "https://github.com/LLNL/LULESH"
+      }
+    },
+    {
+      "arms": {
+        "ablation_without_dependence_order": "unknown",
+        "ablation_without_fp_trace": "unknown",
+        "fp_trace_only_baseline": "unknown",
+        "full_certificate": "rejected",
+        "order_only_baseline": "unknown"
+      },
+      "candidate_sha256": "ce70089eeaf09500242be10156f6b01d7b1877af8dde37e4bc5df1f06b64d8ae",
+      "case_id": "hecbench_resize_inner_index_fission",
+      "certificate": {
+        "candidate_sha256": "7dd886130eb3c2ca32c243c4a166c279d1c67a18a1912a2d799e70b1bff94565",
+        "expression_bindings": [],
+        "expression_status": "not_applicable_source_schedule",
+        "formal_proof": false,
+        "fp_certificate": {
+          "decision": "needs_review",
+          "formal_proof": false,
+          "reason": "FP certificate unavailable: Unsupported function signature. Supported forms:\nvoid <name>(double*, double*, int, int)\nvoid <name>(double*, double*, int)\nvoid <name>(double*, double*, int, int, int)\nvoid <name>(float*, float*, int, int)\nvoid <name>(float*, float*, int)\nvoid <name>(int*, int*, int)\nvoid <name>(int*, int*, int, int)\ndouble <name>(double*, int)\ndouble <name>(float*, int)\nvoid <name>(double*, double*, double*, int, int, int)\n<type> <name>(<type>*, …) — any ptr type, 1-4 pointers, up to 4 ints, 0-2 doubles"
+        },
+        "fp_status": "not_required_for_counterexample",
+        "function": "resize",
+        "policy": "fission_expression_certificate_v1",
+        "reason": "loop_carried_scalar_update_separated",
+        "scope": "Bounded source-level fission/FP certificate with optional expression SIMD evidence; native execution and measured speedup are separate",
+        "simd_evidence": {
+          "reason": "source_schedule_decision_without_expression_bindings",
+          "status": "not_applicable",
+          "transitions": {}
+        },
+        "source_schedule": {
+          "candidate_loop_ids": [
+            "candidate.cpp:45:9",
+            "candidate.cpp:48:1",
+            "candidate.cpp:51:1"
+          ],
+          "cloned_prefix_statements": [],
+          "counterexample": {
+            "kind": "loop_carried_scalar_update_separated",
+            "reader_pass": 0,
+            "reader_statement": 0,
+            "scalar": "in_idx",
+            "update_pass": 1,
+            "update_statement": 1
+          },
+          "groups": [
+            [
+              0
+            ],
+            [
+              1
+            ],
+            [
+              2
+            ]
+          ],
+          "loop_header": "for ( int i = 0 ; i < CHANNELS_PER_ITER ; i ++ )",
+          "original_loop_id": "original.cpp:45:9",
+          "reason": "loop_carried_scalar_update_separated",
+          "recognized": true,
+          "status": "rejected"
+        },
+        "source_sha256": "4836b0858e0763adefa43b2299232e83dbeab98e66299675246147e340d29953",
+        "status": "rejected"
+      },
+      "family": "hecbench_resize_inner_indices",
+      "ground_truth": {
+        "blinded": true,
+        "label": "non_equivalent",
+        "method": "source_semantics_review_before_v3_certificate",
+        "rationale": "For CHANNELS_PER_ITER=4, output uses in_idx/out_idx before their updates in the original iteration. In the candidate all output stores occur before either index-update pass, so they repeatedly use the initial indices.",
+        "reviewer": "single_agent_source_review_not_human"
+      },
+      "native_error": "",
+      "original_sha256": "db8eabf945ed1b606e32ca84b05c358c56104c00ed6f3aa01a1b7daccc0e16f1",
+      "split": "holdout",
+      "upstream": {
+        "commit": "15fdcde284b70fa965eec1eb587a34e881267a8c",
+        "function": "resize",
+        "license": "Apache-2.0 (resize-omp directory LICENSE)",
+        "path": "src/resize-omp/main.cpp",
+        "project": "HeCBench",
+        "repository": "https://github.com/zjin-lcf/HeCBench"
+      }
+    }
+  ],
+  "report_sha256": "62193c28ea23a52a18a2365ad853859b9c44df9ebd29fd9d82198dc077cc50d5",
+  "split": {
+    "families": {
+      "development": [
+        "hecbench_cross2_kernel",
+        "hecbench_cross3_kernel",
+        "hecbench_cross_kernel",
+        "minife_fused_waxpby"
+      ],
+      "holdout": [
+        "hecbench_resize_inner_indices",
+        "lulesh_calc_elem_node_normals_initialization"
+      ]
+    },
+    "family_hashes": {
+      "hecbench_cross2_kernel": "8892e601a9c348466d203d9cfdc3647cc520faa6206f2b374a16397bd6e99f47",
+      "hecbench_cross3_kernel": "92b449b12148ed624b309150e973b3d79709ca576e84ddfbdba51f43e9cc556b",
+      "hecbench_cross_kernel": "8d02b7502124763f3dde893495bb031ce6c51be7e4e4e218b967ac8b6361231a",
+      "hecbench_resize_inner_indices": "4e326c44adab5e7e92e49936dba18a281dfc49529f90a4c1a0de1a7eb4c37b9c",
+      "lulesh_calc_elem_node_normals_initialization": "2430ad8abe6a8b7d7629b0da24d03c6ddd26b365b246ddfaa87a79687bbac4c5",
+      "minife_fused_waxpby": "d0588e3d0a981c8ca8c15bb29369de330077f10509439800403109a981452152"
+    },
+    "group_hashes": {
+      "hecbench_cross2_kernel": "8892e601a9c348466d203d9cfdc3647cc520faa6206f2b374a16397bd6e99f47",
+      "hecbench_cross3_kernel": "92b449b12148ed624b309150e973b3d79709ca576e84ddfbdba51f43e9cc556b",
+      "hecbench_cross_kernel": "8d02b7502124763f3dde893495bb031ce6c51be7e4e4e218b967ac8b6361231a",
+      "hecbench_resize_inner_indices": "4e326c44adab5e7e92e49936dba18a281dfc49529f90a4c1a0de1a7eb4c37b9c",
+      "lulesh_calc_elem_node_normals_initialization": "2430ad8abe6a8b7d7629b0da24d03c6ddd26b365b246ddfaa87a79687bbac4c5",
+      "minife_fused_waxpby": "d0588e3d0a981c8ca8c15bb29369de330077f10509439800403109a981452152"
+    },
+    "groups": {
+      "development": [
+        [
+          "hecbench_cross2_kernel"
+        ],
+        [
+          "hecbench_cross3_kernel"
+        ],
+        [
+          "hecbench_cross_kernel"
+        ],
+        [
+          "minife_fused_waxpby"
+        ]
+      ],
+      "holdout": [
+        [
+          "hecbench_resize_inner_indices"
+        ],
+        [
+          "lulesh_calc_elem_node_normals_initialization"
+        ]
+      ]
+    },
+    "holdout_fraction": 0.25,
+    "seed": "isac-expression-v1",
+    "selection": "lowest SHA-256 of seed and connected family/source group; labels not consulted"
+  },
+  "summary": {
+    "development": {
+      "arms": {
+        "ablation_without_dependence_order": {
+          "agreement_with_certificate": 0.0,
+          "cases": 4,
+          "false_verified": 0,
+          "missed_verified": 0,
+          "rejected": 0,
+          "unknown": 4,
+          "unknown_rate": 1.0,
+          "verified": 0,
+          "verified_rate": 0.0
+        },
+        "ablation_without_fp_trace": {
+          "agreement_with_certificate": 0.0,
+          "cases": 4,
+          "false_verified": 0,
+          "missed_verified": 0,
+          "rejected": 0,
+          "unknown": 4,
+          "unknown_rate": 1.0,
+          "verified": 0,
+          "verified_rate": 0.0
+        },
+        "fp_trace_only_baseline": {
+          "agreement_with_certificate": 0.0,
+          "cases": 4,
+          "false_verified": 0,
+          "missed_verified": 0,
+          "rejected": 0,
+          "unknown": 4,
+          "unknown_rate": 1.0,
+          "verified": 0,
+          "verified_rate": 0.0
+        },
+        "full_certificate": {
+          "agreement_with_certificate": 1.0,
+          "cases": 4,
+          "false_verified": 0,
+          "missed_verified": 0,
+          "rejected": 4,
+          "unknown": 0,
+          "unknown_rate": 0.0,
+          "verified": 0,
+          "verified_rate": 0.0
+        },
+        "order_only_baseline": {
+          "agreement_with_certificate": 0.0,
+          "cases": 4,
+          "false_verified": 0,
+          "missed_verified": 0,
+          "rejected": 0,
+          "unknown": 4,
+          "unknown_rate": 1.0,
+          "verified": 0,
+          "verified_rate": 0.0
+        }
+      },
+      "cases": 4,
+      "certificate_labels": {
+        "rejected": 4
+      },
+      "ground_truth_evaluation": {
+        "cases": 4,
+        "certificate_outcomes": {
+          "rejected": 4
+        },
+        "decisive_accuracy": 1.0,
+        "decisive_coverage": 1.0,
+        "end_to_end_accuracy": 1.0,
+        "false_rejected": 0,
+        "false_verified": 0,
+        "labels": {
+          "non_equivalent": 4
+        },
+        "missed_verified": 0,
+        "verified_rate": 0.0
+      },
+      "simd_evidence_statuses": {
+        "not_applicable": 4
+      },
+      "simd_transitions": {}
+    },
+    "holdout": {
+      "arms": {
+        "ablation_without_dependence_order": {
+          "agreement_with_certificate": 0.0,
+          "cases": 3,
+          "false_verified": 0,
+          "missed_verified": 2,
+          "rejected": 0,
+          "unknown": 3,
+          "unknown_rate": 1.0,
+          "verified": 0,
+          "verified_rate": 0.0
+        },
+        "ablation_without_fp_trace": {
+          "agreement_with_certificate": 0.0,
+          "cases": 3,
+          "false_verified": 0,
+          "missed_verified": 2,
+          "rejected": 0,
+          "unknown": 3,
+          "unknown_rate": 1.0,
+          "verified": 0,
+          "verified_rate": 0.0
+        },
+        "fp_trace_only_baseline": {
+          "agreement_with_certificate": 0.0,
+          "cases": 3,
+          "false_verified": 0,
+          "missed_verified": 2,
+          "rejected": 0,
+          "unknown": 3,
+          "unknown_rate": 1.0,
+          "verified": 0,
+          "verified_rate": 0.0
+        },
+        "full_certificate": {
+          "agreement_with_certificate": 1.0,
+          "cases": 3,
+          "false_verified": 0,
+          "missed_verified": 0,
+          "rejected": 1,
+          "unknown": 0,
+          "unknown_rate": 0.0,
+          "verified": 2,
+          "verified_rate": 0.6666666666666666
+        },
+        "order_only_baseline": {
+          "agreement_with_certificate": 0.0,
+          "cases": 3,
+          "false_verified": 0,
+          "missed_verified": 2,
+          "rejected": 0,
+          "unknown": 3,
+          "unknown_rate": 1.0,
+          "verified": 0,
+          "verified_rate": 0.0
+        }
+      },
+      "cases": 3,
+      "certificate_labels": {
+        "rejected": 1,
+        "verified": 2
+      },
+      "ground_truth_evaluation": {
+        "cases": 3,
+        "certificate_outcomes": {
+          "rejected": 1,
+          "verified": 2
+        },
+        "decisive_accuracy": 1.0,
+        "decisive_coverage": 1.0,
+        "end_to_end_accuracy": 1.0,
+        "false_rejected": 0,
+        "false_verified": 0,
+        "labels": {
+          "equivalent": 2,
+          "non_equivalent": 1
+        },
+        "missed_verified": 0,
+        "verified_rate": 0.6666666666666666
+      },
+      "simd_evidence_statuses": {
+        "not_applicable": 3
+      },
+      "simd_transitions": {}
+    }
+  }
+}

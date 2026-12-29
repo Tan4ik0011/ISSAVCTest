@@ -1,7 +1,7 @@
 """Tests for the new vectorization analysis pipeline.
 
 Tests each layer of the formal model:
-  Layer 2: ontology
+  Layer 2: typed analysis IR
   Layer 3: LoopIR extractor + data-flow + pattern matcher
   Layer 4: KnowledgeBase + YAML rules
   Layer 5: InferenceEngine
@@ -26,7 +26,7 @@ from Backend.knowledge_base.loader import load_knowledge_base, KnowledgeBase, Kn
 from Backend.inference.fact_base import Fact, FactBase
 from Backend.inference.engine import InferenceEngine, InferenceResult
 from Backend.verification.ast_compare import ASTComparator, ASTDiff
-from Backend.verification.data_flow_compare import DataFlowComparator, DFGComparisonResult
+from Backend.verification.dfg_compare import DataFlowComparator, DFGComparisonResult
 from Backend.analysis_pipeline import AnalysisPipeline
 from Backend.models import HPCMetric
 from Backend.analyzer import setup_clang
@@ -1554,6 +1554,45 @@ class TestSpecializedPatterns:
         # May match nbody_pairwise or other patterns; nbody_pairwise has priority
         assert "nbody_pairwise" in names or "matrix_vector" in names, \
             f"Expected 'nbody_pairwise' or similar in {names}"
+        assert "sort" not in names
+        pairwise = next(m for m in matches if m.pattern_name == "nbody_pairwise")
+        assert pairwise.reduction_vars == ["force"]
+        assert not pairwise.is_parallel_safe and not pairwise.is_vectorizable
+
+    def test_nbody_requires_pair_inputs_in_the_accumulation_rhs(self):
+        bodies = (
+            "force[i] = p[i] * p[j];",  # Read-only interaction, no accumulation.
+            "force[i] += __builtin_sqrt(scale);",  # Scalar sqrt is not pairwise.
+            "double x=p[i], y=p[j]; force[i] += __builtin_sqrt(scale);",
+            "force[i] += p[i*N+j];",  # One matrix access is not p[i] and p[j].
+        )
+        for body in bodies:
+            code = """void kernel(double* force,double* p,int N,double scale) {
+                for(int i=0;i<N;++i) for(int j=0;j<N;++j) { BODY }
+            }""".replace("BODY", body)
+            names = {m.pattern_name for m in self._match_patterns(code) if m.matched}
+            assert "nbody_pairwise" not in names, body
+            assert "sort" not in names, body
+
+    def test_nbody_pairwise_sqrt_is_supported_by_the_actual_input_accesses(self):
+        code = """void pairwise(double* force,double* p,int N) {
+            for(int i=0;i<N;++i) for(int j=0;j<N;++j)
+                force[i] += __builtin_sqrt((p[i]-p[j])*(p[i]-p[j]));
+        }"""
+        names = {m.pattern_name for m in self._match_patterns(code) if m.matched}
+        assert "nbody_pairwise" in names
+
+    def test_insertion_sort_keeps_its_adjacent_move_pattern(self):
+        code = """void insertion_sort(double* a,int n) {
+            for(int i=1;i<n;++i)
+                for(int j=i;j>0 && a[j]<a[j-1];--j) {
+                    double value=a[j];
+                    a[j]=a[j-1];
+                    a[j-1]=value;
+                }
+        }"""
+        names = {m.pattern_name for m in self._match_patterns(code) if m.matched}
+        assert "sort" in names
 
     def test_sort_detected(self):
         """Sort with comparison and swap."""

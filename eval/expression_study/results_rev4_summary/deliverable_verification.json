@@ -1,0 +1,24 @@
+{
+  "schema": "isac.rev4-deliverable-verification.v1",
+  "status": "passed",
+  "docx": "D:\\DIPLOM\\ISAC\\work\\thesis\\Магистерская_ISAC_2026-12-28_rev4.docx",
+  "docx_sha256": "50557f635d523ebc575739160d1fd6e27dfe75daa18232e1b06c56a499e35f66",
+  "docx_bytes": 618239,
+  "tables": 13,
+  "images": 8,
+  "summary_payload_sha256": "595539aa91bb8e3f9ca99b2e3feb61ed0b1c716da3c904b839ce7b25cc787101",
+  "holdout_report_payload_sha256": "8db0f1812cfda0f89a1ac0c48dec9536e56c5d07f1179bb59e139996dbce61e1",
+  "holdout_runner_sha256": "71b7013089fbac815278e8065daf34a628c196216949f6cd4c508469cd338e40",
+  "s319_report_sha256": "98858f7bc4966d909d9f2ef70961502849dfcd4b4d73666ea3e5688e4a3d8129",
+  "source_report_file_sha256": {
+    "corpus": "5c8276faf885daf041aa486f7bd2cdb2bed2a3b2d8b07bdb66902fda3dfa2a25",
+    "holdout": "332931b9f773b5f4988a142b11ee3da680bb63da5d7932ce34077068be372714",
+    "initial_corpus": "43ccc4825ac5b56c2e5eb305ee4c74b5d5707485cb295407eb0efc73546f0556",
+    "initial_holdout": "1de303b35fb8b1135b0455ce85ebc3e9f9e3c75306515b0d6e3b7a028c89e54d",
+    "pre_fix": "b848d3617e526e98aa880f0dd62fd68a9a72b38b0d47e765e129a7b887849af5",
+    "s319": "b3249a4ae7ca9a0391e204f350074b1d545bef252ff453e25220b7c3d546cd49",
+    "selection": "4fb7c560f39882a848e01bcbf3a52a3ee603d47624d1fd3deb3bfb3da6124014"
+  },
+  "structural_validation": "python-docx text/table checks plus DOCX media inspection; visual QA is recorded separately",
+  "speedup_measured": false
+}

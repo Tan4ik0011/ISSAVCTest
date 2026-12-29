@@ -19,3 +19,13 @@ reports/
 output/
 tmp/
 result_metrics.json
+*.sqlite3
+*.sqlite3-*
+
+# Downloaded model weights and local conversion environment.
+work/models/
+work/model-preparation/
+work/hf-cache/
+
+# Local DOCX visual-verification renders.
+work/thesis/qa*/

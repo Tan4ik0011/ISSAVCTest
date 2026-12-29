@@ -1,0 +1,159 @@
+{
+  "schema_version": 1,
+  "packages": [
+    {
+      "project": "lapack",
+      "version": "3.12.1",
+      "homepage": "https://github.com/Reference-LAPACK/lapack",
+      "archive_url": "https://codeload.github.com/Reference-LAPACK/lapack/tar.gz/refs/tags/v3.12.1",
+      "archive_sha256": "2ca6407a001a474d4d4d35f3a61550156050c48016d949f0da0529c0aa052422",
+      "files": [
+        {
+          "path": "upstream/lapack/SRC/dlarf.f",
+          "upstream_path": "SRC/dlarf.f",
+          "sha256": "c1a4990c808ff3381226863350c16e25e54fd6833bb320d3d6c335208eece011",
+          "bytes": 6163
+        },
+        {
+          "path": "upstream/lapack/SRC/slarf.f",
+          "upstream_path": "SRC/slarf.f",
+          "sha256": "f101e49df5b2bb6f1154ee9fa44e89728df72c3a53033a462c68b739e9dbf3e5",
+          "bytes": 6115
+        },
+        {
+          "path": "upstream/lapack/SRC/dlarf1f.f",
+          "upstream_path": "SRC/dlarf1f.f",
+          "sha256": "a09860405adf9e56c42d51a107abc764b51367c3864102e83c0710d5cec48738",
+          "bytes": 8953
+        },
+        {
+          "path": "upstream/lapack/SRC/dgehd2.f",
+          "upstream_path": "SRC/dgehd2.f",
+          "sha256": "1396491aec81fb28e6dd936d85e81a5d60a3dac26638ef6ed00bf848e7217a1d",
+          "bytes": 6409
+        },
+        {
+          "path": "upstream/lapack/SRC/dlarfg.f",
+          "upstream_path": "SRC/dlarfg.f",
+          "sha256": "2e6f99fe4c695860699362b5206f205952d598ffcb0e6ef62eb0f31954e311cb",
+          "bytes": 4932
+        },
+        {
+          "path": "upstream/lapack/LICENSE",
+          "upstream_path": "LICENSE",
+          "sha256": "978539245c405775bf347b1256c36df4daf8b69a64b099e94b1d53742201621e",
+          "bytes": 2266
+        }
+      ]
+    },
+    {
+      "project": "eigen",
+      "version": "3.4.0",
+      "homepage": "https://gitlab.com/libeigen/eigen",
+      "archive_url": "https://gitlab.com/libeigen/eigen/-/archive/3.4.0/eigen-3.4.0.tar.gz",
+      "archive_sha256": "8586084f71f9bde545ee7fa6d00288b264a2b7ac3607b974e54d13e7162c1c72",
+      "files": [
+        {
+          "path": "upstream/eigen/Eigen/src/Householder/Householder.h",
+          "upstream_path": "Eigen/src/Householder/Householder.h",
+          "sha256": "4a6f35c282bd96fad7f18717a8b4ad66a7681f2594c4ef5594b3b313688e8b2d",
+          "bytes": 5365
+        },
+        {
+          "path": "upstream/eigen/Eigen/src/Eigenvalues/HessenbergDecomposition.h",
+          "upstream_path": "Eigen/src/Eigenvalues/HessenbergDecomposition.h",
+          "sha256": "3b956b75ba5931285e0ac53f6d4b2bed51ffb09528e4687c460f83d2712de95b",
+          "bytes": 14349
+        },
+        {
+          "path": "upstream/eigen/COPYING.MPL2",
+          "upstream_path": "COPYING.MPL2",
+          "sha256": "fab3dd6bdab226f1c08630b1dd917e11fcb4ec5e1e020e2c16f83a0a13863e85",
+          "bytes": 16726
+        },
+        {
+          "path": "upstream/eigen/COPYING.BSD",
+          "upstream_path": "COPYING.BSD",
+          "sha256": "51928dce36213c5333ba3172e847d735d4c6e9b7ff2722a326c49067155b82eb",
+          "bytes": 1517
+        },
+        {
+          "path": "upstream/eigen/COPYING.README",
+          "upstream_path": "COPYING.README",
+          "sha256": "c83230b770f17ef1386ea1fd3681271dd98aa93646bdbfb5bff3a1b7050fff9d",
+          "bytes": 779
+        }
+      ]
+    },
+    {
+      "project": "polybench",
+      "version": "4.2.1-beta",
+      "homepage": "https://sourceforge.net/projects/polybench/",
+      "archive_url": "https://downloads.sourceforge.net/project/polybench/polybench-c-4.2.1-beta.tar.gz",
+      "archive_sha256": "426519ee8443a5f2175de6a3e9328cda8917a5e33053d0e8f59855ab56d689a4",
+      "files": [
+        {
+          "path": "upstream/polybench/linear-algebra/solvers/gramschmidt/gramschmidt.c",
+          "upstream_path": "linear-algebra/solvers/gramschmidt/gramschmidt.c",
+          "sha256": "a693f97c1a9d3cf1de8568919772e281075590f1ab703b4a79a3658ce9a41184",
+          "bytes": 3604
+        },
+        {
+          "path": "upstream/polybench/linear-algebra/blas/gemver/gemver.c",
+          "upstream_path": "linear-algebra/blas/gemver/gemver.c",
+          "sha256": "fc130ebf4e632bfb24dabe9f61d9184a05ad8618551bef7533d4a903caee4147",
+          "bytes": 4439
+        },
+        {
+          "path": "upstream/polybench/linear-algebra/blas/gesummv/gesummv.c",
+          "upstream_path": "linear-algebra/blas/gesummv/gesummv.c",
+          "sha256": "0500b876ed3d2058cdea353119d0e8e9d814e8c531c9437e069121d13e80231f",
+          "bytes": 3271
+        },
+        {
+          "path": "upstream/polybench/linear-algebra/kernels/atax/atax.c",
+          "upstream_path": "linear-algebra/kernels/atax/atax.c",
+          "sha256": "b3925adb41b5efb545ee1c9278ee2776e4970fdec64e72398494a336d59facbb",
+          "bytes": 2885
+        },
+        {
+          "path": "upstream/polybench/linear-algebra/kernels/bicg/bicg.c",
+          "upstream_path": "linear-algebra/kernels/bicg/bicg.c",
+          "sha256": "540a0f5864bc443857a5fa5ac473c7302980f32294a33c8dc10f49ddf8612115",
+          "bytes": 3341
+        },
+        {
+          "path": "upstream/polybench/linear-algebra/blas/gemm/gemm.c",
+          "upstream_path": "linear-algebra/blas/gemm/gemm.c",
+          "sha256": "1568eec3636bbca13d576643eb9d44b280fb37409679a747ae89123e5f310acc",
+          "bytes": 3355
+        },
+        {
+          "path": "upstream/polybench/linear-algebra/solvers/durbin/durbin.c",
+          "upstream_path": "linear-algebra/solvers/durbin/durbin.c",
+          "sha256": "d9fc23c870a83e8dc1baf02cd22d1172df460636893a64604e5f229e774bfabc",
+          "bytes": 2558
+        },
+        {
+          "path": "upstream/polybench/stencils/jacobi-1d/jacobi-1d.c",
+          "upstream_path": "stencils/jacobi-1d/jacobi-1d.c",
+          "sha256": "b8390a18c6b42f1c68dcd241bd2403265c73469e07d002fcbad860c9c2925e7e",
+          "bytes": 2499
+        },
+        {
+          "path": "upstream/polybench/LICENSE.txt",
+          "upstream_path": "LICENSE.txt",
+          "sha256": "051cd26bce2f040209767780e375fb048efb14eb97001b24259f532f54917a4f",
+          "bytes": 2747
+        },
+        {
+          "path": "upstream/polybench/README",
+          "upstream_path": "README",
+          "sha256": "73f8389b3582df0f055d1784d48ab8d3a06da76d8bd8410898976daef3aabeb3",
+          "bytes": 12808
+        }
+      ]
+    }
+  ],
+  "policy": "verbatim release files; adaptations stored separately; archive and file hashes are authoritative"
+}

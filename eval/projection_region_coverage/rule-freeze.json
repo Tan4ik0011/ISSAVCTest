@@ -1,0 +1,18 @@
+{
+  "frozen_at": "2026-10-02T15:34:56.141191+00:00",
+  "files": {
+    "Backend/projection_ir.py": "37b455ad753dd5cd3cd899d240d921027905bc4d310f0dd9fd7f330cd63981ff",
+    "Backend/checked_projection_region.py": "22db74e9b57cdbb8d7adf596875de34e3c1b3ae68d0d87f4c0263c8de97ddc06",
+    "Backend/projection_region_runner.py": "42b07f761fc494b9ceb7d5fd63ce1c93549ccc4fe80d938f91fcbecabe2f6667",
+    "Backend/gramschmidt_ast.py": "f79e89767f8ec349ba23722d46ac88ac4ca5e1fefbb00480be45169cf2dd66e6",
+    "Backend/checked_gramschmidt.py": "be1c1f57604113a8622ca467c089c59173c7b5d2f856cd313a57a836e8173d32",
+    "Backend/gramschmidt_runner.py": "dece28c79f6fb342ec0ae6b57327f8317b191d33cf6113771c6471b6641ddde8",
+    "eval/projection_region_harness.cpp": "03047ec7f65d646982d389df090208c0faef98d1bed2310ef3cc5f67549c08ff",
+    "eval/gramschmidt_protocol.json": "44d6646ea4c9773fba4e42d7210daabc0329f894412fda2c4d9b5d78c33fc991"
+  },
+  "development_sources": [
+    "eval/projection_region_development.py BARE/EMBEDDED",
+    "tests/test_projection_region.py"
+  ],
+  "rule_changes_after_assessment": []
+}

@@ -1,0 +1,50 @@
+{
+  "frozen_at": "2026-10-02T17:46:48.905899+00:00",
+  "rule_freeze_sha256": "51854e287fefa10033d3745328abc3af7f3eb5dad2213509334e1a9f7c2986f6",
+  "records": [
+    {
+      "id": "simple",
+      "path": "eval/typed_projection_coverage/simple.c",
+      "sha256": "d50221ad28f7e705cb1df80a117b355efcfa5ed950e940106d53dbae84ec0598",
+      "category": "own_development_control",
+      "held_out": false
+    },
+    {
+      "id": "mixed",
+      "path": "eval/typed_projection_coverage/mixed.c",
+      "sha256": "6b04d1cc05112bd8283813b426107fda9bd3a9202ee61225c9276c7887f81061",
+      "category": "own_development_control",
+      "held_out": false
+    },
+    {
+      "id": "unscaled_store",
+      "path": "eval/typed_projection_coverage/unscaled_store.c",
+      "sha256": "8ea605b9e68a39c7c3af681e30b4858179489fbe78d5c9b6e3d2e8ad18a25f3e",
+      "category": "own_development_control",
+      "held_out": false
+    },
+    {
+      "id": "local",
+      "path": "eval/typed_projection_coverage/local.c",
+      "sha256": "9d95f12e074b9327cb122d886f1d13629b388e2f1d4a367b553a0adb6f8ed529",
+      "category": "own_development_control",
+      "held_out": false
+    },
+    {
+      "id": "heldout_product_rounding",
+      "path": "eval/typed_projection_coverage/heldout_product_rounding.c",
+      "sha256": "8d83fd8d93f58010f73d19c1624eae64fc1c8afc169d1473574d07308749d383",
+      "category": "own_implementation_after_rule_freeze",
+      "held_out": true,
+      "independence_note": "Same author; not an external or blinded independent realization."
+    },
+    {
+      "id": "heldout_multistage",
+      "path": "eval/typed_projection_coverage/heldout_multistage.c",
+      "sha256": "45ce553c0b4df1fc472c0bf5b9d82156433e1c0e95c2c832bfb2a1ea2f2280eb",
+      "category": "own_implementation_after_rule_freeze",
+      "held_out": true,
+      "independence_note": "Same author; not an external or blinded independent realization."
+    }
+  ]
+}

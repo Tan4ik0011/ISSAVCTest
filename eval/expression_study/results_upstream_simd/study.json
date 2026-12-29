@@ -1,0 +1,1830 @@
+{
+  "case": {
+    "candidate": "// Identical minimal compile shim for the pinned upstream TSVC s319 inner loop.\nusing real_t = float;\nreal_t *a, *b, *c, *d, *e;\nreal_t tsvc_observed_scalar;\n#define LEN_1D 32000\nreal_t s319() {\n    real_t sum;\n    sum = 0.;\nfor (int i = 0; i < LEN_1D; i++) {\n  a[i] = c[i] + d[i];\n  b[i] = c[i] + e[i];\n}\nfor (int i = 0; i < LEN_1D; i++) {\n  sum += a[i];\n  sum += b[i];\n}\n    tsvc_observed_scalar = sum;\n    return sum;\n}\n",
+    "case_id": "TSVC_2_s319",
+    "correctness_contract": {
+      "alias_claim": "none",
+      "formal_proof_required_for_success": false,
+      "label": "equivalent_under_pairwise_disjoint_arrays",
+      "precondition": "a, b, c, d and e designate pairwise-disjoint arrays of at least LEN_1D=32000 floats",
+      "reason": "Both reduction loops retain a[0],b[0],a[1],b[1],... FP order; array updates precede all corresponding reads."
+    },
+    "original": "// Identical minimal compile shim for the pinned upstream TSVC s319 inner loop.\nusing real_t = float;\nreal_t *a, *b, *c, *d, *e;\nreal_t tsvc_observed_scalar;\n#define LEN_1D 32000\nreal_t s319() {\n    real_t sum;\n    sum = 0.;\nfor (int i = 0; i < LEN_1D; i++) {\n            a[i] = c[i] + d[i];\n            sum += a[i];\n            b[i] = c[i] + e[i];\n            sum += b[i];\n        }\n    tsvc_observed_scalar = sum;\n    return sum;\n}\n",
+    "source": {
+      "bytes": 93234,
+      "commit": "badf9adb2974867ac0937718d85a44dec6dec95a",
+      "inner_loop_byte_exact": true,
+      "inner_loop_sha256": "58ae52c8a955b62a5e597b2076319a772e922999a496bb09239ac9fdf07bc12b",
+      "license": "BSD-3-Clause-like Polaris/UIUC license in license.txt",
+      "path": "eval/hpc_corpus/sources/TSVC_2/badf9adb2974867ac0937718d85a44dec6dec95a/src/tsvc.c",
+      "project": "TSVC_2",
+      "raw_url": "https://github.com/UoB-HPC/TSVC_2/raw/badf9adb2974867ac0937718d85a44dec6dec95a/src/tsvc.c",
+      "repository": "https://github.com/UoB-HPC/TSVC_2",
+      "sha256": "456dd573b84b30e6f32c943bb559d80374eec67177de48223e95124a8c3fc627",
+      "upstream_function_end_byte": 57130,
+      "upstream_function_end_line": 2529,
+      "upstream_function_sha256": "675d90d618d568a0ab9ff38ef612a5d8f0d3f24d5f913705965841e1145a0513",
+      "upstream_function_start_byte": 56611,
+      "upstream_function_start_line": 2506,
+      "upstream_path": "src/tsvc.c"
+    },
+    "transformation": {
+      "candidate_loop_count": 2,
+      "cloned_pure_prefix_statements": [],
+      "fp_expressions_changed": false,
+      "groups": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          3
+        ]
+      ],
+      "iteration_domains_changed": false,
+      "kind": "mechanical_loop_fission",
+      "loop_header": "for (int i = 0; i < LEN_1D; i++) {",
+      "restrict_added": false
+    },
+    "upstream_function": "real_t s319(struct args_t * func_args)\n{\n\n//    reductions\n//    coupled reductions\n\n    initialise_arrays(__func__);\n    gettimeofday(&func_args->t1, NULL);\n\n    real_t sum;\n    for (int nl = 0; nl < 2*iterations; nl++) {\n        sum = 0.;\n        for (int i = 0; i < LEN_1D; i++) {\n            a[i] = c[i] + d[i];\n            sum += a[i];\n            b[i] = c[i] + e[i];\n            sum += b[i];\n        }\n        dummy(a, b, c, d, e, aa, bb, cc, sum);\n    }\n\n    gettimeofday(&func_args->t2, NULL);\n    return sum;\n}"
+  },
+  "certificate": {
+    "assumptions": [
+      "Source and candidate bytes are bound by SHA-256.",
+      "Exact FP and no additional FMA/fast-math contract for FP proofs.",
+      "No aliasing restriction is invented; declared restrict is part of the source.",
+      "SIMD evidence is emitted-code evidence, not a runtime-path or speedup claim.",
+      "A certificate with formal_proof=false is bounded evidence, not a mechanized proof."
+    ],
+    "candidate_sha256": "b589bd0dc24cce8a0feb12b8a23884f80f6c980635954f358766f2ec8577440f",
+    "certificate_schema": "isac.fission-certificate.v3",
+    "evidence_records": {
+      "expression_bindings": true,
+      "fission": false,
+      "fp_certificate": true,
+      "simd_evidence": true,
+      "source_schedule": true
+    },
+    "evidence_sha256": "ff04dcbb793ff34db9ce4074d0579c95fab9e6e140e4f7804a7f9be7bc61cf30",
+    "expression_bindings": [
+      {
+        "candidate_expression_id": "expr_7734fab5be2dfd50f7e8",
+        "candidate_loop_id": "kernel.cpp:9:1",
+        "destination": "a",
+        "original_expression_id": "expr_7734fab5be2dfd50f7e8",
+        "original_loop_id": "kernel.cpp:9:1",
+        "reason": "stable_semantic_expression_identity_provenance_only",
+        "semantic_key": "s319\u001fint@=0;@<LEN_1D;@++\u001f\u001fa\u001f=c[@]+d[@]",
+        "status": "matched"
+      },
+      {
+        "candidate_expression_id": "expr_26b9202f4d910e8ff190",
+        "candidate_loop_id": "kernel.cpp:9:1",
+        "destination": "b",
+        "original_expression_id": "expr_26b9202f4d910e8ff190",
+        "original_loop_id": "kernel.cpp:9:1",
+        "reason": "stable_semantic_expression_identity_provenance_only",
+        "semantic_key": "s319\u001fint@=0;@<LEN_1D;@++\u001f\u001fb\u001f=c[@]+e[@]",
+        "status": "matched"
+      }
+    ],
+    "expression_status": "matched_provenance_only",
+    "formal_proof": false,
+    "fp_certificate": {
+      "decision": "needs_review",
+      "formal_proof": false,
+      "reason": "FP certificate unavailable: Unsupported function signature. Supported forms:\nvoid <name>(double*, double*, int, int)\nvoid <name>(double*, double*, int)\nvoid <name>(double*, double*, int, int, int)\nvoid <name>(float*, float*, int, int)\nvoid <name>(float*, float*, int)\nvoid <name>(int*, int*, int)\nvoid <name>(int*, int*, int, int)\ndouble <name>(double*, int)\ndouble <name>(float*, int)\nvoid <name>(double*, double*, double*, int, int, int)\n<type> <name>(<type>*, \u2026) \u2014 any ptr type, 1-4 pointers, up to 4 ints, 0-2 doubles"
+    },
+    "function": "s319",
+    "policy": "fission_expression_certificate_v3",
+    "proof_rule_id": "bounded.fail-closed.v1",
+    "reason": "fission_not_recognized",
+    "scope": "Bounded source-level fission/FP certificate with optional expression SIMD evidence; native execution and measured speedup are separate",
+    "simd_evidence": {
+      "after_object_sha256": "f4898ba240d896591187236e44d6658e9798051e260484b4800997c933568c04",
+      "before_object_sha256": "c609036a24244dda1f5c681878cd0d2afe15bc6a1664d86865fc002eb5c7d240",
+      "evidence_scope": "Stable ExpressionID SIMD evidence only; fission correctness remains unknown",
+      "reason": "unresolved_simd_transition",
+      "scope": "Emitted SIMD only; no runtime-path or speedup claim",
+      "status": "unknown",
+      "transitions": {
+        "expr_26b9202f4d910e8ff190": {
+          "after": {
+            "destination": "b",
+            "expression_id": "expr_26b9202f4d910e8ff190",
+            "ir_instructions": [
+              {
+                "family": "add",
+                "function": "_Z4s319v",
+                "location": {
+                  "column": 15,
+                  "file": "kernel.cpp",
+                  "inlined": false,
+                  "line": 11
+                },
+                "opcode": "fadd",
+                "result": "%68",
+                "text": "%68 = fadd <8 x float> %59, %64, !dbg !38",
+                "vector_width": 8
+              },
+              {
+                "family": "add",
+                "function": "_Z4s319v",
+                "location": {
+                  "column": 15,
+                  "file": "kernel.cpp",
+                  "inlined": false,
+                  "line": 11
+                },
+                "opcode": "fadd",
+                "result": "%69",
+                "text": "%69 = fadd <8 x float> %61, %67, !dbg !38",
+                "vector_width": 8
+              },
+              {
+                "family": "add",
+                "function": "_Z4s319v",
+                "location": {
+                  "column": 15,
+                  "file": "kernel.cpp",
+                  "inlined": false,
+                  "line": 11
+                },
+                "opcode": "fadd",
+                "result": "%88",
+                "text": "%88 = fadd float %85, %87, !dbg !38",
+                "vector_width": 1
+              },
+              {
+                "family": "add",
+                "function": "_Z4s319v",
+                "location": {
+                  "column": 15,
+                  "file": "kernel.cpp",
+                  "inlined": false,
+                  "line": 11
+                },
+                "opcode": "fadd",
+                "result": "%100",
+                "text": "%100 = fadd float %97, %99, !dbg !38",
+                "vector_width": 1
+              }
+            ],
+            "machine_instructions": [
+              {
+                "address": "0x11c",
+                "family": "add",
+                "function": "s319()",
+                "location": {
+                  "column": 0,
+                  "file": "/app/eval/expression_study/results_upstream_simd/candidate/kernel.cpp",
+                  "inlined": false,
+                  "line": 11
+                },
+                "mnemonic": "vaddps",
+                "text": "11c:\tc5 fc 58 04 2f       \tvaddps (%rdi,%rbp,1),%ymm0,%ymm0",
+                "vectorized": true
+              },
+              {
+                "address": "0x121",
+                "family": "add",
+                "function": "s319()",
+                "location": {
+                  "column": 0,
+                  "file": "/app/eval/expression_study/results_upstream_simd/candidate/kernel.cpp",
+                  "inlined": false,
+                  "line": 11
+                },
+                "mnemonic": "vaddps",
+                "text": "121:\tc5 f4 58 4c 2f 20    \tvaddps 0x20(%rdi,%rbp,1),%ymm1,%ymm1",
+                "vectorized": true
+              },
+              {
+                "address": "0x164",
+                "family": "add",
+                "function": "s319()",
+                "location": {
+                  "column": 0,
+                  "file": "/app/eval/expression_study/results_upstream_simd/candidate/kernel.cpp",
+                  "inlined": false,
+                  "line": 11
+                },
+                "mnemonic": "vaddss",
+                "text": "164:\tc5 fa 58 04 2f       \tvaddss (%rdi,%rbp,1),%xmm0,%xmm0",
+                "vectorized": false
+              },
+              {
+                "address": "0x186",
+                "family": "add",
+                "function": "s319()",
+                "location": {
+                  "column": 0,
+                  "file": "/app/eval/expression_study/results_upstream_simd/candidate/kernel.cpp",
+                  "inlined": false,
+                  "line": 11
+                },
+                "mnemonic": "vaddss",
+                "text": "186:\tc5 fa 58 44 2f 04    \tvaddss 0x4(%rdi,%rbp,1),%xmm0,%xmm0",
+                "vectorized": false
+              }
+            ],
+            "reason": "mixed_scalar_vector_provenance",
+            "semantic_key": "s319\u001fint@=0;@<LEN_1D;@++\u001f\u001fb\u001f=c[@]+e[@]",
+            "source": {
+              "column_end": 21,
+              "column_start": 3,
+              "line": 11,
+              "path": "kernel.cpp"
+            },
+            "status": "unknown",
+            "vectorized": null
+          },
+          "before": {
+            "destination": "b",
+            "expression_id": "expr_26b9202f4d910e8ff190",
+            "ir_instructions": [
+              {
+                "family": "add",
+                "function": "_Z4s319v",
+                "location": {
+                  "column": 25,
+                  "file": "kernel.cpp",
+                  "inlined": false,
+                  "line": 12
+                },
+                "opcode": "fadd",
+                "result": "%20",
+                "text": "%20 = fadd float %17, %19, !dbg !30",
+                "vector_width": 1
+              },
+              {
+                "family": "add",
+                "function": "_Z4s319v",
+                "location": {
+                  "column": 25,
+                  "file": "kernel.cpp",
+                  "inlined": false,
+                  "line": 12
+                },
+                "opcode": "fadd",
+                "result": "%34",
+                "text": "%34 = fadd float %31, %33, !dbg !30",
+                "vector_width": 1
+              }
+            ],
+            "machine_instructions": [
+              {
+                "address": "0x49",
+                "family": "add",
+                "function": "s319()",
+                "location": {
+                  "column": 0,
+                  "file": "/app/eval/expression_study/results_upstream_simd/original/kernel.cpp",
+                  "inlined": false,
+                  "line": 12
+                },
+                "mnemonic": "vaddss",
+                "text": "49:\tc5 f2 58 0c 0e       \tvaddss (%rsi,%rcx,1),%xmm1,%xmm1",
+                "vectorized": false
+              },
+              {
+                "address": "0x74",
+                "family": "add",
+                "function": "s319()",
+                "location": {
+                  "column": 0,
+                  "file": "/app/eval/expression_study/results_upstream_simd/original/kernel.cpp",
+                  "inlined": false,
+                  "line": 12
+                },
+                "mnemonic": "vaddss",
+                "text": "74:\tc5 f2 58 4c 0e 04    \tvaddss 0x4(%rsi,%rcx,1),%xmm1,%xmm1",
+                "vectorized": false
+              }
+            ],
+            "reason": "source_ir_machine_agree",
+            "semantic_key": "s319\u001fint@=0;@<LEN_1D;@++\u001f\u001fb\u001f=c[@]+e[@]",
+            "source": {
+              "column_end": 31,
+              "column_start": 13,
+              "line": 12,
+              "path": "kernel.cpp"
+            },
+            "status": "resolved",
+            "vectorized": false
+          },
+          "destination": "b",
+          "transition": "unknown"
+        },
+        "expr_7734fab5be2dfd50f7e8": {
+          "after": {
+            "destination": "a",
+            "expression_id": "expr_7734fab5be2dfd50f7e8",
+            "ir_instructions": [
+              {
+                "family": "add",
+                "function": "_Z4s319v",
+                "location": {
+                  "column": 15,
+                  "file": "kernel.cpp",
+                  "inlined": false,
+                  "line": 10
+                },
+                "opcode": "fadd",
+                "result": "%52",
+                "text": "%52 = fadd <8 x float> %42, %48, !dbg !28",
+                "vector_width": 8
+              },
+              {
+                "family": "add",
+                "function": "_Z4s319v",
+                "location": {
+                  "column": 15,
+                  "file": "kernel.cpp",
+                  "inlined": false,
+                  "line": 10
+                },
+                "opcode": "fadd",
+                "result": "%53",
+                "text": "%53 = fadd <8 x float> %45, %51, !dbg !28",
+                "vector_width": 8
+              },
+              {
+                "family": "add",
+                "function": "_Z4s319v",
+                "location": {
+                  "column": 15,
+                  "file": "kernel.cpp",
+                  "inlined": false,
+                  "line": 10
+                },
+                "opcode": "fadd",
+                "result": "%83",
+                "text": "%83 = fadd float %80, %82, !dbg !28",
+                "vector_width": 1
+              },
+              {
+                "family": "add",
+                "function": "_Z4s319v",
+                "location": {
+                  "column": 15,
+                  "file": "kernel.cpp",
+                  "inlined": false,
+                  "line": 10
+                },
+                "opcode": "fadd",
+                "result": "%95",
+                "text": "%95 = fadd float %92, %94, !dbg !28",
+                "vector_width": 1
+              }
+            ],
+            "machine_instructions": [
+              {
+                "address": "0xfb",
+                "family": "add",
+                "function": "s319()",
+                "location": {
+                  "column": 0,
+                  "file": "/app/eval/expression_study/results_upstream_simd/candidate/kernel.cpp",
+                  "inlined": false,
+                  "line": 10
+                },
+                "mnemonic": "vaddps",
+                "text": "fb:\tc5 fc 58 04 2e       \tvaddps (%rsi,%rbp,1),%ymm0,%ymm0",
+                "vectorized": true
+              },
+              {
+                "address": "0x100",
+                "family": "add",
+                "function": "s319()",
+                "location": {
+                  "column": 0,
+                  "file": "/app/eval/expression_study/results_upstream_simd/candidate/kernel.cpp",
+                  "inlined": false,
+                  "line": 10
+                },
+                "mnemonic": "vaddps",
+                "text": "100:\tc5 f4 58 4c 2e 20    \tvaddps 0x20(%rsi,%rbp,1),%ymm1,%ymm1",
+                "vectorized": true
+              },
+              {
+                "address": "0x155",
+                "family": "add",
+                "function": "s319()",
+                "location": {
+                  "column": 0,
+                  "file": "/app/eval/expression_study/results_upstream_simd/candidate/kernel.cpp",
+                  "inlined": false,
+                  "line": 10
+                },
+                "mnemonic": "vaddss",
+                "text": "155:\tc5 fa 58 04 2e       \tvaddss (%rsi,%rbp,1),%xmm0,%xmm0",
+                "vectorized": false
+              },
+              {
+                "address": "0x174",
+                "family": "add",
+                "function": "s319()",
+                "location": {
+                  "column": 0,
+                  "file": "/app/eval/expression_study/results_upstream_simd/candidate/kernel.cpp",
+                  "inlined": false,
+                  "line": 10
+                },
+                "mnemonic": "vaddss",
+                "text": "174:\tc5 fa 58 44 2e 04    \tvaddss 0x4(%rsi,%rbp,1),%xmm0,%xmm0",
+                "vectorized": false
+              }
+            ],
+            "reason": "mixed_scalar_vector_provenance",
+            "semantic_key": "s319\u001fint@=0;@<LEN_1D;@++\u001f\u001fa\u001f=c[@]+d[@]",
+            "source": {
+              "column_end": 21,
+              "column_start": 3,
+              "line": 10,
+              "path": "kernel.cpp"
+            },
+            "status": "unknown",
+            "vectorized": null
+          },
+          "before": {
+            "destination": "a",
+            "expression_id": "expr_7734fab5be2dfd50f7e8",
+            "ir_instructions": [
+              {
+                "family": "add",
+                "function": "_Z4s319v",
+                "location": {
+                  "column": 25,
+                  "file": "kernel.cpp",
+                  "inlined": false,
+                  "line": 10
+                },
+                "opcode": "fadd",
+                "result": "%14",
+                "text": "%14 = fadd float %11, %13, !dbg !24",
+                "vector_width": 1
+              },
+              {
+                "family": "add",
+                "function": "_Z4s319v",
+                "location": {
+                  "column": 25,
+                  "file": "kernel.cpp",
+                  "inlined": false,
+                  "line": 10
+                },
+                "opcode": "fadd",
+                "result": "%28",
+                "text": "%28 = fadd float %25, %27, !dbg !24",
+                "vector_width": 1
+              }
+            ],
+            "machine_instructions": [
+              {
+                "address": "0x35",
+                "family": "add",
+                "function": "s319()",
+                "location": {
+                  "column": 0,
+                  "file": "/app/eval/expression_study/results_upstream_simd/original/kernel.cpp",
+                  "inlined": false,
+                  "line": 10
+                },
+                "mnemonic": "vaddss",
+                "text": "35:\tc4 c1 72 58 0c 08    \tvaddss (%r8,%rcx,1),%xmm1,%xmm1",
+                "vectorized": false
+              },
+              {
+                "address": "0x5d",
+                "family": "add",
+                "function": "s319()",
+                "location": {
+                  "column": 0,
+                  "file": "/app/eval/expression_study/results_upstream_simd/original/kernel.cpp",
+                  "inlined": false,
+                  "line": 10
+                },
+                "mnemonic": "vaddss",
+                "text": "5d:\tc4 c1 72 58 4c 08 04 \tvaddss 0x4(%r8,%rcx,1),%xmm1,%xmm1",
+                "vectorized": false
+              }
+            ],
+            "reason": "source_ir_machine_agree",
+            "semantic_key": "s319\u001fint@=0;@<LEN_1D;@++\u001f\u001fa\u001f=c[@]+d[@]",
+            "source": {
+              "column_end": 31,
+              "column_start": 13,
+              "line": 10,
+              "path": "kernel.cpp"
+            },
+            "status": "resolved",
+            "vectorized": false
+          },
+          "destination": "a",
+          "transition": "unknown"
+        }
+      }
+    },
+    "source_schedule": {
+      "candidate_loop_ids": [
+        "candidate.cpp:9:1",
+        "candidate.cpp:13:1"
+      ],
+      "candidate_statement_counts": [
+        2,
+        2
+      ],
+      "cloned_prefix_statements": [],
+      "groups": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          3
+        ]
+      ],
+      "loop_header": "for ( int i = 0 ; i < LEN_1D ; i ++ )",
+      "original_loop_id": "original.cpp:9:1",
+      "reason": "recognized_fission_requires_general_fp_proof",
+      "recognized": true,
+      "status": "unknown"
+    },
+    "source_sha256": "1b022c02d6980e6e5512acba6cb1e8d916b1cf81309e30ba9f2b24cc550b88cd",
+    "status": "unknown",
+    "supported_grammar": {
+      "domains": "identical normalized loop headers; no changed iteration domain",
+      "excluded": [
+        "volatile zero-store proof",
+        "user-defined conversion in zero-store proof",
+        "changed loop domains or surrounding tokens",
+        "unresolved aliasing and loop-carried scalar recurrence",
+        "general C++ interprocedural equivalence"
+      ],
+      "language": "C++17 subset; complete supported fission only",
+      "statements": "pure nonvolatile arithmetic zero stores, or separately audited pointwise fission with stable Effect IR ExpressionIDs"
+    }
+  },
+  "emitted_simd_evidence": {
+    "scope": "Emitted vector path with explicit scalar alias fallback; no runtime-path or speedup claim",
+    "transitions": {
+      "expr_26b9202f4d910e8ff190": {
+        "after": {
+          "destination": "b",
+          "expression_id": "expr_26b9202f4d910e8ff190",
+          "ir_instructions": [
+            {
+              "family": "add",
+              "function": "_Z4s319v",
+              "location": {
+                "column": 15,
+                "file": "kernel.cpp",
+                "inlined": false,
+                "line": 11
+              },
+              "opcode": "fadd",
+              "result": "%68",
+              "text": "%68 = fadd <8 x float> %59, %64, !dbg !38",
+              "vector_width": 8
+            },
+            {
+              "family": "add",
+              "function": "_Z4s319v",
+              "location": {
+                "column": 15,
+                "file": "kernel.cpp",
+                "inlined": false,
+                "line": 11
+              },
+              "opcode": "fadd",
+              "result": "%69",
+              "text": "%69 = fadd <8 x float> %61, %67, !dbg !38",
+              "vector_width": 8
+            },
+            {
+              "family": "add",
+              "function": "_Z4s319v",
+              "location": {
+                "column": 15,
+                "file": "kernel.cpp",
+                "inlined": false,
+                "line": 11
+              },
+              "opcode": "fadd",
+              "result": "%88",
+              "text": "%88 = fadd float %85, %87, !dbg !38",
+              "vector_width": 1
+            },
+            {
+              "family": "add",
+              "function": "_Z4s319v",
+              "location": {
+                "column": 15,
+                "file": "kernel.cpp",
+                "inlined": false,
+                "line": 11
+              },
+              "opcode": "fadd",
+              "result": "%100",
+              "text": "%100 = fadd float %97, %99, !dbg !38",
+              "vector_width": 1
+            }
+          ],
+          "machine_instructions": [
+            {
+              "address": "0x11c",
+              "family": "add",
+              "function": "s319()",
+              "location": {
+                "column": 0,
+                "file": "/app/eval/expression_study/results_upstream_simd/candidate/kernel.cpp",
+                "inlined": false,
+                "line": 11
+              },
+              "mnemonic": "vaddps",
+              "text": "11c:\tc5 fc 58 04 2f       \tvaddps (%rdi,%rbp,1),%ymm0,%ymm0",
+              "vectorized": true
+            },
+            {
+              "address": "0x121",
+              "family": "add",
+              "function": "s319()",
+              "location": {
+                "column": 0,
+                "file": "/app/eval/expression_study/results_upstream_simd/candidate/kernel.cpp",
+                "inlined": false,
+                "line": 11
+              },
+              "mnemonic": "vaddps",
+              "text": "121:\tc5 f4 58 4c 2f 20    \tvaddps 0x20(%rdi,%rbp,1),%ymm1,%ymm1",
+              "vectorized": true
+            },
+            {
+              "address": "0x164",
+              "family": "add",
+              "function": "s319()",
+              "location": {
+                "column": 0,
+                "file": "/app/eval/expression_study/results_upstream_simd/candidate/kernel.cpp",
+                "inlined": false,
+                "line": 11
+              },
+              "mnemonic": "vaddss",
+              "text": "164:\tc5 fa 58 04 2f       \tvaddss (%rdi,%rbp,1),%xmm0,%xmm0",
+              "vectorized": false
+            },
+            {
+              "address": "0x186",
+              "family": "add",
+              "function": "s319()",
+              "location": {
+                "column": 0,
+                "file": "/app/eval/expression_study/results_upstream_simd/candidate/kernel.cpp",
+                "inlined": false,
+                "line": 11
+              },
+              "mnemonic": "vaddss",
+              "text": "186:\tc5 fa 58 44 2f 04    \tvaddss 0x4(%rdi,%rbp,1),%xmm0,%xmm0",
+              "vectorized": false
+            }
+          ],
+          "reason": "mixed_scalar_vector_provenance",
+          "semantic_key": "s319\u001fint@=0;@<LEN_1D;@++\u001f\u001fb\u001f=c[@]+e[@]",
+          "source": {
+            "column_end": 21,
+            "column_start": 3,
+            "line": 11,
+            "path": "kernel.cpp"
+          },
+          "status": "unknown",
+          "vectorized": null
+        },
+        "before": {
+          "destination": "b",
+          "expression_id": "expr_26b9202f4d910e8ff190",
+          "ir_instructions": [
+            {
+              "family": "add",
+              "function": "_Z4s319v",
+              "location": {
+                "column": 25,
+                "file": "kernel.cpp",
+                "inlined": false,
+                "line": 12
+              },
+              "opcode": "fadd",
+              "result": "%20",
+              "text": "%20 = fadd float %17, %19, !dbg !30",
+              "vector_width": 1
+            },
+            {
+              "family": "add",
+              "function": "_Z4s319v",
+              "location": {
+                "column": 25,
+                "file": "kernel.cpp",
+                "inlined": false,
+                "line": 12
+              },
+              "opcode": "fadd",
+              "result": "%34",
+              "text": "%34 = fadd float %31, %33, !dbg !30",
+              "vector_width": 1
+            }
+          ],
+          "machine_instructions": [
+            {
+              "address": "0x49",
+              "family": "add",
+              "function": "s319()",
+              "location": {
+                "column": 0,
+                "file": "/app/eval/expression_study/results_upstream_simd/original/kernel.cpp",
+                "inlined": false,
+                "line": 12
+              },
+              "mnemonic": "vaddss",
+              "text": "49:\tc5 f2 58 0c 0e       \tvaddss (%rsi,%rcx,1),%xmm1,%xmm1",
+              "vectorized": false
+            },
+            {
+              "address": "0x74",
+              "family": "add",
+              "function": "s319()",
+              "location": {
+                "column": 0,
+                "file": "/app/eval/expression_study/results_upstream_simd/original/kernel.cpp",
+                "inlined": false,
+                "line": 12
+              },
+              "mnemonic": "vaddss",
+              "text": "74:\tc5 f2 58 4c 0e 04    \tvaddss 0x4(%rsi,%rcx,1),%xmm1,%xmm1",
+              "vectorized": false
+            }
+          ],
+          "reason": "source_ir_machine_agree",
+          "semantic_key": "s319\u001fint@=0;@<LEN_1D;@++\u001f\u001fb\u001f=c[@]+e[@]",
+          "source": {
+            "column_end": 31,
+            "column_start": 13,
+            "line": 12,
+            "path": "kernel.cpp"
+          },
+          "status": "resolved",
+          "vectorized": false
+        },
+        "destination": "b",
+        "evidence_class": "emitted_vector_path_with_scalar_alias_fallback",
+        "loop_versioning_marker": "LVerDomain",
+        "packed_machine_instructions": [
+          {
+            "address": "0x11c",
+            "family": "add",
+            "function": "s319()",
+            "location": {
+              "column": 0,
+              "file": "/app/eval/expression_study/results_upstream_simd/candidate/kernel.cpp",
+              "inlined": false,
+              "line": 11
+            },
+            "mnemonic": "vaddps",
+            "text": "11c:\tc5 fc 58 04 2f       \tvaddps (%rdi,%rbp,1),%ymm0,%ymm0",
+            "vectorized": true
+          },
+          {
+            "address": "0x121",
+            "family": "add",
+            "function": "s319()",
+            "location": {
+              "column": 0,
+              "file": "/app/eval/expression_study/results_upstream_simd/candidate/kernel.cpp",
+              "inlined": false,
+              "line": 11
+            },
+            "mnemonic": "vaddps",
+            "text": "121:\tc5 f4 58 4c 2f 20    \tvaddps 0x20(%rdi,%rbp,1),%ymm1,%ymm1",
+            "vectorized": true
+          }
+        ],
+        "scalar_fallback_preserved": true,
+        "scope": "Emitted SIMD path only; no runtime-path or speedup claim",
+        "strict_transition": "unknown",
+        "transition": "gained",
+        "vector_ir_instructions": [
+          {
+            "family": "add",
+            "function": "_Z4s319v",
+            "location": {
+              "column": 15,
+              "file": "kernel.cpp",
+              "inlined": false,
+              "line": 11
+            },
+            "opcode": "fadd",
+            "result": "%68",
+            "text": "%68 = fadd <8 x float> %59, %64, !dbg !38",
+            "vector_width": 8
+          },
+          {
+            "family": "add",
+            "function": "_Z4s319v",
+            "location": {
+              "column": 15,
+              "file": "kernel.cpp",
+              "inlined": false,
+              "line": 11
+            },
+            "opcode": "fadd",
+            "result": "%69",
+            "text": "%69 = fadd <8 x float> %61, %67, !dbg !38",
+            "vector_width": 8
+          }
+        ]
+      },
+      "expr_7734fab5be2dfd50f7e8": {
+        "after": {
+          "destination": "a",
+          "expression_id": "expr_7734fab5be2dfd50f7e8",
+          "ir_instructions": [
+            {
+              "family": "add",
+              "function": "_Z4s319v",
+              "location": {
+                "column": 15,
+                "file": "kernel.cpp",
+                "inlined": false,
+                "line": 10
+              },
+              "opcode": "fadd",
+              "result": "%52",
+              "text": "%52 = fadd <8 x float> %42, %48, !dbg !28",
+              "vector_width": 8
+            },
+            {
+              "family": "add",
+              "function": "_Z4s319v",
+              "location": {
+                "column": 15,
+                "file": "kernel.cpp",
+                "inlined": false,
+                "line": 10
+              },
+              "opcode": "fadd",
+              "result": "%53",
+              "text": "%53 = fadd <8 x float> %45, %51, !dbg !28",
+              "vector_width": 8
+            },
+            {
+              "family": "add",
+              "function": "_Z4s319v",
+              "location": {
+                "column": 15,
+                "file": "kernel.cpp",
+                "inlined": false,
+                "line": 10
+              },
+              "opcode": "fadd",
+              "result": "%83",
+              "text": "%83 = fadd float %80, %82, !dbg !28",
+              "vector_width": 1
+            },
+            {
+              "family": "add",
+              "function": "_Z4s319v",
+              "location": {
+                "column": 15,
+                "file": "kernel.cpp",
+                "inlined": false,
+                "line": 10
+              },
+              "opcode": "fadd",
+              "result": "%95",
+              "text": "%95 = fadd float %92, %94, !dbg !28",
+              "vector_width": 1
+            }
+          ],
+          "machine_instructions": [
+            {
+              "address": "0xfb",
+              "family": "add",
+              "function": "s319()",
+              "location": {
+                "column": 0,
+                "file": "/app/eval/expression_study/results_upstream_simd/candidate/kernel.cpp",
+                "inlined": false,
+                "line": 10
+              },
+              "mnemonic": "vaddps",
+              "text": "fb:\tc5 fc 58 04 2e       \tvaddps (%rsi,%rbp,1),%ymm0,%ymm0",
+              "vectorized": true
+            },
+            {
+              "address": "0x100",
+              "family": "add",
+              "function": "s319()",
+              "location": {
+                "column": 0,
+                "file": "/app/eval/expression_study/results_upstream_simd/candidate/kernel.cpp",
+                "inlined": false,
+                "line": 10
+              },
+              "mnemonic": "vaddps",
+              "text": "100:\tc5 f4 58 4c 2e 20    \tvaddps 0x20(%rsi,%rbp,1),%ymm1,%ymm1",
+              "vectorized": true
+            },
+            {
+              "address": "0x155",
+              "family": "add",
+              "function": "s319()",
+              "location": {
+                "column": 0,
+                "file": "/app/eval/expression_study/results_upstream_simd/candidate/kernel.cpp",
+                "inlined": false,
+                "line": 10
+              },
+              "mnemonic": "vaddss",
+              "text": "155:\tc5 fa 58 04 2e       \tvaddss (%rsi,%rbp,1),%xmm0,%xmm0",
+              "vectorized": false
+            },
+            {
+              "address": "0x174",
+              "family": "add",
+              "function": "s319()",
+              "location": {
+                "column": 0,
+                "file": "/app/eval/expression_study/results_upstream_simd/candidate/kernel.cpp",
+                "inlined": false,
+                "line": 10
+              },
+              "mnemonic": "vaddss",
+              "text": "174:\tc5 fa 58 44 2e 04    \tvaddss 0x4(%rsi,%rbp,1),%xmm0,%xmm0",
+              "vectorized": false
+            }
+          ],
+          "reason": "mixed_scalar_vector_provenance",
+          "semantic_key": "s319\u001fint@=0;@<LEN_1D;@++\u001f\u001fa\u001f=c[@]+d[@]",
+          "source": {
+            "column_end": 21,
+            "column_start": 3,
+            "line": 10,
+            "path": "kernel.cpp"
+          },
+          "status": "unknown",
+          "vectorized": null
+        },
+        "before": {
+          "destination": "a",
+          "expression_id": "expr_7734fab5be2dfd50f7e8",
+          "ir_instructions": [
+            {
+              "family": "add",
+              "function": "_Z4s319v",
+              "location": {
+                "column": 25,
+                "file": "kernel.cpp",
+                "inlined": false,
+                "line": 10
+              },
+              "opcode": "fadd",
+              "result": "%14",
+              "text": "%14 = fadd float %11, %13, !dbg !24",
+              "vector_width": 1
+            },
+            {
+              "family": "add",
+              "function": "_Z4s319v",
+              "location": {
+                "column": 25,
+                "file": "kernel.cpp",
+                "inlined": false,
+                "line": 10
+              },
+              "opcode": "fadd",
+              "result": "%28",
+              "text": "%28 = fadd float %25, %27, !dbg !24",
+              "vector_width": 1
+            }
+          ],
+          "machine_instructions": [
+            {
+              "address": "0x35",
+              "family": "add",
+              "function": "s319()",
+              "location": {
+                "column": 0,
+                "file": "/app/eval/expression_study/results_upstream_simd/original/kernel.cpp",
+                "inlined": false,
+                "line": 10
+              },
+              "mnemonic": "vaddss",
+              "text": "35:\tc4 c1 72 58 0c 08    \tvaddss (%r8,%rcx,1),%xmm1,%xmm1",
+              "vectorized": false
+            },
+            {
+              "address": "0x5d",
+              "family": "add",
+              "function": "s319()",
+              "location": {
+                "column": 0,
+                "file": "/app/eval/expression_study/results_upstream_simd/original/kernel.cpp",
+                "inlined": false,
+                "line": 10
+              },
+              "mnemonic": "vaddss",
+              "text": "5d:\tc4 c1 72 58 4c 08 04 \tvaddss 0x4(%r8,%rcx,1),%xmm1,%xmm1",
+              "vectorized": false
+            }
+          ],
+          "reason": "source_ir_machine_agree",
+          "semantic_key": "s319\u001fint@=0;@<LEN_1D;@++\u001f\u001fa\u001f=c[@]+d[@]",
+          "source": {
+            "column_end": 31,
+            "column_start": 13,
+            "line": 10,
+            "path": "kernel.cpp"
+          },
+          "status": "resolved",
+          "vectorized": false
+        },
+        "destination": "a",
+        "evidence_class": "emitted_vector_path_with_scalar_alias_fallback",
+        "loop_versioning_marker": "LVerDomain",
+        "packed_machine_instructions": [
+          {
+            "address": "0xfb",
+            "family": "add",
+            "function": "s319()",
+            "location": {
+              "column": 0,
+              "file": "/app/eval/expression_study/results_upstream_simd/candidate/kernel.cpp",
+              "inlined": false,
+              "line": 10
+            },
+            "mnemonic": "vaddps",
+            "text": "fb:\tc5 fc 58 04 2e       \tvaddps (%rsi,%rbp,1),%ymm0,%ymm0",
+            "vectorized": true
+          },
+          {
+            "address": "0x100",
+            "family": "add",
+            "function": "s319()",
+            "location": {
+              "column": 0,
+              "file": "/app/eval/expression_study/results_upstream_simd/candidate/kernel.cpp",
+              "inlined": false,
+              "line": 10
+            },
+            "mnemonic": "vaddps",
+            "text": "100:\tc5 f4 58 4c 2e 20    \tvaddps 0x20(%rsi,%rbp,1),%ymm1,%ymm1",
+            "vectorized": true
+          }
+        ],
+        "scalar_fallback_preserved": true,
+        "scope": "Emitted SIMD path only; no runtime-path or speedup claim",
+        "strict_transition": "unknown",
+        "transition": "gained",
+        "vector_ir_instructions": [
+          {
+            "family": "add",
+            "function": "_Z4s319v",
+            "location": {
+              "column": 15,
+              "file": "kernel.cpp",
+              "inlined": false,
+              "line": 10
+            },
+            "opcode": "fadd",
+            "result": "%52",
+            "text": "%52 = fadd <8 x float> %42, %48, !dbg !28",
+            "vector_width": 8
+          },
+          {
+            "family": "add",
+            "function": "_Z4s319v",
+            "location": {
+              "column": 15,
+              "file": "kernel.cpp",
+              "inlined": false,
+              "line": 10
+            },
+            "opcode": "fadd",
+            "result": "%53",
+            "text": "%53 = fadd <8 x float> %45, %51, !dbg !28",
+            "vector_width": 8
+          }
+        ]
+      }
+    }
+  },
+  "environment": {
+    "clang": "Debian clang version 14.0.6",
+    "gcc": "g++ (Debian 12.2.0-14+deb12u1) 12.2.0",
+    "network": "none",
+    "objdump": "GNU objdump (GNU Binutils for Debian) 2.40",
+    "platform": "Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.36",
+    "python": "3.11.16"
+  },
+  "native": {
+    "limitations": [
+      "Bounded exact-bit differential evidence, not a formal equivalence proof.",
+      "Only pairwise-disjoint arrays are valid inputs; alias inputs are outside this contract.",
+      "No runtime-path or speedup measurement is collected."
+    ],
+    "records": [
+      {
+        "compiler": "clang++",
+        "config": "Clang -O3 exact-FP",
+        "failed_case_ids": [],
+        "first_counterexample": null,
+        "flags": [
+          "-O3",
+          "-mavx2",
+          "-std=c++17",
+          "-ffp-contract=off"
+        ],
+        "mismatches": 0,
+        "status": "verified",
+        "valid_input_cases": 3
+      },
+      {
+        "compiler": "g++",
+        "config": "GCC -O3 exact-FP",
+        "failed_case_ids": [],
+        "first_counterexample": null,
+        "flags": [
+          "-O3",
+          "-mavx2",
+          "-std=c++17",
+          "-ffp-contract=off"
+        ],
+        "mismatches": 0,
+        "status": "verified",
+        "valid_input_cases": 3
+      },
+      {
+        "compiler": "clang++",
+        "config": "ASan",
+        "failed_case_ids": [],
+        "first_counterexample": null,
+        "flags": [
+          "-O1",
+          "-g",
+          "-mavx2",
+          "-std=c++17",
+          "-ffp-contract=off",
+          "-fsanitize=address",
+          "-fno-omit-frame-pointer",
+          "-fno-pie",
+          "-no-pie"
+        ],
+        "mismatches": 0,
+        "status": "verified",
+        "valid_input_cases": 3
+      },
+      {
+        "compiler": "clang++",
+        "config": "UBSan",
+        "failed_case_ids": [],
+        "first_counterexample": null,
+        "flags": [
+          "-O1",
+          "-g",
+          "-mavx2",
+          "-std=c++17",
+          "-ffp-contract=off",
+          "-fsanitize=undefined",
+          "-fno-sanitize-recover=all"
+        ],
+        "mismatches": 0,
+        "status": "verified",
+        "valid_input_cases": 3
+      }
+    ],
+    "summary": {
+      "configurations": 4,
+      "infrastructure_errors": 0,
+      "mismatches": 0,
+      "statuses": {
+        "verified": 4
+      },
+      "valid_input_executions": 12
+    }
+  },
+  "protocol": "upstream-tsvc-s319-fission-simd-v1",
+  "provenance": {
+    "candidate": {
+      "artifacts": {
+        "llvm_ir": "/app/eval/expression_study/results_upstream_simd/candidate/kernel.ll",
+        "objdump": "/app/eval/expression_study/results_upstream_simd/candidate/kernel.objdump.txt",
+        "object": "/app/eval/expression_study/results_upstream_simd/candidate/kernel.o",
+        "source": "/app/eval/expression_study/results_upstream_simd/candidate/kernel.cpp"
+      },
+      "attributions": [
+        {
+          "destination": "a",
+          "expression_id": "expr_7734fab5be2dfd50f7e8",
+          "ir_instructions": [
+            {
+              "family": "add",
+              "function": "_Z4s319v",
+              "location": {
+                "column": 15,
+                "file": "kernel.cpp",
+                "inlined": false,
+                "line": 10
+              },
+              "opcode": "fadd",
+              "result": "%52",
+              "text": "%52 = fadd <8 x float> %42, %48, !dbg !28",
+              "vector_width": 8
+            },
+            {
+              "family": "add",
+              "function": "_Z4s319v",
+              "location": {
+                "column": 15,
+                "file": "kernel.cpp",
+                "inlined": false,
+                "line": 10
+              },
+              "opcode": "fadd",
+              "result": "%53",
+              "text": "%53 = fadd <8 x float> %45, %51, !dbg !28",
+              "vector_width": 8
+            },
+            {
+              "family": "add",
+              "function": "_Z4s319v",
+              "location": {
+                "column": 15,
+                "file": "kernel.cpp",
+                "inlined": false,
+                "line": 10
+              },
+              "opcode": "fadd",
+              "result": "%83",
+              "text": "%83 = fadd float %80, %82, !dbg !28",
+              "vector_width": 1
+            },
+            {
+              "family": "add",
+              "function": "_Z4s319v",
+              "location": {
+                "column": 15,
+                "file": "kernel.cpp",
+                "inlined": false,
+                "line": 10
+              },
+              "opcode": "fadd",
+              "result": "%95",
+              "text": "%95 = fadd float %92, %94, !dbg !28",
+              "vector_width": 1
+            }
+          ],
+          "machine_instructions": [
+            {
+              "address": "0xfb",
+              "family": "add",
+              "function": "s319()",
+              "location": {
+                "column": 0,
+                "file": "/app/eval/expression_study/results_upstream_simd/candidate/kernel.cpp",
+                "inlined": false,
+                "line": 10
+              },
+              "mnemonic": "vaddps",
+              "text": "fb:\tc5 fc 58 04 2e       \tvaddps (%rsi,%rbp,1),%ymm0,%ymm0",
+              "vectorized": true
+            },
+            {
+              "address": "0x100",
+              "family": "add",
+              "function": "s319()",
+              "location": {
+                "column": 0,
+                "file": "/app/eval/expression_study/results_upstream_simd/candidate/kernel.cpp",
+                "inlined": false,
+                "line": 10
+              },
+              "mnemonic": "vaddps",
+              "text": "100:\tc5 f4 58 4c 2e 20    \tvaddps 0x20(%rsi,%rbp,1),%ymm1,%ymm1",
+              "vectorized": true
+            },
+            {
+              "address": "0x155",
+              "family": "add",
+              "function": "s319()",
+              "location": {
+                "column": 0,
+                "file": "/app/eval/expression_study/results_upstream_simd/candidate/kernel.cpp",
+                "inlined": false,
+                "line": 10
+              },
+              "mnemonic": "vaddss",
+              "text": "155:\tc5 fa 58 04 2e       \tvaddss (%rsi,%rbp,1),%xmm0,%xmm0",
+              "vectorized": false
+            },
+            {
+              "address": "0x174",
+              "family": "add",
+              "function": "s319()",
+              "location": {
+                "column": 0,
+                "file": "/app/eval/expression_study/results_upstream_simd/candidate/kernel.cpp",
+                "inlined": false,
+                "line": 10
+              },
+              "mnemonic": "vaddss",
+              "text": "174:\tc5 fa 58 44 2e 04    \tvaddss 0x4(%rsi,%rbp,1),%xmm0,%xmm0",
+              "vectorized": false
+            }
+          ],
+          "reason": "mixed_scalar_vector_provenance",
+          "semantic_key": "s319\u001fint@=0;@<LEN_1D;@++\u001f\u001fa\u001f=c[@]+d[@]",
+          "source": {
+            "column_end": 21,
+            "column_start": 3,
+            "line": 10,
+            "path": "kernel.cpp"
+          },
+          "status": "unknown",
+          "vectorized": null
+        },
+        {
+          "destination": "b",
+          "expression_id": "expr_26b9202f4d910e8ff190",
+          "ir_instructions": [
+            {
+              "family": "add",
+              "function": "_Z4s319v",
+              "location": {
+                "column": 15,
+                "file": "kernel.cpp",
+                "inlined": false,
+                "line": 11
+              },
+              "opcode": "fadd",
+              "result": "%68",
+              "text": "%68 = fadd <8 x float> %59, %64, !dbg !38",
+              "vector_width": 8
+            },
+            {
+              "family": "add",
+              "function": "_Z4s319v",
+              "location": {
+                "column": 15,
+                "file": "kernel.cpp",
+                "inlined": false,
+                "line": 11
+              },
+              "opcode": "fadd",
+              "result": "%69",
+              "text": "%69 = fadd <8 x float> %61, %67, !dbg !38",
+              "vector_width": 8
+            },
+            {
+              "family": "add",
+              "function": "_Z4s319v",
+              "location": {
+                "column": 15,
+                "file": "kernel.cpp",
+                "inlined": false,
+                "line": 11
+              },
+              "opcode": "fadd",
+              "result": "%88",
+              "text": "%88 = fadd float %85, %87, !dbg !38",
+              "vector_width": 1
+            },
+            {
+              "family": "add",
+              "function": "_Z4s319v",
+              "location": {
+                "column": 15,
+                "file": "kernel.cpp",
+                "inlined": false,
+                "line": 11
+              },
+              "opcode": "fadd",
+              "result": "%100",
+              "text": "%100 = fadd float %97, %99, !dbg !38",
+              "vector_width": 1
+            }
+          ],
+          "machine_instructions": [
+            {
+              "address": "0x11c",
+              "family": "add",
+              "function": "s319()",
+              "location": {
+                "column": 0,
+                "file": "/app/eval/expression_study/results_upstream_simd/candidate/kernel.cpp",
+                "inlined": false,
+                "line": 11
+              },
+              "mnemonic": "vaddps",
+              "text": "11c:\tc5 fc 58 04 2f       \tvaddps (%rdi,%rbp,1),%ymm0,%ymm0",
+              "vectorized": true
+            },
+            {
+              "address": "0x121",
+              "family": "add",
+              "function": "s319()",
+              "location": {
+                "column": 0,
+                "file": "/app/eval/expression_study/results_upstream_simd/candidate/kernel.cpp",
+                "inlined": false,
+                "line": 11
+              },
+              "mnemonic": "vaddps",
+              "text": "121:\tc5 f4 58 4c 2f 20    \tvaddps 0x20(%rdi,%rbp,1),%ymm1,%ymm1",
+              "vectorized": true
+            },
+            {
+              "address": "0x164",
+              "family": "add",
+              "function": "s319()",
+              "location": {
+                "column": 0,
+                "file": "/app/eval/expression_study/results_upstream_simd/candidate/kernel.cpp",
+                "inlined": false,
+                "line": 11
+              },
+              "mnemonic": "vaddss",
+              "text": "164:\tc5 fa 58 04 2f       \tvaddss (%rdi,%rbp,1),%xmm0,%xmm0",
+              "vectorized": false
+            },
+            {
+              "address": "0x186",
+              "family": "add",
+              "function": "s319()",
+              "location": {
+                "column": 0,
+                "file": "/app/eval/expression_study/results_upstream_simd/candidate/kernel.cpp",
+                "inlined": false,
+                "line": 11
+              },
+              "mnemonic": "vaddss",
+              "text": "186:\tc5 fa 58 44 2f 04    \tvaddss 0x4(%rdi,%rbp,1),%xmm0,%xmm0",
+              "vectorized": false
+            }
+          ],
+          "reason": "mixed_scalar_vector_provenance",
+          "semantic_key": "s319\u001fint@=0;@<LEN_1D;@++\u001f\u001fb\u001f=c[@]+e[@]",
+          "source": {
+            "column_end": 21,
+            "column_start": 3,
+            "line": 11,
+            "path": "kernel.cpp"
+          },
+          "status": "unknown",
+          "vectorized": null
+        }
+      ],
+      "compiler": "Clang",
+      "effects": [
+        {
+          "destination": "a",
+          "domain": "int@=0;@<LEN_1D;@++",
+          "expression_id": "expr_7734fab5be2dfd50f7e8",
+          "function": "s319",
+          "loop_id": "kernel.cpp:9:1",
+          "operations": [
+            "add"
+          ],
+          "predicate": "",
+          "predicate_reads": [],
+          "reads": [
+            {
+              "array": "c",
+              "offset": 0
+            },
+            {
+              "array": "d",
+              "offset": 0
+            }
+          ],
+          "rhs": "c[@]+d[@]",
+          "semantic_key": "s319\u001fint@=0;@<LEN_1D;@++\u001f\u001fa\u001f=c[@]+d[@]",
+          "span": {
+            "column_end": 21,
+            "column_start": 3,
+            "line": 10,
+            "path": "kernel.cpp"
+          },
+          "update_operator": "="
+        },
+        {
+          "destination": "b",
+          "domain": "int@=0;@<LEN_1D;@++",
+          "expression_id": "expr_26b9202f4d910e8ff190",
+          "function": "s319",
+          "loop_id": "kernel.cpp:9:1",
+          "operations": [
+            "add"
+          ],
+          "predicate": "",
+          "predicate_reads": [],
+          "reads": [
+            {
+              "array": "c",
+              "offset": 0
+            },
+            {
+              "array": "e",
+              "offset": 0
+            }
+          ],
+          "rhs": "c[@]+e[@]",
+          "semantic_key": "s319\u001fint@=0;@<LEN_1D;@++\u001f\u001fb\u001f=c[@]+e[@]",
+          "span": {
+            "column_end": 21,
+            "column_start": 3,
+            "line": 11,
+            "path": "kernel.cpp"
+          },
+          "update_operator": "="
+        }
+      ],
+      "flags": [
+        "-O3",
+        "-mavx2",
+        "-std=c++17",
+        "-ffp-contract=off",
+        "-gline-tables-only"
+      ],
+      "function": "s319",
+      "llvm_ir_sha256": "964d4b24abe61e569723880a583a8dadb2e06d2c65f59e9a866c93255f4e724e",
+      "object_sha256": "f4898ba240d896591187236e44d6658e9798051e260484b4800997c933568c04",
+      "scope": "supported flat loops; source -> optimized LLVM IR -> hashed ELF object; no runtime-path or speedup claim",
+      "source_sha256": "b589bd0dc24cce8a0feb12b8a23884f80f6c980635954f358766f2ec8577440f",
+      "status": "completed",
+      "unsupported_loops": [
+        {
+          "loop_id": "kernel.cpp:13:1",
+          "reason": "unsupported_loop_shape_or_expression"
+        }
+      ]
+    },
+    "original": {
+      "artifacts": {
+        "llvm_ir": "/app/eval/expression_study/results_upstream_simd/original/kernel.ll",
+        "objdump": "/app/eval/expression_study/results_upstream_simd/original/kernel.objdump.txt",
+        "object": "/app/eval/expression_study/results_upstream_simd/original/kernel.o",
+        "source": "/app/eval/expression_study/results_upstream_simd/original/kernel.cpp"
+      },
+      "attributions": [
+        {
+          "destination": "a",
+          "expression_id": "expr_7734fab5be2dfd50f7e8",
+          "ir_instructions": [
+            {
+              "family": "add",
+              "function": "_Z4s319v",
+              "location": {
+                "column": 25,
+                "file": "kernel.cpp",
+                "inlined": false,
+                "line": 10
+              },
+              "opcode": "fadd",
+              "result": "%14",
+              "text": "%14 = fadd float %11, %13, !dbg !24",
+              "vector_width": 1
+            },
+            {
+              "family": "add",
+              "function": "_Z4s319v",
+              "location": {
+                "column": 25,
+                "file": "kernel.cpp",
+                "inlined": false,
+                "line": 10
+              },
+              "opcode": "fadd",
+              "result": "%28",
+              "text": "%28 = fadd float %25, %27, !dbg !24",
+              "vector_width": 1
+            }
+          ],
+          "machine_instructions": [
+            {
+              "address": "0x35",
+              "family": "add",
+              "function": "s319()",
+              "location": {
+                "column": 0,
+                "file": "/app/eval/expression_study/results_upstream_simd/original/kernel.cpp",
+                "inlined": false,
+                "line": 10
+              },
+              "mnemonic": "vaddss",
+              "text": "35:\tc4 c1 72 58 0c 08    \tvaddss (%r8,%rcx,1),%xmm1,%xmm1",
+              "vectorized": false
+            },
+            {
+              "address": "0x5d",
+              "family": "add",
+              "function": "s319()",
+              "location": {
+                "column": 0,
+                "file": "/app/eval/expression_study/results_upstream_simd/original/kernel.cpp",
+                "inlined": false,
+                "line": 10
+              },
+              "mnemonic": "vaddss",
+              "text": "5d:\tc4 c1 72 58 4c 08 04 \tvaddss 0x4(%r8,%rcx,1),%xmm1,%xmm1",
+              "vectorized": false
+            }
+          ],
+          "reason": "source_ir_machine_agree",
+          "semantic_key": "s319\u001fint@=0;@<LEN_1D;@++\u001f\u001fa\u001f=c[@]+d[@]",
+          "source": {
+            "column_end": 31,
+            "column_start": 13,
+            "line": 10,
+            "path": "kernel.cpp"
+          },
+          "status": "resolved",
+          "vectorized": false
+        },
+        {
+          "destination": "b",
+          "expression_id": "expr_26b9202f4d910e8ff190",
+          "ir_instructions": [
+            {
+              "family": "add",
+              "function": "_Z4s319v",
+              "location": {
+                "column": 25,
+                "file": "kernel.cpp",
+                "inlined": false,
+                "line": 12
+              },
+              "opcode": "fadd",
+              "result": "%20",
+              "text": "%20 = fadd float %17, %19, !dbg !30",
+              "vector_width": 1
+            },
+            {
+              "family": "add",
+              "function": "_Z4s319v",
+              "location": {
+                "column": 25,
+                "file": "kernel.cpp",
+                "inlined": false,
+                "line": 12
+              },
+              "opcode": "fadd",
+              "result": "%34",
+              "text": "%34 = fadd float %31, %33, !dbg !30",
+              "vector_width": 1
+            }
+          ],
+          "machine_instructions": [
+            {
+              "address": "0x49",
+              "family": "add",
+              "function": "s319()",
+              "location": {
+                "column": 0,
+                "file": "/app/eval/expression_study/results_upstream_simd/original/kernel.cpp",
+                "inlined": false,
+                "line": 12
+              },
+              "mnemonic": "vaddss",
+              "text": "49:\tc5 f2 58 0c 0e       \tvaddss (%rsi,%rcx,1),%xmm1,%xmm1",
+              "vectorized": false
+            },
+            {
+              "address": "0x74",
+              "family": "add",
+              "function": "s319()",
+              "location": {
+                "column": 0,
+                "file": "/app/eval/expression_study/results_upstream_simd/original/kernel.cpp",
+                "inlined": false,
+                "line": 12
+              },
+              "mnemonic": "vaddss",
+              "text": "74:\tc5 f2 58 4c 0e 04    \tvaddss 0x4(%rsi,%rcx,1),%xmm1,%xmm1",
+              "vectorized": false
+            }
+          ],
+          "reason": "source_ir_machine_agree",
+          "semantic_key": "s319\u001fint@=0;@<LEN_1D;@++\u001f\u001fb\u001f=c[@]+e[@]",
+          "source": {
+            "column_end": 31,
+            "column_start": 13,
+            "line": 12,
+            "path": "kernel.cpp"
+          },
+          "status": "resolved",
+          "vectorized": false
+        }
+      ],
+      "compiler": "Clang",
+      "effects": [
+        {
+          "destination": "a",
+          "domain": "int@=0;@<LEN_1D;@++",
+          "expression_id": "expr_7734fab5be2dfd50f7e8",
+          "function": "s319",
+          "loop_id": "kernel.cpp:9:1",
+          "operations": [
+            "add"
+          ],
+          "predicate": "",
+          "predicate_reads": [],
+          "reads": [
+            {
+              "array": "c",
+              "offset": 0
+            },
+            {
+              "array": "d",
+              "offset": 0
+            }
+          ],
+          "rhs": "c[@]+d[@]",
+          "semantic_key": "s319\u001fint@=0;@<LEN_1D;@++\u001f\u001fa\u001f=c[@]+d[@]",
+          "span": {
+            "column_end": 31,
+            "column_start": 13,
+            "line": 10,
+            "path": "kernel.cpp"
+          },
+          "update_operator": "="
+        },
+        {
+          "destination": "b",
+          "domain": "int@=0;@<LEN_1D;@++",
+          "expression_id": "expr_26b9202f4d910e8ff190",
+          "function": "s319",
+          "loop_id": "kernel.cpp:9:1",
+          "operations": [
+            "add"
+          ],
+          "predicate": "",
+          "predicate_reads": [],
+          "reads": [
+            {
+              "array": "c",
+              "offset": 0
+            },
+            {
+              "array": "e",
+              "offset": 0
+            }
+          ],
+          "rhs": "c[@]+e[@]",
+          "semantic_key": "s319\u001fint@=0;@<LEN_1D;@++\u001f\u001fb\u001f=c[@]+e[@]",
+          "span": {
+            "column_end": 31,
+            "column_start": 13,
+            "line": 12,
+            "path": "kernel.cpp"
+          },
+          "update_operator": "="
+        }
+      ],
+      "flags": [
+        "-O3",
+        "-mavx2",
+        "-std=c++17",
+        "-ffp-contract=off",
+        "-gline-tables-only"
+      ],
+      "function": "s319",
+      "llvm_ir_sha256": "9c10f5928db1106220db70ac43936c65391e5a8384c604a18d8867b26b41b252",
+      "object_sha256": "c609036a24244dda1f5c681878cd0d2afe15bc6a1664d86865fc002eb5c7d240",
+      "scope": "supported flat loops; source -> optimized LLVM IR -> hashed ELF object; no runtime-path or speedup claim",
+      "source_sha256": "1b022c02d6980e6e5512acba6cb1e8d916b1cf81309e30ba9f2b24cc550b88cd",
+      "status": "completed",
+      "unsupported_loops": [
+        {
+          "loop_id": "kernel.cpp:9:1",
+          "reason": "partial_effects_unsupported_statements_excluded"
+        }
+      ]
+    }
+  },
+  "study_script_sha256": "cda94d08d935aed2e92c13e9ba834cf5ea1bcca24e5d4ad4e30e917468728240",
+  "summary": {
+    "certificate_status": "unknown",
+    "fission_induced_emitted_simd_confirmed": true,
+    "gained_destinations": [
+      "a",
+      "b"
+    ],
+    "gained_expression_count": 2,
+    "native_infrastructure_errors": 0,
+    "native_mismatches": 0,
+    "speedup_measured": false,
+    "strict_gained_expression_count": 0,
+    "strict_simd_gain_confirmed": false
+  }
+}

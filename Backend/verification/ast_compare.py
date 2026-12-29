@@ -7,9 +7,11 @@
 
 from __future__ import annotations
 
+from collections import defaultdict
 from dataclasses import dataclass, field
 
-from ..ast.ir import FunctionIR, LoopInfo, LoopKind, MemoryAccessInfo
+from ..ast.ir import AccessType, FunctionIR, LoopInfo
+from .loop_split import LoopSplit, recognize_split
 
 
 @dataclass(slots=True)
@@ -29,6 +31,7 @@ class ASTComparisonResult:
     equivalent: bool = True
     diffs: list[ASTDiff] = field(default_factory=list)
     similarity: float = 1.0                  # 0.0–1.0
+    loop_splits: list[LoopSplit] = field(default_factory=list)
 
     def add_diff(self, diff: ASTDiff) -> None:
         self.diffs.append(diff)
@@ -56,6 +59,8 @@ class ASTComparator:
         self,
         original: FunctionIR,
         optimized: FunctionIR,
+        *,
+        helper_definitions: str = "",
     ) -> ASTComparisonResult:
         """Сравнить две функции."""
         result = ASTComparisonResult()
@@ -81,39 +86,115 @@ class ASTComparator:
                 explanation="Количество pointer-параметров изменилось",
             ))
 
-        # Сравниваем циклы
-        for orig_loop in original.loops:
-            # Ищем соответствующий цикл в оптимизированной версии
-            opt_loop = self._find_corresponding_loop(orig_loop, optimized.loops)
-            if opt_loop:
-                self._compare_loops(orig_loop, opt_loop, result)
-            else:
-                result.add_diff(ASTDiff(
-                    path=orig_loop.id,
-                    property_name="exists",
-                    original_value=orig_loop.source_text[:50],
-                    optimized_value="(удалён)",
-                    severity="error",
-                    explanation="Цикл удалён оптимизацией",
-                ))
-
+        self._compare_siblings(original.loops, optimized.loops, result, helper_definitions)
         return result
 
-    def _find_corresponding_loop(
-        self,
-        orig: LoopInfo,
-        candidates: list[LoopInfo],
-    ) -> LoopInfo | None:
-        """Найти соответствующий цикл в оптимизированной версии."""
-        for c in candidates:
-            if c.induction_var == orig.induction_var:
-                return c
-            # Проверяем вложенные
-            if c.nested:
-                found = self._find_corresponding_loop(orig, c.nested)
-                if found:
-                    return found
-        return None
+    @staticmethod
+    def _match_key(loop: LoopInfo) -> tuple[str, ...]:
+        writes = {
+            access.variable for access in loop.memory_accesses
+            if access.access_type in {AccessType.WRITE, AccessType.READ_WRITE}
+        }
+        if writes:
+            if "" in writes or "unknown" in writes:
+                return ()
+            return ("writes", *sorted(writes))
+        # Preserve index-based matching for loops without recorded array writes.
+        return ("index", loop.induction_var) if loop.induction_var else ()
+
+    def _compare_siblings(
+        self, originals: list[LoopInfo], candidates: list[LoopInfo],
+        result: ASTComparisonResult, helper_definitions: str,
+    ) -> None:
+        groups = defaultdict(list)
+        for loop in candidates:
+            groups[self._match_key(loop)].append(loop)
+        original_groups = defaultdict(list)
+        for loop in originals:
+            original_groups[self._match_key(loop)].append(loop)
+
+        for key, sources in original_groups.items():
+            targets = groups.get(key, [])
+            if key and len(sources) == len(targets) == 1:
+                source, target = sources[0], targets[0]
+                self._compare_loops(source, target, result)
+                self._compare_siblings(
+                    source.nested, target.nested, result, helper_definitions
+                )
+                continue
+            multi_output = len(key) > 2 and key[0] == "writes"
+            if multi_output and len(sources) == 1 and not targets:
+                names = set(key[1:])
+                # Every destination must belong exclusively to this original loop
+                # and to exactly one single-output loop in the edited siblings.
+                owners = [k for k in original_groups
+                          if k[:1] == ("writes",) and names.intersection(k[1:])]
+                parts = {k: v for k, v in groups.items()
+                         if k[:1] == ("writes",) and names.intersection(k[1:])}
+                if owners == [key] and all(len(k) == 2 and len(v) == 1
+                                           for k, v in parts.items()):
+                    # groups and parts retain the encounter order of the edited loops.
+                    destinations = {k[1]: v[0] for k, v in parts.items()}
+                    split = recognize_split(sources[0], destinations, helper_definitions)
+                    if split:
+                        result.loop_splits.append(split)
+                        result.add_diff(ASTDiff(
+                            path=split.original_loop_id, property_name="loop_split",
+                            original_value=sources[0].id,
+                            optimized_value=", ".join(split.updates.values()),
+                            severity="error",
+                            explanation=self._split_explanation(split),
+                        ))
+                        continue
+            ambiguous = bool(key and targets and (len(sources) > 1 or len(targets) > 1))
+            for source in sources:
+                result.add_diff(ASTDiff(
+                    path=source.id,
+                    property_name="loop_match_ambiguous" if ambiguous
+                    else "loop_match_unresolved",
+                    original_value=source.source_text[:50],
+                    optimized_value=", ".join(target.id for target in targets),
+                    severity="error",
+                    explanation=(
+                        "Неоднозначное соответствие циклов: "
+                        f"{len(sources)} исходных и {len(targets)} новых "
+                        f"с одинаковым признаком ({', '.join(key[1:])})."
+                        if ambiguous else "Соответствие цикла установить не удалось."
+                    ),
+                ))
+
+    @staticmethod
+    def _split_explanation(split: LoopSplit) -> str:
+        passes = " → ".join(split.updates)
+        analysis = split.order_analysis
+        description = {
+            "violated": (
+                "Порядок зависимых обращений к памяти нарушен. "
+                "Даже при раздельных массивах результат может измениться."
+            ),
+            "preserved": (
+                "При раздельных массивах порядок учтённых зависимых обращений сохранён."
+            ),
+            "unknown": "Сохранение порядка зависимых обращений не установлено.",
+        }
+        message = f"Обнаружено разделение цикла ({passes}). " + description[
+            analysis["status"]
+        ]
+        if analysis["status"] == "violated":
+            dep = next(d for d in analysis["dependences"] if not d["preserved"])
+            offset = dep["read_offset"]
+            index = f"i{offset:+d}" if offset else "i"
+            cell = f"{dep['array']}[{index}]"
+            timing = (
+                "после записи вместо чтения до записи"
+                if dep["original_order"] == "read_before_write"
+                else "до записи вместо чтения после записи"
+            )
+            message += (
+                f" При числе итераций от {dep['min_iterations']} обновление "
+                f"{dep['reader_update']} может читать {cell} {timing}."
+            )
+        return message
 
     def _compare_loops(
         self,
@@ -165,7 +246,8 @@ class ASTComparator:
                 severity="error" if abs(opt.step) > 1 and orig.depth() == 1 else "warning",
                 explanation=(
                     "Шаг цикла изменился с 1 на N. "
-                    "Для 2D стена: внешний цикл (y) должен оставаться stride=1." if orig.depth() == 1
+                    "Для 2D стена: внешний цикл (y) должен оставаться stride=1."
+                    if orig.depth() == 1
                     else "Шаг цикла изменился."
                 ),
             ))
@@ -225,5 +307,7 @@ class ASTComparator:
                 original_value=f"был доступ к {var}",
                 optimized_value="(удалён)",
                 severity="error",
-                explanation=f"Оптимизация убрала обращение к {var} — возможна потеря данных",
+                explanation=(
+                    f"Оптимизация убрала обращение к {var} — возможна потеря данных"
+                ),
             ))

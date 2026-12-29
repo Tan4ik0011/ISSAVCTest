@@ -1,0 +1,506 @@
+{
+  "counts": {
+    "merge": 2,
+    "memory": 4,
+    "conversion": 4,
+    "arithmetic": 9,
+    "bitwise": 8,
+    "intrinsic": 1
+  },
+  "events": [
+    {
+      "file": null,
+      "line": null,
+      "inlined_at": [],
+      "kind": "merge",
+      "opcode": "phi",
+      "types": [
+        "<8 x i32>"
+      ],
+      "result": "%22",
+      "earlier_event_inputs": [],
+      "instruction": "%22 = phi <8 x i32> [ %54, %20 ], [ zeroinitializer, %15 ]"
+    },
+    {
+      "file": null,
+      "line": null,
+      "inlined_at": [],
+      "kind": "merge",
+      "opcode": "phi",
+      "types": [
+        "<8 x i32>"
+      ],
+      "result": "%23",
+      "earlier_event_inputs": [],
+      "instruction": "%23 = phi <8 x i32> [ %55, %20 ], [ zeroinitializer, %15 ]"
+    },
+    {
+      "file": "baseline.cpp",
+      "line": 39,
+      "inlined_at": [],
+      "kind": "memory",
+      "opcode": "load",
+      "types": [
+        "<8 x i8>"
+      ],
+      "result": "%26",
+      "earlier_event_inputs": [],
+      "instruction": "%26 = load <8 x i8>, <8 x i8>* %25, align 1"
+    },
+    {
+      "file": "baseline.cpp",
+      "line": 39,
+      "inlined_at": [],
+      "kind": "memory",
+      "opcode": "load",
+      "types": [
+        "<8 x i8>"
+      ],
+      "result": "%29",
+      "earlier_event_inputs": [],
+      "instruction": "%29 = load <8 x i8>, <8 x i8>* %28, align 1"
+    },
+    {
+      "file": "baseline.cpp",
+      "line": 39,
+      "inlined_at": [],
+      "kind": "conversion",
+      "opcode": "zext",
+      "types": [
+        "<8 x i8>",
+        "<8 x i32>"
+      ],
+      "result": "%30",
+      "earlier_event_inputs": [
+        "%26"
+      ],
+      "instruction": "%30 = zext <8 x i8> %26 to <8 x i32>"
+    },
+    {
+      "file": "baseline.cpp",
+      "line": 39,
+      "inlined_at": [],
+      "kind": "conversion",
+      "opcode": "zext",
+      "types": [
+        "<8 x i8>",
+        "<8 x i32>"
+      ],
+      "result": "%31",
+      "earlier_event_inputs": [
+        "%29"
+      ],
+      "instruction": "%31 = zext <8 x i8> %29 to <8 x i32>"
+    },
+    {
+      "file": "baseline.cpp",
+      "line": 39,
+      "inlined_at": [],
+      "kind": "memory",
+      "opcode": "load",
+      "types": [
+        "<8 x i8>"
+      ],
+      "result": "%34",
+      "earlier_event_inputs": [],
+      "instruction": "%34 = load <8 x i8>, <8 x i8>* %33, align 1"
+    },
+    {
+      "file": "baseline.cpp",
+      "line": 39,
+      "inlined_at": [],
+      "kind": "memory",
+      "opcode": "load",
+      "types": [
+        "<8 x i8>"
+      ],
+      "result": "%37",
+      "earlier_event_inputs": [],
+      "instruction": "%37 = load <8 x i8>, <8 x i8>* %36, align 1"
+    },
+    {
+      "file": "baseline.cpp",
+      "line": 39,
+      "inlined_at": [],
+      "kind": "conversion",
+      "opcode": "zext",
+      "types": [
+        "<8 x i8>",
+        "<8 x i32>"
+      ],
+      "result": "%38",
+      "earlier_event_inputs": [
+        "%34"
+      ],
+      "instruction": "%38 = zext <8 x i8> %34 to <8 x i32>"
+    },
+    {
+      "file": "baseline.cpp",
+      "line": 39,
+      "inlined_at": [],
+      "kind": "conversion",
+      "opcode": "zext",
+      "types": [
+        "<8 x i8>",
+        "<8 x i32>"
+      ],
+      "result": "%39",
+      "earlier_event_inputs": [
+        "%37"
+      ],
+      "instruction": "%39 = zext <8 x i8> %37 to <8 x i32>"
+    },
+    {
+      "file": "./Simd/SimdMath.h",
+      "line": 146,
+      "inlined_at": [
+        {
+          "file": "baseline.cpp",
+          "line": 39
+        }
+      ],
+      "kind": "arithmetic",
+      "opcode": "sub",
+      "types": [
+        "<8 x i32>"
+      ],
+      "result": "%40",
+      "earlier_event_inputs": [
+        "%30",
+        "%38"
+      ],
+      "instruction": "%40 = sub nsw <8 x i32> %30, %38"
+    },
+    {
+      "file": "./Simd/SimdMath.h",
+      "line": 146,
+      "inlined_at": [
+        {
+          "file": "baseline.cpp",
+          "line": 39
+        }
+      ],
+      "kind": "arithmetic",
+      "opcode": "sub",
+      "types": [
+        "<8 x i32>"
+      ],
+      "result": "%41",
+      "earlier_event_inputs": [
+        "%31",
+        "%39"
+      ],
+      "instruction": "%41 = sub nsw <8 x i32> %31, %39"
+    },
+    {
+      "file": "./Simd/SimdMath.h",
+      "line": 147,
+      "inlined_at": [
+        {
+          "file": "baseline.cpp",
+          "line": 39
+        }
+      ],
+      "kind": "bitwise",
+      "opcode": "ashr",
+      "types": [
+        "<8 x i32>"
+      ],
+      "result": "%42",
+      "earlier_event_inputs": [
+        "%40"
+      ],
+      "instruction": "%42 = ashr <8 x i32> %40, <i32 8, i32 8, i32 8, i32 8, i32 8, i32 8, i32 8, i32 8>"
+    },
+    {
+      "file": "./Simd/SimdMath.h",
+      "line": 147,
+      "inlined_at": [
+        {
+          "file": "baseline.cpp",
+          "line": 39
+        }
+      ],
+      "kind": "bitwise",
+      "opcode": "ashr",
+      "types": [
+        "<8 x i32>"
+      ],
+      "result": "%43",
+      "earlier_event_inputs": [
+        "%41"
+      ],
+      "instruction": "%43 = ashr <8 x i32> %41, <i32 8, i32 8, i32 8, i32 8, i32 8, i32 8, i32 8, i32 8>"
+    },
+    {
+      "file": "./Simd/SimdMath.h",
+      "line": 148,
+      "inlined_at": [
+        {
+          "file": "baseline.cpp",
+          "line": 39
+        }
+      ],
+      "kind": "bitwise",
+      "opcode": "xor",
+      "types": [
+        "<8 x i32>"
+      ],
+      "result": "%44",
+      "earlier_event_inputs": [
+        "%42"
+      ],
+      "instruction": "%44 = xor <8 x i32> %42, <i32 -1, i32 -1, i32 -1, i32 -1, i32 -1, i32 -1, i32 -1, i32 -1>"
+    },
+    {
+      "file": "./Simd/SimdMath.h",
+      "line": 148,
+      "inlined_at": [
+        {
+          "file": "baseline.cpp",
+          "line": 39
+        }
+      ],
+      "kind": "bitwise",
+      "opcode": "xor",
+      "types": [
+        "<8 x i32>"
+      ],
+      "result": "%45",
+      "earlier_event_inputs": [
+        "%43"
+      ],
+      "instruction": "%45 = xor <8 x i32> %43, <i32 -1, i32 -1, i32 -1, i32 -1, i32 -1, i32 -1, i32 -1, i32 -1>"
+    },
+    {
+      "file": "./Simd/SimdMath.h",
+      "line": 148,
+      "inlined_at": [
+        {
+          "file": "baseline.cpp",
+          "line": 39
+        }
+      ],
+      "kind": "bitwise",
+      "opcode": "and",
+      "types": [
+        "<8 x i32>"
+      ],
+      "result": "%46",
+      "earlier_event_inputs": [
+        "%40",
+        "%44"
+      ],
+      "instruction": "%46 = and <8 x i32> %40, %44"
+    },
+    {
+      "file": "./Simd/SimdMath.h",
+      "line": 148,
+      "inlined_at": [
+        {
+          "file": "baseline.cpp",
+          "line": 39
+        }
+      ],
+      "kind": "bitwise",
+      "opcode": "and",
+      "types": [
+        "<8 x i32>"
+      ],
+      "result": "%47",
+      "earlier_event_inputs": [
+        "%41",
+        "%45"
+      ],
+      "instruction": "%47 = and <8 x i32> %41, %45"
+    },
+    {
+      "file": "./Simd/SimdMath.h",
+      "line": 148,
+      "inlined_at": [
+        {
+          "file": "baseline.cpp",
+          "line": 39
+        }
+      ],
+      "kind": "arithmetic",
+      "opcode": "sub",
+      "types": [
+        "<8 x i32>"
+      ],
+      "result": "%48",
+      "earlier_event_inputs": [
+        "%40"
+      ],
+      "instruction": "%48 = sub nsw <8 x i32> zeroinitializer, %40"
+    },
+    {
+      "file": "./Simd/SimdMath.h",
+      "line": 148,
+      "inlined_at": [
+        {
+          "file": "baseline.cpp",
+          "line": 39
+        }
+      ],
+      "kind": "arithmetic",
+      "opcode": "sub",
+      "types": [
+        "<8 x i32>"
+      ],
+      "result": "%49",
+      "earlier_event_inputs": [
+        "%41"
+      ],
+      "instruction": "%49 = sub nsw <8 x i32> zeroinitializer, %41"
+    },
+    {
+      "file": "./Simd/SimdMath.h",
+      "line": 148,
+      "inlined_at": [
+        {
+          "file": "baseline.cpp",
+          "line": 39
+        }
+      ],
+      "kind": "bitwise",
+      "opcode": "and",
+      "types": [
+        "<8 x i32>"
+      ],
+      "result": "%50",
+      "earlier_event_inputs": [
+        "%42",
+        "%48"
+      ],
+      "instruction": "%50 = and <8 x i32> %42, %48"
+    },
+    {
+      "file": "./Simd/SimdMath.h",
+      "line": 148,
+      "inlined_at": [
+        {
+          "file": "baseline.cpp",
+          "line": 39
+        }
+      ],
+      "kind": "bitwise",
+      "opcode": "and",
+      "types": [
+        "<8 x i32>"
+      ],
+      "result": "%51",
+      "earlier_event_inputs": [
+        "%43",
+        "%49"
+      ],
+      "instruction": "%51 = and <8 x i32> %43, %49"
+    },
+    {
+      "file": "./Simd/SimdMath.h",
+      "line": 148,
+      "inlined_at": [
+        {
+          "file": "baseline.cpp",
+          "line": 39
+        }
+      ],
+      "kind": "arithmetic",
+      "opcode": "add",
+      "types": [
+        "<8 x i32>"
+      ],
+      "result": "%52",
+      "earlier_event_inputs": [
+        "%50",
+        "%22"
+      ],
+      "instruction": "%52 = add <8 x i32> %50, %22"
+    },
+    {
+      "file": "./Simd/SimdMath.h",
+      "line": 148,
+      "inlined_at": [
+        {
+          "file": "baseline.cpp",
+          "line": 39
+        }
+      ],
+      "kind": "arithmetic",
+      "opcode": "add",
+      "types": [
+        "<8 x i32>"
+      ],
+      "result": "%53",
+      "earlier_event_inputs": [
+        "%51",
+        "%23"
+      ],
+      "instruction": "%53 = add <8 x i32> %51, %23"
+    },
+    {
+      "file": "baseline.cpp",
+      "line": 39,
+      "inlined_at": [],
+      "kind": "arithmetic",
+      "opcode": "add",
+      "types": [
+        "<8 x i32>"
+      ],
+      "result": "%54",
+      "earlier_event_inputs": [
+        "%52",
+        "%46"
+      ],
+      "instruction": "%54 = add <8 x i32> %52, %46"
+    },
+    {
+      "file": "baseline.cpp",
+      "line": 39,
+      "inlined_at": [],
+      "kind": "arithmetic",
+      "opcode": "add",
+      "types": [
+        "<8 x i32>"
+      ],
+      "result": "%55",
+      "earlier_event_inputs": [
+        "%53",
+        "%47"
+      ],
+      "instruction": "%55 = add <8 x i32> %53, %47"
+    },
+    {
+      "file": "baseline.cpp",
+      "line": 37,
+      "inlined_at": [],
+      "kind": "arithmetic",
+      "opcode": "add",
+      "types": [
+        "<8 x i32>"
+      ],
+      "result": "%59",
+      "earlier_event_inputs": [
+        "%55",
+        "%54"
+      ],
+      "instruction": "%59 = add <8 x i32> %55, %54"
+    },
+    {
+      "file": "baseline.cpp",
+      "line": 37,
+      "inlined_at": [],
+      "kind": "intrinsic",
+      "opcode": "call",
+      "types": [
+        "<8 x i32>"
+      ],
+      "result": "%60",
+      "earlier_event_inputs": [
+        "%59"
+      ],
+      "instruction": "%60 = call i32 @llvm.vector.reduce.add.v8i32(<8 x i32> %59)",
+      "intrinsic": "llvm.vector.reduce.add.v8i32"
+    }
+  ]
+}
